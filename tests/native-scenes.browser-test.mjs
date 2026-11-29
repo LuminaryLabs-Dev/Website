@@ -100,6 +100,8 @@ try {
   assert.equal(await page.locator('#native-scene-host').getAttribute('data-engine-ref'), engineRef);
   assert.equal(await page.locator('#native-scene-host').getAttribute('data-game-id'), 'NXA-990001');
   assert.equal(await page.locator('#native-scene-host canvas').count(), 1);
+  const renderedCanvas = await page.locator('#native-scene-host canvas').evaluate(el => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }));
+  assert(renderedCanvas.width >= 320 && renderedCanvas.height >= 320, `native canvas has no usable layout: ${JSON.stringify(renderedCanvas)}`);
   await page.keyboard.down('ArrowRight'); await page.waitForTimeout(1200); await page.keyboard.up('ArrowRight');
   const keyA = 'nexus-arcade-native-save:NXA-990001:0.1.0';
   const duringA = await page.evaluate(key => localStorage.getItem(key), keyA);
@@ -134,7 +136,7 @@ try {
   assert.equal(await button('NXA-990004').textContent(), 'Install', 'bad package must not activate');
   assert.deepEqual(errors, [], `unhandled browser errors: ${errors.join('; ')}`);
   assert(consoleErrors.some(error => error.includes('SHA-256 mismatch')), 'expected integrity rejection was not logged');
-  console.log(JSON.stringify({ result: 'PASS', path: '/arcade/', nativeSwitch: 'A/B/A same page', host: 'one active canvas; previous canvas disposed; renderer is recreated for each scene', saves: 'per-NXA/version; restoration observed', legacyIframe: 'verified', badDigest: 'rejected before activation', engineRef, engineBundleSha256: 'c085151744f5403769d9dd2e2bb5b49077be4f3a67898c7ebfe9aa6a8672ac93', evidenceKind: 'real headless Chromium with local scene fixtures and intercepted fixture registry/CDN responses', expectedConsoleMessages: consoleErrors }, null, 2));
+  console.log(JSON.stringify({ result: 'PASS', path: '/arcade/', nativeSwitch: 'A/B/A same page', host: 'one active canvas; previous canvas disposed; renderer recreated for each scene', canvasLayout: renderedCanvas, saves: 'per-NXA/version; restoration observed', legacyIframe: 'verified', badDigest: 'rejected before activation', engineRef, engineBundleSha256: 'c085151744f5403769d9dd2e2bb5b49077be4f3a67898c7ebfe9aa6a8672ac93', evidenceKind: 'real headless Chromium with local scene fixtures and intercepted fixture registry/CDN responses', expectedConsoleMessages: consoleErrors }, null, 2));
 } finally {
   await context.close(); await browser.close(); await new Promise(resolve => server.close(resolve));
 }
