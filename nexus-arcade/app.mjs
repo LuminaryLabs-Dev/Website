@@ -15,6 +15,7 @@ const count = document.querySelector("#game-count");
 const playerShell = document.querySelector("#player-shell");
 const playerTitle = document.querySelector("#player-title");
 const frame = document.querySelector("#game-frame");
+const nativeHost = document.querySelector("#native-scene-host");
 const newTabButton = document.querySelector("#new-tab-button");
 const fullscreenButton = document.querySelector("#fullscreen-button");
 const closePlayerButton = document.querySelector("#close-player");
@@ -45,6 +46,7 @@ let library;
 let installer;
 let player;
 let activeGame = null;
+let activeNative = null;
 let sessionReleased = false;
 
 function currentSessionId() {
@@ -135,9 +137,53 @@ function syncPrimaryAction(game) {
 
 function openPlayer(game, manifest) {
   if (!serviceWorkerReady) throw new Error("The local game service is not ready. Refresh and try again.");
+  if (manifest.packageType === "native-scene") return openNativePlayer(game, manifest);
   playerTitle.textContent = game.title;
+  nativeHost.hidden = true;
+  frame.hidden = false;
+  newTabButton.hidden = false;
   const launchPath = player.play(manifest);
   newTabButton.href = launchPath;
+  playerShell.hidden = false;
+  document.body.style.overflow = "hidden";
+  activeGame = { game, manifest };
+  closePlayerButton.focus();
+}
+
+const NATIVE_SCENE_FORMAT = "nexusengine.configured-scene/1";
+const NATIVE_ENGINE_PIN = "491677d17082ef5567eb3368b629e4f5b2468bfd";
+function nativeSaveKey(manifest) { return `nexus-arcade-native-save:${manifest.id}:${manifest.version}`; }
+function saveNativeState() {
+  if (!activeNative) return;
+  try {
+    localStorage.setItem(nativeSaveKey(activeNative.manifest), JSON.stringify({ schemaVersion: 1, id: activeNative.manifest.id, version: activeNative.manifest.version, engineRef: NATIVE_ENGINE_PIN, snapshot: activeNative.handle.game.getSnapshot() }));
+  } catch { /* Browser storage can be denied or full; the active game remains playable. */ }
+}
+async function openNativePlayer(game, manifest) {
+  if (manifest.sceneFormat !== NATIVE_SCENE_FORMAT || manifest.engine?.repository !== "LuminaryLabs-Dev/NexusEngine" || manifest.engine?.ref !== NATIVE_ENGINE_PIN || manifest.entry !== "scene.json" || manifest.files?.length !== 1 || manifest.files[0]?.path !== "scene.json") throw new Error("Unsupported or unpinned native scene package.");
+  const response = await fetch(player.launchPath(manifest), { cache: "no-store" });
+  if (!response.ok) throw new Error(`Verified scene file is unavailable (${response.status}).`);
+  const scene = await response.json();
+  if (scene.sceneFormat !== NATIVE_SCENE_FORMAT || scene.engine?.repository !== "LuminaryLabs-Dev/NexusEngine" || scene.engine?.ref !== NATIVE_ENGINE_PIN || !scene.packet?.assembly?.nodes) throw new Error("Scene payload does not match its pinned package metadata.");
+  const engine = await import(`./native/engine-${NATIVE_ENGINE_PIN}.mjs`);
+  if (engine.ENGINE_PIN !== NATIVE_ENGINE_PIN || engine.SCENE_FORMAT !== NATIVE_SCENE_FORMAT) throw new Error("Native Engine bundle pin mismatch.");
+  if (activeNative) { saveNativeState(); clearInterval(activeNative.saveTimer); activeNative.handle.dispose(); nativeHost.replaceChildren(); activeNative = null; }
+  playerTitle.textContent = game.title;
+  frame.hidden = true;
+  nativeHost.hidden = false;
+  newTabButton.hidden = true;
+  const handle = engine.mountGame(nativeHost, scene);
+  let saveRestored = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(nativeSaveKey(manifest)) || "null");
+    if (saved?.schemaVersion === 1 && saved.id === manifest.id && saved.version === manifest.version && saved.engineRef === NATIVE_ENGINE_PIN && saved.snapshot) { handle.game.loadSnapshot(saved.snapshot); saveRestored = true; }
+  } catch { /* Invalid/denied saves are ignored; each game has its own versioned key. */ }
+  nativeHost.dataset.gameId = manifest.id;
+  nativeHost.dataset.engineRef = NATIVE_ENGINE_PIN;
+  nativeHost.dataset.saveRestored = String(saveRestored);
+  const saveTimer = setInterval(saveNativeState, 1000);
+  activeNative = { game, manifest, handle, saveTimer };
+  playerTitle.textContent = `${game.title} · Native scene`;
   playerShell.hidden = false;
   document.body.style.overflow = "hidden";
   activeGame = { game, manifest };
@@ -217,7 +263,7 @@ function renderGame(game) {
     try {
       const manifest = await manifestFor(game);
       if (installedVersion(game)) {
-        openPlayer(game, manifest);
+        await openPlayer(game, manifest);
         return;
       }
       const controller = pending;
@@ -310,7 +356,7 @@ async function initialize() {
   }
 }
 
-fullscreenButton.addEventListener("click", () => frame.requestFullscreen?.());
+fullscreenButton.addEventListener("click", () => (activeNative ? nativeHost : frame).requestFullscreen?.());
 async function unloadPlayerFrame() {
   if (!frame.getAttribute("src") || frame.getAttribute("src") === "about:blank") return;
   const unloaded = new Promise((resolve) => {
@@ -325,6 +371,18 @@ async function closePlayer() {
   const closing = activeGame;
   playerShell.hidden = true;
   document.body.style.overflow = "";
+  if (activeNative) {
+    saveNativeState();
+    clearInterval(activeNative.saveTimer);
+    activeNative.handle.dispose();
+    nativeHost.replaceChildren();
+    delete nativeHost.dataset.gameId;
+    delete nativeHost.dataset.engineRef;
+    delete nativeHost.dataset.saveRestored;
+    nativeHost.hidden = true;
+    activeNative = null;
+  }
+  frame.hidden = false;
   await unloadPlayerFrame();
   activeGame = null;
   if (!closing) return;
