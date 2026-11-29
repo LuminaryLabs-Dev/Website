@@ -1,0 +1,478 @@
+{
+  "format": "lost-pages-comic/1",
+  "camera": {
+    "sensorWidth": 36
+  },
+  "focus": {
+    "threshold": 0.52,
+    "hysteresis": 0.12
+  },
+  "aspect": 0.8,
+  "pages": [
+    {
+      "id": "sleeping-gallery",
+      "title": "The Sleeping Gallery",
+      "desc": "Wake the paintings. Discover the map within.",
+      "reward": "Gallery Key Fragment",
+      "color": "#d2a454",
+      "camera": {
+        "close": {
+          "eye": [
+            2.73,
+            -2.85,
+            5.45
+          ],
+          "target": [
+            2.73,
+            0.62,
+            -0.74
+          ],
+          "lens": 50
+        },
+        "wide": {
+          "eye": [
+            2.73,
+            -4,
+            7.65
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.56
+          ],
+          "lens": 49
+        },
+        "sensorWidth": 36
+      },
+      "beats": [
+        {
+          "at": 0,
+          "text": "The gallery is asleep"
+        },
+        {
+          "at": 1.2,
+          "text": "Wake the five paintings"
+        },
+        {
+          "at": 4.8,
+          "text": "Reveal the Gallery Key Fragment"
+        }
+      ],
+      "demoEnd": 6.5,
+      "ambientEnd": 8,
+      "file": "LP01.glb",
+      "fallback": "page01.jpg",
+      "gameHref": "/lostpages/?page=page01",
+      "gameLabel": "Play Character Map",
+      "previewNotice": "Illustrated gallery introduction · Character Map gameplay",
+      "video": "LP01.mp4"
+    },
+    {
+      "id": "frame-that-breathes",
+      "title": "The Frame That Breathes",
+      "desc": "Three glyphs turn. A doorway stirs.",
+      "reward": "Breathing Frame Mark",
+      "color": "#68bba4",
+      "camera": {
+        "close": {
+          "eye": [
+            2.73,
+            -2.6,
+            5.55
+          ],
+          "target": [
+            2.73,
+            0.95,
+            -0.68
+          ],
+          "lens": 52
+        },
+        "wide": {
+          "eye": [
+            2.73,
+            -4,
+            7.65
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.56
+          ],
+          "lens": 49
+        },
+        "sensorWidth": 36
+      },
+      "beats": [
+        {
+          "at": 0,
+          "text": "The frame is sealed"
+        },
+        {
+          "at": 1.2,
+          "text": "Align the three glyphs"
+        },
+        {
+          "at": 4.7,
+          "text": "Open the painting portal"
+        }
+      ],
+      "demoEnd": 6.5,
+      "ambientEnd": 8,
+      "file": "LP02.glb",
+      "fallback": "page02.jpg",
+      "gameHref": "https://luminarylabs.dev/apps/lost-pages/ar/frame-that-breathes/",
+      "gameLabel": "Open original exhibit",
+      "previewNotice": "Animated preview · Original exhibit link",
+      "video": "LP02.mp4"
+    },
+    {
+      "id": "lost-childs-sketchbook",
+      "title": "The Lost Child’s Sketchbook",
+      "desc": "Follow the wandering sketches to a memory.",
+      "reward": "Memory Sketch Fragment",
+      "color": "#be8855",
+      "camera": {
+        "close": {
+          "eye": [
+            2.73,
+            -2.85,
+            5.1
+          ],
+          "target": [
+            2.73,
+            0.2,
+            -0.95
+          ],
+          "lens": 50
+        },
+        "wide": {
+          "eye": [
+            2.73,
+            -4,
+            7.65
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.56
+          ],
+          "lens": 49
+        },
+        "sensorWidth": 36
+      },
+      "beats": [
+        {
+          "at": 0,
+          "text": "Three sketches are wandering"
+        },
+        {
+          "at": 1.2,
+          "text": "Guide the sketches to the memory"
+        },
+        {
+          "at": 4.8,
+          "text": "Reveal the Memory Sketch"
+        }
+      ],
+      "demoEnd": 6.5,
+      "ambientEnd": 8,
+      "file": "LP03.glb",
+      "fallback": "page03.jpg",
+      "gameHref": "https://luminarylabs.dev/apps/lost-pages/ar/lost-childs-sketchbook/",
+      "gameLabel": "Open original exhibit",
+      "previewNotice": "Animated preview · Original exhibit link",
+      "video": "LP03.mp4"
+    },
+    {
+      "id": "curators-warning",
+      "title": "The Curator’s Warning",
+      "desc": "Four missing words. A warning in red.",
+      "reward": "Red Seal Warning",
+      "color": "#c56050",
+      "camera": {
+        "close": {
+          "eye": [
+            2.73,
+            -2.65,
+            5.65
+          ],
+          "target": [
+            2.73,
+            0.65,
+            -0.85
+          ],
+          "lens": 51
+        },
+        "wide": {
+          "eye": [
+            2.73,
+            -4,
+            7.65
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.56
+          ],
+          "lens": 49
+        },
+        "sensorWidth": 36
+      },
+      "beats": [
+        {
+          "at": 0,
+          "text": "The warning is incomplete"
+        },
+        {
+          "at": 1.2,
+          "text": "Restore the four missing words"
+        },
+        {
+          "at": 4.8,
+          "text": "Read the restored warning"
+        }
+      ],
+      "demoEnd": 6.5,
+      "ambientEnd": 8,
+      "file": "LP04.glb",
+      "fallback": "page04.jpg",
+      "gameHref": "https://luminarylabs.dev/apps/lost-pages/ar/curators-warning/",
+      "gameLabel": "Open original exhibit",
+      "previewNotice": "Animated preview · Original exhibit link",
+      "video": "LP04.mp4"
+    },
+    {
+      "id": "tiny-platformer-diorama",
+      "title": "Tiny Platformer Diorama",
+      "desc": "A spike, a saw, a gap. The tiniest adventure.",
+      "reward": "Tiny Portal Badge",
+      "color": "#91b96c",
+      "camera": {
+        "close": {
+          "eye": [
+            2.73,
+            -3.1,
+            5.2
+          ],
+          "target": [
+            2.73,
+            -0.42,
+            -0.95
+          ],
+          "lens": 47
+        },
+        "wide": {
+          "eye": [
+            2.73,
+            -4,
+            7.65
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.56
+          ],
+          "lens": 49
+        },
+        "sensorWidth": 36
+      },
+      "beats": [
+        {
+          "at": 0,
+          "text": "A miniature obstacle course"
+        },
+        {
+          "at": 1.2,
+          "text": "Jump past the spikes, saw and gap"
+        },
+        {
+          "at": 5,
+          "text": "Reach the tiny portal"
+        }
+      ],
+      "demoEnd": 6.5,
+      "ambientEnd": 8,
+      "file": "LP05.glb",
+      "fallback": "page05.jpg",
+      "gameHref": "https://luminarylabs.dev/apps/lost-pages/ar/tiny-platformer-diorama/",
+      "gameLabel": "Open original exhibit",
+      "previewNotice": "Animated preview · Original exhibit link",
+      "video": "LP05.mp4"
+    },
+    {
+      "id": "in-between-exhibit",
+      "title": "The In-Between Exhibit",
+      "desc": "Water, forest, stone and stars drift apart.",
+      "reward": "Portal Stabilizer",
+      "color": "#64b7d1",
+      "camera": {
+        "close": {
+          "eye": [
+            2.73,
+            -2.55,
+            5.55
+          ],
+          "target": [
+            2.73,
+            0,
+            -1
+          ],
+          "lens": 51
+        },
+        "wide": {
+          "eye": [
+            2.73,
+            -4,
+            7.65
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.56
+          ],
+          "lens": 49
+        },
+        "sensorWidth": 36
+      },
+      "beats": [
+        {
+          "at": 0,
+          "text": "Four worlds are out of balance"
+        },
+        {
+          "at": 1.2,
+          "text": "Return artifacts to their matching zones"
+        },
+        {
+          "at": 4.8,
+          "text": "Stabilize the exhibit"
+        }
+      ],
+      "demoEnd": 6.5,
+      "ambientEnd": 8,
+      "file": "LP06.glb",
+      "fallback": "page06.jpg",
+      "gameHref": "https://luminarylabs.dev/apps/lost-pages/ar/in-between-exhibit/",
+      "gameLabel": "Open original exhibit",
+      "previewNotice": "Animated preview · Original exhibit link",
+      "video": "LP06.mp4"
+    },
+    {
+      "id": "monster-behind-canvas",
+      "title": "The Monster Behind the Canvas",
+      "desc": "Three hidden symbols. Do not stare too long.",
+      "reward": "Shadow Exhibit Fragment",
+      "color": "#a689d4",
+      "camera": {
+        "close": {
+          "eye": [
+            2.73,
+            -2.7,
+            5.4
+          ],
+          "target": [
+            2.73,
+            0.65,
+            -0.72
+          ],
+          "lens": 52
+        },
+        "wide": {
+          "eye": [
+            2.73,
+            -4,
+            7.65
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.56
+          ],
+          "lens": 49
+        },
+        "sensorWidth": 36
+      },
+      "beats": [
+        {
+          "at": 0,
+          "text": "Something hides behind the canvas"
+        },
+        {
+          "at": 1.2,
+          "text": "Reveal three symbols with light"
+        },
+        {
+          "at": 4.8,
+          "text": "Contain the shadow"
+        }
+      ],
+      "demoEnd": 6.5,
+      "ambientEnd": 8,
+      "file": "LP07.glb",
+      "fallback": "page07.jpg",
+      "gameHref": "https://luminarylabs.dev/apps/lost-pages/ar/monster-behind-canvas/",
+      "gameLabel": "Open original exhibit",
+      "previewNotice": "Animated preview · Original exhibit link",
+      "video": "LP07.mp4"
+    },
+    {
+      "id": "secret-portal-room",
+      "title": "The Secret Portal Room",
+      "desc": "Seven fragments awaken the final light.",
+      "reward": "Final Portal Key",
+      "color": "#d2a454",
+      "camera": {
+        "close": {
+          "eye": [
+            2.73,
+            -2.65,
+            5.3
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.83
+          ],
+          "lens": 51
+        },
+        "wide": {
+          "eye": [
+            2.73,
+            -4,
+            7.65
+          ],
+          "target": [
+            2.73,
+            0,
+            -0.56
+          ],
+          "lens": 49
+        },
+        "sensorWidth": 36
+      },
+      "beats": [
+        {
+          "at": 0,
+          "text": "Seven fragments unlock the finale"
+        },
+        {
+          "at": 1.2,
+          "text": "Light the seven collected sockets"
+        },
+        {
+          "at": 5,
+          "text": "The eighth socket and portal awaken"
+        }
+      ],
+      "demoEnd": 6.5,
+      "ambientEnd": 8,
+      "file": "LP08.glb",
+      "fallback": "page08.jpg",
+      "gameHref": "https://luminarylabs.dev/apps/lost-pages/ar/secret-portal-room/",
+      "gameLabel": "Open original exhibit",
+      "previewNotice": "Animated preview · Original exhibit link",
+      "video": "LP08.mp4"
+    }
+  ],
+  "notice": "Visual demonstration only. No gameplay rewards are awarded."
+}

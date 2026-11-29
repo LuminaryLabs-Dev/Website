@@ -1,0 +1,504 @@
+{
+  "kind": "living-comic-r06-development-preview",
+  "sourceCommit": "af66387ef05c69bbdfa9daa939a3f29233627d7a",
+  "sourceCandidateManifestSha256": "fc92e738f02f8e08d3a978e824a45a04dcf7748707bbbb8b47e02283075ec418",
+  "base": "/apps/lost-pages/",
+  "target": "https://luminarylabs.dev/apps/lost-pages/",
+  "comicPages": 8,
+  "gameRelease": "not-completed",
+  "approval": "operator-requested public development preview; independent third-party rights and device acceptance not verified",
+  "legacy": {
+    "entry": "default reader; prior page/hub/play/mock query launches use original runtime",
+    "book": "/apps/lost-pages/book/",
+    "ar": "/apps/lost-pages/ar/<slug>/",
+    "game": "/lostpages/"
+  },
+  "files": [
+    {
+      "path": "apps/lost-pages/index.html",
+      "bytes": 1891,
+      "sha256": "a2d4aaada796f87996b01bee1ef90c0161190f238acc598a0a1de86d10de947b",
+      "gitBlob": "e03e7c0a11700370bf3e291f2c8f06c31da8d04f"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/book.css",
+      "bytes": 5115,
+      "sha256": "fb966bac14dc3b218c2b9d27a782b1f8591210c9d29d53fe4b11e7c2b8749cab",
+      "gitBlob": "6ce1b676c4a078c6b1c7f3ab587ac741fb6d47b9"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/comic_contract.json",
+      "bytes": 10883,
+      "sha256": "e1b31870850cf093ef6f67472713453949e51db211b67524a197a53c8bde1d49",
+      "gitBlob": "c6b976beb8a2c2b303dfdbe8a8d90256f6ef1187"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/comic_state.mjs",
+      "bytes": 2035,
+      "sha256": "6ba80ccefa76cfd33651b676ab62958267204619ab9356e07d558d1a50b378b2",
+      "gitBlob": "78319a0152eb262d9e11ae56cea28d6d78a3a4e4"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/host.mjs",
+      "bytes": 10654,
+      "sha256": "9001310f87ffca5e5a0d0df8bc0f91bf73f0d3d468437bb8b6d1a35074ec863f",
+      "gitBlob": "799dd83bd42aab4a4b772730fe9dad4f8d8e10e8"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP01.glb",
+      "bytes": 2845128,
+      "sha256": "b58af022d52069c92e46da4c54f1456aaf08e1d18367fcc40c33765db2a3b393",
+      "gitBlob": "d23c4c9867b5dc482f8ac6a1e7f92a519c4af800"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP01.mp4",
+      "bytes": 215779,
+      "sha256": "aa029a285508aaac545f978a65b8e4e49d7d156a122f71b83f35a470311e7925",
+      "gitBlob": "d61ed584cb5ef81b467db174b95ae6b3508b0da6"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP02.glb",
+      "bytes": 2031592,
+      "sha256": "8abb0cb3914a7e9584d07d72aa394ec53ea938bbd833c87158f15bb08f6abd73",
+      "gitBlob": "2e056fe5de4de32c4977c3dc5da2f98994980794"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP02.mp4",
+      "bytes": 278950,
+      "sha256": "45494bf6fc8e432c5a9d955d8fa3b6d07f8ec43617719d9bc8ac790fbe915005",
+      "gitBlob": "32a1b376d50f9c9d907c58faf5db3b849ed3393b"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP03.glb",
+      "bytes": 685560,
+      "sha256": "3f40be55a4a6c137b162fbfe6784edfbd443f598619464c524cd97b5559475b6",
+      "gitBlob": "2185da26a08bb6570b10082f4072271c8d2b7018"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP03.mp4",
+      "bytes": 228082,
+      "sha256": "60f256b6241fd322657e4ac4d97f8e3802233ca45211d5817a21a4322d6fa147",
+      "gitBlob": "1c6354f75b606dfadc58a6cb7cebbe2278cdba4a"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP04.glb",
+      "bytes": 1178752,
+      "sha256": "8493436ed4b4e542395fa8237ed030df96e68476099eacdde4392b44ae21417f",
+      "gitBlob": "51d21b1823b660c4ebfb4ee214735b5584484a30"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP04.mp4",
+      "bytes": 255205,
+      "sha256": "998d676c95be65b2d069ed01af53958dfd83c2528d98f75d81e2dead22a5185d",
+      "gitBlob": "b0def405e8045007daef96a8cf0d9e3f93ff5fa0"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP05.glb",
+      "bytes": 1473456,
+      "sha256": "f30bda0e2cea53a25f67ac5feeca3358287d0aeaa79740b3577a506d1476fb73",
+      "gitBlob": "44bd30d9bdef7899bc1e10e16173feab3735c4f2"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP05.mp4",
+      "bytes": 212647,
+      "sha256": "5de865116033e4cc575d02d8a7894131a93ae9cfb555c05c5e1c4ae38965304f",
+      "gitBlob": "8049f1212019a4e6f5b2cac16b2689a08adb7aff"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP06.glb",
+      "bytes": 706312,
+      "sha256": "d8fad42f1ec13ada30528f125f357c6805417851ff96972b78d0d72b537c232f",
+      "gitBlob": "e385bb363d9ba3dee183284e8d4a424b15f00656"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP06.mp4",
+      "bytes": 230282,
+      "sha256": "b8dedc7f4ded0f4eed187c0d39e8aa3ed9ce75493b1b0182992d8e6cec430d48",
+      "gitBlob": "379bc0e9bce2b5186a78e02e0f3a7224c884343f"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP07.glb",
+      "bytes": 846196,
+      "sha256": "6f04967ec9647505f27c253a64cfe29e7e1cf42123e65ea5344769c12a9513d2",
+      "gitBlob": "3664d49488055fab1014ed5c079e0383bf82f846"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP07.mp4",
+      "bytes": 228485,
+      "sha256": "eaefde0fb955bdbefbdf3f949adf09e6ab2352f1577a9a6b61e641e4f82ff48f",
+      "gitBlob": "87f60a762561e38c1731c7d0497e9af92466127f"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP08.glb",
+      "bytes": 1169616,
+      "sha256": "e07bd4233a7af068a37a854b6b44f07bc995cb77ce5252ad666be6d534f3e595",
+      "gitBlob": "e7ead554523ac4a160e6475480d2d8b194257868"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/LP08.mp4",
+      "bytes": 309448,
+      "sha256": "98f784b85c932248a15a656ca2ebdb3011863f74916f5456cf848a21e53b8def",
+      "gitBlob": "1bc1ab314386a1c88e0294e654eb7a1f02bf5a16"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/manifest.json",
+      "bytes": 1912,
+      "sha256": "4a7e673e4040a60412c6e61e827b60c13786c487980128c3c145ed0fa3243359",
+      "gitBlob": "09f267e005e3ed243955df26876c170d83f605d8"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/page01.jpg",
+      "bytes": 55047,
+      "sha256": "2ff0bc18e9ef7bce52b50cb05d0a289314f7b31e8ffd1965c6fafb4411eee374",
+      "gitBlob": "f481c7eacb2292f738f4a4c6d7cc75cc7d650703"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/page02.jpg",
+      "bytes": 57537,
+      "sha256": "809eada6f0adb3002b1c252f1d930e3c4136fc4ecd9d23cc4e5d1cf32eb967e7",
+      "gitBlob": "2fe17d3cbdc473dc5c6131337d935eb21539e945"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/page03.jpg",
+      "bytes": 49382,
+      "sha256": "060b1c2b0102ad3a2613b19513b92627367b226aa399c9735918f73d6cb34dca",
+      "gitBlob": "531c52a3a692a38b6128981842815d4e393254b4"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/page04.jpg",
+      "bytes": 56648,
+      "sha256": "d51225acb438a6b1426db234e36821e50ac23e488eeccd80817cf514adb379cb",
+      "gitBlob": "b410a3f61240eac05c1bfa34bda7f02018b60d91"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/page05.jpg",
+      "bytes": 45768,
+      "sha256": "1b04824848253da209ce248fba46857d7299dfc72af4b9a2c6f087647c84c077",
+      "gitBlob": "022584013546cc7a594bcc5fbe572716298fe0cc"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/page06.jpg",
+      "bytes": 55175,
+      "sha256": "9c1d309e150f120a957cc6d6b051814bdd498b7987985a329b23afc4730ec345",
+      "gitBlob": "f07dee6994e3e4b5ab787552b96faf1291020158"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/page07.jpg",
+      "bytes": 52510,
+      "sha256": "351e6088760d6d725559ca1ff66ce74a3e6b276a1a25fd4450bf875c31e1c493",
+      "gitBlob": "72797166983e16466723637a025c9b58792d96ca"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/models/page08.jpg",
+      "bytes": 61199,
+      "sha256": "1d4da1a2367a708f487e720bc29189f9b03f8b6f56a9fc8e3466a58a960cc66c",
+      "gitBlob": "b52245b020c933cf25f243ea20598b47a89b18a7"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/book/scene.mjs",
+      "bytes": 8497,
+      "sha256": "54d2c4def1f3d24a2a7114bc8a44649a0b4832e8f8dbe372f3049764b57ab7e1",
+      "gitBlob": "c25717eb60d8518ae62887d55ea6bcbb9217facd"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/entry.mjs",
+      "bytes": 715,
+      "sha256": "70a5f574b2082ce7f9b33d3828ed027409d5d3948a9f60630d6c19f1f79734c7",
+      "gitBlob": "368dfd0fc45575cc294ebb6d4d18530f0b809483"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/game/gltf.mjs",
+      "bytes": 4672,
+      "sha256": "169e9834b27dda0826283cfeed85a66007c28423003822787211c7c8b81e39c0",
+      "gitBlob": "99591db576a4e7a478f3f116baf1d31b08330131"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/route.mjs",
+      "bytes": 284,
+      "sha256": "b9beded54326701877edb54c8bd4e3515e530fd437b232419c9fed354226e20d",
+      "gitBlob": "8561528065fe9492718a1f25d312c90a8fe898fa"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/legacy/journey-progress.mjs",
+      "bytes": 12964,
+      "sha256": "ba0a40b3aaed5eb089e34701646ebeda9362c4ed6f93ee57f1f269b3179fdf2d",
+      "gitBlob": "32b9c9ad489bc4d4c65a82747eea165cd27c6df7"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/legacy/storage-port.mjs",
+      "bytes": 1606,
+      "sha256": "ba1c8c9e23f5ba4e2c1a47e0c3f2991f18ae2d8cd7e6d632394995c7ab4ebb9b",
+      "gitBlob": "21d813c32eac1e116713ef41577a316d7fe7bd99"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/package.json",
+      "bytes": 2546,
+      "sha256": "ceeefc615f4a203d154639829fdb3017e638c8f4702aeb93a94ac338d56b65c7",
+      "gitBlob": "d010be0ae78d03654c4c73d4afb8e279c3cb8360"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-capability-kit.js",
+      "bytes": 7202,
+      "sha256": "878d860d3b353065cd01f35040e4b40ac3c5d12c80cfdf1d6864b4317f9f3b64",
+      "gitBlob": "28d2c192e3cd12ac595f700b60785563fee3c6f4"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-input-kit/actions.js",
+      "bytes": 626,
+      "sha256": "6092547cc2ae2ad257ff6ae35fe694748df7fa4cd6ff8025da9b80313172086b",
+      "gitBlob": "d81643568a41742f820194ef33ae4bb6436b123a"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-input-kit/adapters.js",
+      "bytes": 375,
+      "sha256": "144339dc93161c2c677f687205447a496abf6335a1dafaf3129f42170240150f",
+      "gitBlob": "bb25f7669bd5205363341468c2693557dd57b1f7"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-input-kit/bindings.js",
+      "bytes": 324,
+      "sha256": "a7a12c466a40cb19ced158bac9fa4b09acf87e9c85f7dd3ec2073f03ab8b1f01",
+      "gitBlob": "502ea5ffa45f4a4288e19b97d28d3608acca1b4c"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-input-kit/contexts.js",
+      "bytes": 534,
+      "sha256": "148615c1c4e0b71d83c90188d16c5f0689851bb2bef00f18bd8a8879d2d147d7",
+      "gitBlob": "d8096a14362b382c9d8daf70a3d96e7a13402712"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-input-kit/index.js",
+      "bytes": 1089,
+      "sha256": "cef8a150c005f9a394c6b01f8cdbdf8cbe37feda681596c66b16ff04d13b6456",
+      "gitBlob": "9b6dfaf9205939d316c663c24778e6f86bc332d0"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-input-kit/intent.js",
+      "bytes": 794,
+      "sha256": "0d669bc785a485f3c17a1dbbc9664f324e87b7b2cba9a1fc894a48f843f62d4c",
+      "gitBlob": "d6c33732ffd4c276d8c0b62d345830c7b33bb934"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-interaction-kit/activation.js",
+      "bytes": 422,
+      "sha256": "c63c09b782155386252fdb2c387af09126075d7ddff5a52770fa084441d1fc7c",
+      "gitBlob": "1bff5a27eec011ce164c37f2e855e4dbca56e0b5"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-interaction-kit/affordances.js",
+      "bytes": 511,
+      "sha256": "47d57e7eebf7cc924f7226695829cb1af61ca6176d1e32a9542406f7277ea23e",
+      "gitBlob": "7cb7aafa3e385e59d355e927a4686261ab7b8fca"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-interaction-kit/index.js",
+      "bytes": 966,
+      "sha256": "d6aef6aaa3f9de57fda7546998cd6cbb616ea079712f08569cd97d688ec98e59",
+      "gitBlob": "0e7c5533eaaec0dc34c2118662b1434066c1c8f8"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-interaction-kit/prompts.js",
+      "bytes": 397,
+      "sha256": "36d206866b4adfb685cde28e25b728d4aa17f70dcab434465b54707d6e41646a",
+      "gitBlob": "a65e3887b3bc554593eec794008f414179cf3614"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-interaction-kit/results.js",
+      "bytes": 406,
+      "sha256": "ab08a3a58feb70822e53d3b7782147d2fd4403d901e09668206051e85c90876e",
+      "gitBlob": "edb67e2d98b85b56ba047b84301ec51e533ea731"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-interaction-kit/targets.js",
+      "bytes": 450,
+      "sha256": "74ee50ac86a3e100a50c4d9794a00a2f12bbc5e470e7341119f9d41ed5406b9b",
+      "gitBlob": "1bb6481c167d7cf613c040b73bfc37a7870ca3cd"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-motion-kit/index.js",
+      "bytes": 587,
+      "sha256": "fa58e59e236c163f289cacd2c4b55d0d654b31261760a18792244c3dc195261e",
+      "gitBlob": "b265a264123c7c5cc17257dd1bc318c011ed5418"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-persistence-kit/index.js",
+      "bytes": 609,
+      "sha256": "e668adc892ca86a31ea754c18f4cb31814a5927bb6e29e526534d691b750f575",
+      "gitBlob": "768dbdf75bd4de2ef257f87d8b314ed8ed77ffd4"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-physics-kit/index.js",
+      "bytes": 614,
+      "sha256": "3fee2cc82475786a0e674d966f879f224156a5b8d60658243adcc8762d1f31a7",
+      "gitBlob": "db4afc4be311ecd416af64df1690e38876bb4bfc"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/constants.js",
+      "bytes": 1001,
+      "sha256": "222f08c9012189e47af856de9452b610abd76729358c1bf60ec7816861e3a391",
+      "gitBlob": "1c474a7f344b13e52931595edf0e2a16c82682b5"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/descriptors.js",
+      "bytes": 2993,
+      "sha256": "8ac89d1c9e26792026bb1d036a615dc3b83d8ced2d17205fbeb5567c6d554391",
+      "gitBlob": "6bd74ff4a7f05964eacbb6f34b6a80efd33e97f1"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/host-contract.js",
+      "bytes": 2212,
+      "sha256": "125067a85bc7743cb866a046684fa32a1e64b15051f113dd83ef540da14bd1d9",
+      "gitBlob": "2fc7347690e7756cc37471064764b343f299f883"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/hosts/headless-scene-host.js",
+      "bytes": 915,
+      "sha256": "ec89a6e5909f022fa4c8e7dc7b11c0a53ead53d3dde40b25bf7cc84638c1b933",
+      "gitBlob": "cdeecbe1b334f3655b7f794fb64f908f30fb22c2"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/hosts/native-scene-host.js",
+      "bytes": 596,
+      "sha256": "8535b274b64f383d6e797ecf41a09ad0bb598e18d97a235c733e2036aedb828a",
+      "gitBlob": "0f335f4fbce547e5ab87540748d41329e4910d46"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/hosts/web-scene-host.js",
+      "bytes": 1687,
+      "sha256": "381d4a113b7a7fcc072e8b733d005a8e9632871202828b17dabef01d33c54eba",
+      "gitBlob": "14a8e88ce8df19a7b517e51f98a8a1990584dbd2"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/index.js",
+      "bytes": 13110,
+      "sha256": "276effac9423e1ef47df2bc5835bcc5fee424e390529a270d5f05cb34f4816ff",
+      "gitBlob": "2ac476cfbaa5f6ee177eeb033e35a4dc057d1ae0"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/ledgers.js",
+      "bytes": 546,
+      "sha256": "b66c4976111f936b50005c58dbcd317affaba87580d76bbfb544098047f958cf",
+      "gitBlob": "dfeb90ab3c4b83c8df21923264056d9f1ebf64e0"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/state.js",
+      "bytes": 1689,
+      "sha256": "5a56c5e23183eefcd14c6f3c3a5ae0c969d48e8de9d46f20f40dd6243f374272",
+      "gitBlob": "79e066a4c6b2afc8d35971d7c4e53b245e83eb41"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/transitions.js",
+      "bytes": 2856,
+      "sha256": "d1e68414be771d40b74896a8a246d229357823cda3b59622702d5e9a5093c40f",
+      "gitBlob": "0a98af42137b65816f45ec559b0f1f12b9fe4cef"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/core-scene-kit/utils.js",
+      "bytes": 900,
+      "sha256": "a6f250ac4674f214d834f38ae5f62f87431fcf3a8d51ab0af4d67033625a89db",
+      "gitBlob": "baf6cb5e4939b1086882a685dd29d45e47a4c1a3"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/realtime-core-kit/index.js",
+      "bytes": 2642,
+      "sha256": "d70686cc0e123624cc05ea73bce900567de6a2f1e0715ab75e5babbd00960b6c",
+      "gitBlob": "8cb50c24ed46fed1a480d6810140e9a171d2977f"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/core-kits/sequence-core-kit/index.js",
+      "bytes": 2827,
+      "sha256": "a3e897ed9e5fec228e26089b560b02a43e2e66436eb00468657b248a94ddea8e",
+      "gitBlob": "35089a9dffc7abd1b2205b4e71a7ccf29a8a74b2"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/domain-api.js",
+      "bytes": 6271,
+      "sha256": "6759caa64600c2a45f0aeb63e360081872c22e73b122c79a0541f1f98066f58f",
+      "gitBlob": "d119fe84f574c291bd39e613da0576f433a3e8ee"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/domain-path.js",
+      "bytes": 5557,
+      "sha256": "542d0fb0c9753162ae7fe3eebf7c3fc7de13197fbc04af907613b870bc8f0713",
+      "gitBlob": "5bbeec6934c3b4c64c845aecabf48095a961f98f"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/domain-service-kit.js",
+      "bytes": 12808,
+      "sha256": "2f0ae50630b4fcafd60fdfea9523e90e3a8f78070b5471e8872cb130f7062fa1",
+      "gitBlob": "d57f5f7c2e62d17c93fd498e77a2e47485c67f7f"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/ecs.js",
+      "bytes": 20231,
+      "sha256": "4c4766512e737d4a64cc453de16b406ed62114120e738ff81696224572d1b002",
+      "gitBlob": "f753e521491a53d3e04ab7707c549d0e49bb3d1d"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/engine.js",
+      "bytes": 10687,
+      "sha256": "3c68c49cd148437e771d06cef7f9ae074ac5e7e2cc67cf927f40a3aa17cbc058",
+      "gitBlob": "b52e45cf210ebd4a2de0bb9cfb0a48fefdab9ede"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/input-intent-kit.js",
+      "bytes": 2887,
+      "sha256": "2d520df38c24d749ae6b4691c4840329aef9c0a2b303e167bfc6313833d5417c",
+      "gitBlob": "e17e7a72c389cda90d195aa289c50c09bada461d"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/interaction-target-kit.js",
+      "bytes": 3731,
+      "sha256": "bf126fcbdfd739be3c3704faf0563a35892ce4c4da21af9eff0db796498b1924",
+      "gitBlob": "bce8d2f0fb2c7c3aa1380195c76f20195e4d4a66"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/objective-flow-kit.js",
+      "bytes": 5041,
+      "sha256": "a17bdfd0e9b924e4fa1af5ffe8a02ea1ccee558bbb2ea817733fa25584b94b57",
+      "gitBlob": "1d63ab39e518eaf54a256a01e213cff9d188f28e"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/renderers.js",
+      "bytes": 50612,
+      "sha256": "da385cfce733ea7d1815541216afc816d106042fdcf0e5d206824d0d777de6de",
+      "gitBlob": "d3ec85b77b8a77ff034172408eb339d3cc09ec1a"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/runtime-kit.js",
+      "bytes": 7469,
+      "sha256": "794973b28bcc7859ccdfc5f209135a65cfaf500b7622b02e8f271affab7275bf",
+      "gitBlob": "9337a6fa3e76f8d5a9dba09442504eb31706a61e"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/sequence-node-library.js",
+      "bytes": 11833,
+      "sha256": "1d4edf5a7da704f651ea6979a85f298a662f5216ffb04884275632b34bc13c47",
+      "gitBlob": "c3bb0ca602c69632e071d264350a0834b89e8d02"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/sequence-node.js",
+      "bytes": 47782,
+      "sha256": "52a9a434948111ee5334b2c814417e6beb3ba76a3254b202f762128b34722061",
+      "gitBlob": "37c93ffd4eec5c225be6e0eea38b8f001e90134c"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/sequences.js",
+      "bytes": 12838,
+      "sha256": "10f501d968d4cee14c449d6627187a9aa9644d2ad85e3775e3acb300adeac9f1",
+      "gitBlob": "b31f3973336d435755583a45822678603eb9d3d0"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/shaders.js",
+      "bytes": 9308,
+      "sha256": "2523c171c2d0952ecc4137e86e4788b62a7ed0532eed1a4d571d7e1d19ad6885",
+      "gitBlob": "fb1dbbd99733fe4facf0e44bdb73a5966f1a2a94"
+    },
+    {
+      "path": "apps/lost-pages/living-comic/vendor/nexusengine/src/surfaces.js",
+      "bytes": 2932,
+      "sha256": "9d845b4581049861625311622af8eab032aacbdcb4c4164934be278153b82e3d",
+      "gitBlob": "e9c874fbd7d7362bebb2c0a085bd3f171ffe705f"
+    }
+  ]
+}

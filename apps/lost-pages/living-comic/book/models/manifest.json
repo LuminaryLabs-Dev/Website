@@ -1,0 +1,90 @@
+[
+  {
+    "page": 1,
+    "scene": "LP01_Sleeping_Gallery",
+    "file": "LP01.glb",
+    "sourceInstances": 13,
+    "physicalBookObjectsRemoved": 92,
+    "duration": 8,
+    "bytes": 2845128,
+    "animatedObjects": 8,
+    "bones": 22
+  },
+  {
+    "page": 2,
+    "scene": "LP02_The_Frame_That_Breathes",
+    "file": "LP02.glb",
+    "sourceInstances": 7,
+    "physicalBookObjectsRemoved": 92,
+    "duration": 8,
+    "bytes": 2031592,
+    "animatedObjects": 5,
+    "bones": 0
+  },
+  {
+    "page": 3,
+    "scene": "LP03_The_Lost_Childs_Sketchbook",
+    "file": "LP03.glb",
+    "sourceInstances": 7,
+    "physicalBookObjectsRemoved": 92,
+    "duration": 8,
+    "bytes": 685560,
+    "animatedObjects": 4,
+    "bones": 0
+  },
+  {
+    "page": 4,
+    "scene": "LP04_The_Curators_Warning",
+    "file": "LP04.glb",
+    "sourceInstances": 5,
+    "physicalBookObjectsRemoved": 92,
+    "duration": 8,
+    "bytes": 1178752,
+    "animatedObjects": 6,
+    "bones": 0
+  },
+  {
+    "page": 5,
+    "scene": "LP05_Tiny_Platformer_Diorama",
+    "file": "LP05.glb",
+    "sourceInstances": 5,
+    "physicalBookObjectsRemoved": 92,
+    "duration": 8,
+    "bytes": 1473456,
+    "animatedObjects": 5,
+    "bones": 22
+  },
+  {
+    "page": 6,
+    "scene": "LP06_The_In-Between_Exhibit",
+    "file": "LP06.glb",
+    "sourceInstances": 6,
+    "physicalBookObjectsRemoved": 92,
+    "duration": 8,
+    "bytes": 706312,
+    "animatedObjects": 5,
+    "bones": 0
+  },
+  {
+    "page": 7,
+    "scene": "LP07_The_Monster_Behind_The_Canvas",
+    "file": "LP07.glb",
+    "sourceInstances": 4,
+    "physicalBookObjectsRemoved": 92,
+    "duration": 8,
+    "bytes": 846196,
+    "animatedObjects": 6,
+    "bones": 0
+  },
+  {
+    "page": 8,
+    "scene": "LP08_The_Secret_Portal_Room",
+    "file": "LP08.glb",
+    "sourceInstances": 3,
+    "physicalBookObjectsRemoved": 92,
+    "duration": 8,
+    "bytes": 1169616,
+    "animatedObjects": 10,
+    "bones": 0
+  }
+]

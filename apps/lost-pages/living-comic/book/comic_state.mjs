@@ -1,0 +1,10 @@
+// Pure focus, timing and camera policy for the continuous comic; no scroll side effects.
+export const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+export const ease=x=>{let t=clamp(x);return t*t*(3-2*t)};
+// A panel is focusable only when at least half of its illustration (or available viewport) is visible.
+export function metrics(rect,h){const visible=Math.max(0,Math.min(rect.bottom,h)-Math.max(rect.top,0)),den=Math.max(1,Math.min(h,rect.bottom-rect.top));return {ratio:visible/den,score:visible/den-.35*Math.abs((rect.top+rect.bottom)/2-h/2)/h}}
+export function chooseFocus(rects,h,current=-1,threshold=.52,hysteresis=.12){if(!(h>0))return -1;const ms=rects.map(r=>metrics(r,h));let best=-1;for(let i=0;i<ms.length;i++)if(ms[i].ratio>=threshold&&(best<0||ms[i].score>ms[best].score))best=i;if(current>=0&&current<ms.length&&ms[current].ratio>=threshold-.08&&(best<0||ms[current].score>=ms[best].score-hysteresis))return current;return best;}
+export function demoState(page,elapsed,reduced=false){let seconds=Math.max(0,Number.isFinite(elapsed)?elapsed:0),end=page.demoEnd??6.4,ambientEnd=page.ambientEnd??8;let t=reduced?end:seconds<=end?seconds:end+(seconds-end)%(ambientEnd-end);let beat=page.beats[0];for(const b of page.beats)if(t>=b.at)beat=b;return {time:t,pullback:reduced?1:ease(seconds/1.2),beat:beat.text,phase:seconds>=end?'ambient':'demo',progress:reduced?1:clamp(seconds/end)};}
+export function cameraPose(page,pullback){let c=page.camera,t=clamp(pullback),a=c.close,b=c.wide,f=(x,y)=>x+(y-x)*t;return {eye:a.eye.map((v,i)=>f(v,b.eye[i])),target:a.target.map((v,i)=>f(v,b.target[i])),lens:f(a.lens,b.lens)}}
+export function browserCamera(page,pullback,aspect){let p=cameraPose(page,pullback),conv=([x,y,z])=>[x,z,-y];return {eye:conv(p.eye),target:conv(p.target),fov:2*Math.atan(page.camera.sensorWidth/(2*p.lens*Math.max(.45,aspect)))}}
+export function routeIndex(pages,key){if(!key)return -1;const k=String(key).replace(/^#/,'');return pages.findIndex((p,i)=>p.id===k||k===`page${String(i+1).padStart(2,'0')}`)}
