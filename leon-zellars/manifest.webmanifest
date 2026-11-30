@@ -1,0 +1,9 @@
+{
+  "name": "Introducing Leon Zellers",
+  "short_name": "Leon Zellers",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#140f19",
+  "theme_color": "#140f19",
+  "icons": []
+}
