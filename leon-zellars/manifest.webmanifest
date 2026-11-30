@@ -1,9 +1,9 @@
 {
-  "name": "Introducing Leon Zellers",
+  "name": "Leon Zellers — The Main Event",
   "short_name": "Leon Zellers",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#140f19",
-  "theme_color": "#140f19",
+  "background_color": "#141711",
+  "theme_color": "#141711",
   "icons": []
 }

@@ -16,9 +16,6 @@
   const navLinks = [...document.querySelectorAll('.primary-nav a')];
   const sections = ['#music','#story','#watch','#connect'].map(id=>document.querySelector(id)).filter(Boolean);
   if ('IntersectionObserver' in window) { const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-40% 0px -48% 0px'}); sections.forEach(section=>navObserver.observe(section)); }
-  const ring=document.querySelector('.cursor-ring');
-  if(ring && window.matchMedia('(pointer:fine)').matches){window.addEventListener('pointermove',event=>{document.body.classList.add('has-pointer');ring.style.left=event.clientX+'px';ring.style.top=event.clientY+'px';},{passive:true});}
-  window.addEventListener('pointerdown',event=>{const pulse=document.createElement('span');pulse.className='tap-pulse';pulse.style.left=event.clientX+'px';pulse.style.top=event.clientY+'px';document.body.appendChild(pulse);pulse.addEventListener('animationend',()=>pulse.remove(),{once:true});},{passive:true});
   window.addEventListener('scroll',()=>document.querySelector('.site-header')?.classList.toggle('is-scrolled',window.scrollY>18),{passive:true});
   window.addEventListener('keydown',event=>{if(event.key==='Escape'){closeMenu();if(dialog?.open)dialog.close();}});
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
