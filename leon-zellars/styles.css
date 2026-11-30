@@ -26,3 +26,14 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
 .pass::after { display: none; }
 .pass-footer { position: absolute; inset: 87% 4% 0; display: flex; align-items: center; justify-content: space-between; font: bold .7rem var(--mono); }
 .pass-footer .barcode { height: 45%; width: 48%; }
+
+.jam-player { background: #20231c; color: var(--paper); display: flex; align-items: center; gap: 1.25rem; padding: .7rem 5vw; border-top: 2px solid var(--acid); }
+.jam-player strong, .jam-player div span { display: block; }
+.jam-player strong { font: 1.2rem var(--display); text-transform: uppercase; }
+.jam-player div span { font: .76rem var(--mono); }
+.jam-player audio { width: min(52vw, 365px); height: 36px; margin: 0; }
+#jam-message:empty { display: none; }
+.disc[aria-pressed="true"] span { color: var(--acid); }
+@media (max-width: 600px) { .jam-player { flex-wrap: wrap; justify-content: space-between; gap: .5rem; } .jam-player audio { width: min(59vw, 280px); } }
+
+.story-section { overflow: clip; }

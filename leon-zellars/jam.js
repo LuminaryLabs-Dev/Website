@@ -1,0 +1,77 @@
+// The same media element powers the disc and the native seek/volume controls.
+(() => {
+  const audio = document.getElementById('jam-audio');
+  const disc = document.getElementById('listen');
+  const city = document.getElementById('city');
+  const status = document.getElementById('jam-message');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let context, analyser, bins, frame = 0, last = 0, visible = true;
+  let bass = 0, highs = 0;
+
+  function connect() {
+    try {
+      if (!context) {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        context = new Audio();
+        analyser = context.createAnalyser();
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = .52;
+        bins = new Uint8Array(analyser.frequencyBinCount);
+        context.createMediaElementSource(audio).connect(analyser);
+        analyser.connect(context.destination);
+      }
+      if (context.state === 'suspended') context.resume().catch(() => {});
+    } catch { /* Native media playback is available without visualization. */ }
+  }
+
+  function band(lowHz, highHz) {
+    const binWidth = context.sampleRate / analyser.fftSize;
+    const start = Math.max(1, Math.floor(lowHz / binWidth));
+    const end = Math.min(bins.length, Math.ceil(highHz / binWidth));
+    let total = 0;
+    for (let i = start; i < end; i++) total += bins[i];
+    return total / (255 * (end - start));
+  }
+  function send() {
+    city.dispatchEvent(new CustomEvent('jam-spectrum', { detail: { bass, highs } }));
+  }
+  function tick(time) {
+    frame = requestAnimationFrame(tick);
+    if (time - last < 33) return;
+    last = time;
+    analyser.getByteFrequencyData(bins);
+    const low = Math.max(0, (band(45,180) - .28) / .72);
+    const high = Math.min(1, band(1800,7600) * 1.7);
+    bass += (low * low - bass) * .7;
+    highs += (high * high - highs) * .55;
+    send();
+  }
+  function refresh() {
+    cancelAnimationFrame(frame);
+    const playing = !audio.paused && !audio.ended;
+    disc.setAttribute('aria-pressed', String(playing));
+    disc.querySelector('span').textContent = playing ? 'Ⅱ' : '▶︎';
+    if (playing && analyser && visible && !document.hidden && !reduced.matches && city.dataset.ready) {
+      frame = requestAnimationFrame(tick);
+    } else {
+      bass = highs = 0;
+      send();
+    }
+  }
+  disc.addEventListener('click', () => {
+    if (!audio.paused && !audio.ended) { audio.pause(); return; }
+    status.textContent = '';
+    if (audio.error) audio.load();
+    connect();
+    audio.play().catch(() => { status.textContent = 'Playback could not start. Try the audio controls below.'; refresh(); });
+  });
+  audio.addEventListener('play', () => { connect(); refresh(); });
+  for (const event of ['playing','pause','ended']) audio.addEventListener(event, refresh);
+  audio.addEventListener('error', () => { status.textContent = 'The track could not load. Tap the disc to retry.'; refresh(); });
+  reduced.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(city);
+  }
+})();

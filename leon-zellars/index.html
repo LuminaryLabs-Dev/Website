@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
   <script defer src="city.js"></script>
-  <script defer src="room.js"></script>
+  <script defer src="jam.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,9 +47,14 @@
         <img class="pass-photo" src="assets/artist-portrait.webp" alt="Leon Zellers singing into a microphone in a denim jacket with lime-green sleeves." width="441" height="620">
         <span class="pass-footer" aria-hidden="true"><b>LZ</b><span class="barcode"></span></span>
       </div>
-      <div class="deck"><button class="disc" id="listen" type="button" aria-haspopup="dialog"><b>Listen in<br>your room</b><span aria-hidden="true">▶︎</span></button>
+      <div class="deck"><button class="disc" id="listen" type="button" aria-pressed="false" aria-controls="jam-audio"><b>Jam with<br>Zellers</b><span aria-hidden="true">▶︎</span></button>
       <a class="ticket" href="#music">Explore music <b>↗︎</b></a></div>
     </section>
+    <div class="jam-player" aria-label="Rooftop soundtrack">
+      <div><strong>Nice Day</strong><span>FlowForRhythm</span></div>
+      <audio id="jam-audio" aria-label="Nice Day by FlowForRhythm" controls preload="none" src="assets/nice-day.mp3"></audio>
+      <span id="jam-message" role="status"></span>
+    </div>
     <section class="section story-section" id="story" aria-labelledby="story-title">
       <div class="section-kicker"><span>02</span> / THE STORY</div>
       <div class="story-grid">
@@ -173,13 +178,6 @@
     </section>
   </main>
   <footer class="site-footer"><a class="wordmark" href="#top"><span class="wordmark-mark">LZ</span><span class="wordmark-name">LEON ZELLERS</span></a><span>© 2026 / ALL RIGHTS RESERVED</span><a href="#top">BACK TO TOP ↑</a></footer>
-  <dialog id="room" aria-labelledby="room-title"><div class="room-head"><h2 id="room-title">Listen in your room</h2><button id="room-close" aria-label="Close listening room">×</button></div>
-    <div class="room-stage"><canvas id="mirror" aria-label="Spinning mirrored disc visualizer"></canvas></div>
-    <div class="room-tools"><label class="file">Load audio<input id="track" type="file" accept="audio/*"></label><button id="spin">Pause spin</button><button id="snapshot">Save photo</button><button id="place" hidden>Place in AR</button></div>
-    <audio controls id="audio" hidden></audio>
-    <p id="room-status" aria-live="polite">Drag to turn the disc. Load an audio file to light it up.</p>
-    <a class="text-link" href="https://music.apple.com/us/album/find-a-way-single/6776851876" target="_blank" rel="noopener noreferrer">Find A Way on Apple Music ↗</a>
-  </dialog>
   <dialog class="watch-dialog" id="watch-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span>SHORT-FORM / CREATOR</span><button type="button" data-close-dialog aria-label="Close dialog">CLOSE <b>×</b></button></div><div class="dialog-content"><div class="dialog-mark">LZ<span> / 01</span></div><p class="section-kicker">PUBLIC PROFILE</p><h2 id="dialog-title">In motion<br><em>@leonzellers</em></h2><p>Follow the public profile for short-form videos, performance moments and new work.</p><a class="button button-primary" href="https://www.tiktok.com/@leonzellers" target="_blank" rel="noopener noreferrer">Watch on TikTok <span>↗</span></a></div></dialog>
 </body>
 </html>

@@ -7,6 +7,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = [0, 0];
   let scheduled = 0;
+  const levels = { bass: 0, highs: 0 };
   function program(vertex, fragment) {
     const p = gl.createProgram();
     for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
@@ -20,9 +21,9 @@
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
     return p;
   }
-  const ground = program(`attribute vec3 point; attribute vec4 facade; uniform float aspect; uniform vec2 eye;
+  const ground = program(`attribute vec3 point; attribute vec4 facade; uniform float aspect; uniform float bass; uniform vec2 eye;
     varying vec4 face; varying float distanceZ;
-    void main(){float z=point.z+5.; vec2 view=point.xy-vec2(eye.x,9.+eye.y);
+    void main(){float z=point.z+5.; vec2 view=vec2(point.x, point.y*(1.+.14*bass))-vec2(eye.x,9.+eye.y);
     gl_Position=vec4(view.x*1.48/aspect,view.y*1.48+z*.06,z*.997-.7,z);
     face=facade; distanceZ=z;}`, `precision highp float;
     varying vec4 face; varying float distanceZ;
@@ -35,7 +36,13 @@
       float pane=smoothstep(.13,.22,uv.x)*(1.-smoothstep(.76,.84,uv.x))*smoothstep(.2,.28,uv.y)*(1.-smoothstep(.72,.8,uv.y));
       vec3 light=mix(vec3(1.,.62,.27),vec3(.38,.81,.89),step(.70,fract(seed*.63+r*.28)));
       vec3 c=base+light*pane*lit+light*.06*lit;
+      // Recess the window glazing and catch light along the sill and mullion.
+      float detail = 1.-smoothstep(22.,68.,distanceZ);
+      float sill = smoothstep(.085,.12,uv.y)*(1.-smoothstep(.17,.21,uv.y));
+      float mullion = (1.-smoothstep(.018,.045,abs(uv.x-.50)))*pane;
+      c += detail*(vec3(.18,.155,.14)*sill - light*.48*lit*mullion);
       if(side<0.) c=base*1.65;
+      if(side < -1.5) c=mix(vec3(.09,.10,.12),vec3(.44,.36,.30),clamp(-side-2.,0.,1.));
       if(side>1.5) c=vec3(1.,.55,.19);
       if(side>2.5) {
         float lane=fract(face.x*.5);
@@ -52,8 +59,8 @@
     vec3 c=mix(vec3(.027,.036,.065),vec3(.39,.29,.31),haze);
     c+=vec3(.21,.09,.025)*exp(-length((uv-vec2(.55,.52))*vec2(4.,8.)));
     gl_FragColor=vec4(c,1.);}`);
-  const finish=program(quadVertex,`precision mediump float; varying vec2 uv; uniform sampler2D city; uniform vec2 pixel; uniform vec2 eye;
-    void main(){vec2 d=pixel*vec2(1.8+abs(eye.x)*2.8,.35);vec3 c=texture2D(city,uv).rgb;
+  const finish=program(quadVertex,`precision mediump float; varying vec2 uv; uniform sampler2D city; uniform vec2 pixel; uniform vec2 eye; uniform float highs;
+    void main(){vec2 d=pixel*vec2(1.8+abs(eye.x)*2.8+highs*5.8,.35+highs*.72);vec3 c=texture2D(city,uv).rgb;
     c.r=texture2D(city,uv+d).r;c.b=texture2D(city,uv-d).b;
     vec3 blur=.5*(texture2D(city,uv+3.*d).rgb+texture2D(city,uv-3.*d).rgb);
     c=mix(c,blur,.12*length(eye));gl_FragColor=vec4(c,1.);}`);
@@ -64,12 +71,12 @@
     const uv=[[0,0],[width,0],[width,height],[0,height]];
     for(const i of [0,1,2,0,2,3]) vertices.push(...points[i],...uv[i],seed,side);
   }
-  function block(x,y,z,w,h,d,seed) {
+  function block(x,y,z,w,h,d,seed,trim=false) {
     const a=x+w,b=y+h,c=z+d;
-    quad([[x,y,z],[a,y,z],[a,b,z],[x,b,z]],w,h,seed,.95);
-    quad([[x,y,c],[x,y,z],[x,b,z],[x,b,c]],d,h,seed,.4);
-    quad([[a,y,z],[a,y,c],[a,b,c],[a,b,z]],d,h,seed,.58);
-    quad([[x,b,z],[a,b,z],[a,b,c],[x,b,c]],w,d,seed,-1);
+    quad([[x,y,z],[a,y,z],[a,b,z],[x,b,z]],w,h,seed,trim ? -2.65 : .95);
+    quad([[x,y,c],[x,y,z],[x,b,z],[x,b,c]],d,h,seed,trim ? -2.2 : .4);
+    quad([[a,y,z],[a,y,c],[a,b,c],[a,b,z]],d,h,seed,trim ? -2.42 : .58);
+    quad([[x,b,z],[a,b,z],[a,b,c],[x,b,c]],w,d,seed,trim ? -3 : -1);
   }
   for(let row=0;row<26;row++) for(let col=-9;col<9;col++){
     const z=row*8+4+random()*2;
@@ -77,6 +84,13 @@
     const w=3.9+random()*2, d=4+random()*2, seed=random()*99;
     const h=2+random()*7+Math.min(row/8,1)*Math.pow(random(),2)*27;
     block(x,0,z,w,h,d,seed);
+    // Projecting cornices alter the silhouette; nearby blocks also get a belt course.
+    const lip = .11 + (seed % 1)*.13;
+    block(x-lip,h-.18,z-lip,w+2*lip,.21,d+2*lip,seed,true);
+    if(row<9 && h>6){
+      const bandHeight = Math.floor(h*.55);
+      block(x-.08,bandHeight,z-.08,w+.16,.13,d+.16,seed,true);
+    }
     if(random()>.46) block(x+w*.18,h,z+.8,w*.62,.8+random()*2,d*.6,seed);
     if(h>25&&random()>.42) block(x+w*.49,h,z+2,.12,2+random()*4,.12,seed);
   }
@@ -117,13 +131,20 @@
     gl.enable(gl.DEPTH_TEST);gl.useProgram(ground);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
     attribute(ground,'point',3,28);const face=attribute(ground,'facade',4,28,12);
     gl.uniform1f(gl.getUniformLocation(ground,'aspect'),w/h);
+    gl.uniform1f(gl.getUniformLocation(ground,'bass'),levels.bass);
     gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,vertices.length/7);gl.disableVertexAttribArray(face);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.useProgram(finish);gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.uniform2f(gl.getUniformLocation(finish,'pixel'),1/w,1/h);
+    gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
     gl.uniform2fv(gl.getUniformLocation(finish,'eye'),pointer);fullscreen(finish);
     canvas.dataset.ready='true';
   }
   function queue(){if(!scheduled)scheduled=requestAnimationFrame(render);}
+  canvas.addEventListener('jam-spectrum', event => {
+    levels.bass = motion.matches ? 0 : event.detail.bass;
+    levels.highs = motion.matches ? 0 : event.detail.highs;
+    queue();
+  });
   function aim(x,y){pointer[0]=x;pointer[1]=y;queue();}
   stage.addEventListener('pointermove',e=>{if(!motion.matches && e.pointerType==='mouse'){const r=stage.getBoundingClientRect();aim((e.clientX-r.left)/r.width*2-1,.5-(e.clientY-r.top)/r.height);}});
   stage.addEventListener('pointerleave',()=>aim(0,0));
