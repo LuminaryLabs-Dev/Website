@@ -185,7 +185,6 @@
     if (stage.classList.contains('performing') !== playing) {
       if(playing)launchDisc(disc.getBoundingClientRect()); else stopFlight();
       stage.classList.toggle('performing', playing);
-      stage.querySelector('.ticket').inert = playing;
       city.dispatchEvent(new CustomEvent('jam-show', { detail: playing }));
     }
     disc.querySelector('span').textContent = playing ? 'Ⅱ' : '▶︎';

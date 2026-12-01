@@ -257,3 +257,47 @@ p {
   box-sizing: border-box; width: 12px; height: 15px; margin-left: 0;
   border: 0; border-inline: 4px solid currentColor;
 }
+
+/* The featured single has its own listening entrance throughout the city set. */
+.rooftop > .single-ticket {
+  left: 4%; bottom: 3%; z-index: 4; margin: 0;
+  display: inline-flex; align-items: center; gap: .7rem; padding: .35rem .8rem .35rem .35rem;
+  transform: rotate(-2deg); background: var(--acid); border: 2px solid #101510; color: #050705;
+  line-height: 1; box-shadow: 3px 4px 0 #000; pointer-events: auto; opacity: 1;
+}
+.single-ticket img { width: clamp(42px, 4vw, 64px); aspect-ratio: 1; height: auto; }
+.single-ticket span { display: grid; gap: .23rem; }
+.single-ticket small { font: 700 .62rem/1 var(--mono); letter-spacing: .055em; }
+.single-ticket strong { font: 400 clamp(1.4rem, 2.6vw, 2.5rem)/1 var(--display); }
+.single-ticket:hover { background: white; }
+.music-section { padding-top: 0; }
+.music-section .single-spotlight {
+  position: relative; isolation: isolate; overflow: clip; margin: 0 -6vw;
+  padding: clamp(32px, 4.8vw, 90px) max(6vw, calc((100vw - 1520px) / 2));
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  gap: clamp(1.5rem, 6vw, 7rem); align-items: center; border-bottom: 1px solid #354838;
+}
+.single-spotlight::before {
+  content: ""; position: absolute; inset: -18px; z-index: -1; filter: blur(14px);
+  background: linear-gradient(90deg, #060911bb, #07090ee3 54%, #020403f5), url(assets/find-a-way-cover.webp) center 58%/cover;
+}
+.single-sleeve { width: 100%; max-width: 680px; justify-self: end; box-shadow: 0 12px 45px #0009; }
+.single-details { min-width: 0; }
+.section .single-credit { font: 700 clamp(.8rem, 1.3vw, 1.25rem)/1.4 var(--mono); color: var(--paper); }
+.single-spotlight h2 { margin: .18em 0 .27em; font-size: clamp(4.8rem, 10.8vw, 12rem); line-height: .86; }
+.single-spotlight h2 span { display: block; }
+.single-listen {
+  display: inline-flex; align-items: center; gap: 1em; min-height: 46px; padding: .85em 1.15em;
+  background: var(--acid); color: #090c09; font: 700 clamp(.88rem, 1.1vw, 1.05rem)/1.25 var(--mono);
+}
+.single-listen:hover { background: white; }
+.catalog-heading a { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 750px) {
+  .rooftop > .single-ticket { left: 4vw; bottom: 2.4%; }
+  .rooftop:not(.performing) > .disc { top: calc(88% - 2rem - var(--disc-width) / 2); }
+  .music-section .single-spotlight { grid-template-columns: 1fr; gap: 1.5rem; }
+  .single-sleeve { justify-self: center; max-width: 490px; }
+  .single-details { grid-row: 1; }
+  .single-spotlight h2 { font-size: clamp(3.7rem, 14vw, 6rem); line-height: 1; margin: .1em 0 .18em; }
+  .single-spotlight h2 span { display: inline; }
+}
