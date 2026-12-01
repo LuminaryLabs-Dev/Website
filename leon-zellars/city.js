@@ -45,8 +45,6 @@ uniform vec4 look;
 uniform int waveCount;
 uniform vec2 eye, waves[8];
 uniform float spectrum[8];
-uniform float cityShow;
-varying vec2 beaconSignal;
 varying vec4 face;
 varying float distanceZ;
 varying vec3 musicLight;
@@ -70,7 +68,6 @@ void main(){
   vec2 origin=impactPoint(aspect).xz;
   pos.x+=districtOffset;
   musicLight=vec3(0.);
-  beaconSignal=vec2(trafficTime*look.w+fract(districtOffset*.013)*6.,cityShow*clamp(.34*spectrum[5]+.41*spectrum[6]+.25*spectrum[7],0.,1.));
   if(lot.z>0.){
     float wave=swell(distance(lot.xy+vec2(districtOffset,0.),origin));
     pos.y+=wave*min(pos.y/lot.z,1.2)*(1.35+.11*lot.z);
@@ -108,11 +105,12 @@ void main(){
 }
 `, `precision highp float;
     varying vec4 face; varying float distanceZ; varying vec3 musicLight;
-    varying vec2 beaconSignal;
-    uniform vec4 look;
     float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     void main(){
       float kind=floor(face.z/128.),seed=mod(face.z,128.),side=face.w;
+      // Perspective interpolation can move a constant material tag by a few ULPs.
+      float nearest=floor(side+.5);
+      if(abs(side-nearest)<.0001)side=nearest;
       vec2 pitch=vec2(1.8,1.45);
       if(kind==${BuildingType.CURTAIN_WALL}.)pitch=vec2(2.35,1.72);
       if(kind==${BuildingType.BRICK_LOFT}.)pitch=vec2(1.05,1.04);
@@ -156,23 +154,19 @@ void main(){
         c+=vec3(.075,.084,.089)*flashing*detail+.14*musicLight;
       }
       if(side < -1.5) c=mix(vec3(.09,.10,.12),vec3(.44,.36,.30),clamp(-side-2.,0.,1.));
-      // Each strip is a row of discrete RGB fixtures with stable socket spacing.
-      // The eight alley rigs and these sockets draw from the same treble bands and track clock.
-      if(side==-4.){
-        float socket=floor(face.x*2.);
-        float id=hash(vec2(socket+floor(seed*31.),floor(face.y)));
-        float phase=fract(beaconSignal.x*(.48+.62*id)+id*19.);
-        float blink=smoothstep(.32,.76,phase)*(1.-smoothstep(.78,1.,phase));
-        float bulb=1.-smoothstep(.13,.47,abs(fract(face.x*2.)-.5));
-        vec3 led=.55+.45*cos(6.283*(look.x+id*.28+vec3(.68,.34,0.)));
-        c=vec3(.09,.107,.13)+led*bulb*(.19+.12*id+beaconSignal.y*(.32+2.7*blink));
-      }
       if(side>1.5) c=vec3(1.,.55,.19);
-      if(side>2.5) {
+      if(side==3.) {
         float lane=fract(face.x*.5);
         float paint=step(.965,lane)*step(.48,fract(face.y*.23));
         float reflection=pow(max(0.,sin(face.x*7.+sin(face.y*1.3)*.37)),7.);
         c=vec3(.085,.087,.108)+paint*vec3(.41,.36,.25)+reflection*vec3(.12,.067,.033);
+        // A staggered pair of luminaires every 12 units, matching the lamp mesh.
+        for(int i=0;i<2;i++){
+          float edge=float(i)*2.-1.;
+          vec2 delta=vec2(face.x-4.-edge*2.65,mod(face.y+3.-float(i)*6.,12.)-6.);
+          float pool=exp(-dot(delta*vec2(.61,.42),delta*vec2(.61,.42)));
+          c+=vec3(.50,.278,.095)*pool*(.70+.52*reflection);
+        }
       }
       if(side>3.5)c=vec3(.95,.9,.65);
       if(side>=5. && side<6.) c=mix(vec3(.09,.25,.35),vec3(.78,.22,.09),fract(seed*.73))*(side-4.);
@@ -184,6 +178,8 @@ void main(){
         c=vec3(.18,.23,.27)*(.74+.55*fract(side))+.085*step(.84,fract(face.y*3.));
       }
       if(side==12.) c=vec3(.12,.125,.14);
+      if(side==13.) c=vec3(.20,.22,.25);
+      if(side==14.) c=vec3(1.,.84,.55);
       gl_FragColor=vec4(mix(c,vec3(.31,.255,.31),min(.62,distanceZ*.0018)),min(distanceZ/240.,.985));
     }`);
   const quadVertex='attribute vec2 point; varying vec2 uv; void main(){uv=point*.5+.5;gl_Position=vec4(point,0.,1.);}';
@@ -203,41 +199,10 @@ void main(){
     }`);
   const finish=program(quadVertex,`precision highp float;
     varying vec2 uv; uniform sampler2D city; uniform vec2 pixel, eye;
-    uniform float highs, show, partyTime, beamBass;
+    uniform float highs, show, beamBass;
     uniform vec4 look;
-    uniform vec2 rigs[8], packet;
-    uniform float bands[8];
+    uniform vec2 packet;
     ${cameraModel}
-    // Intersect the view ray with finite upward cones at four inter-block openings.
-    // Geometry depth clips each shaft before it reaches a nearer wall or roof.
-    vec3 partyLights(vec3 ray,vec3 camera,float surfaceZ,float clock){
-      vec3 light=vec3(0.); float rayLength=dot(ray,ray);
-      for(int i=0;i<8;i++){
-        float k=float(i);
-        vec2 base=rigs[i];
-        vec3 source=vec3(base.x,.38,base.y);
-        float level=mod(k,3.)<1.?bands[5]:mod(k,3.)<2.?bands[6]:bands[7];
-        if(level<.008) continue;
-        float strength=smoothstep(.008,.53,level);
-        vec3 color=.55+.45*cos(6.283*(look.x+.12*k+vec3(.66,.32,0.)));
-        for(int j=0;j<2;j++){
-          float skew=float(j)*2.-1.;
-          vec3 axis=normalize(vec3(skew*(.18+.24*sin(clock*.61+k)),1.,.12*cos(clock*.43+k+skew)));
-          vec3 offset=camera-source;
-          float dotRA=dot(ray,axis);
-          float z=(dotRA*dot(axis,offset)-dot(ray,offset))/max(.001,rayLength-dotRA*dotRA);
-          z=clamp(z,.2,surfaceZ);
-          vec3 samplePos=offset+ray*z;
-          float height=dot(samplePos,axis);
-          if(height<0. || height>23.)continue;
-          float width=.22+height*(.07+.066*level);
-          float d=length(samplePos-height*axis);
-          float shaft=exp(-1.6*d*d/(width*width));
-          light+=color*strength*shaft*(1.-smoothstep(10.,23.,height))*(.67+.43*level);
-        }
-      }
-      return light;
-    }
     vec3 musicBeam(vec3 ray,vec3 camera,float surfaceZ,float aspect){
       vec3 top=discCameraCenter(aspect)+camera;
       vec3 touchdown=impactPoint(aspect);
@@ -273,10 +238,85 @@ void main(){
         vec3 ray=vec3((uv.x*2.-1.)*aspect/lens,(uv.y*2.-1.-.24)/lens,1.);
         vec3 camera=vec3(eye.x,mix(19.5,28.,wide)+eye.y,-setback(aspect));
         float depth=240.*texture2D(city,uv).a;
-        c+=show*(musicBeam(ray,camera,depth,aspect)+partyLights(ray,camera,depth,partyTime*look.w));
+        c+=show*musicBeam(ray,camera,depth,aspect);
 
       }
       gl_FragColor=vec4(c,1.);
+    }`);
+  // Draw just the projected bounds of each shaft. Geometry and the CD share a
+  // sampled depth texture, so the atmosphere ends at the first opaque surface.
+  const shafts=program(`attribute vec2 corner;
+    attribute vec4 emitter;
+    uniform float aspect, clock, show;
+    uniform vec2 eye, response;
+    uniform vec3 treble;
+    uniform vec4 look;
+    varying vec3 origin, axis, radiance;
+    varying vec2 limits;
+    varying float phase;
+    ${cameraModel}
+    vec4 projectedBounds(vec3 p,float radius,vec2 lens){
+      vec2 slope=p.xy/p.z;
+      vec2 center=slope*lens+vec2(0.,.24);
+      vec2 extent=radius*(1.+abs(slope))*lens/max(.5,p.z-radius);
+      return vec4(center-extent,center+extent);
+    }
+    void main(){
+      float wide=wideView(aspect),f=mix(1.30,1.42,wide);
+      vec3 camera=vec3(eye.x,mix(19.5,28.,wide)+eye.y,-setback(aspect));
+      origin=vec3(emitter.x,.45,emitter.y)-camera;
+      float id=emitter.z, head=emitter.w, group=mod(id,3.);
+      float band=group<1.?treble.x:group<2.?treble.y:treble.z;
+      float power=smoothstep(response.x,response.y,band);
+      phase=id*2.39996+head*.81;
+      float angle=phase*.8+clock*(.13+.04*group);
+      float spread=.24+.23*sin(phase+clock*.42);
+      axis=normalize(vec3(head*spread*cos(angle),1.,head*spread*sin(angle)));
+      limits=vec2(66.+28.*fract(id*.618),.026+.018*power);
+      vec3 color=.50+.50*cos(6.283*(look.x+group*.125+id*.019+vec3(.63,.31,.04)));
+      radiance=(.10+.90*color)*power*show;
+      vec2 lens=vec2(f/aspect,f);
+      vec4 base=projectedBounds(origin,1.,lens);
+      vec4 top=projectedBounds(origin+axis*limits.x,(.20+limits.x*limits.y)*3.4,lens);
+      gl_Position=vec4(mix(min(base.xy,top.xy),max(base.zw,top.zw),corner),0.,1.);
+    }`,`precision highp float;
+    uniform sampler2D city;
+    uniform vec2 pixel;
+    uniform float clock;
+    varying vec3 origin,axis,radiance;
+    varying vec2 limits;
+    varying float phase;
+    ${cameraModel}
+    float integral(float x){return x*inversesqrt(1.+x*x);}
+    void main(){
+      vec2 uv=gl_FragCoord.xy*pixel;
+      float aspect=pixel.y/pixel.x, f=mix(1.30,1.42,wideView(aspect));
+      vec3 ray=vec3((uv.x*2.-1.)*aspect/f,(uv.y*2.-1.-.24)/f,1.);
+      float surface=240.*texture2D(city,uv).a;
+      float along=dot(ray,axis),start=dot(-origin,axis);
+      vec3 v=ray-axis*along, offset=-origin-axis*start;
+      float v2=max(.0001,dot(v,v));
+      float center=-dot(offset,v)/v2;
+      float z=clamp(center,0.,surface),height=start+z*along;
+      if(height<=0. || height>=limits.x)discard;
+      float width=.20+limits.y*height;
+      vec3 delta=offset+center*v;
+      float r2=dot(delta,delta)/(width*width);
+      if(r2>12.)discard;
+      float invSpan=sqrt(v2)/width;
+      float capNear=0., capFar=surface;
+      if(abs(along)>.001){
+        float t0=-start/along,t1=(limits.x-start)/along;
+        capNear=max(capNear,min(t0,t1));capFar=min(capFar,max(t0,t1));
+      }
+      if(capNear>=capFar)discard;
+      float visible=.5*(integral((capFar-center)*invSpan)-integral((capNear-center)*invSpan));
+      float fade=(1.-smoothstep(limits.x*.53,limits.x,height))/(1.+.018*height);
+      // Slowly drifting density bands scatter more light in pockets of haze.
+      float mist=.77+.15*sin(height*.43+clock*.37+phase)+.08*sin(height*.81-clock*.21+phase);
+      float forward=.77+.45*pow(max(0.,dot(-normalize(ray),axis)),3.);
+      float scatter=(1.28*exp(-1.5*r2)+.19*exp(-.26*r2))*visible*fade*mist*forward;
+      gl_FragColor=vec4(radiance*scatter,0.);
     }`);
   // The model shares the city's camera and depth attachment. Its material reflects a dusk
   // environment and has no emissive term or associated scene light.
@@ -410,14 +450,6 @@ void main(){
     function cornice(y,overhang,thickness){
       trim(-overhang,y,-overhang,w+2*overhang,thickness,d+2*overhang);
     }
-    function lamps(y,inset=0){
-      const a=x+inset,b=x+w-inset,front=z-.033,back=z+d;
-      const height=.14, key=seed+y%11;
-      quad([[a,y,front],[b,y,front],[b,y+height,front],[a,y+height,front]],b-a,height,key,-4);
-      for(const edge of [x-.034,x+w+.034]){
-        quad([[edge,y,z],[edge,y,back],[edge,y+height,back],[edge,y+height,z]],d,height,key+.53,-4);
-      }
-    }
     switch(activeType){
       case BuildingType.DECO: {
         const shoulder=h*(.68+.045*variant);
@@ -431,7 +463,7 @@ void main(){
           trim(dx,0,-.15,.18+.09*variant,h*(.82+.13*Number(i===1)),d*.16);
         }
         cornice(shoulder-.25,.13,.22);
-        lamps(shoulder-.53); break;
+        break;
       }
       case BuildingType.CURTAIN_WALL: {
         body(0,0,0,w,h,d);
@@ -440,7 +472,6 @@ void main(){
           trim(i*(w-.12)/(fins-1),.08,-.21,.12,h+.4+variant*.26,.35);
         trim(-.16,h,d*.08,w+.32,.24,d*.85);
         if(variant!==0)body(w*.15,h,d*.27,w*.66,.67+variant*.4,d*.52);
-        for(let y=1.15;y<h-.4;y+=detail?2.65:5.1)lamps(y);
         break;
       }
       case BuildingType.BRICK_LOFT: {
@@ -450,7 +481,7 @@ void main(){
         for(let i=0;i<teeth;i++)trim(i*(w-.36)/(teeth-1),h-.35,-.25,.36,.45,.31);
         if(variant===0)tank(x+w*.69,h+.15,z+d*.54,w*.18,1.42,seed);
         else trim(w*.14,h,d*.28,w*(.18+.07*variant),.84+variant*.24,d*.22);
-        lamps(h-.80); break;
+        break;
       }
       case BuildingType.BALCONY: {
         body(0,0,0,w,h,d);
@@ -460,7 +491,6 @@ void main(){
           const dx=i++%2?w-width:0;
           trim(dx-.13,y,-.51,width+.26,.17,d*.31);
           if(detail)trim(dx-.13,y+.17,-.51,width+.26,.22,.09);
-          lamps(y-.23);
         }
         trim(w*.09,h,d*.13,w*.82,.3,d*.74); break;
       }
@@ -472,7 +502,7 @@ void main(){
         cornice(podium-.45,.27,.44);
         cornice(h-.44,.24+variant*.08,.50);
         if(detail)trim(w*.15,0,-.2,.47,h+.35,.43);
-        lamps(podium-.68);lamps(h-.68);break;
+        break;
       }
       case BuildingType.INDUSTRIAL: {
         body(0,0,0,w,h,d);
@@ -488,7 +518,7 @@ void main(){
           const stackX=x+w*.82, stackZ=z+d*.73, stackBase=h+.4;
           tank(stackX,stackBase,stackZ,.27,.96+variant*.53,seed);
         }
-        lamps(h-.30);break;
+        break;
       }
     }
   }
@@ -515,11 +545,14 @@ void main(){
   for(let z=-14;z<230;z+=1.5){
     quad([[-4,0,z],[4,0,z],[4,0,z+1.5],[-4,0,z+1.5]],8,1.5,0,3,z);
   }
-  for(let z=3;z<207;z+=5.2){
+  for(let z=3;z<207;z+=12){
     for(const edge of [-1,1]){
-      const x=edge*3.1;
-      block(x,0,z,.055,1.7,.055,0);
-      quad([[x-.11,1.65,z],[x+.12,1.65,z],[x+.12,1.76,z],[x-.11,1.76,z]],1,1,1,4);
+      const pole=edge*3.76, head=edge*2.65, station=z+(edge>0?6:0);
+      block(pole-.14,0,station-.16,.28,.34,.32,0,false,13);
+      block(pole-.065,.34,station-.065,.13,3.20,.13,0,false,13);
+      block(Math.min(head,pole)-.065,3.43,station-.08,Math.abs(head-pole)+.13,.14,.16,0,false,13);
+      block(head-.22,3.30,station-.34,.44,.17,.68,0,false,13);
+      block(head-.25,3.23,station-.37,.50,.12,.74,0,false,14);
     }
   }
   // All pieces of a vehicle share one anchor, speed and suspension.
@@ -565,25 +598,41 @@ void main(){
   function fullscreen(p){gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,screen);attribute(p,'point',2);gl.drawArrays(gl.TRIANGLES,0,6);}
   let performing=false, changedAt=0, startShow=0, intensity=0, spin=0, lastTime=0, onscreen=true;
   // Hue, crest width, beam width and treble sweep speed differ by recording.
-  const looks=[[0,1,1,1],[.14,1.42,.76,.65],[.34,.9,1.38,.79],
-    [.52,1.2,.88,1.25],[.75,.73,1.17,1.45],[.91,.84,.65,1.7]];
-  let look=looks[0],trafficTime=0;
-  const rigs=new Float32Array(16);
+  const looks=[[.54,.82,.92,1.2],[.09,1.39,1.10,.60],[.88,1.08,.78,.93]];
+  const trebleRanges=[[.04,.79],[.005,.36],[.36,1.]];
+  let track=0,look=looks[track],trafficTime=0;
+  const rigCount=18, shaftMesh=gl.createBuffer();
+  const corners=[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]];
   function scatterRigs(){
-    // Stratify by side and depth, then randomly select an off-road alley in each region.
-    const used=new Set();
-    for(let i=0;i<8;i++){
-      const near=i<2, minZ=near?12:18+(i>>1)*12;
-      const options=alleys.filter(([x,z])=>Math.sign(x)===(i%2?1:-1) && z>=minZ && z<minZ+42 &&
-        Math.abs(x)>(near?5.6:9) && Math.abs(x)<(near?13:58));
-      const available=options.filter(site=>!used.has(site));
-      const pool=available.length?available:alleys.filter(site=>!used.has(site));
+    const available=alleys.slice(),data=[];
+    for(let i=0;i<rigCount;i++){
+      const side=i%2?1:-1, near=i<2, minZ=near?12:18+Math.floor(i/2)*11;
+      const sideSites=available.filter(site=>Math.sign(site[0])===side);
+      const options=sideSites.filter(([x,z])=>z>=minZ && z<minZ+32 && Math.abs(x)<(near?15:56));
+      const pool=options.length?options:sideSites;
       const site=pool[Math.floor(Math.random()*pool.length)];
-      used.add(site);rigs.set(site,2*i);
+      available.splice(available.indexOf(site),1);
+      for(const head of [-1,1])for(const uv of corners)data.push(...uv,...site,i,head);
     }
+    gl.bindBuffer(gl.ARRAY_BUFFER,shaftMesh);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);
+  }
+  function drawShafts(w,h){
+    if(intensity<.001 || Math.max(spectrum[5],spectrum[6],spectrum[7])<.003)return;
+    gl.useProgram(shafts);gl.bindBuffer(gl.ARRAY_BUFFER,shaftMesh);
+    const corner=attribute(shafts,'corner',2,24,0), emitter=attribute(shafts,'emitter',4,24,8);
+    const u=name=>gl.getUniformLocation(shafts,name);
+    gl.uniform1f(u('aspect'),w/h);gl.uniform2f(u('pixel'),1/w,1/h);
+    gl.uniform1f(u('clock'),trafficTime*look[3]);gl.uniform1f(u('show'),intensity);
+    gl.uniform2fv(u('eye'),pointer);gl.uniform4fv(u('look'),look);
+    gl.uniform3f(u('treble'),spectrum[5],spectrum[6],spectrum[7]);
+    gl.uniform2fv(u('response'),trebleRanges[track]);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+    gl.drawArrays(gl.TRIANGLES,0,rigCount*2*corners.length);
+    gl.disable(gl.BLEND);gl.disableVertexAttribArray(corner);gl.disableVertexAttribArray(emitter);
   }
   scatterRigs();
-  canvas.addEventListener('jam-track',e=>{look=looks[e.detail]||looks[0];pulses.length=0;scatterRigs();queue();});
+  canvas.addEventListener('jam-track',e=>{track=looks[e.detail]?e.detail:0;look=looks[track];pulses.length=0;scatterRigs();queue();});
   const waves=new Float32Array(16), spectrum=new Float32Array(8);
   const pulses=[];
   function render(now){
@@ -622,7 +671,6 @@ void main(){
     gl.uniform1f(district,0);gl.uniform4fv(gl.getUniformLocation(ground,'look'),look);
     gl.uniform1f(gl.getUniformLocation(ground,'aspect'),w/h);
     gl.uniform1f(gl.getUniformLocation(ground,'trafficTime'),trafficTime);
-    gl.uniform1f(gl.getUniformLocation(ground,'cityShow'),intensity);
     gl.uniform1i(gl.getUniformLocation(ground,'waveCount'),pulses.length);
     gl.uniform2fv(gl.getUniformLocation(ground,'waves[0]'),waves);
     gl.uniform1fv(gl.getUniformLocation(ground,'spectrum[0]'),spectrum);
@@ -642,16 +690,14 @@ void main(){
     drawDisc(w/h);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.useProgram(finish);gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.uniform2f(gl.getUniformLocation(finish,'pixel'),1/w,1/h);
-    gl.uniform2fv(gl.getUniformLocation(finish,'rigs[0]'),rigs);
     gl.uniform4fv(gl.getUniformLocation(finish,'look'),look);
     gl.uniform1f(gl.getUniformLocation(finish,'beamBass'),levels.bass);
     const hit=pulses[pulses.length-1];
     gl.uniform2f(gl.getUniformLocation(finish,'packet'),hit?(now-hit.time)/descentMs:2,hit?hit.strength:0);
-    gl.uniform1fv(gl.getUniformLocation(finish,'bands[0]'),spectrum);
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
     gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity);
-    gl.uniform1f(gl.getUniformLocation(finish,'partyTime'),trafficTime);
     gl.uniform2fv(gl.getUniformLocation(finish,'eye'),pointer);fullscreen(finish);
+    drawShafts(w,h);
     canvas.dataset.ready='true';
     if(!motion.matches) queue();
   }

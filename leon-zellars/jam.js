@@ -10,7 +10,6 @@
 
   const trackList = document.getElementById('jam-track');
   const credit = document.getElementById('jam-credit');
-  const tempos = [65,128,82,85,105,134];
   let selectionVersion = 0;
   function playCurrent(){
     const version = selectionVersion;
@@ -25,14 +24,14 @@
   trackList.addEventListener('change', () => {
     const playing = !audio.paused && !audio.ended;
     const index = trackList.selectedIndex;
-    const title = trackList.options[index].text;
+    const option = trackList.options[index];
     selectionVersion++;
     bass = highs = bassFloor = 0; lastHit=-Infinity; bands.fill(0);
     send();
     city.dispatchEvent(new CustomEvent('jam-track', {detail:index}));
     audio.src='assets/'+trackList.value+'.mp3';
-    audio.setAttribute('aria-label',title+' by FlowForRhythm');
-    credit.textContent='FlowForRhythm · ≈'+tempos[index]+' BPM';
+    audio.setAttribute('aria-label',option.text+' by '+option.dataset.artist);
+    credit.textContent=option.dataset.artist+' · '+option.dataset.genre;
     status.textContent='';
     audio.load();
     if(playing) playCurrent(); else refresh();
