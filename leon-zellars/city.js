@@ -82,8 +82,13 @@ varying vec3 worldPoint,toEye;
 
 ${cameraModel}
 ${sunSpace}
+// Perspective shortens the travel delay beyond the first blocks. Even the
+// outermost district gets the full crest within the eight-beat history.
+float waveDistance(vec2 position,vec2 origin){
+  float r=distance(position,origin);
+  return min(r,35.)+65.*(1.-exp(-max(0.,r-35.)/65.));
+}
 float swell(float distanceFromDisc) {
-  if(distanceFromDisc>240.)return 0.;
   float height=0.;
   for(int i=0;i<8;i++){
     if(i>=waveCount)break;
@@ -93,7 +98,14 @@ float swell(float distanceFromDisc) {
     float trough=1.-smoothstep(0.,9.,abs(behind-11.));
     height+=waves[i].y*(crest-.29*trough);
   }
-  return clamp(height,-.35,1.35)/(1.+distanceFromDisc*.005);
+  return clamp(height,-.35,1.35);
+}
+// The two traffic phases share one clock. Each platoon advances one block
+// per cycle; smooth acceleration leaves the junction clear at phase changes.
+float blockProgress(float clock,float phase){
+  float cycles=(clock-phase)/14.;
+  float u=clamp(fract(cycles)*14./6.75,0.,1.);
+  return floor(cycles)+u*u*(3.-2.*u);
 }
 void main(){
   vec3 pos=point;
@@ -103,7 +115,7 @@ void main(){
   musicLight=vec3(0.);
   geometry=vec4(surfaceNormal,step(.001,lot.z));
   if(lot.z>0.){
-    float wave=swell(distance(lot.xy+vec2(districtOffset,0.),origin));
+    float wave=swell(waveDistance(lot.xy+vec2(districtOffset,0.),origin));
     float lift=wave*(1.35+.11*lot.z);
     geometry.y/=1.+(pos.y<1.2*lot.z?lift/lot.z:0.);
     pos.y+=lift*min(pos.y/lot.z,1.2);
@@ -114,21 +126,32 @@ void main(){
     vec3 tint=.56+.44*cos(6.283*(look.x+.66-.94*band/7.+vec3(0.,.667,.333)));
     musicLight=tint*energy;
   }else{
-    float roadZ=point.z;
+    vec2 road=pos.xz;
     if(lot.z<0.){
-      float direction=sign(lot.x);
-      roadZ=mod(lot.y+direction*trafficTime*(-lot.z)+8.,${travelLength.toFixed(1)})-8.;
-      pos.z+=roadZ-lot.y;
+      bool lateral=lot.z<=-3.;
+      float direction=lateral?(lot.z== -4.?1.:-1.):sign(lot.x);
+      if(lateral){
+        // Anchor encodes lane center and start position within a repeating tile.
+        float phase=7.+.5*fract(sin(floor((lot.y+2.)/30.)*7.3)*53.);
+        float x=mod(lot.x+direction*${blockWidth.toFixed(2)}*blockProgress(trafficTime,phase)+${blockWidth.toFixed(2)},${tileWidth.toFixed(2)})-${blockWidth.toFixed(2)};
+        pos.x+=x-lot.x;
+        road=vec2(x+districtOffset,lot.y);
+      }else{
+        float phase=.38*fract(abs(lot.x)*.37);
+        float z=mod(lot.y+direction*${crossPeriod.toFixed(1)}*blockProgress(trafficTime,phase)+8.,${travelLength.toFixed(1)})-8.;
+        pos.z+=z-lot.y;
+        road=vec2(lot.x,z);
+      }
     }
-    float wave=swell(distance(vec2(0.,roadZ),origin))*(1.-smoothstep(${avenueHalf.toFixed(1)},${(avenueHalf+4).toFixed(1)},abs(point.x)));
+    float wave=swell(waveDistance(vec2(0.,road.y),origin))*
+      (1.-smoothstep(${avenueHalf.toFixed(1)},${(avenueHalf+4).toFixed(1)},abs(road.x)));
     pos.x+=.56*wave;
     pos.y+=.77*wave;
     if(lot.z<0.){
-      // A short parabolic hop starts where a bass crest reaches this car's lane.
-      float hop=0.;
+      float hop=0., travel=waveDistance(road,origin);
       for(int i=0;i<8;i++){
         if(i>=waveCount)break;
-        float phase=clamp((waves[i].x-distance(vec2(lot.x,roadZ),origin))/24.,0.,1.);
+        float phase=clamp((waves[i].x-travel)/24.,0.,1.);
         hop=max(hop,4.*phase*(1.-phase)*waves[i].y);
       }
       pos.y+=1.05*hop;
@@ -468,7 +491,10 @@ varying vec3 worldPoint,toEye;
       else c=vec3(.12,.125,.14);
       float mist=max(distanceZ-28.,0.);
       float visibility=exp(-.000033*mist*mist);
-      gl_FragColor=vec4(mix(skyAir(gl_FragCoord.xy*pixel),c,visibility),packDepth(distanceZ));
+      vec3 color=mix(skyAir(gl_FragCoord.xy*pixel),c,visibility);
+      // Keep the idle horizon in fog, but let music-driven light scatter into it.
+      if(geometry.w>.5)color+=musicLight*(1.-visibility)*(.12+.18*max(geometry.y,0.));
+      gl_FragColor=vec4(color,packDepth(distanceZ));
     }`);
   const quadVertex='attribute vec2 point; varying vec2 uv; void main(){uv=point*.5+.5;gl_Position=vec4(point,0.,1.);}';
   const sky=program(quadVertex,`precision highp float; varying vec2 uv;
@@ -608,10 +634,7 @@ varying vec3 worldPoint,toEye;
       axis=normalize(vec3(head*spread*cos(angle),1.,head*spread*sin(angle)));
       limits=vec2(66.+28.*fract(id*.618),.026+.018*power);
       vec3 color=.50+.50*cos(6.283*(look.x+group*.125+id*.019+vec3(.63,.31,.04)));
-      // Apply atmospheric extinction in depth so the two edges have exactly
-      // the same brightness as the central district at the same distance.
-      float transmission=exp(-.011*max(0.,origin.z-58.));
-      radiance=(.10+.90*color)*power*show*transmission;
+      radiance=(.10+.90*color)*power*show;
       vec2 lens=vec2(f/aspect,f);
       vec3 tip=origin+axis*limits.x;
       float tipRadius=(.20+limits.x*limits.y)*3.4;
@@ -620,7 +643,7 @@ varying vec3 worldPoint,toEye;
       vec2 sides=vec2(1.,-1.);
       vec2 baseOutside=sides*origin.x-origin.z*slope-sideNormal;
       vec2 tipOutside=sides*tip.x-tip.z*slope-tipRadius*sideNormal;
-      if(power*show*transmission<.003 || max(min(baseOutside.x,tipOutside.x),min(baseOutside.y,tipOutside.y))>0.){
+      if(power*show<.003 || max(min(baseOutside.x,tipOutside.x),min(baseOutside.y,tipOutside.y))>0.){
         gl_Position=vec4(2.,2.,0.,1.);return;
       }
       vec4 base=projectedBounds(origin,1.,lens);
@@ -1191,19 +1214,35 @@ varying vec3 worldPoint,toEye;
       palm(edge*(avenueHalf+.72),z,9.1+2.9*Math.sin(row*2.15+edge)+3.1*(row%4===0),row*1.72+edge);
     }
   }
-  // All pieces of a vehicle share one anchor, speed and suspension.
-  for(const direction of [-1,1]) for(let i=0;i<72;i++){
-    const lane=i%2===0 ? .25 : .75;
-    const x=direction*avenueHalf*lane,z=i*(travelLength/72)+random()*5,seed=random()*20;
-    lot=[x,z,direction<0?-5.8:-6.6];
-    block(x-.52,.16,z-1.08,1.04,.37,2.16,seed,false,5.85);
-    block(x-.42,.53,z-.56,.84,.28,1.05,seed,false,6);
+  function vehicle(x,z,direction,lateral,seed,detailed){
+    // -1 is avenue traffic; -3/-4 are west/east. Body, glass and lamps
+    // use one anchor so every piece bends, wraps and lands together.
+    lot=[x,z,lateral?(direction>0?-4:-3):-1];
+    function part(side,y,along,width,height,length,material){
+      if(lateral)block(x+along,y,z+side,length,height,width,seed,false,material);
+      else block(x+side,y,z+along,width,height,length,seed,false,material);
+    }
+    part(-.52,.16,-1.08,1.04,.37,2.16,5.85);
+    part(-.42,.53,-.56,.84,.28,1.05,6);
     for(const side of [-1,1]){
-      for(const axle of [-.65,.65]) block(x+side*.51-.065,.02,z+axle-.17,.13,.27,.34,0,false,7);
+      if(detailed)for(const axle of [-.65,.65])part(side*.51-.065,.02,axle-.17,.13,.27,.34,7);
       for(const end of [-1,1]){
-        const zz=z+end*1.083;
-        quad([[x+side*.34-.11,.28,zz],[x+side*.34+.11,.28,zz],[x+side*.34+.11,.43,zz],[x+side*.34-.11,.43,zz]],1,1,0,end===direction?8:9);
+        const along=end*1.087,center=side*.34;
+        const light=(offset,y)=>lateral?[x+along,y,z+center+offset]:[x+center+offset,y,z+along];
+        quad([light(-.11,.28),light(.11,.28),light(.11,.43),light(-.11,.43)],1,1,0,end===direction?8:9);
       }
+    }
+  }
+  for(let row=0;row<travelLength/crossPeriod;row++){
+    // Draw six paint/spacing pairs per block, retaining the district seed sequence.
+    const platoon=Array.from({length:6},()=>({gap:random()*.72,paint:random()*20}));
+    for(const direction of [-1,1])for(const lane of [.25,.75]){
+      const lead=platoon[(direction>0?2:0)+(lane>.5?1:0)],follower=platoon[direction>0?5:4];
+      const x=direction*avenueHalf*lane,stop=crossOrigin+row*crossPeriod;
+      const z=stop-direction*(crossHalf+2.2+lane*1.3+lead.gap);
+      vehicle(x,z,direction,false,lead.paint,row<9);
+      if((row+(direction>0?1:2)+(lane>.5?1:0))%3===0)
+        vehicle(x,z-direction*(4.1+follower.gap),direction,false,follower.paint,row<9);
     }
   }
   function buffer(data){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return b;}
@@ -1218,6 +1257,22 @@ varying vec3 worldPoint,toEye;
   wingRows.push(vertices.length/13);
   const wing=buffer(vertices),wingCount=vertices.length/13;
   vertices=[];
+  // Crossroads repeat on their own grid, centered on the avenue. Repeating
+  // both adjacent tiles makes a car crossing a tile boundary continuous.
+  const crossingRows=[];
+  for(let row=0;row<travelLength/crossPeriod;row++){
+    crossingRows.push(vertices.length/13);
+    const center=crossOrigin+row*crossPeriod;
+    for(const direction of [-1,1]){
+      const z=center-direction*crossHalf*.5;
+      for(const start of [0,blockWidth]){
+        const x=start-direction*(avenueHalf+2.7+.55*Math.sin(row+direction));
+        vehicle(x,z,direction,true,row*.73+start+direction,row<7);
+      }
+    }
+  }
+  const crossingCount=vertices.length/13,crossingMesh=buffer(vertices);
+  vertices=[];lot=[0,0,0];
   const screen=buffer([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]);
   const target=gl.createFramebuffer(),texture=gl.createTexture(),depth=gl.createRenderbuffer();
   gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -1314,7 +1369,7 @@ varying vec3 worldPoint,toEye;
   // Hue, crest width, beam width and treble sweep speed differ by recording.
   const looks=[[0,1,1,1],[.54,.82,.92,1.2],[.09,1.39,1.10,.60],[.88,1.08,.78,.93]];
   const trebleRanges=[[.06,.65],[.04,.79],[.005,.36],[.36,1.]];
-  let track=0,look=looks[track],trafficTime=0;
+  let track=0,look=looks[track],trafficTime=10.4;
   const shaftMesh=gl.createBuffer();
   const corners=[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]];
   let layoutSeed=0, bufferedPairs=-1, shaftVertices=0;
@@ -1432,6 +1487,15 @@ varying vec3 worldPoint,toEye;
       const start=wingRows[firstRow];
       gl.uniform1f(district,edge);gl.drawArrays(gl.TRIANGLES,start,wingCount-start);
       gl.uniform1f(district,-edge-tileWidth);gl.drawArrays(gl.TRIANGLES,start,wingCount-start);
+    }
+    bindDistrict(crossingMesh);
+    const lateralTiles=Math.ceil((halfWidth+blockWidth)/tileWidth);
+    for(let tile=-lateralTiles;tile<=lateralTiles;tile++){
+      const nearestX=Math.max(0.,Math.abs(tile)*tileWidth-blockWidth-2.);
+      const first=Math.max(0,Math.floor((nearestX*1.30*h/w-24.)/crossPeriod));
+      if(first>=crossingRows.length)continue;
+      gl.uniform1f(district,tile*tileWidth);
+      gl.drawArrays(gl.TRIANGLES,crossingRows[first],crossingCount-crossingRows[first]);
     }
     gl.disableVertexAttribArray(gl.getAttribLocation(ground,'facade'));
     gl.disableVertexAttribArray(gl.getAttribLocation(ground,'lot'));
