@@ -21,12 +21,69 @@
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
     return p;
   }
-  const ground = program(`attribute vec3 point; attribute vec4 facade; uniform float aspect; uniform float bass; uniform vec2 eye;
-    varying vec4 face; varying float distanceZ;
-    void main(){float z=point.z+5.; vec2 view=vec2(point.x, point.y*(1.+.14*bass))-vec2(eye.x,9.+eye.y);
-    gl_Position=vec4(view.x*1.48/aspect,view.y*1.48+z*.06,z*.997-.7,z);
-    face=facade; distanceZ=z;}`, `precision highp float;
-    varying vec4 face; varying float distanceZ;
+  const ground = program(`attribute vec3 point, lot;
+attribute vec4 facade;
+uniform float aspect, trafficTime;
+uniform int waveCount;
+uniform vec2 eye, waves[8];
+uniform float spectrum[8];
+varying vec4 face;
+varying float distanceZ;
+varying vec3 musicLight;
+
+float swell(float distanceFromDisc) {
+  float height=0.;
+  for(int i=0;i<8;i++){
+    if(i>=waveCount)break;
+    float behind=waves[i].x-distanceFromDisc;
+    float crest=1.-smoothstep(0.,8.,abs(behind));
+    float trough=1.-smoothstep(0.,9.,abs(behind-11.));
+    height+=waves[i].y*(crest-.29*trough);
+  }
+  return clamp(height,-.35,1.35)/(1.+distanceFromDisc*.005);
+}
+void main(){
+  vec3 pos=point;
+  // Invert the camera projection so the center lot stays directly beneath the CD.
+  vec2 origin=vec2(eye.x+.28*37.*aspect/1.48,32.);
+  musicLight=vec3(0.);
+  if(lot.z>0.){
+    float wave=swell(distance(lot.xy,origin));
+    pos.y+=wave*min(pos.y/lot.z,1.2)*(2.8+.24*lot.z);
+    float screenX=.5+.74*(lot.x-eye.x)/((lot.y+5.)*aspect);
+    float band=clamp((screenX-.04)/.92,0.,1.)*7.;
+    int i=int(floor(band));
+    float energy=mix(spectrum[i],spectrum[int(min(7.,float(i+1)))],fract(band));
+    vec3 tint=.56+.44*cos(6.283*(.66-.94*band/7.+vec3(0.,.667,.333)));
+    musicLight=tint*energy;
+  }else{
+    float roadZ=point.z;
+    if(lot.z<0.){
+      float direction=sign(lot.x);
+      roadZ=mod(lot.y+direction*trafficTime*(-lot.z)+8.,216.)-8.;
+      pos.z+=roadZ-lot.y;
+    }
+    float wave=swell(distance(vec2(0.,roadZ),origin));
+    pos.x+=.85*wave;
+    pos.y+=1.26*wave;
+    if(lot.z<0.){
+      // A short parabolic hop starts where a bass crest reaches this car's lane.
+      float hop=0.;
+      for(int i=0;i<8;i++){
+        if(i>=waveCount)break;
+        float phase=clamp((waves[i].x-distance(vec2(lot.x,roadZ),origin))/24.,0.,1.);
+        hop=max(hop,4.*phase*(1.-phase)*waves[i].y);
+      }
+      pos.y+=1.55*hop;
+    }
+  }
+  float z=pos.z+5.;
+  vec2 view=pos.xy-vec2(eye.x,9.+eye.y);
+  gl_Position=vec4(view.x*1.48/aspect,view.y*1.48+z*.06,z*.997-.7,z);
+  face=facade; distanceZ=z;
+}
+`, `precision highp float;
+    varying vec4 face; varying float distanceZ; varying vec3 musicLight;
     float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     void main(){
       float seed=face.z, side=face.w; vec2 grid=face.xy*vec2(1.8,1.45);
@@ -49,6 +106,7 @@
       float sill = smoothstep(.085,.12,uv.y)*(1.-smoothstep(.17,.21,uv.y));
       float mullion = (1.-smoothstep(.018,.045,abs(uv.x-.50)))*pane;
       c += detail*(vec3(.18,.155,.14)*sill - light*.48*lit*mullion);
+      c+=musicLight*(.10+.94*pane*(.42+.58*lit)+.19*sill);
       if(side<0.) c=base*1.65;
       if(side < -1.5) c=mix(vec3(.09,.10,.12),vec3(.44,.36,.30),clamp(-side-2.,0.,1.));
       if(side>1.5) c=vec3(1.,.55,.19);
@@ -59,7 +117,12 @@
         c=vec3(.085,.087,.108)+paint*vec3(.41,.36,.25)+reflection*vec3(.12,.067,.033);
       }
       if(side>3.5)c=vec3(.95,.9,.65);
-      gl_FragColor=vec4(mix(c,vec3(.31,.255,.31),min(.62,distanceZ*.0018)),1.);
+      if(side>=5. && side<6.) c=mix(vec3(.09,.25,.35),vec3(.78,.22,.09),fract(seed*.73))*(side-4.);
+      if(side==6.) c=vec3(.18,.32,.40);
+      if(side==7.) c=vec3(.032,.038,.052);
+      if(side==8.) c=vec3(1.,.97,.70);
+      if(side==9.) c=vec3(1.,.075,.04);
+      gl_FragColor=vec4(mix(c,vec3(.31,.255,.31),min(.62,distanceZ*.0018)),min(distanceZ/240.,.985));
     }`);
   const quadVertex='attribute vec2 point; varying vec2 uv; void main(){uv=point*.5+.5;gl_Position=vec4(point,0.,1.);}';
   // Layer distant atmospheric shafts behind the towers so the roofs cut through them.
@@ -111,6 +174,20 @@
       float hole=smoothstep(.132-aa,.132+aa,r);
       return mix(result,metal,edge*hole);
     }
+    // Test the path from the airborne light to a layer of haze against the live scene depth.
+    // Depth follows the animated mesh, including tower crowns and passing wave crests.
+    float openPath(vec2 at, float layerZ, float surfaceZ){
+      float visibility=smoothstep(layerZ,layerZ+2.,surfaceZ);
+      if(visibility<=0.)return 0.;
+      for(int j=1;j<=12;j++){
+        float t=float(j)/13.;
+        vec2 along=mix(vec2(.64,.79),at,t);
+        float rayZ=1./mix(1./37.,1./layerZ,t);
+        float blocker=240.*texture2D(city,along).a;
+        visibility=min(visibility,smoothstep(rayZ-1.,rayZ+1.,blocker));
+      }
+      return visibility;
+    }
     void main(){
       float aspect=pixel.y/pixel.x;
       vec2 delta=(uv-vec2(.64,.79))*vec2(aspect,1.);
@@ -128,8 +205,10 @@
         float fine=pow(.5+.5*cos(27.*sweep+.8*sin(6.*sweep)),36.);
         vec3 tint=mix(vec3(.28,.69,1.),vec3(1.,.54,.30),.5+.5*sin(sweep*5.));
         float cloud=.84+.16*sin(24.*dist+2.*sin(7.*angle));
-        c+=show*tint*exp(-2.05*dist)*cloud*((.50+.21*bass)*shaft+.16*fine);
-        c+=show*vec3(.21,.38,.57)*exp(-dist*18.);
+        float surfaceZ=240.*texture2D(city,uv).a;
+        float visible=.65*openPath(uv,40.,surfaceZ)+.35*openPath(uv,66.,surfaceZ);
+        c+=show*visible*tint*exp(-2.05*dist)*cloud*((.50+.21*bass)*shaft+.16*fine);
+        c+=show*visible*vec3(.21,.38,.57)*exp(-dist*18.);
         if(dist<radius*1.05+pixel.y){
           vec2 p=delta/radius;
           c=mix(c,compactDisc(p,c,pixel.y/radius),show);
@@ -138,24 +217,26 @@
       gl_FragColor=vec4(c,1.);
     }`);
   const vertices=[];
+  let lot=[0,0,0];
   let state=83521;
   const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
-  function quad(points, width, height, seed, side) {
-    const uv=[[0,0],[width,0],[width,height],[0,height]];
-    for(const i of [0,1,2,0,2,3]) vertices.push(...points[i],...uv[i],seed,side);
+  function quad(points, width, height, seed, side, offset=0) {
+    const uv=[[0,offset],[width,offset],[width,height+offset],[0,height+offset]];
+    for(const i of [0,1,2,0,2,3]) vertices.push(...points[i],...uv[i],seed,side,...lot);
   }
-  function block(x,y,z,w,h,d,seed,trim=false) {
+  function block(x,y,z,w,h,d,seed,trim=false,material=0) {
     const a=x+w,b=y+h,c=z+d;
-    quad([[x,y,z],[a,y,z],[a,b,z],[x,b,z]],w,h,seed,trim ? -2.65 : .95);
-    quad([[x,y,c],[x,y,z],[x,b,z],[x,b,c]],d,h,seed,trim ? -2.2 : .4);
-    quad([[a,y,z],[a,y,c],[a,b,c],[a,b,z]],d,h,seed,trim ? -2.42 : .58);
-    quad([[x,b,z],[a,b,z],[a,b,c],[x,b,c]],w,d,seed,trim ? -3 : -1);
+    quad([[x,y,z],[a,y,z],[a,b,z],[x,b,z]],w,h,seed,material || (trim ? -2.65 : .95));
+    quad([[x,y,c],[x,y,z],[x,b,z],[x,b,c]],d,h,seed,material || (trim ? -2.2 : .4));
+    quad([[a,y,z],[a,y,c],[a,b,c],[a,b,z]],d,h,seed,material || (trim ? -2.42 : .58));
+    quad([[x,b,z],[a,b,z],[a,b,c],[x,b,c]],w,d,seed,material || (trim ? -3 : -1));
   }
   for(let row=0;row<26;row++) for(let col=-9;col<9;col++){
     const z=row*8+4+random()*2;
     const x=(col<0?col*6.8-1.8:col*6.8+3.3)+random();
     const w=3.9+random()*2, d=4+random()*2, seed=random()*99;
     const h=2+random()*7+Math.min(row/8,1)*Math.pow(random(),2)*27;
+    lot=[x+w/2,z+d/2,h];
     block(x,0,z,w,h,d,seed);
     // Projecting cornices alter the silhouette; nearby blocks also get a belt course.
     const lip = .11 + (seed % 1)*.13;
@@ -177,7 +258,10 @@
     if(random()>.46) block(x+w*.18,h,z+.8,w*.62,.8+random()*2,d*.6,seed);
     if(h>25&&random()>.42) block(x+w*.49,h,z+2,.12,2+random()*4,.12,seed);
   }
-  quad([[-4,0,0],[4,0,0],[4,0,230],[-4,0,230]],8,230,0,3);
+  lot=[0,0,0];
+  for(let z=-4;z<230;z+=1.5){
+    quad([[-4,0,z],[4,0,z],[4,0,z+1.5],[-4,0,z+1.5]],8,1.5,0,3,z);
+  }
   for(let z=3;z<207;z+=5.2){
     for(const edge of [-1,1]){
       const x=edge*3.1;
@@ -185,8 +269,19 @@
       quad([[x-.11,1.65,z],[x+.12,1.65,z],[x+.12,1.76,z],[x-.11,1.76,z]],1,1,1,4);
     }
   }
-  for(let z=2;z<210;z+=2.2) for(const lane of [-1,1]){
-    let x=lane*(1+random()*.7);quad([[x,.06,z],[x+.16,.06,z],[x+.16,.06,z+.8],[x,.06,z+.8]],1,1,1,2);
+  // All pieces of a vehicle share one anchor, speed and suspension.
+  for(const direction of [-1,1]) for(let i=0;i<22;i++){
+    const x=direction*1.35, z=i*(216/22)+random()*3, seed=random()*20;
+    lot=[x,z,direction<0?-5.8:-6.6];
+    block(x-.52,.16,z-1.08,1.04,.37,2.16,seed,false,5.85);
+    block(x-.42,.53,z-.56,.84,.28,1.05,seed,false,6);
+    for(const side of [-1,1]){
+      for(const axle of [-.65,.65]) block(x+side*.51-.065,.02,z+axle-.17,.13,.27,.34,0,false,7);
+      for(const end of [-1,1]){
+        const zz=z+end*1.083;
+        quad([[x+side*.34-.11,.28,zz],[x+side*.34+.11,.28,zz],[x+side*.34+.11,.43,zz],[x+side*.34-.11,.43,zz]],1,1,0,end===direction?8:9);
+      }
+    }
   }
   function buffer(data){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return b;}
   const mesh=buffer(vertices),screen=buffer([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]);
@@ -198,20 +293,29 @@
   }
   function fullscreen(p){gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,screen);attribute(p,'point',2);gl.drawArrays(gl.TRIANGLES,0,6);}
   let performing=false, changedAt=0, startShow=0, intensity=0, spin=0, lastTime=0, onscreen=true;
+  let trafficTime=0;
+  const waves=new Float32Array(16), spectrum=new Float32Array(8);
+  const pulses=[];
   function render(now){
     scheduled=0;
-    if(performing && !motion.matches && now-lastTime<30){ queue(); return; }
+    if(!motion.matches && now-lastTime<(performing?30:55)){ queue(); return; }
     const elapsed=Math.max(0,now-changedAt);
     const fade=motion.matches ? 1 : Math.min(1, Math.max(0, (elapsed-(performing?630:0))/(performing?380:180)));
     intensity=startShow+((performing?1:0)-startShow)*fade;
     if(performing && !motion.matches) spin=(spin+Math.min(.08,(now-lastTime)/1000)*(.92+.62*levels.bass))%(Math.PI*20);
+    if(!motion.matches) trafficTime+=Math.min(.1,(now-lastTime)/1000);
     lastTime=now;
+    while(pulses.length && now-pulses[0].time>3100) pulses.shift();
+    for(let i=0;i<pulses.length;i++){
+      const radius=(now-pulses[i].time)*.072;
+      waves[2*i]=Math.max(0,radius); waves[2*i+1]=pulses[i].strength;
+    }
     const scale=Math.min(1.25,devicePixelRatio,1600/canvas.clientWidth);
     const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
     gl.bindFramebuffer(gl.FRAMEBUFFER,target);
     if(canvas.width!==w||canvas.height!==h||!canvas.dataset.ready){
       canvas.width=w;canvas.height=h;gl.bindTexture(gl.TEXTURE_2D,texture);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,w,h,0,gl.RGB,gl.UNSIGNED_BYTE,null);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
       gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0);
       gl.bindRenderbuffer(gl.RENDERBUFFER,depth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
@@ -219,10 +323,14 @@
     }
     gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);fullscreen(sky);
     gl.enable(gl.DEPTH_TEST);gl.useProgram(ground);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
-    attribute(ground,'point',3,28);const face=attribute(ground,'facade',4,28,12);
+    attribute(ground,'point',3,40);const face=attribute(ground,'facade',4,40,12);
+    const anchor=attribute(ground,'lot',3,40,28);
     gl.uniform1f(gl.getUniformLocation(ground,'aspect'),w/h);
-    gl.uniform1f(gl.getUniformLocation(ground,'bass'),levels.bass);
-    gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,vertices.length/7);gl.disableVertexAttribArray(face);
+    gl.uniform1f(gl.getUniformLocation(ground,'trafficTime'),trafficTime);
+    gl.uniform1i(gl.getUniformLocation(ground,'waveCount'),pulses.length);
+    gl.uniform2fv(gl.getUniformLocation(ground,'waves[0]'),waves);
+    gl.uniform1fv(gl.getUniformLocation(ground,'spectrum[0]'),spectrum);
+    gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,vertices.length/10);gl.disableVertexAttribArray(face);gl.disableVertexAttribArray(anchor);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.useProgram(finish);gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.uniform2f(gl.getUniformLocation(finish,'pixel'),1/w,1/h);
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
@@ -232,7 +340,7 @@
     gl.uniform1f(gl.getUniformLocation(finish,'radius'),Math.max(80,Math.min(150,innerWidth*.12))/(2*canvas.clientHeight));
     gl.uniform2fv(gl.getUniformLocation(finish,'eye'),pointer);fullscreen(finish);
     canvas.dataset.ready='true';
-    if(!motion.matches && (performing || intensity>.001)) queue();
+    if(!motion.matches) queue();
   }
   canvas.addEventListener('jam-show', event => {
     performing=event.detail; startShow=intensity; changedAt=performance.now(); queue();
@@ -243,6 +351,15 @@
   document.addEventListener('visibilitychange',queue);
   function queue(){if(!scheduled && onscreen && !document.hidden)scheduled=requestAnimationFrame(render);}
   canvas.addEventListener('jam-spectrum', event => {
+    if(!event.detail.bands || !performing || motion.matches){
+      pulses.length=0; spectrum.fill(0);
+    }else{
+      spectrum.set(event.detail.bands);
+      if(event.detail.hit>0){
+        if(pulses.length===8)pulses.shift();
+        pulses.push({time:performance.now(),strength:event.detail.hit});
+      }
+    }
     levels.bass = motion.matches ? 0 : event.detail.bass;
     levels.highs = motion.matches ? 0 : event.detail.highs;
     queue();

@@ -33,19 +33,32 @@
     for (let i = start; i < end; i++) total += bins[i];
     return total / (255 * (end - start));
   }
-  function send() {
-    city.dispatchEvent(new CustomEvent('jam-spectrum', { detail: { bass, highs } }));
+  const bands=new Float32Array(8);
+  let bassFloor=0, lastHit=-Infinity;
+  function send(hit=0, active=false) {
+    city.dispatchEvent(new CustomEvent('jam-spectrum', { detail: { bass, highs, bands:active?bands:null, hit } }));
   }
   function tick(time) {
     frame = requestAnimationFrame(tick);
     if (time - last < 33) return;
+    const elapsed=Math.min(.25,(time-last)/1000);
     last = time;
     analyser.getByteFrequencyData(bins);
     const low = Math.max(0, (band(45,180) - .28) / .72);
     const high = Math.min(1, band(1800,7600) * 1.7);
     bass += (low * low - bass) * .7;
     highs += (high * high - highs) * .55;
-    send();
+    let hit=0;
+    if(low>.18 && low>bassFloor+.074 && time-lastHit>275){
+      hit=Math.min(1,.25+.84*low); lastHit=time;
+    }
+    bassFloor+=(low-bassFloor)*(1-Math.exp(-elapsed/.24));
+    for(let i=0;i<8;i++){
+      const hz=45*2**i, energy=band(hz,hz*2);
+      const target=Math.min(1,Math.max(0,(energy-.15)*(1.5+i*.14)));
+      bands[i]+=(target-bands[i])*(target>bands[i]?.72:.32);
+    }
+    send(hit,true);
   }
   function refresh() {
     cancelAnimationFrame(frame);
@@ -61,7 +74,7 @@
     if (playing && analyser && visible && !document.hidden && !reduced.matches && city.dataset.ready) {
       frame = requestAnimationFrame(tick);
     } else {
-      bass = highs = 0;
+      bass = highs = bassFloor = 0; lastHit=-Infinity; bands.fill(0);
       send();
     }
   }
