@@ -37,3 +37,65 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
 @media (max-width: 600px) { .jam-player { flex-wrap: wrap; justify-content: space-between; gap: .5rem; } .jam-player audio { width: min(59vw, 280px); } }
 
 .story-section { overflow: clip; }
+
+@font-face {
+  font-family: "Dripping Marker";
+  src: url(assets/a-dripping-marker.ttf) format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.poster h1, .section h2, .disc b {
+  font-family: "Dripping Marker", var(--display);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: .005em;
+}
+.poster h1 { font-size: clamp(62px, 10.7vw, 180px); line-height: .90; }
+.disc b { font-size: clamp(24px, 2.8vw, 43px); line-height: .88; }
+.rooftop {
+  --disc-width: clamp(155px,16vw,245px);
+  --dock-x: calc(54% + var(--disc-width) / 2);
+  --orb-width: clamp(80px,12vw,150px);
+  --orb-x: 64%;
+}
+.rooftop > .ticket { position: absolute; left: var(--dock-x); bottom: 5.4%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; }
+.rooftop > .disc {
+  position: absolute; top: calc(94% - 2rem - var(--disc-width) / 2); left: var(--dock-x);
+  z-index: 2; transform: translate(-50%, -50%) rotate(-8deg); width: var(--disc-width);
+  transition: top 1s cubic-bezier(.22,.72,.2,1), left 1s ease, width 1s ease, transform 1s ease, opacity .28s;
+}
+.rooftop > .disc:hover { transform: translate(-50%, -52%) rotate(-4deg); }
+.disc b, .disc span, .rooftop > .poster, .rooftop > .ticket, .rooftop > .pass, .rooftop > .ledge {
+  transition: opacity .48s ease;
+}
+.performing > .poster, .performing > .ticket, .performing > .pass, .performing > .ledge,
+.performing .disc b, .performing .disc span { opacity: 0; pointer-events: none; }
+.performing > .disc, .performing > .disc:hover {
+  width: var(--orb-width); top: 21%; left: var(--orb-x);
+  transform: translate(-50%, -50%) rotate(205deg);
+}
+.performing #city[data-ready] ~ .disc {
+  opacity: 0;
+  transition-delay: 0s, 0s, 0s, 0s, .68s;
+}
+.performing > .disc:focus-visible { outline: none; }
+.performing:has(.disc:focus-visible)::after {
+  content: ""; position: absolute; pointer-events: none; top: 21%; left: var(--orb-x);
+  width: calc(var(--orb-width) + 10px); aspect-ratio: 1; border: 2px solid var(--acid); border-radius: 50%; transform: translate(-50%,-50%);
+}
+.performing #city:not([data-ready]) ~ .disc { background: radial-gradient(ellipse at 32% 22%, #fff, transparent 33%), repeating-conic-gradient(#b7b7c8 0 6deg,#606d84 8deg 12deg,#e6dcee 14deg 18deg); }
+@media(max-width:750px) {
+  .rooftop { --disc-width: clamp(136px,28vw,178px); --dock-x: 43%; }
+  .poster h1 { font-size: clamp(52px,17vw,123px); line-height: .96; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rooftop > .disc, .rooftop > .poster, .rooftop > .ticket, .rooftop > .pass, .rooftop > .ledge, .disc b, .disc span { transition: none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .performing #city:not([data-ready]) ~ .disc { animation: turn-mirrors 4s linear 1s infinite; }
+  @keyframes turn-mirrors {
+    from { transform: translate(-50%,-50%) rotate(205deg); }
+    to { transform: translate(-50%,-50%) rotate(565deg); }
+  }
+}

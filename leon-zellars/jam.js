@@ -51,6 +51,12 @@
     cancelAnimationFrame(frame);
     const playing = !audio.paused && !audio.ended;
     disc.setAttribute('aria-pressed', String(playing));
+    const stage = city.parentElement;
+    if (stage.classList.contains('performing') !== playing) {
+      stage.classList.toggle('performing', playing);
+      stage.querySelector('.ticket').inert = playing;
+      city.dispatchEvent(new CustomEvent('jam-show', { detail: playing }));
+    }
     disc.querySelector('span').textContent = playing ? 'Ⅱ' : '▶︎';
     if (playing && analyser && visible && !document.hidden && !reduced.matches && city.dataset.ready) {
       frame = requestAnimationFrame(tick);
