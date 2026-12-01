@@ -8,9 +8,8 @@
   let context, analyser, bins, frame = 0, last = 0, visible = true;
   let bass = 0, highs = 0;
 
-  const trackList = document.getElementById('jam-track');
-  const credit = document.getElementById('jam-credit');
-  let selectionVersion = 0;
+  const fadeSeconds = 2;
+  let outputGain, fadePending = false;
   const flight = document.querySelector('.disc-flight');
   let flightFrame = 0;
   function stopFlight(){
@@ -94,31 +93,15 @@
     draw(started);
   }
   function playCurrent(){
-    const version = selectionVersion;
+
     status.textContent = '';
     connect();
     audio.play().catch(error => {
-      if(version!==selectionVersion || error.name==='AbortError')return;
+      if(error.name==='AbortError')return;
       status.textContent = 'Playback could not start. Try the audio controls below.';
       refresh();
     });
   }
-  trackList.addEventListener('change', () => {
-    const playing = !audio.paused && !audio.ended && !audio.error;
-    const index = trackList.selectedIndex;
-    const option = trackList.options[index];
-    selectionVersion++;
-    bass = highs = bassFloor = 0; lastHit=-Infinity; bands.fill(0);
-    send();
-    city.dispatchEvent(new CustomEvent('jam-track', {detail:index}));
-    audio.src='assets/'+trackList.value+'.mp3';
-    audio.setAttribute('aria-label',option.text+' by '+option.dataset.artist);
-    credit.textContent=option.dataset.artist+' · '+option.dataset.genre;
-    status.textContent='';
-    audio.load();
-    if(playing) playCurrent(); else refresh();
-  });
-
   function connect() {
     try {
       if (!context) {
@@ -129,7 +112,10 @@
         analyser.fftSize = 1024;
         analyser.smoothingTimeConstant = .52;
         bins = new Uint8Array(analyser.frequencyBinCount);
-        context.createMediaElementSource(audio).connect(analyser);
+        const source = context.createMediaElementSource(audio);
+        outputGain = context.createGain();
+        source.connect(outputGain);
+        outputGain.connect(analyser);
         analyser.connect(context.destination);
       }
       if (context.state === 'suspended') context.resume().catch(() => {});
@@ -196,8 +182,25 @@
     if (audio.error) audio.load();
     playCurrent();
   });
-  audio.addEventListener('play', () => { connect(); refresh(); });
-  for (const event of ['playing','pause','ended']) audio.addEventListener(event, refresh);
+  audio.addEventListener('play', () => {
+    connect();
+    fadePending = true;
+    if (outputGain) {
+      outputGain.gain.cancelScheduledValues(context.currentTime);
+      // The file has its own two-second opening fade, including native playback.
+      outputGain.gain.setValueAtTime(audio.currentTime < .1 ? 1 : 0, context.currentTime);
+    }
+  });
+  audio.addEventListener('playing', () => {
+    if (outputGain && fadePending && outputGain.gain.value < 1) {
+      const now = context.currentTime;
+      outputGain.gain.setValueAtTime(0, now);
+      outputGain.gain.linearRampToValueAtTime(1, now + fadeSeconds);
+    }
+    fadePending = false;
+    refresh();
+  });
+  for (const event of ['pause','ended']) audio.addEventListener(event, refresh);
   audio.addEventListener('error', () => { status.textContent = 'The track could not load. Tap the disc to retry.'; refresh(); });
   reduced.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', refresh);

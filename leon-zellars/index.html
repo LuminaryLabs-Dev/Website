@@ -42,26 +42,19 @@
         <h1 id="hero-title"><span>Leon</span><span>Zellers</span></h1>
         <p class="main-event">The main event</p>
       </div>
-      <div class="pass" data-image-slot="hero-portrait" data-image-ratio="4:5" data-recommended-file="assets/artist-portrait.webp">
-        <span class="lanyard" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
-        <img class="pass-photo" src="assets/artist-portrait.webp" alt="Leon Zellers singing into a microphone in a denim jacket with lime-green sleeves." width="441" height="620">
-        <span class="pass-footer" aria-hidden="true"><b>LZ</b><span class="barcode"></span></span>
+      <div class="hero-portrait" data-image-slot="hero-portrait" data-image-ratio="1:1" data-recommended-file="assets/leon-teal.webp">
+        <img src="assets/leon-teal.webp" alt="Leon Zellers with teal hair, looking through his hands." width="900" height="900" fetchpriority="high">
       </div>
       <button class="disc" id="listen" aria-label="Jam with Zellers" type="button" aria-pressed="false" aria-controls="jam-audio"><b>Jam with<br>Zellers</b><span aria-hidden="true">▶︎</span></button>
       <canvas class="disc-flight" aria-hidden="true" hidden></canvas>
       <a class="ticket" href="#music">Explore music <b>↗︎</b></a>
     </section>
     <div class="jam-player" aria-label="Rooftop soundtrack">
-      <div class="jam-selection"><label for="jam-track">Jam with Zellers</label>
-        <select id="jam-track" aria-describedby="jam-credit">
-          <option value="nice-day" data-artist="FlowForRhythm" data-genre="Hip-hop">Nice Day</option>
-          <option value="level-2" data-artist="HoliznaCC0" data-genre="Chiptune">Level 2</option>
-          <option value="dans-le-verre-de-martini" data-artist="Frederic Lardon feat Laura Palmée" data-genre="Jazz">Dans le verre de Martini</option>
-          <option value="zapan-marche" data-artist="Alpha Hydrae" data-genre="Noise rock">Zapan Marche (feat The Tox)</option>
-        </select>
-        <span id="jam-credit">FlowForRhythm · Hip-hop</span>
+      <div class="jam-selection">
+        <strong>Nocturnal</strong>
+        <span id="jam-credit">HoliznaCC0 · City soundtrack</span>
       </div>
-      <audio id="jam-audio" aria-label="Nice Day by FlowForRhythm" controls preload="none" src="assets/nice-day.mp3"></audio>
+      <audio id="jam-audio" aria-label="Nocturnal by HoliznaCC0" controls preload="none" src="assets/nocturnal.mp3"></audio>
       <span id="jam-message" role="status"></span>
     </div>
     <section class="section story-section" id="story" aria-labelledby="story-title">

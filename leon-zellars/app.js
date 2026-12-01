@@ -1,4 +1,11 @@
 (() => {
+  const portrait = document.querySelector('.hero-portrait');
+  const photo = portrait?.querySelector('img');
+  if (photo) {
+    const revealPortrait = () => portrait.classList.add('is-ready');
+    if (photo.complete && photo.naturalWidth) revealPortrait();
+    else photo.addEventListener('load', revealPortrait, { once: true });
+  }
   const toggle = document.querySelector('.menu-toggle');
   const mobileNav = document.querySelector('.mobile-nav');
   const closeMenu = () => { if (!toggle || !mobileNav) return; toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Open navigation'); mobileNav.classList.remove('is-open'); mobileNav.hidden = true; };

@@ -1366,10 +1366,9 @@ varying vec3 worldPoint,toEye;
   }
   function fullscreen(p){gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,screen);attribute(p,'point',2);gl.drawArrays(gl.TRIANGLES,0,6);}
   let performing=false, changedAt=0, startShow=0, intensity=0, spin=0, lastTime=0, onscreen=true;
-  // Hue, crest width, beam width and treble sweep speed differ by recording.
-  const looks=[[0,1,1,1],[.54,.82,.92,1.2],[.09,1.39,1.10,.60],[.88,1.08,.78,.93]];
-  const trebleRanges=[[.06,.65],[.04,.79],[.005,.36],[.36,1.]];
-  let track=0,look=looks[track],trafficTime=10.4;
+  const look = [0, 1, 1, 1];
+  const trebleRange = [.06, .65];
+  let trafficTime = 10.4;
   const shaftMesh=gl.createBuffer();
   const corners=[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]];
   let layoutSeed=0, bufferedPairs=-1, shaftVertices=0;
@@ -1414,13 +1413,12 @@ varying vec3 worldPoint,toEye;
     gl.uniform1f(u('clock'),trafficTime*look[3]);gl.uniform1f(u('show'),intensity);
     gl.uniform2fv(u('eye'),pointer);gl.uniform4fv(u('look'),look);
     gl.uniform3f(u('treble'),spectrum[5],spectrum[6],spectrum[7]);
-    gl.uniform2fv(u('response'),trebleRanges[track]);
+    gl.uniform2fv(u('response'),trebleRange);
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
     gl.drawArrays(gl.TRIANGLES,0,shaftVertices);
     gl.disable(gl.BLEND);gl.disableVertexAttribArray(corner);gl.disableVertexAttribArray(emitter);
   }
   scatterRigs();
-  canvas.addEventListener('jam-track',e=>{track=looks[e.detail]?e.detail:0;look=looks[track];pulses.length=0;scatterRigs();queue();});
   const waves=new Float32Array(16), spectrum=new Float32Array(8);
   const pulses=[];
   function render(now){
