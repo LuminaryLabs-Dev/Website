@@ -22,12 +22,21 @@
     return p;
   }
   // Blend the portrait and widescreen camera rigs. The post pass uses the same depth convention.
+  const BuildingType = Object.freeze({
+    DECO: 0, CURTAIN_WALL: 1, BRICK_LOFT: 2, BALCONY: 3, BRUTALIST: 4, INDUSTRIAL: 5
+  });
+  const typeCount = Object.keys(BuildingType).length;
+  const descentMs = 320;
   const cameraModel = `float wideView(float aspect){return smoothstep(.65,1.50,aspect);}
     float setback(float aspect){return mix(15.,20.,wideView(aspect));}
-    const vec3 touchdown=vec3(0.,.32,32.);
+    const float impactZ=20.;
     vec3 discCameraCenter(float aspect){
       float lens=mix(1.30,1.42,wideView(aspect));
-      return vec3(.62*aspect,.64-.24,0.)*36./lens+vec3(0.,0.,36.);
+      float depth=setback(aspect)+impactZ;
+      return vec3(aspect/3.,.64-.24,0.)*depth/lens+vec3(0.,0.,depth);
+    }
+    vec3 impactPoint(float aspect){
+      return vec3(discCameraCenter(aspect).x,.32,impactZ);
     }`;
   const ground = program(`attribute vec3 point, lot;
 attribute vec4 facade;
@@ -36,6 +45,8 @@ uniform vec4 look;
 uniform int waveCount;
 uniform vec2 eye, waves[8];
 uniform float spectrum[8];
+uniform float cityShow;
+varying vec2 beaconSignal;
 varying vec4 face;
 varying float distanceZ;
 varying vec3 musicLight;
@@ -56,9 +67,10 @@ float swell(float distanceFromDisc) {
 void main(){
   vec3 pos=point;
   float wide=wideView(aspect), back=setback(aspect), lens=mix(1.30,1.42,wide);
-  vec2 origin=touchdown.xz;
+  vec2 origin=impactPoint(aspect).xz;
   pos.x+=districtOffset;
   musicLight=vec3(0.);
+  beaconSignal=vec2(trafficTime*look.w+fract(districtOffset*.013)*6.,cityShow*clamp(.34*spectrum[5]+.41*spectrum[6]+.25*spectrum[7],0.,1.));
   if(lot.z>0.){
     float wave=swell(distance(lot.xy+vec2(districtOffset,0.),origin));
     pos.y+=wave*min(pos.y/lot.z,1.2)*(1.35+.11*lot.z);
@@ -96,16 +108,29 @@ void main(){
 }
 `, `precision highp float;
     varying vec4 face; varying float distanceZ; varying vec3 musicLight;
+    varying vec2 beaconSignal;
+    uniform vec4 look;
     float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     void main(){
-      float seed=face.z, side=face.w; vec2 grid=face.xy*vec2(1.8,1.45);
+      float kind=floor(face.z/128.),seed=mod(face.z,128.),side=face.w;
+      vec2 pitch=vec2(1.8,1.45);
+      if(kind==${BuildingType.CURTAIN_WALL}.)pitch=vec2(2.35,1.72);
+      if(kind==${BuildingType.BRICK_LOFT}.)pitch=vec2(1.05,1.04);
+      if(kind==${BuildingType.BRUTALIST}.)pitch=vec2(1.22,1.14);
+      vec2 grid=face.xy*pitch;
       vec2 cell=floor(grid), uv=fract(grid); float r=hash(cell+seed);
       vec3 base=mix(vec3(.062,.064,.095),vec3(.22,.14,.12),fract(seed*.17))*(.58+.42*side);
       float lit=step(.42,r)*(.44+.56*hash(vec2(cell.y,seed)));
       float pane=smoothstep(.13,.22,uv.x)*(1.-smoothstep(.76,.84,uv.x))*smoothstep(.2,.28,uv.y)*(1.-smoothstep(.72,.8,uv.y));
       vec3 light=mix(vec3(1.,.62,.27),vec3(.38,.81,.89),step(.70,fract(seed*.63+r*.28)));
       // Combine vertical glazing, warm punched windows and occasional unlit service floors.
-      float glass=step(.53,fract(seed*.271));
+      float glass=float(kind==${BuildingType.CURTAIN_WALL}.);
+      if(kind==${BuildingType.BRICK_LOFT}.){
+        pane*=1.-smoothstep(.27,.32,length(vec2(uv.x-.5,max(uv.y-.56,0.)*1.2)));
+        base=mix(vec3(.26,.109,.075),vec3(.17,.098,.105),fract(seed*.71))*(.72+.28*side);
+      }
+      if(kind==${BuildingType.BRUTALIST}.)pane*=1.-smoothstep(.52,.64,uv.y);
+      if(kind==${BuildingType.DECO}.)base+=vec3(.16,.125,.085);
       float office=step(.21,hash(vec2(cell.y,seed*.8)));
       float ribs=smoothstep(.80,.96,uv.x)*glass;
       float spandrel=smoothstep(.86,.96,uv.y);
@@ -131,6 +156,17 @@ void main(){
         c+=vec3(.075,.084,.089)*flashing*detail+.14*musicLight;
       }
       if(side < -1.5) c=mix(vec3(.09,.10,.12),vec3(.44,.36,.30),clamp(-side-2.,0.,1.));
+      // Each strip is a row of discrete RGB fixtures with stable socket spacing.
+      // The eight alley rigs and these sockets draw from the same treble bands and track clock.
+      if(side==-4.){
+        float socket=floor(face.x*2.);
+        float id=hash(vec2(socket+floor(seed*31.),floor(face.y)));
+        float phase=fract(beaconSignal.x*(.48+.62*id)+id*19.);
+        float blink=smoothstep(.32,.76,phase)*(1.-smoothstep(.78,1.,phase));
+        float bulb=1.-smoothstep(.13,.47,abs(fract(face.x*2.)-.5));
+        vec3 led=.55+.45*cos(6.283*(look.x+id*.28+vec3(.68,.34,0.)));
+        c=vec3(.09,.107,.13)+led*bulb*(.19+.12*id+beaconSignal.y*(.32+2.7*blink));
+      }
       if(side>1.5) c=vec3(1.,.55,.19);
       if(side>2.5) {
         float lane=fract(face.x*.5);
@@ -204,6 +240,7 @@ void main(){
     }
     vec3 musicBeam(vec3 ray,vec3 camera,float surfaceZ,float aspect){
       vec3 top=discCameraCenter(aspect)+camera;
+      vec3 touchdown=impactPoint(aspect);
       vec3 path=touchdown-top,axis=normalize(path),offset=camera-top;
       float ra=dot(ray,axis),alongRay=clamp((ra*dot(axis,offset)-dot(ray,offset))/
         max(.001,dot(ray,ray)-ra*ra),.1,surfaceZ);
@@ -211,7 +248,7 @@ void main(){
       float t=dot(samplePos,axis)/length(path);
       if(t<0. || t>1.05)return vec3(0.);
       vec3 radial=samplePos-t*path;
-      float width=(.20+2.05*t)*look.z;
+      float width=(.42+1.15*t)*look.z;
       float body=exp(-2.6*dot(radial,radial)/(width*width));
       float front=1.-smoothstep(.02,.13,abs(t-packet.x));
       float halo=exp(-.65*dot(radial,radial)/(width*width));
@@ -247,15 +284,16 @@ void main(){
     uniform float aspect, spin, reveal; varying vec3 N,V; varying vec2 st; varying float distanceZ;
     ${cameraModel}
     void main(){
-      float lens=mix(1.30,1.42,wideView(aspect)), depth=36.;
-      float angle=spin*.78, tilt=.56+.075*sin(spin*.46);
+      float lens=mix(1.30,1.42,wideView(aspect)), depth=setback(aspect)+impactZ;
+      float angle=spin*.78, tilt=mix(.19,-.115,wideView(aspect))+.018*sin(spin*.46);
       mat3 yaw=mat3(cos(angle),0.,-sin(angle), 0.,1.,0., sin(angle),0.,cos(angle));
       mat3 pitch=mat3(1.,0.,0., 0.,cos(tilt),sin(tilt), 0.,-sin(tilt),cos(tilt));
-      mat3 roll=mat3(.985,.173,0., -.173,.985,0., 0.,0.,1.);
+      mat3 roll=mat3(.9997,.024,0., -.024,.9997,0., 0.,0.,1.);
       mat3 rot=roll*pitch*yaw;
-      float size=min(.082*aspect,.148)*2.*depth/lens;
+      float size=min(.082*aspect,.148)*2.*depth/lens*2.4;
       vec3 center=discCameraCenter(aspect);
-      vec3 pos=center+rot*position*size*reveal;
+      vec3 local=rot*position*size*reveal;
+      vec3 pos=center+local;
       N=rot*normal; V=-pos; st=texcoord;
       gl_Position=vec4(pos.x*lens/aspect,pos.y*lens+.24*pos.z,pos.z*.997-.7,pos.z);
       distanceZ=pos.z;
@@ -333,12 +371,12 @@ void main(){
   let vertices=[];
   const alleys=[];
   const previousBack=new Map();
-  let lot=[0,0,0];
+  let lot=[0,0,0], activeType=0;
   let state=83521;
   const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
   function quad(points, width, height, seed, side, offset=0) {
     const uv=[[0,offset],[width,offset],[width,height+offset],[0,height+offset]];
-    for(const i of [0,1,2,0,2,3]) vertices.push(...points[i],...uv[i],seed,side,...lot);
+    for(const i of [0,1,2,0,2,3]) vertices.push(...points[i],...uv[i],lot[2]>0 ? 128*activeType+seed : seed,side,...lot);
   }
   function block(x,y,z,w,h,d,seed,trim=false,material=0) {
     const a=x+w,b=y+h,c=z+d;
@@ -355,6 +393,105 @@ void main(){
       quad([[ax,y+h,az],[bx,y+h,bz],[x,y+h+r*.55,z],[x,y+h+r*.55,z]],r,r,seed,11.5);
     }
   }
+  function building(x,z,w,h,d,seed,detail){
+    activeType=Math.floor(seed)%typeCount;
+    // Same street grid, different lot coverage and height by use.
+    const widthScale=[.84,.77,1.,.87,.95,1.][activeType];
+    const heightScale=[1.30,1.44,.69,1.07,.92,.49][activeType];
+    x+=w*(1-widthScale)*.5;w*=widthScale;h*=heightScale;
+    lot=[x+w/2,z+d/2,h];
+    const variant=Math.floor((seed%1)*3);
+    function body(dx,y,dz,width,height,depth){
+      block(x+dx,y,z+dz,width,height,depth,seed);
+    }
+    function trim(dx,y,dz,width,height,depth){
+      block(x+dx,y,z+dz,width,height,depth,seed,true);
+    }
+    function cornice(y,overhang,thickness){
+      trim(-overhang,y,-overhang,w+2*overhang,thickness,d+2*overhang);
+    }
+    function lamps(y,inset=0){
+      const a=x+inset,b=x+w-inset,front=z-.033,back=z+d;
+      const height=.14, key=seed+y%11;
+      quad([[a,y,front],[b,y,front],[b,y+height,front],[a,y+height,front]],b-a,height,key,-4);
+      for(const edge of [x-.034,x+w+.034]){
+        quad([[edge,y,z],[edge,y,back],[edge,y+height,back],[edge,y+height,z]],d,height,key+.53,-4);
+      }
+    }
+    switch(activeType){
+      case BuildingType.DECO: {
+        const shoulder=h*(.68+.045*variant);
+        body(0,0,0,w,shoulder,d);
+        body(w*.11,shoulder,d*.1,w*.78,h-shoulder,d*.8);
+        const crown=.72+variant*.52;
+        body(w*.25,h,d*.22,w*.5,crown,d*.56);
+        if(variant===2)trim(w*.48,h+crown,d*.49,.13,1.8,.13);
+        for(let i=0;i<(detail?3:1);i++){
+          const dx=w*(detail ? .24+i*.235 : .46);
+          trim(dx,0,-.15,.18+.09*variant,h*(.82+.13*Number(i===1)),d*.16);
+        }
+        cornice(shoulder-.25,.13,.22);
+        lamps(shoulder-.53); break;
+      }
+      case BuildingType.CURTAIN_WALL: {
+        body(0,0,0,w,h,d);
+        const fins=detail?3+variant:2;
+        for(let i=0;i<fins;i++)
+          trim(i*(w-.12)/(fins-1),.08,-.21,.12,h+.4+variant*.26,.35);
+        trim(-.16,h,d*.08,w+.32,.24,d*.85);
+        if(variant!==0)body(w*.15,h,d*.27,w*.66,.67+variant*.4,d*.52);
+        for(let y=1.15;y<h-.4;y+=detail?2.65:5.1)lamps(y);
+        break;
+      }
+      case BuildingType.BRICK_LOFT: {
+        body(0,0,0,w,h,d);
+        cornice(h-.52,.14,.20); cornice(h-.08,.29,.25);
+        const teeth=detail?4+variant:2;
+        for(let i=0;i<teeth;i++)trim(i*(w-.36)/(teeth-1),h-.35,-.25,.36,.45,.31);
+        if(variant===0)tank(x+w*.69,h+.15,z+d*.54,w*.18,1.42,seed);
+        else trim(w*.14,h,d*.28,w*(.18+.07*variant),.84+variant*.24,d*.22);
+        lamps(h-.80); break;
+      }
+      case BuildingType.BALCONY: {
+        body(0,0,0,w,h,d);
+        const spacing=(detail?1.58:3.1)+variant*.24, width=w*(.63+variant*.10);
+        let i=0;
+        for(let y=1.05;y<h-.25;y+=spacing){
+          const dx=i++%2?w-width:0;
+          trim(dx-.13,y,-.51,width+.26,.17,d*.31);
+          if(detail)trim(dx-.13,y+.17,-.51,width+.26,.22,.09);
+          lamps(y-.23);
+        }
+        trim(w*.09,h,d*.13,w*.82,.3,d*.74); break;
+      }
+      case BuildingType.BRUTALIST: {
+        const podium=h*(.34+.06*variant);
+        body(0,0,0,w,podium,d);
+        body(w*.12,podium,d*.12,w*.76,.62,d*.76);
+        body(0,podium+.62,0,w,Math.max(.3,h-podium-.62),d);
+        cornice(podium-.45,.27,.44);
+        cornice(h-.44,.24+variant*.08,.50);
+        if(detail)trim(w*.15,0,-.2,.47,h+.35,.43);
+        lamps(podium-.68);lamps(h-.68);break;
+      }
+      case BuildingType.INDUSTRIAL: {
+        body(0,0,0,w,h,d);
+        const bays=2+variant, span=w/bays;
+        for(let i=0;i<bays;i++){
+          const a=x+i*span, top=h+.74+variant*.17;
+          quad([[a,h,z],[a+span,h,z],[a+span,top,z],[a+span,top,z]],span,top-h,seed,-2.45);
+          quad([[a,h,z],[a+span,top,z],[a+span,top,z+d],[a,h,z+d]],span,d,seed,-1);
+          quad([[a+span,top,z],[a+span,h,z],[a+span,h,z+d],[a+span,top,z+d]],d,top-h,seed,-2.8);
+        }
+        if(detail){
+          trim(w*.17,0,-.16,.24,h,.32);
+          const stackX=x+w*.82, stackZ=z+d*.73, stackBase=h+.4;
+          tank(stackX,stackBase,stackZ,.27,.96+variant*.53,seed);
+        }
+        lamps(h-.30);break;
+      }
+    }
+  }
   for(let row=0;row<26;row++) for(let col=-9;col<9;col++){
     const z=row*8+4+random()*2;
     const x=(col<0?col*6.8-1.8:col*6.8+3.3)+random();
@@ -365,38 +502,7 @@ void main(){
     if(lastBack!==undefined && z-lastBack>1.6 && Math.abs(midX)>5.6)
       alleys.push([midX,(z+lastBack)*.5]);
     previousBack.set(col,z+d);
-    lot=[x+w/2,z+d/2,h];
-    block(x,0,z,w,h,d,seed);
-    // Projecting cornices alter the silhouette; nearby blocks also get a belt course.
-    const lip = .11 + (seed % 1)*.13;
-    block(x-lip,h-.18,z-lip,w+2*lip,.21,d+2*lip,seed,true);
-    if(row<9 && h>6){
-      const bandHeight = Math.floor(h*.55);
-      block(x-.08,bandHeight,z-.08,w+.16,.13,d+.16,seed,true);
-    }
-    if(h>13 && row<18){
-      // Stepped crowns and illuminated mechanical floors give individual towers a readable silhouette.
-      const crown=h*(.08+.07*(seed%1));
-      block(x+w*.12,h,z+d*.13,w*.76,crown,d*.74,seed+4);
-      block(x+w*.10,h+crown,z+d*.11,w*.80,.16,d*.78,seed,true);
-      if(seed%3<1.35) block(x+w*.26,h+crown,z+d*.27,w*.46,crown*.58,d*.46,seed+4);
-    } else if(row<9 && seed%2<1){
-      block(x+w*.14,h+.1,z+d*.18,w*.25,.53,d*.25,seed,true);
-      block(x+w*.55,h+.1,z+d*.18,w*.25,.53,d*.25,seed,true);
-    }
-    if(row<13 && seed%5<1.4){
-      // Service tanks, raised on plinths, stay attached to the same moving roof.
-      const r=w*.15, tx=x+w*.78, tz=z+d*.68;
-      block(tx-r*.65,h,tz-r*.65,r*1.3,.55,r*1.3,seed,true);
-      tank(tx,h+.55,tz,r,1.42*r,seed);
-    }else if(row<10 && h>7){
-      for(let i=1;i<=2;i++) block(x+i*w*.29,.16,z-.09,.12,h-.36,.15,seed,true);
-      for(let floor=3;floor<h-.7;floor+=3.6){
-        block(x+w*.67,floor,z-.35,w*.27,.11,.38,seed,true);
-      }
-    }
-    if(random()>.46) block(x+w*.18,h,z+.8,w*.62,.8+random()*2,d*.6,seed);
-    if(h>25&&random()>.42) block(x+w*.49,h,z+2,.12,2+random()*4,.12,seed);
+    building(x,z,w,h,d,seed,row<12 && Math.abs(col)<6);
   }
   lot=[0,0,0];
   // Continuous pavement under the blocks closes the sightlines exposed by the raised camera.
@@ -435,13 +541,16 @@ void main(){
   // Repeat a low-detail lateral district until even the far corners of the viewport are covered.
   const tileWidth=8*6.8, boundary=63.;
   vertices=[];
-  for(let row=0;row<26;row++)for(let col=0;col<8;col++){
-    const x=col*6.8+random(), z=4+row*8+random()*1.3;
-    const w=4.2+random()*1.4,d=4.6+random(),h=3.+random()*8+Math.min(row/8,1)*random()**2*26,seed=random()*99;
-    lot=[x+w/2,z+d/2,h];block(x,0,z,w,h,d,seed);
-    block(x-.1,h-.14,z-.1,w+.2,.2,d+.2,seed,true);
-    if(seed%2<1)block(x+w*.2,h,z+.5,w*.6,1.7,d*.65,seed);
+  const wingRows=[];
+  for(let row=0;row<26;row++){
+    wingRows.push(vertices.length/10);
+    for(let col=0;col<8;col++){
+      const x=col*6.8+random(), z=4+row*8+random()*1.3;
+      const w=4.2+random()*1.4,d=4.6+random(),h=3.+random()*8+Math.min(row/8,1)*random()**2*26,seed=random()*99;
+      building(x,z,w,h,d,seed,false);
+    }
   }
+  wingRows.push(vertices.length/10);
   lot=[0,0,0];
   for(let z=-4;z<220;z+=8)quad([[0,-1,z],[tileWidth,-1,z],[tileWidth,-1,z+8],[0,-1,z+8]],tileWidth,8,0,12);
   const wing=buffer(vertices),wingCount=vertices.length/10;
@@ -488,7 +597,7 @@ void main(){
     lastTime=now;
     while(pulses.length && now-pulses[0].time>3100) pulses.shift();
     for(let i=0;i<pulses.length;i++){
-      const radius=(now-pulses[i].time-230)*.072;
+      const radius=(now-pulses[i].time-descentMs)*.072;
       waves[2*i]=radius; waves[2*i+1]=pulses[i].strength;
     }
     const scale=Math.min(1.25,devicePixelRatio,1600/canvas.clientWidth);
@@ -513,6 +622,7 @@ void main(){
     gl.uniform1f(district,0);gl.uniform4fv(gl.getUniformLocation(ground,'look'),look);
     gl.uniform1f(gl.getUniformLocation(ground,'aspect'),w/h);
     gl.uniform1f(gl.getUniformLocation(ground,'trafficTime'),trafficTime);
+    gl.uniform1f(gl.getUniformLocation(ground,'cityShow'),intensity);
     gl.uniform1i(gl.getUniformLocation(ground,'waveCount'),pulses.length);
     gl.uniform2fv(gl.getUniformLocation(ground,'waves[0]'),waves);
     gl.uniform1fv(gl.getUniformLocation(ground,'spectrum[0]'),spectrum);
@@ -520,8 +630,12 @@ void main(){
     bindDistrict(wing);
     const halfWidth=(w/h)*235/1.30+5;
     for(let edge=boundary;edge<halfWidth;edge+=tileWidth){
-      gl.uniform1f(district,edge);gl.drawArrays(gl.TRIANGLES,0,wingCount);
-      gl.uniform1f(district,-edge-tileWidth);gl.drawArrays(gl.TRIANGLES,0,wingCount);
+      // Rows before the near edge of this tile's view frustum never enter the frame.
+      // Include a row of margin for camera sway, overhanging trim and both tile edges.
+      const firstRow=Math.min(26,Math.max(0,Math.floor((((edge-4)*1.30*h/w)-20)/8)-1));
+      const start=wingRows[firstRow];
+      gl.uniform1f(district,edge);gl.drawArrays(gl.TRIANGLES,start,wingCount-start);
+      gl.uniform1f(district,-edge-tileWidth);gl.drawArrays(gl.TRIANGLES,start,wingCount-start);
     }
     gl.disableVertexAttribArray(gl.getAttribLocation(ground,'facade'));
     gl.disableVertexAttribArray(gl.getAttribLocation(ground,'lot'));
@@ -532,7 +646,7 @@ void main(){
     gl.uniform4fv(gl.getUniformLocation(finish,'look'),look);
     gl.uniform1f(gl.getUniformLocation(finish,'beamBass'),levels.bass);
     const hit=pulses[pulses.length-1];
-    gl.uniform2f(gl.getUniformLocation(finish,'packet'),hit?(now-hit.time)/230:2,hit?hit.strength:0);
+    gl.uniform2f(gl.getUniformLocation(finish,'packet'),hit?(now-hit.time)/descentMs:2,hit?hit.strength:0);
     gl.uniform1fv(gl.getUniformLocation(finish,'bands[0]'),spectrum);
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
     gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity);

@@ -56,8 +56,8 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
 .rooftop {
   --disc-width: clamp(155px,16vw,245px);
   --dock-x: calc(54% + var(--disc-width) / 2);
-  --sky-disc-width: min(18.5%,29svh);
-  --sky-disc-x: 81%;
+  --sky-disc-width: min(42%,71svh);
+  --sky-disc-x: 66.6667%;
 }
 .rooftop > .ticket { position: absolute; left: var(--dock-x); bottom: 5.4%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; }
 .rooftop > .disc {
@@ -73,7 +73,7 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
 .performing .disc b, .performing .disc span { opacity: 0; pointer-events: none; }
 .performing > .disc, .performing > .disc:hover {
   width: var(--sky-disc-width); top: 18%; left: var(--sky-disc-x);
-  transform: translate(-50%, -50%) rotate(0deg); height: min(12%, 12vw);
+  transform: translate(-50%, -50%) rotate(0deg); height: min(22%, 23vw);
 }
 .performing #city[data-ready][data-disc] ~ .disc {
   opacity: 0;
@@ -82,7 +82,7 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
 .performing > .disc:focus-visible { outline: none; }
 .performing:has(.disc:focus-visible)::after {
   content: ""; position: absolute; pointer-events: none; top: 18%; left: var(--sky-disc-x);
-  width: calc(var(--sky-disc-width) + 10px); height: min(13.2%,13vw); border: 2px solid var(--acid); border-radius: 50%; transform: translate(-50%,-50%);
+  width: calc(var(--sky-disc-width) + 10px); height: min(23.2%,24vw); border: 2px solid var(--acid); border-radius: 50%; transform: translate(-50%,-50%);
 }
 .performing #city:not([data-ready][data-disc]) ~ .disc {
   border: 0; background: transparent; box-shadow: none;
