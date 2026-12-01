@@ -6,6 +6,8 @@
   const status = document.getElementById('jam-message');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let context, analyser, bins, frame = 0, last = 0, visible = true;
+  const bandEdges=[20,80,180,400,900,2000,4500,9500,20000];
+  let spectrumAnalyser, spectralBins, edges;
   let bass = 0, highs = 0;
 
   const fadeSeconds = 2;
@@ -117,6 +119,13 @@
         source.connect(outputGain);
         outputGain.connect(analyser);
         analyser.connect(context.destination);
+        // Read the full spectrum on a separate tap to preserve the disc's fast onset detector.
+        spectrumAnalyser=context.createAnalyser();
+        spectrumAnalyser.fftSize=4096;
+        spectrumAnalyser.smoothingTimeConstant=.32;
+        spectralBins=new Uint8Array(spectrumAnalyser.frequencyBinCount);
+        edges=bandEdges.map(hz=>Math.min(spectralBins.length,Math.ceil(hz*spectrumAnalyser.fftSize/context.sampleRate)));
+        outputGain.connect(spectrumAnalyser);
       }
       if (context.state === 'suspended') context.resume().catch(() => {});
     } catch { /* Native media playback is available without visualization. */ }
@@ -150,10 +159,21 @@
       hit=Math.min(1,.25+.84*low); lastHit=time;
     }
     bassFloor+=(low-bassFloor)*(1-Math.exp(-elapsed/.24));
-    for(let i=0;i<8;i++){
-      const hz=45*2**i, energy=band(hz,hz*2);
-      const target=Math.min(1,Math.max(0,(energy-.15)*(1.5+i*.14)));
-      bands[i]+=(target-bands[i])*(target>bands[i]?.72:.32);
+    spectrumAnalyser.getByteFrequencyData(spectralBins);
+    for(let i=0;i<bands.length;i++){
+      let sum=0, peak=0;
+      for(let k=edges[i];k<edges[i+1];k++){
+        const value=spectralBins[k]/255;
+        sum+=value*value;
+        peak=Math.max(peak,value);
+      }
+      const rms=Math.sqrt(sum/Math.max(1,edges[i+1]-edges[i]));
+      const energy=.65*rms+.35*peak;
+      const target=Math.min(1,Math.max(0,(energy-.14)*(1.5+i*.10)));
+      // Low registers settle slowly. Short roofs articulate sharper high-frequency accents.
+      const register=i/(bands.length-1);
+      const seconds=target>bands[i] ? .085-.061*register : .23-.13*register;
+      bands[i]+=(target-bands[i])*(1-Math.exp(-elapsed/seconds));
     }
     send(hit,true);
   }

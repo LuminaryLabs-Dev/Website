@@ -86,10 +86,10 @@
   }`;
   const districtVertex=`attribute vec3 point, lot, surfaceNormal;
 attribute vec4 facade;
-uniform float aspect, trafficTime, districtOffset, impact, trebleLift;
+uniform float aspect, trafficTime, districtOffset, impact;
 uniform vec4 look;
 uniform vec2 eye;
-uniform float spectrum[8];
+uniform float spectrum[8], lightBands[8];
 varying vec4 face;
 varying float distanceZ;
 varying vec4 musicLight;
@@ -116,18 +116,21 @@ void main(){
   geometry=vec4(surfaceNormal,step(.001,lot.z));
   if(lot.z>0.){
     vec2 parcel=lot.xy+vec2(districtOffset,0.);
-    // High percussion still lifts short roofs between kicks. A coincident disc hit accents it.
-    float drive=lot.z<7.5 ? trebleLift*(.72+.28*impact) : -impact;
-    float pulse=drive*localGain(parcel,origin);
-    float response=mix(.55,1.,smoothstep(0.,3.,abs(lot.z-7.5)));
-    float lift=pulse*response*min(1.5+.11*lot.z,.32*lot.z);
-    geometry.y/=1.+(pos.y<1.2*lot.z?lift/lot.z:0.);
-    pos.y+=lift*min(pos.y/lot.z,1.2);
+    // Rest height selects two neighboring registers, consistently across all districts.
+    float registerIndex=clamp(7.-2.45*log2(max(1.,lot.z/2.5)),0.,7.);
+    int reg=int(registerIndex);
+    float drive=mix(spectrum[reg],spectrum[int(min(7.,float(reg+1)))],fract(registerIndex));
+    float pulse=drive*(.76+.24*impact)*localGain(parcel,origin);
+    float vertical=2.*smoothstep(2.,5.,registerIndex)-1.;
+    float lift=pulse*vertical*min(1.35+.10*lot.z,.29*lot.z);
+    float lean=.72*pulse*(1.-abs(vertical));
+    float weight=min(pos.y/lot.z,1.2);
+    if(pos.y<1.2*lot.z) geometry.y=(geometry.y-geometry.x*lean/lot.z)/(1.+lift/lot.z);
+    pos.xy+=vec2(lean,lift)*weight;
     float screenX=.5+.5*lens*(lot.x+districtOffset-eye.x)/((lot.y+back)*aspect);
-    float band=clamp((screenX-.04)/.92,0.,1.)*7.;
-    int i=int(floor(band));
-    float energy=mix(spectrum[i],spectrum[int(min(7.,float(i+1)))],fract(band));
-    vec3 tint=.56+.44*cos(6.283*(look.x+.66-.94*band/7.+vec3(0.,.667,.333)));
+    float band=min(7.,floor(clamp((screenX-.04)/.92,0.,1.)*8.));
+    float energy=lightBands[int(band)];
+    vec3 tint=.61+.39*cos(6.283*(look.x+.66-.94*band/7.+vec3(0.,.667,.333)));
     musicLight=vec4(tint*energy,lightGain(parcel,trafficTime));
   }else{
     vec2 road=pos.xz;
@@ -607,8 +610,8 @@ varying vec3 worldPoint,toEye;
   const shafts=program(`attribute vec2 corner;
     attribute vec4 emitter;
     uniform float aspect, clock, show;
-    uniform vec2 eye, response;
-    uniform vec3 treble;
+    uniform vec2 eye;
+    uniform float lightBands[8];
     uniform vec4 look;
     varying vec3 origin, axis, radiance;
     varying vec2 limits;
@@ -627,16 +630,17 @@ varying vec3 worldPoint,toEye;
       float wide=wideView(aspect),f=mix(1.30,1.42,wide);
       vec3 camera=vec3(eye.x,mix(21.5,31.5,wide)+eye.y,-setback(aspect));
       origin=vec3(emitter.x,.45,emitter.y)-camera;
-      float id=emitter.z, head=emitter.w, group=mod(id,3.);
-      float band=group<1.?treble.x:group<2.?treble.y:treble.z;
-      float power=smoothstep(response.x,response.y,band);
+      float id=emitter.z, head=emitter.w, group=mod(id*5.,8.);
+      float power=lightBands[int(group)];
       phase=id*2.39996+head*.81;
-      float angle=phase*.8+clock*(.13+.04*group);
+      float angle=phase*.8+clock*(.13+.012*group);
       float spread=.24+.23*sin(phase+clock*.42);
       axis=normalize(vec3(head*spread*cos(angle),1.,head*spread*sin(angle)));
       limits=vec2(66.+28.*fract(id*.618),.026+.018*power);
-      vec3 color=.50+.50*cos(6.283*(look.x+group*.125+id*.019+vec3(.63,.31,.04)));
-      radiance=(.10+.90*color)*power*show*lightGain(emitter.xy,clock);
+      vec3 color=.50+.50*cos(6.283*(look.x+group*.115+.012*head+vec3(.63,.31,.04)));
+      // Distant rows overlap in projection. Keep their timing legible as a softer horizon.
+      float haze=mix(.84,.27,smoothstep(60.,430.,origin.z));
+      radiance=(.15+.85*color)*power*show*lightGain(emitter.xy,clock)*haze;
       vec2 lens=vec2(f/aspect,f);
       vec3 tip=origin+axis*limits.x;
       float tipRadius=(.20+limits.x*limits.y)*3.4;
@@ -1348,8 +1352,8 @@ varying vec3 worldPoint,toEye;
   const shadowsReady=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);
   let lastShadowAspect=0,lastShadowMoving=false;
-  function updateShadows(aspect,impact,trebleLift){
-    const moving=impact>0 || trebleLift>0;
+  function updateShadows(aspect,impact){
+    const moving=impact>0 || spectrum.some(value=>value>.0001);
     if(!shadowsReady || (!moving && !lastShadowMoving && lastShadowAspect===aspect))return;
     lastShadowMoving=moving;lastShadowAspect=aspect;
     gl.bindFramebuffer(gl.FRAMEBUFFER,shadowTarget);gl.viewport(0,0,1024,1024);
@@ -1358,7 +1362,7 @@ varying vec3 worldPoint,toEye;
     const point=attribute(shadowCaster,'point',3,52),anchor=attribute(shadowCaster,'lot',3,52,28);
     gl.uniform1f(gl.getUniformLocation(shadowCaster,'aspect'),aspect);
     gl.uniform1f(gl.getUniformLocation(shadowCaster,'impact'),impact);
-    gl.uniform1f(gl.getUniformLocation(shadowCaster,'trebleLift'),trebleLift);
+    gl.uniform1fv(gl.getUniformLocation(shadowCaster,'spectrum[0]'),spectrum);
     gl.drawArrays(gl.TRIANGLES,0,casterCount);
     gl.disableVertexAttribArray(anchor);gl.disableVertexAttribArray(point);
   }
@@ -1368,7 +1372,6 @@ varying vec3 worldPoint,toEye;
   function fullscreen(p){gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,screen);attribute(p,'point',2);gl.drawArrays(gl.TRIANGLES,0,6);}
   let performing=false, changedAt=0, startShow=0, intensity=0, spin=0, lastTime=0, onscreen=true;
   const look = [0, 1, 1, 1];
-  const trebleRange = [.06, .65];
   let trafficTime = 10.4;
   const shaftMesh=gl.createBuffer();
   const corners=[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]];
@@ -1405,7 +1408,7 @@ varying vec3 worldPoint,toEye;
     bufferedPairs=wingPairs;
   }
   function drawShafts(w,h,wingPairs){
-    if(intensity<.001 || Math.max(spectrum[5],spectrum[6],spectrum[7])<.003)return;
+    if(intensity<.001 || !lightBands.some(value=>value>.003))return;
     bufferRigs(wingPairs);
     gl.useProgram(shafts);gl.bindBuffer(gl.ARRAY_BUFFER,shaftMesh);
     const corner=attribute(shafts,'corner',2,24,0), emitter=attribute(shafts,'emitter',4,24,8);
@@ -1413,14 +1416,27 @@ varying vec3 worldPoint,toEye;
     gl.uniform1f(u('aspect'),w/h);gl.uniform2f(u('pixel'),1/w,1/h);
     gl.uniform1f(u('clock'),trafficTime*look[3]);gl.uniform1f(u('show'),intensity);
     gl.uniform2fv(u('eye'),pointer);gl.uniform4fv(u('look'),look);
-    gl.uniform3f(u('treble'),spectrum[5],spectrum[6],spectrum[7]);
-    gl.uniform2fv(u('response'),trebleRange);
+    gl.uniform1fv(u('lightBands[0]'),lightBands);
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
     gl.drawArrays(gl.TRIANGLES,0,shaftVertices);
     gl.disable(gl.BLEND);gl.disableVertexAttribArray(corner);gl.disableVertexAttribArray(emitter);
   }
   scatterRigs();
   const spectrum=new Float32Array(8);
+  const lightBands=new Float32Array(8);
+  function balanceLights(){
+    const peak=Math.max(...spectrum);
+    const floor=Math.max(.095,peak*.52);
+    let total=0;
+    for(let i=0;i<lightBands.length;i++){
+      const accent=Math.max(0,(spectrum[i]-floor)/(1.-floor));
+      lightBands[i]=accent*accent*(3.-2.*accent);
+      total+=lightBands[i];
+    }
+    // A dense chorus shares a fixed brightness budget across its active fixtures.
+    const gain=Math.min(1,1.65/Math.max(total,.001));
+    for(let i=0;i<lightBands.length;i++)lightBands[i]*=gain;
+  }
   let beatStrength=0, beatTime=null;
   function render(now){
     scheduled=0;
@@ -1437,8 +1453,7 @@ varying vec3 worldPoint,toEye;
     const impact=beatStrength && age<760 ? beatStrength*Math.exp(-age/125) : 0;
     const scale=Math.min(1.25,devicePixelRatio,1600/canvas.clientWidth);
     const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
-    const trebleLift=Math.min(1,Math.max(levels.highs,spectrum[6],spectrum[7])*1.35);
-    updateShadows(w/h,impact,trebleLift);
+    updateShadows(w/h,impact);
     gl.bindFramebuffer(gl.FRAMEBUFFER,target);
     if(canvas.width!==w||canvas.height!==h||!canvas.dataset.ready){
       canvas.width=w;canvas.height=h;gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -1472,7 +1487,7 @@ varying vec3 worldPoint,toEye;
     gl.uniform2f(gl.getUniformLocation(ground,'pixel'),1/w,1/h);
     gl.uniform1f(gl.getUniformLocation(ground,'trafficTime'),trafficTime);
     gl.uniform1f(gl.getUniformLocation(ground,'impact'),impact);
-    gl.uniform1f(gl.getUniformLocation(ground,'trebleLift'),trebleLift);
+    gl.uniform1fv(gl.getUniformLocation(ground,'lightBands[0]'),lightBands);
     gl.uniform1fv(gl.getUniformLocation(ground,'spectrum[0]'),spectrum);
     gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,coreCount);
     bindDistrict(wing);
@@ -1529,6 +1544,7 @@ varying vec3 worldPoint,toEye;
         beatTime=null;
       }
     }
+    balanceLights();
     levels.bass = motion.matches ? 0 : event.detail.bass;
     levels.highs = motion.matches ? 0 : event.detail.highs;
     queue();
