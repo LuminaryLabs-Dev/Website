@@ -106,3 +106,9 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
   .performing #city:not([data-ready][data-disc]) ~ .disc::before { animation: spin-disc-surface 3.8s ease-in-out infinite alternate; }
   @keyframes spin-disc-surface { to { filter: hue-rotate(110deg) brightness(1.16); } }
 }
+
+.jam-selection { display:grid; gap:.12rem; }
+.jam-selection label { color:var(--acid); font:700 .65rem var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+.jam-selection select { color:var(--paper); background:var(--ink); border:1px solid var(--line); font:1.04rem var(--display); padding:.3rem .6rem; max-width:100%; }
+.jam-selection select:focus-visible { outline:2px solid var(--acid); outline-offset:2px; }
+@media(max-width:460px){ .jam-player .jam-selection { flex:1 1 10rem; } .jam-player audio { flex:1 1 10rem; } }

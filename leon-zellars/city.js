@@ -23,10 +23,16 @@
   }
   // Blend the portrait and widescreen camera rigs. The post pass uses the same depth convention.
   const cameraModel = `float wideView(float aspect){return smoothstep(.65,1.50,aspect);}
-    float setback(float aspect){return mix(15.,20.,wideView(aspect));}`;
+    float setback(float aspect){return mix(15.,20.,wideView(aspect));}
+    const vec3 touchdown=vec3(0.,.32,32.);
+    vec3 discCameraCenter(float aspect){
+      float lens=mix(1.30,1.42,wideView(aspect));
+      return vec3(.62*aspect,.64-.24,0.)*36./lens+vec3(0.,0.,36.);
+    }`;
   const ground = program(`attribute vec3 point, lot;
 attribute vec4 facade;
-uniform float aspect, trafficTime;
+uniform float aspect, trafficTime, districtOffset;
+uniform vec4 look;
 uniform int waveCount;
 uniform vec2 eye, waves[8];
 uniform float spectrum[8];
@@ -39,7 +45,8 @@ float swell(float distanceFromDisc) {
   float height=0.;
   for(int i=0;i<8;i++){
     if(i>=waveCount)break;
-    float behind=waves[i].x-distanceFromDisc;
+    if(waves[i].x<0.)continue;
+    float behind=(waves[i].x-distanceFromDisc)/look.y;
     float crest=1.-smoothstep(0.,8.,abs(behind));
     float trough=1.-smoothstep(0.,9.,abs(behind-11.));
     height+=waves[i].y*(crest-.29*trough);
@@ -49,16 +56,17 @@ float swell(float distanceFromDisc) {
 void main(){
   vec3 pos=point;
   float wide=wideView(aspect), back=setback(aspect), lens=mix(1.30,1.42,wide);
-  vec2 origin=vec2(eye.x,32.);
+  vec2 origin=touchdown.xz;
+  pos.x+=districtOffset;
   musicLight=vec3(0.);
   if(lot.z>0.){
-    float wave=swell(distance(lot.xy,origin));
+    float wave=swell(distance(lot.xy+vec2(districtOffset,0.),origin));
     pos.y+=wave*min(pos.y/lot.z,1.2)*(1.35+.11*lot.z);
-    float screenX=.5+.5*lens*(lot.x-eye.x)/((lot.y+back)*aspect);
+    float screenX=.5+.5*lens*(lot.x+districtOffset-eye.x)/((lot.y+back)*aspect);
     float band=clamp((screenX-.04)/.92,0.,1.)*7.;
     int i=int(floor(band));
     float energy=mix(spectrum[i],spectrum[int(min(7.,float(i+1)))],fract(band));
-    vec3 tint=.56+.44*cos(6.283*(.66-.94*band/7.+vec3(0.,.667,.333)));
+    vec3 tint=.56+.44*cos(6.283*(look.x+.66-.94*band/7.+vec3(0.,.667,.333)));
     musicLight=tint*energy;
   }else{
     float roadZ=point.z;
@@ -159,21 +167,23 @@ void main(){
     }`);
   const finish=program(quadVertex,`precision highp float;
     varying vec2 uv; uniform sampler2D city; uniform vec2 pixel, eye;
-    uniform float highs, show, partyTime;
+    uniform float highs, show, partyTime, beamBass;
+    uniform vec4 look;
+    uniform vec2 rigs[8], packet;
     uniform float bands[8];
     ${cameraModel}
     // Intersect the view ray with finite upward cones at four inter-block openings.
     // Geometry depth clips each shaft before it reaches a nearer wall or roof.
     vec3 partyLights(vec3 ray,vec3 camera,float surfaceZ,float clock){
       vec3 light=vec3(0.); float rayLength=dot(ray,ray);
-      for(int i=0;i<4;i++){
+      for(int i=0;i<8;i++){
         float k=float(i);
-        vec2 base=i==0?vec2(-14.1,19.2):i==1?vec2(9.7,15.6):i==2?vec2(20.3,27.7):vec2(-2.7,36.5);
+        vec2 base=rigs[i];
         vec3 source=vec3(base.x,.38,base.y);
-        float level=i==0?bands[5]:i==1?(.55*bands[5]+.45*bands[6]):i==2?bands[7]:bands[6];
+        float level=mod(k,3.)<1.?bands[5]:mod(k,3.)<2.?bands[6]:bands[7];
         if(level<.008) continue;
         float strength=smoothstep(.008,.53,level);
-        vec3 color=i==0?vec3(.24,.64,1.):i==1?vec3(1.,.19,.55):vec3(.44,1.,.69);
+        vec3 color=.55+.45*cos(6.283*(look.x+.12*k+vec3(.66,.32,0.)));
         for(int j=0;j<2;j++){
           float skew=float(j)*2.-1.;
           vec3 axis=normalize(vec3(skew*(.18+.24*sin(clock*.61+k)),1.,.12*cos(clock*.43+k+skew)));
@@ -192,6 +202,26 @@ void main(){
       }
       return light;
     }
+    vec3 musicBeam(vec3 ray,vec3 camera,float surfaceZ,float aspect){
+      vec3 top=discCameraCenter(aspect)+camera;
+      vec3 path=touchdown-top,axis=normalize(path),offset=camera-top;
+      float ra=dot(ray,axis),alongRay=clamp((ra*dot(axis,offset)-dot(ray,offset))/
+        max(.001,dot(ray,ray)-ra*ra),.1,surfaceZ);
+      vec3 samplePos=offset+ray*alongRay;
+      float t=dot(samplePos,axis)/length(path);
+      if(t<0. || t>1.05)return vec3(0.);
+      vec3 radial=samplePos-t*path;
+      float width=(.20+2.05*t)*look.z;
+      float body=exp(-2.6*dot(radial,radial)/(width*width));
+      float front=1.-smoothstep(.02,.13,abs(t-packet.x));
+      float halo=exp(-.65*dot(radial,radial)/(width*width));
+      vec3 tint=.62+.38*cos(6.283*(look.x+vec3(.55,.32,.12)));
+      float glow=body*(.30+.38*beamBass+.84*front*packet.y)+.11*halo;
+      vec3 surface=camera+ray*surfaceZ;
+      float footprint=exp(-.55*dot(surface.xz-touchdown.xz,surface.xz-touchdown.xz))*
+        (1.-smoothstep(.25,1.8,abs(surface.y-touchdown.y)));
+      return tint*(glow+footprint*(.3+.7*beamBass));
+    }
     void main(){
       float aspect=pixel.y/pixel.x;
       vec2 d=pixel*vec2(2.2+abs(eye.x)*3.5+highs*8.,.6+highs*1.3);
@@ -205,7 +235,8 @@ void main(){
         float wide=wideView(aspect), lens=mix(1.30,1.42,wide);
         vec3 ray=vec3((uv.x*2.-1.)*aspect/lens,(uv.y*2.-1.-.24)/lens,1.);
         vec3 camera=vec3(eye.x,mix(19.5,28.,wide)+eye.y,-setback(aspect));
-        c+=show*partyLights(ray,camera,240.*texture2D(city,uv).a,partyTime);
+        float depth=240.*texture2D(city,uv).a;
+        c+=show*(musicBeam(ray,camera,depth,aspect)+partyLights(ray,camera,depth,partyTime*look.w));
 
       }
       gl_FragColor=vec4(c,1.);
@@ -223,7 +254,7 @@ void main(){
       mat3 roll=mat3(.985,.173,0., -.173,.985,0., 0.,0.,1.);
       mat3 rot=roll*pitch*yaw;
       float size=min(.082*aspect,.148)*2.*depth/lens;
-      vec3 center=vec3(.62*aspect,.64-.24,0.)*depth/lens+vec3(0.,0.,depth);
+      vec3 center=discCameraCenter(aspect);
       vec3 pos=center+rot*position*size*reveal;
       N=rot*normal; V=-pos; st=texcoord;
       gl_Position=vec4(pos.x*lens/aspect,pos.y*lens+.24*pos.z,pos.z*.997-.7,pos.z);
@@ -299,7 +330,9 @@ void main(){
     }
     for(const loc of locs)gl.disableVertexAttribArray(loc);
   }
-  const vertices=[];
+  let vertices=[];
+  const alleys=[];
+  const previousBack=new Map();
   let lot=[0,0,0];
   let state=83521;
   const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
@@ -327,6 +360,11 @@ void main(){
     const x=(col<0?col*6.8-1.8:col*6.8+3.3)+random();
     const w=3.9+random()*2, d=4+random()*2, seed=random()*99;
     const h=2+random()*7+Math.min(row/8,1)*Math.pow(random(),2)*27;
+    // Sample only the measured gap between consecutive lots in this column.
+    const lastBack=previousBack.get(col), midX=x+w*.5;
+    if(lastBack!==undefined && z-lastBack>1.6 && Math.abs(midX)>5.6)
+      alleys.push([midX,(z+lastBack)*.5]);
+    previousBack.set(col,z+d);
     lot=[x+w/2,z+d/2,h];
     block(x,0,z,w,h,d,seed);
     // Projecting cornices alter the silhouette; nearby blocks also get a belt course.
@@ -393,7 +431,22 @@ void main(){
     }
   }
   function buffer(data){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return b;}
-  const mesh=buffer(vertices),screen=buffer([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]);
+  const coreCount=vertices.length/10, mesh=buffer(vertices);
+  // Repeat a low-detail lateral district until even the far corners of the viewport are covered.
+  const tileWidth=8*6.8, boundary=63.;
+  vertices=[];
+  for(let row=0;row<26;row++)for(let col=0;col<8;col++){
+    const x=col*6.8+random(), z=4+row*8+random()*1.3;
+    const w=4.2+random()*1.4,d=4.6+random(),h=3.+random()*8+Math.min(row/8,1)*random()**2*26,seed=random()*99;
+    lot=[x+w/2,z+d/2,h];block(x,0,z,w,h,d,seed);
+    block(x-.1,h-.14,z-.1,w+.2,.2,d+.2,seed,true);
+    if(seed%2<1)block(x+w*.2,h,z+.5,w*.6,1.7,d*.65,seed);
+  }
+  lot=[0,0,0];
+  for(let z=-4;z<220;z+=8)quad([[0,-1,z],[tileWidth,-1,z],[tileWidth,-1,z+8],[0,-1,z+8]],tileWidth,8,0,12);
+  const wing=buffer(vertices),wingCount=vertices.length/10;
+  vertices=[];
+  const screen=buffer([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]);
   const target=gl.createFramebuffer(),texture=gl.createTexture(),depth=gl.createRenderbuffer();
   gl.bindTexture(gl.TEXTURE_2D,texture);
   for(const [key,val] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,key,val);
@@ -402,7 +455,26 @@ void main(){
   }
   function fullscreen(p){gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,screen);attribute(p,'point',2);gl.drawArrays(gl.TRIANGLES,0,6);}
   let performing=false, changedAt=0, startShow=0, intensity=0, spin=0, lastTime=0, onscreen=true;
-  let trafficTime=0;
+  // Hue, crest width, beam width and treble sweep speed differ by recording.
+  const looks=[[0,1,1,1],[.14,1.42,.76,.65],[.34,.9,1.38,.79],
+    [.52,1.2,.88,1.25],[.75,.73,1.17,1.45],[.91,.84,.65,1.7]];
+  let look=looks[0],trafficTime=0;
+  const rigs=new Float32Array(16);
+  function scatterRigs(){
+    // Stratify by side and depth, then randomly select an off-road alley in each region.
+    const used=new Set();
+    for(let i=0;i<8;i++){
+      const near=i<2, minZ=near?12:18+(i>>1)*12;
+      const options=alleys.filter(([x,z])=>Math.sign(x)===(i%2?1:-1) && z>=minZ && z<minZ+42 &&
+        Math.abs(x)>(near?5.6:9) && Math.abs(x)<(near?13:58));
+      const available=options.filter(site=>!used.has(site));
+      const pool=available.length?available:alleys.filter(site=>!used.has(site));
+      const site=pool[Math.floor(Math.random()*pool.length)];
+      used.add(site);rigs.set(site,2*i);
+    }
+  }
+  scatterRigs();
+  canvas.addEventListener('jam-track',e=>{look=looks[e.detail]||looks[0];pulses.length=0;scatterRigs();queue();});
   const waves=new Float32Array(16), spectrum=new Float32Array(8);
   const pulses=[];
   function render(now){
@@ -416,8 +488,8 @@ void main(){
     lastTime=now;
     while(pulses.length && now-pulses[0].time>3100) pulses.shift();
     for(let i=0;i<pulses.length;i++){
-      const radius=(now-pulses[i].time)*.072;
-      waves[2*i]=Math.max(0,radius); waves[2*i+1]=pulses[i].strength;
+      const radius=(now-pulses[i].time-230)*.072;
+      waves[2*i]=radius; waves[2*i+1]=pulses[i].strength;
     }
     const scale=Math.min(1.25,devicePixelRatio,1600/canvas.clientWidth);
     const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
@@ -432,17 +504,35 @@ void main(){
     }
     gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);fullscreen(sky);
     gl.enable(gl.DEPTH_TEST);gl.useProgram(ground);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
-    attribute(ground,'point',3,40);const face=attribute(ground,'facade',4,40,12);
-    const anchor=attribute(ground,'lot',3,40,28);
+    function bindDistrict(buf){
+      gl.bindBuffer(gl.ARRAY_BUFFER,buf);attribute(ground,'point',3,40);
+      attribute(ground,'facade',4,40,12);attribute(ground,'lot',3,40,28);
+    }
+    bindDistrict(mesh);
+    const district=gl.getUniformLocation(ground,'districtOffset');
+    gl.uniform1f(district,0);gl.uniform4fv(gl.getUniformLocation(ground,'look'),look);
     gl.uniform1f(gl.getUniformLocation(ground,'aspect'),w/h);
     gl.uniform1f(gl.getUniformLocation(ground,'trafficTime'),trafficTime);
     gl.uniform1i(gl.getUniformLocation(ground,'waveCount'),pulses.length);
     gl.uniform2fv(gl.getUniformLocation(ground,'waves[0]'),waves);
     gl.uniform1fv(gl.getUniformLocation(ground,'spectrum[0]'),spectrum);
-    gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,vertices.length/10);gl.disableVertexAttribArray(face);gl.disableVertexAttribArray(anchor);
+    gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,coreCount);
+    bindDistrict(wing);
+    const halfWidth=(w/h)*235/1.30+5;
+    for(let edge=boundary;edge<halfWidth;edge+=tileWidth){
+      gl.uniform1f(district,edge);gl.drawArrays(gl.TRIANGLES,0,wingCount);
+      gl.uniform1f(district,-edge-tileWidth);gl.drawArrays(gl.TRIANGLES,0,wingCount);
+    }
+    gl.disableVertexAttribArray(gl.getAttribLocation(ground,'facade'));
+    gl.disableVertexAttribArray(gl.getAttribLocation(ground,'lot'));
     drawDisc(w/h);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.useProgram(finish);gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.uniform2f(gl.getUniformLocation(finish,'pixel'),1/w,1/h);
+    gl.uniform2fv(gl.getUniformLocation(finish,'rigs[0]'),rigs);
+    gl.uniform4fv(gl.getUniformLocation(finish,'look'),look);
+    gl.uniform1f(gl.getUniformLocation(finish,'beamBass'),levels.bass);
+    const hit=pulses[pulses.length-1];
+    gl.uniform2f(gl.getUniformLocation(finish,'packet'),hit?(now-hit.time)/230:2,hit?hit.strength:0);
     gl.uniform1fv(gl.getUniformLocation(finish,'bands[0]'),spectrum);
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
     gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity);
@@ -452,7 +542,7 @@ void main(){
     if(!motion.matches) queue();
   }
   canvas.addEventListener('jam-show', event => {
-    performing=event.detail; startShow=intensity; changedAt=performance.now(); queue();
+    performing=event.detail; if(performing){pointer.fill(0);scatterRigs();} startShow=intensity; changedAt=performance.now(); queue();
   });
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
     onscreen=entry.isIntersecting; if(onscreen) queue();
@@ -474,8 +564,8 @@ void main(){
     queue();
   });
   function aim(x,y){pointer[0]=x;pointer[1]=y;queue();}
-  stage.addEventListener('pointermove',e=>{if(!motion.matches && e.pointerType==='mouse'){const r=stage.getBoundingClientRect();aim((e.clientX-r.left)/r.width*2-1,.5-(e.clientY-r.top)/r.height);}});
-  stage.addEventListener('pointerleave',()=>aim(0,0));
+  stage.addEventListener('pointermove',e=>{if(!performing && !motion.matches && e.pointerType==='mouse'){const r=stage.getBoundingClientRect();aim((e.clientX-r.left)/r.width*2-1,.5-(e.clientY-r.top)/r.height);}});
+  stage.addEventListener('pointerleave',()=>{if(!performing)aim(0,0);});
   motion.addEventListener('change',()=>aim(0,0));
   canvas.addEventListener('webglcontextlost',()=>{delete canvas.dataset.ready;});
   new ResizeObserver(queue).observe(stage);queue();

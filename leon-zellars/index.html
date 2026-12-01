@@ -51,7 +51,17 @@
       <a class="ticket" href="#music">Explore music <b>↗︎</b></a>
     </section>
     <div class="jam-player" aria-label="Rooftop soundtrack">
-      <div><strong>Nice Day</strong><span>FlowForRhythm</span></div>
+      <div class="jam-selection"><label for="jam-track">Jam with Zellers</label>
+        <select id="jam-track" aria-describedby="jam-credit">
+          <option value="nice-day">Nice Day</option>
+          <option value="satsang-of-brahman">Satsang Of Brahman</option>
+          <option value="make-a-call">Make A Call</option>
+          <option value="kill-the-pain">Kill The Pain</option>
+          <option value="the-winning-track">The Winning Track</option>
+          <option value="inaudible">Inaudible</option>
+        </select>
+        <span id="jam-credit">FlowForRhythm · ≈65 BPM</span>
+      </div>
       <audio id="jam-audio" aria-label="Nice Day by FlowForRhythm" controls preload="none" src="assets/nice-day.mp3"></audio>
       <span id="jam-message" role="status"></span>
     </div>

@@ -8,6 +8,36 @@
   let context, analyser, bins, frame = 0, last = 0, visible = true;
   let bass = 0, highs = 0;
 
+  const trackList = document.getElementById('jam-track');
+  const credit = document.getElementById('jam-credit');
+  const tempos = [65,128,82,85,105,134];
+  let selectionVersion = 0;
+  function playCurrent(){
+    const version = selectionVersion;
+    status.textContent = '';
+    connect();
+    audio.play().catch(error => {
+      if(version!==selectionVersion || error.name==='AbortError')return;
+      status.textContent = 'Playback could not start. Try the audio controls below.';
+      refresh();
+    });
+  }
+  trackList.addEventListener('change', () => {
+    const playing = !audio.paused && !audio.ended;
+    const index = trackList.selectedIndex;
+    const title = trackList.options[index].text;
+    selectionVersion++;
+    bass = highs = bassFloor = 0; lastHit=-Infinity; bands.fill(0);
+    send();
+    city.dispatchEvent(new CustomEvent('jam-track', {detail:index}));
+    audio.src='assets/'+trackList.value+'.mp3';
+    audio.setAttribute('aria-label',title+' by FlowForRhythm');
+    credit.textContent='FlowForRhythm · ≈'+tempos[index]+' BPM';
+    status.textContent='';
+    audio.load();
+    if(playing) playCurrent(); else refresh();
+  });
+
   function connect() {
     try {
       if (!context) {
@@ -82,8 +112,7 @@
     if (!audio.paused && !audio.ended) { audio.pause(); return; }
     status.textContent = '';
     if (audio.error) audio.load();
-    connect();
-    audio.play().catch(() => { status.textContent = 'Playback could not start. Try the audio controls below.'; refresh(); });
+    playCurrent();
   });
   audio.addEventListener('play', () => { connect(); refresh(); });
   for (const event of ['playing','pause','ended']) audio.addEventListener(event, refresh);
