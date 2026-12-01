@@ -256,6 +256,8 @@ void main(){
     varying float phase;
     ${cameraModel}
     vec4 projectedBounds(vec3 p,float radius,vec2 lens){
+      // A near shaft can sweep across the eye plane as its head turns.
+      if(p.z<=radius+.5)return vec4(-1.,-1.,1.,1.);
       vec2 slope=p.xy/p.z;
       vec2 center=slope*lens+vec2(0.,.24);
       vec2 extent=radius*(1.+abs(slope))*lens/max(.5,p.z-radius);
@@ -274,10 +276,22 @@ void main(){
       axis=normalize(vec3(head*spread*cos(angle),1.,head*spread*sin(angle)));
       limits=vec2(66.+28.*fract(id*.618),.026+.018*power);
       vec3 color=.50+.50*cos(6.283*(look.x+group*.125+id*.019+vec3(.63,.31,.04)));
-      radiance=(.10+.90*color)*power*show;
+      // Apply atmospheric extinction in depth so the two edges have exactly
+      // the same brightness as the central district at the same distance.
+      radiance=(.10+.90*color)*power*show*exp(-.011*max(0.,origin.z-58.));
       vec2 lens=vec2(f/aspect,f);
+      vec3 tip=origin+axis*limits.x;
+      float tipRadius=(.20+limits.x*limits.y)*3.4;
+      float slope=aspect/f,sideNormal=length(vec2(1.,slope));
+      // Reject cones outside a side plane before expanding near-plane bounds.
+      vec2 sides=vec2(1.,-1.);
+      vec2 baseOutside=sides*origin.x-origin.z*slope-sideNormal;
+      vec2 tipOutside=sides*tip.x-tip.z*slope-tipRadius*sideNormal;
+      if(power*show<.001 || max(min(baseOutside.x,tipOutside.x),min(baseOutside.y,tipOutside.y))>0.){
+        gl_Position=vec4(2.,2.,0.,1.);return;
+      }
       vec4 base=projectedBounds(origin,1.,lens);
-      vec4 top=projectedBounds(origin+axis*limits.x,(.20+limits.x*limits.y)*3.4,lens);
+      vec4 top=projectedBounds(tip,tipRadius,lens);
       gl_Position=vec4(mix(min(base.xy,top.xy),max(base.zw,top.zw),corner),0.,1.);
     }`,`precision highp float;
     uniform sampler2D city;
@@ -409,8 +423,20 @@ void main(){
     for(const loc of locs)gl.disableVertexAttribArray(loc);
   }
   let vertices=[];
-  const alleys=[];
-  const previousBack=new Map();
+  const coreAlleys=new Map(), wingAlleys=new Map();
+  const previousBack=[];
+  function recordAlley(cells,column,row,midX,front,depth){
+    const back=previousBack[column];
+    previousBack[column]=front+depth;
+    if(row===0 || front-back<=1.6)return;
+    if(cells===coreAlleys && Math.abs(midX)<=5.6)return;
+    // Each adjacent pair of columns has four depth bands. Use the same zoning
+    // in the core and every wing so light density follows the building grid.
+    const depthBand=Math.floor((row-1)*4/25);
+    const key=4*Math.floor(column/2)+depthBand;
+    if(!cells.has(key))cells.set(key,[]);
+    cells.get(key).push([midX,(front+back)/2]);
+  }
   let lot=[0,0,0], activeType=0;
   let state=83521;
   const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
@@ -527,11 +553,7 @@ void main(){
     const x=(col<0?col*6.8-1.8:col*6.8+3.3)+random();
     const w=3.9+random()*2, d=4+random()*2, seed=random()*99;
     const h=2+random()*7+Math.min(row/8,1)*Math.pow(random(),2)*27;
-    // Sample only the measured gap between consecutive lots in this column.
-    const lastBack=previousBack.get(col), midX=x+w*.5;
-    if(lastBack!==undefined && z-lastBack>1.6 && Math.abs(midX)>5.6)
-      alleys.push([midX,(z+lastBack)*.5]);
-    previousBack.set(col,z+d);
+    recordAlley(coreAlleys,col+9,row,x+w*.5,z,d);
     building(x,z,w,h,d,seed,row<12 && Math.abs(col)<6);
   }
   lot=[0,0,0];
@@ -580,6 +602,7 @@ void main(){
     for(let col=0;col<8;col++){
       const x=col*6.8+random(), z=4+row*8+random()*1.3;
       const w=4.2+random()*1.4,d=4.6+random(),h=3.+random()*8+Math.min(row/8,1)*random()**2*26,seed=random()*99;
+      recordAlley(wingAlleys,col,row,x+w*.5,z,d);
       building(x,z,w,h,d,seed,false);
     }
   }
@@ -601,24 +624,43 @@ void main(){
   const looks=[[.54,.82,.92,1.2],[.09,1.39,1.10,.60],[.88,1.08,.78,.93]];
   const trebleRanges=[[.04,.79],[.005,.36],[.36,1.]];
   let track=0,look=looks[track],trafficTime=0;
-  const rigCount=18, shaftMesh=gl.createBuffer();
+  const shaftMesh=gl.createBuffer();
   const corners=[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]];
+  let layoutSeed=0, bufferedPairs=-1, shaftVertices=0;
   function scatterRigs(){
-    const available=alleys.slice(),data=[];
-    for(let i=0;i<rigCount;i++){
-      const side=i%2?1:-1, near=i<2, minZ=near?12:18+Math.floor(i/2)*11;
-      const sideSites=available.filter(site=>Math.sign(site[0])===side);
-      const options=sideSites.filter(([x,z])=>z>=minZ && z<minZ+32 && Math.abs(x)<(near?15:56));
-      const pool=options.length?options:sideSites;
-      const site=pool[Math.floor(Math.random()*pool.length)];
-      available.splice(available.indexOf(site),1);
-      for(const head of [-1,1])for(const uv of corners)data.push(...uv,...site,i,head);
+    layoutSeed=Math.floor(Math.random()*4294967296);
+    bufferedPairs=-1;
+  }
+  function bufferRigs(wingPairs){
+    if(bufferedPairs===wingPairs)return;
+    const data=[];
+    let rigId=0;
+    function addDistrict(cells,offset,district){
+      // Seed each district independently so resizing retains existing placements.
+      let seed=(layoutSeed^Math.imul(district,0x9e3779b1))>>>0;
+      for(const sites of cells.values()){
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        const [x,z]=sites[Math.floor((seed/4294967296)*sites.length)];
+        for(const head of [-1,1]){
+          for(const uv of corners)data.push(...uv,x+offset,z,rigId,head);
+        }
+        rigId++;
+      }
+    }
+    addDistrict(coreAlleys,0,0);
+    for(let tile=0;tile<wingPairs;tile++){
+      const edge=boundary+tile*tileWidth;
+      addDistrict(wingAlleys,edge,tile+1);
+      addDistrict(wingAlleys,-edge-tileWidth,-tile-1);
     }
     gl.bindBuffer(gl.ARRAY_BUFFER,shaftMesh);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);
+    shaftVertices=data.length/6;
+    bufferedPairs=wingPairs;
   }
-  function drawShafts(w,h){
+  function drawShafts(w,h,wingPairs){
     if(intensity<.001 || Math.max(spectrum[5],spectrum[6],spectrum[7])<.003)return;
+    bufferRigs(wingPairs);
     gl.useProgram(shafts);gl.bindBuffer(gl.ARRAY_BUFFER,shaftMesh);
     const corner=attribute(shafts,'corner',2,24,0), emitter=attribute(shafts,'emitter',4,24,8);
     const u=name=>gl.getUniformLocation(shafts,name);
@@ -628,7 +670,7 @@ void main(){
     gl.uniform3f(u('treble'),spectrum[5],spectrum[6],spectrum[7]);
     gl.uniform2fv(u('response'),trebleRanges[track]);
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
-    gl.drawArrays(gl.TRIANGLES,0,rigCount*2*corners.length);
+    gl.drawArrays(gl.TRIANGLES,0,shaftVertices);
     gl.disable(gl.BLEND);gl.disableVertexAttribArray(corner);gl.disableVertexAttribArray(emitter);
   }
   scatterRigs();
@@ -677,7 +719,9 @@ void main(){
     gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,coreCount);
     bindDistrict(wing);
     const halfWidth=(w/h)*235/1.30+5;
-    for(let edge=boundary;edge<halfWidth;edge+=tileWidth){
+    const wingPairs=Math.max(0,Math.ceil((halfWidth-boundary)/tileWidth));
+    for(let tile=0;tile<wingPairs;tile++){
+      const edge=boundary+tile*tileWidth;
       // Rows before the near edge of this tile's view frustum never enter the frame.
       // Include a row of margin for camera sway, overhanging trim and both tile edges.
       const firstRow=Math.min(26,Math.max(0,Math.floor((((edge-4)*1.30*h/w)-20)/8)-1));
@@ -697,7 +741,7 @@ void main(){
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
     gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity);
     gl.uniform2fv(gl.getUniformLocation(finish,'eye'),pointer);fullscreen(finish);
-    drawShafts(w,h);
+    drawShafts(w,h,wingPairs);
     canvas.dataset.ready='true';
     if(!motion.matches) queue();
   }
