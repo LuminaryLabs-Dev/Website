@@ -56,8 +56,8 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
 .rooftop {
   --disc-width: clamp(155px,16vw,245px);
   --dock-x: calc(54% + var(--disc-width) / 2);
-  --sky-disc-width: 91%;
-  --sky-disc-x: 50%;
+  --sky-disc-width: min(18.5%,29svh);
+  --sky-disc-x: 81%;
 }
 .rooftop > .ticket { position: absolute; left: var(--dock-x); bottom: 5.4%; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; }
 .rooftop > .disc {
@@ -72,22 +72,22 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
 .performing > .poster, .performing > .ticket, .performing > .pass, .performing > .ledge,
 .performing .disc b, .performing .disc span { opacity: 0; pointer-events: none; }
 .performing > .disc, .performing > .disc:hover {
-  width: var(--sky-disc-width); top: 15%; left: var(--sky-disc-x);
-  transform: translate(-50%, -50%) rotate(0deg); height: min(12.4%,22.75vw);
+  width: var(--sky-disc-width); top: 18%; left: var(--sky-disc-x);
+  transform: translate(-50%, -50%) rotate(0deg); height: min(12%, 12vw);
 }
-.performing #city[data-ready] ~ .disc {
+.performing #city[data-ready][data-disc] ~ .disc {
   opacity: 0;
   transition-delay: 0s, 0s, 0s, 0s, 0s, .68s;
 }
 .performing > .disc:focus-visible { outline: none; }
 .performing:has(.disc:focus-visible)::after {
-  content: ""; position: absolute; pointer-events: none; top: 15%; left: var(--sky-disc-x);
-  width: calc(var(--sky-disc-width) + 10px); height: min(13.5%,24vw); border: 2px solid var(--acid); border-radius: 50%; transform: translate(-50%,-50%);
+  content: ""; position: absolute; pointer-events: none; top: 18%; left: var(--sky-disc-x);
+  width: calc(var(--sky-disc-width) + 10px); height: min(13.2%,13vw); border: 2px solid var(--acid); border-radius: 50%; transform: translate(-50%,-50%);
 }
-.performing #city:not([data-ready]) ~ .disc {
+.performing #city:not([data-ready][data-disc]) ~ .disc {
   border: 0; background: transparent; box-shadow: none;
 }
-.performing #city:not([data-ready]) ~ .disc::before {
+.performing #city:not([data-ready][data-disc]) ~ .disc::before {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
   background: radial-gradient(ellipse, transparent 13%, #e0ebef 14%, #808da080 16% 27%, #efeff7 30%, transparent 32%),
     repeating-radial-gradient(transparent 0 2px, #eef6ff30 3px, transparent 4px),
@@ -103,6 +103,6 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
   .rooftop > .disc, .rooftop > .poster, .rooftop > .ticket, .rooftop > .pass, .rooftop > .ledge, .disc b, .disc span { transition: none; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .performing #city:not([data-ready]) ~ .disc::before { animation: spin-disc-surface 3.8s ease-in-out infinite alternate; }
+  .performing #city:not([data-ready][data-disc]) ~ .disc::before { animation: spin-disc-surface 3.8s ease-in-out infinite alternate; }
   @keyframes spin-disc-surface { to { filter: hue-rotate(110deg) brightness(1.16); } }
 }
