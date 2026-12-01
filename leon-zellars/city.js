@@ -26,7 +26,8 @@
     DECO: 0, CURTAIN_WALL: 1, BRICK_LOFT: 2, BALCONY: 3, BRUTALIST: 4, INDUSTRIAL: 5
   });
   const typeCount = Object.keys(BuildingType).length;
-  const descentMs = 320;
+  const waveSpeed = .17; // Compressed world units per millisecond.
+  const waveLifetimeMs = 760;
   const cameraModel = `float wideView(float aspect){return smoothstep(.65,1.50,aspect);}
     float setback(float aspect){return mix(15.,20.,wideView(aspect));}
     const float impactZ=20.;
@@ -67,21 +68,8 @@
       vec3 up=normalize(cross(right,sunDirection));
       return .5+vec3(dot(p,right)/194.,dot(p,up)/90.,-dot(p,sunDirection)/230.);
     }`;
-  const districtVertex=`attribute vec3 point, lot, surfaceNormal;
-attribute vec4 facade;
-uniform float aspect, trafficTime, districtOffset;
-uniform vec4 look;
-uniform int waveCount;
-uniform vec2 eye, waves[8];
-uniform float spectrum[8];
-varying vec4 face;
-varying float distanceZ;
-varying vec3 musicLight;
-varying vec4 geometry;
-varying vec3 worldPoint,toEye;
-
-${cameraModel}
-${sunSpace}
+  const waveField = `uniform int waveCount;
+uniform vec2 waves[8];
 // Perspective shortens the travel delay beyond the first blocks. Even the
 // outermost district gets the full crest within the eight-beat history.
 float waveDistance(vec2 position,vec2 origin){
@@ -92,14 +80,28 @@ float swell(float distanceFromDisc) {
   float height=0.;
   for(int i=0;i<8;i++){
     if(i>=waveCount)break;
-    if(waves[i].x<0.)continue;
     float behind=(waves[i].x-distanceFromDisc)/look.y;
     float crest=1.-smoothstep(0.,8.,abs(behind));
     float trough=1.-smoothstep(0.,9.,abs(behind-11.));
     height+=waves[i].y*(crest-.29*trough);
   }
   return clamp(height,-.35,1.35);
-}
+}`;
+  const districtVertex=`attribute vec3 point, lot, surfaceNormal;
+attribute vec4 facade;
+uniform float aspect, trafficTime, districtOffset;
+uniform vec4 look;
+uniform vec2 eye;
+uniform float spectrum[8];
+varying vec4 face;
+varying float distanceZ;
+varying vec3 musicLight;
+varying vec4 geometry;
+varying vec3 worldPoint,toEye;
+
+${cameraModel}
+${sunSpace}
+${waveField}
 // The two traffic phases share one clock. Each platoon advances one block
 // per cycle; smooth acceleration leaves the junction clear at phase changes.
 float blockProgress(float clock,float phase){
@@ -116,7 +118,9 @@ void main(){
   geometry=vec4(surfaceNormal,step(.001,lot.z));
   if(lot.z>0.){
     float wave=swell(waveDistance(lot.xy+vec2(districtOffset,0.),origin));
-    float lift=wave*(1.35+.11*lot.z);
+    // Use the designed height of this parcel, independent of camera distance.
+    float polarity=1.-2.*smoothstep(5.5,9.5,lot.z);
+    float lift=wave*polarity*min(1.35+.11*lot.z,.42*lot.z);
     geometry.y/=1.+(pos.y<1.2*lot.z?lift/lot.z:0.);
     pos.y+=lift*min(pos.y/lot.z,1.2);
     float screenX=.5+.5*lens*(lot.x+districtOffset-eye.x)/((lot.y+back)*aspect);
@@ -537,9 +541,9 @@ varying vec3 worldPoint,toEye;
     }`);
   const finish=program(quadVertex,`precision highp float;
     varying vec2 uv; uniform sampler2D city; uniform vec2 pixel, eye;
-    uniform float highs, show, beamBass;
+    uniform float highs, show, impact;
     uniform vec4 look;
-    uniform vec2 packet;
+    ${waveField}
     ${cameraModel}
     ${sceneDepth}
     vec3 musicBeam(vec3 ray,vec3 camera,float surfaceZ,float aspect){
@@ -570,14 +574,13 @@ varying vec3 worldPoint,toEye;
         float radial=length(offset+ray.xz*z)/radius;
         float edge=1.-smoothstep(.82,1.,radial);
         float shell=smoothstep(.51,.85,radial);
-        float pulse=1.-smoothstep(.015,.14,abs(t-packet.x));
-        glow+=stride/radius*edge*(.19+.15*shell+.15*beamBass+.52*pulse*packet.y);
+        glow+=stride/radius*edge*(.19+.15*shell+.48*impact);
       }
       vec3 surface=camera+ray*surfaceZ;
       float footprint=(1.-smoothstep(.65,1.,length(surface.xz-touchdown.xz)/base))*
         (1.-smoothstep(.3,1.9,abs(surface.y-touchdown.y)));
       vec3 tint=.64+.36*cos(6.283*(look.x+vec3(.55,.32,.12)));
-      return tint*(1.-exp(-glow)+footprint*(.13+.25*beamBass));
+      return tint*(1.-exp(-glow)+footprint*(.13+.62*impact));
     }
     void main(){
       float aspect=pixel.y/pixel.x;
@@ -587,7 +590,21 @@ varying vec3 worldPoint,toEye;
       d*=mix(1.,.24+.76*max(show,highs),architecture);
       float distant=smoothstep(.29,.62,uv.y)*(1.-smoothstep(.62,.78,uv.y));
       d*=(.62+length((uv-.5)*1.5))*(1.-.40*distant*(1.-show));
-      vec3 c=vec3(texture2D(city,uv+d).r,texture2D(city,uv).g,texture2D(city,uv-d).b);
+      vec2 sampleUV=uv;
+      if(waveCount>0 && surfaceDepth<1020.){
+        float wide=wideView(aspect), lens=mix(1.30,1.42,wide);
+        vec3 ray=vec3((uv.x*2.-1.)*aspect/lens,(uv.y*2.-1.-.24)/lens,1.);
+        vec3 world=vec3(eye.x,mix(21.5,31.5,wide)+eye.y,-setback(aspect))+ray*surfaceDepth;
+        // The sky and the elevated disc keep their sharp outline.
+        if(world.y<32.){
+          vec2 origin=impactPoint(aspect).xz, delta=world.xz-origin;
+          float crest=swell(waveDistance(world.xz,origin));
+          vec2 push=delta/max(length(delta),1.);
+          sampleUV+=pixel*vec2(push.x,.55*push.y)*3.2*crest;
+          d.x+=pixel.x*4.5*max(crest,0.);
+        }
+      }
+      vec3 c=vec3(texture2D(city,sampleUV+d).r,texture2D(city,sampleUV).g,texture2D(city,sampleUV-d).b);
       if(abs(eye.x)+abs(eye.y)>.02){
         vec3 bloom=.5*(texture2D(city,uv+2.8*d).rgb+texture2D(city,uv-2.8*d).rgb);
         c=mix(c,bloom,.12*length(eye));
@@ -692,7 +709,7 @@ varying vec3 worldPoint,toEye;
   // The model shares the city's camera and depth attachment. Its material reflects a dusk
   // environment and has no emissive term or associated scene light.
   const discProgram=program(`attribute vec3 position, normal; attribute vec2 texcoord;
-    uniform float aspect, spin; varying vec3 N,V; varying vec2 st; varying float distanceZ;
+    uniform float aspect, spin, impact; varying vec3 N,V; varying vec2 st; varying float distanceZ;
     ${cameraModel}
     void main(){
       float lens=mix(1.30,1.42,wideView(aspect)), depth=setback(aspect)+impactZ;
@@ -703,7 +720,7 @@ varying vec3 worldPoint,toEye;
       mat3 rot=roll*pitch*yaw;
       float size=discDiameter(aspect)*depth/lens;
       vec3 center=discCameraCenter(aspect);
-      vec3 local=rot*position*size;
+      vec3 local=rot*position*size*(1.+.105*impact);
       vec3 pos=center+local;
       N=rot*normal; V=-pos; st=texcoord;
       // Project the recording surface around its hub, preserving its round outline
@@ -775,14 +792,14 @@ varying vec3 worldPoint,toEye;
     compactDisc={meshData,indices,primitives,attributes:[access(attributes.POSITION),access(attributes.NORMAL),access(attributes.TEXCOORD_0)]};
     canvas.dataset.disc='ready';queue();
   }
-  function drawDisc(aspect){
+  function drawDisc(aspect,impact){
     if(!compactDisc || intensity<.001)return;
     gl.useProgram(discProgram);gl.bindBuffer(gl.ARRAY_BUFFER,compactDisc.meshData);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,compactDisc.indices);
     const attrs=compactDisc.attributes;
     const locs=[attribute(discProgram,'position',3,0,attrs[0].offset),attribute(discProgram,'normal',3,0,attrs[1].offset),attribute(discProgram,'texcoord',2,0,attrs[2].offset)];
     const set=(name,value)=>gl.uniform1f(gl.getUniformLocation(discProgram,name),value);
-    set('aspect',aspect);set('spin',spin);set('reveal',intensity);
+    set('aspect',aspect);set('spin',spin);set('reveal',intensity);set('impact',impact);
     for(const {index,material} of compactDisc.primitives){
       const m=material.pbrMetallicRoughness,irid=material.extensions?.KHR_materials_iridescence;
       gl.uniform3fv(gl.getUniformLocation(discProgram,'baseColor'),m.baseColorFactor.slice(0,3));
@@ -1423,16 +1440,21 @@ varying vec3 worldPoint,toEye;
   const pulses=[];
   function render(now){
     scheduled=0;
-    if(!motion.matches && now-lastTime<(performing?30:55)){ queue(); return; }
+    const latest=pulses[pulses.length-1];
+    const newHit=latest && latest.time===null;
+    if(!motion.matches && !newHit && now-lastTime<(performing?30:55)){ queue(); return; }
     const elapsed=Math.max(0,now-changedAt);
     const fade=motion.matches ? 1 : Math.min(1,Math.max(0,(elapsed-(performing?690:0))/(performing?460:160)));
     intensity=startShow+((performing?1:0)-startShow)*fade;
     if(performing && !motion.matches) spin=(spin+Math.min(.08,(now-lastTime)/1000)*(.92+.62*levels.bass))%(Math.PI*20);
     if(!motion.matches) trafficTime+=Math.min(.1,(now-lastTime)/1000);
     lastTime=now;
-    while(pulses.length && now-pulses[0].time>3100) pulses.shift();
+    // Start all three effects on the first drawable frame after the onset.
+    for(const pulse of pulses) if(pulse.time===null) pulse.time=now;
+    while(pulses.length && now-pulses[0].time>waveLifetimeMs) pulses.shift();
+    const impact=latest ? latest.strength*Math.exp(-(now-latest.time)/125) : 0;
     for(let i=0;i<pulses.length;i++){
-      const radius=(now-pulses[i].time-descentMs)*.072;
+      const radius=(now-pulses[i].time)*waveSpeed;
       waves[2*i]=radius; waves[2*i+1]=pulses[i].strength;
     }
     const scale=Math.min(1.25,devicePixelRatio,1600/canvas.clientWidth);
@@ -1498,13 +1520,13 @@ varying vec3 worldPoint,toEye;
     gl.disableVertexAttribArray(gl.getAttribLocation(ground,'facade'));
     gl.disableVertexAttribArray(gl.getAttribLocation(ground,'lot'));
     gl.disableVertexAttribArray(gl.getAttribLocation(ground,'surfaceNormal'));
-    drawDisc(w/h);
+    drawDisc(w/h,impact);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.useProgram(finish);gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.uniform2f(gl.getUniformLocation(finish,'pixel'),1/w,1/h);
     gl.uniform4fv(gl.getUniformLocation(finish,'look'),look);
-    gl.uniform1f(gl.getUniformLocation(finish,'beamBass'),levels.bass);
-    const hit=pulses[pulses.length-1];
-    gl.uniform2f(gl.getUniformLocation(finish,'packet'),hit?(now-hit.time)/descentMs:2,hit?hit.strength:0);
+    gl.uniform1f(gl.getUniformLocation(finish,'impact'),impact);
+    gl.uniform1i(gl.getUniformLocation(finish,'waveCount'),pulses.length);
+    gl.uniform2fv(gl.getUniformLocation(finish,'waves[0]'),waves);
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
     gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity*intensity);
     gl.uniform2fv(gl.getUniformLocation(finish,'eye'),pointer);fullscreen(finish);
@@ -1527,7 +1549,7 @@ varying vec3 worldPoint,toEye;
       spectrum.set(event.detail.bands);
       if(event.detail.hit>0){
         if(pulses.length===8)pulses.shift();
-        pulses.push({time:performance.now(),strength:event.detail.hit});
+        pulses.push({time:null,strength:event.detail.hit});
       }
     }
     levels.bass = motion.matches ? 0 : event.detail.bass;
