@@ -26,8 +26,6 @@
     DECO: 0, CURTAIN_WALL: 1, BRICK_LOFT: 2, BALCONY: 3, BRUTALIST: 4, INDUSTRIAL: 5
   });
   const typeCount = Object.keys(BuildingType).length;
-  const waveSpeed = .17; // Compressed world units per millisecond.
-  const waveLifetimeMs = 760;
   const cameraModel = `float wideView(float aspect){return smoothstep(.65,1.50,aspect);}
     float setback(float aspect){return mix(15.,20.,wideView(aspect));}
     const float impactZ=20.;
@@ -68,28 +66,13 @@
       vec3 up=normalize(cross(right,sunDirection));
       return .5+vec3(dot(p,right)/194.,dot(p,up)/90.,-dot(p,sunDirection)/230.);
     }`;
-  const waveField = `uniform int waveCount;
-uniform vec2 waves[8];
-// Perspective shortens the travel delay beyond the first blocks. Even the
-// outermost district gets the full crest within the eight-beat history.
-float waveDistance(vec2 position,vec2 origin){
-  float r=distance(position,origin);
-  return min(r,35.)+65.*(1.-exp(-max(0.,r-35.)/65.));
-}
-float swell(float distanceFromDisc) {
-  float height=0.;
-  for(int i=0;i<8;i++){
-    if(i>=waveCount)break;
-    float behind=(waves[i].x-distanceFromDisc)/look.y;
-    float crest=1.-smoothstep(0.,8.,abs(behind));
-    float trough=1.-smoothstep(0.,9.,abs(behind-11.));
-    height+=waves[i].y*(crest-.29*trough);
-  }
-  return clamp(height,-.35,1.35);
-}`;
+  // Distance changes amplitude only. Every parcel uses the disc's current beat envelope.
+  const pulseGain = `float localGain(vec2 location,vec2 footprint){
+    return .70+1.30*exp(-distance(location,footprint)/45.);
+  }`;
   const districtVertex=`attribute vec3 point, lot, surfaceNormal;
 attribute vec4 facade;
-uniform float aspect, trafficTime, districtOffset;
+uniform float aspect, trafficTime, districtOffset, impact;
 uniform vec4 look;
 uniform vec2 eye;
 uniform float spectrum[8];
@@ -101,7 +84,7 @@ varying vec3 worldPoint,toEye;
 
 ${cameraModel}
 ${sunSpace}
-${waveField}
+${pulseGain}
 // The two traffic phases share one clock. Each platoon advances one block
 // per cycle; smooth acceleration leaves the junction clear at phase changes.
 float blockProgress(float clock,float phase){
@@ -117,10 +100,10 @@ void main(){
   musicLight=vec3(0.);
   geometry=vec4(surfaceNormal,step(.001,lot.z));
   if(lot.z>0.){
-    float wave=swell(waveDistance(lot.xy+vec2(districtOffset,0.),origin));
-    // Use the designed height of this parcel, independent of camera distance.
-    float polarity=1.-2.*smoothstep(5.5,9.5,lot.z);
-    float lift=wave*polarity*min(1.35+.11*lot.z,.42*lot.z);
+    float pulse=impact*localGain(lot.xy+vec2(districtOffset,0.),origin);
+    float polarity=lot.z<7.5 ? 1. : -1.;
+    float response=mix(.55,1.,smoothstep(0.,3.,abs(lot.z-7.5)));
+    float lift=pulse*polarity*response*min(1.5+.11*lot.z,.32*lot.z);
     geometry.y/=1.+(pos.y<1.2*lot.z?lift/lot.z:0.);
     pos.y+=lift*min(pos.y/lot.z,1.2);
     float screenX=.5+.5*lens*(lot.x+districtOffset-eye.x)/((lot.y+back)*aspect);
@@ -147,19 +130,11 @@ void main(){
         road=vec2(lot.x,z);
       }
     }
-    float wave=swell(waveDistance(vec2(0.,road.y),origin))*
-      (1.-smoothstep(${avenueHalf.toFixed(1)},${(avenueHalf+4).toFixed(1)},abs(road.x)));
-    pos.x+=.56*wave;
-    pos.y+=.77*wave;
-    if(lot.z<0.){
-      float hop=0., travel=waveDistance(road,origin);
-      for(int i=0;i<8;i++){
-        if(i>=waveCount)break;
-        float phase=clamp((waves[i].x-travel)/24.,0.,1.);
-        hop=max(hop,4.*phase*(1.-phase)*waves[i].y);
-      }
-      pos.y+=1.05*hop;
-    }
+    float pulse=impact*localGain(road,origin);
+    float bend=pulse*(1.-smoothstep(${avenueHalf.toFixed(1)},${(avenueHalf+4).toFixed(1)},abs(road.x)));
+    pos.x+=.56*bend;
+    pos.y+=.77*bend;
+    if(lot.z<0.) pos.y+=1.05*pulse;
   }
   float z=pos.z+back;
   vec2 view=pos.xy-vec2(eye.x,mix(21.5,31.5,wide)+eye.y);
@@ -543,7 +518,7 @@ varying vec3 worldPoint,toEye;
     varying vec2 uv; uniform sampler2D city; uniform vec2 pixel, eye;
     uniform float highs, show, impact;
     uniform vec4 look;
-    ${waveField}
+    ${pulseGain}
     ${cameraModel}
     ${sceneDepth}
     vec3 musicBeam(vec3 ray,vec3 camera,float surfaceZ,float aspect){
@@ -590,21 +565,13 @@ varying vec3 worldPoint,toEye;
       d*=mix(1.,.24+.76*max(show,highs),architecture);
       float distant=smoothstep(.29,.62,uv.y)*(1.-smoothstep(.62,.78,uv.y));
       d*=(.62+length((uv-.5)*1.5))*(1.-.40*distant*(1.-show));
-      vec2 sampleUV=uv;
-      if(waveCount>0 && surfaceDepth<1020.){
+      if(impact>0. && surfaceDepth<1020.){
         float wide=wideView(aspect), lens=mix(1.30,1.42,wide);
         vec3 ray=vec3((uv.x*2.-1.)*aspect/lens,(uv.y*2.-1.-.24)/lens,1.);
         vec3 world=vec3(eye.x,mix(21.5,31.5,wide)+eye.y,-setback(aspect))+ray*surfaceDepth;
-        // The sky and the elevated disc keep their sharp outline.
-        if(world.y<32.){
-          vec2 origin=impactPoint(aspect).xz, delta=world.xz-origin;
-          float crest=swell(waveDistance(world.xz,origin));
-          vec2 push=delta/max(length(delta),1.);
-          sampleUV+=pixel*vec2(push.x,.55*push.y)*3.2*crest;
-          d.x+=pixel.x*4.5*max(crest,0.);
-        }
+        if(world.y<32.) d.x+=pixel.x*3.*impact*localGain(world.xz,impactPoint(aspect).xz);
       }
-      vec3 c=vec3(texture2D(city,sampleUV+d).r,texture2D(city,sampleUV).g,texture2D(city,sampleUV-d).b);
+      vec3 c=vec3(texture2D(city,uv+d).r,texture2D(city,uv).g,texture2D(city,uv-d).b);
       if(abs(eye.x)+abs(eye.y)>.02){
         vec3 bloom=.5*(texture2D(city,uv+2.8*d).rgb+texture2D(city,uv-2.8*d).rgb);
         c=mix(c,bloom,.12*length(eye));
@@ -856,7 +823,7 @@ varying vec3 worldPoint,toEye;
     }
   }
   // The parapet is hollow: the lower membrane, curb and roof plant remain visible
-  // from the rooftop camera. Every piece inherits the containing lot's wave.
+  // from the rooftop camera. Every piece inherits the containing lot's pulse.
   function serviceRoof(x,y,z,w,d,seed){
     const curb=.14, parapet=.24+(seed%1)*.16;
     const part=(dx,dy,dz,sx,sy,sz,material)=>block(x+dx,y+dy,z+dz,sx,sy,sz,seed,false,material);
@@ -1047,7 +1014,7 @@ varying vec3 worldPoint,toEye;
       }
     }
   }
-  // Each marquee and roof shares its building's wave anchor. Its face graphics
+  // Each marquee and roof shares its building's pulse anchor. Its face graphics
   // use local UVs so the signs remain attached throughout the bass deformation.
   function pictureHouse(x,z,w,h,d,seed,style){
     activeType=BuildingType.DECO;
@@ -1363,8 +1330,8 @@ varying vec3 worldPoint,toEye;
   const shadowsReady=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);
   let lastShadowAspect=0,lastShadowMoving=false;
-  function updateShadows(aspect){
-    const moving=pulses.length>0;
+  function updateShadows(aspect,impact){
+    const moving=impact>0;
     if(!shadowsReady || (!moving && !lastShadowMoving && lastShadowAspect===aspect))return;
     lastShadowMoving=moving;lastShadowAspect=aspect;
     gl.bindFramebuffer(gl.FRAMEBUFFER,shadowTarget);gl.viewport(0,0,1024,1024);
@@ -1372,9 +1339,7 @@ varying vec3 worldPoint,toEye;
     gl.useProgram(shadowCaster);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
     const point=attribute(shadowCaster,'point',3,52),anchor=attribute(shadowCaster,'lot',3,52,28);
     gl.uniform1f(gl.getUniformLocation(shadowCaster,'aspect'),aspect);
-    gl.uniform4fv(gl.getUniformLocation(shadowCaster,'look'),look);
-    gl.uniform1i(gl.getUniformLocation(shadowCaster,'waveCount'),pulses.length);
-    gl.uniform2fv(gl.getUniformLocation(shadowCaster,'waves[0]'),waves);
+    gl.uniform1f(gl.getUniformLocation(shadowCaster,'impact'),impact);
     gl.drawArrays(gl.TRIANGLES,0,casterCount);
     gl.disableVertexAttribArray(anchor);gl.disableVertexAttribArray(point);
   }
@@ -1436,12 +1401,11 @@ varying vec3 worldPoint,toEye;
     gl.disable(gl.BLEND);gl.disableVertexAttribArray(corner);gl.disableVertexAttribArray(emitter);
   }
   scatterRigs();
-  const waves=new Float32Array(16), spectrum=new Float32Array(8);
-  const pulses=[];
+  const spectrum=new Float32Array(8);
+  let beatStrength=0, beatTime=null;
   function render(now){
     scheduled=0;
-    const latest=pulses[pulses.length-1];
-    const newHit=latest && latest.time===null;
+    const newHit=beatStrength>0 && beatTime===null;
     if(!motion.matches && !newHit && now-lastTime<(performing?30:55)){ queue(); return; }
     const elapsed=Math.max(0,now-changedAt);
     const fade=motion.matches ? 1 : Math.min(1,Math.max(0,(elapsed-(performing?690:0))/(performing?460:160)));
@@ -1449,17 +1413,12 @@ varying vec3 worldPoint,toEye;
     if(performing && !motion.matches) spin=(spin+Math.min(.08,(now-lastTime)/1000)*(.92+.62*levels.bass))%(Math.PI*20);
     if(!motion.matches) trafficTime+=Math.min(.1,(now-lastTime)/1000);
     lastTime=now;
-    // Start all three effects on the first drawable frame after the onset.
-    for(const pulse of pulses) if(pulse.time===null) pulse.time=now;
-    while(pulses.length && now-pulses[0].time>waveLifetimeMs) pulses.shift();
-    const impact=latest ? latest.strength*Math.exp(-(now-latest.time)/125) : 0;
-    for(let i=0;i<pulses.length;i++){
-      const radius=(now-pulses[i].time)*waveSpeed;
-      waves[2*i]=radius; waves[2*i+1]=pulses[i].strength;
-    }
+    if(newHit) beatTime=now;
+    const age=now-beatTime;
+    const impact=beatStrength && age<760 ? beatStrength*Math.exp(-age/125) : 0;
     const scale=Math.min(1.25,devicePixelRatio,1600/canvas.clientWidth);
     const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
-    updateShadows(w/h);
+    updateShadows(w/h,impact);
     gl.bindFramebuffer(gl.FRAMEBUFFER,target);
     if(canvas.width!==w||canvas.height!==h||!canvas.dataset.ready){
       canvas.width=w;canvas.height=h;gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -1492,8 +1451,7 @@ varying vec3 worldPoint,toEye;
     gl.uniform1f(gl.getUniformLocation(ground,'aspect'),w/h);
     gl.uniform2f(gl.getUniformLocation(ground,'pixel'),1/w,1/h);
     gl.uniform1f(gl.getUniformLocation(ground,'trafficTime'),trafficTime);
-    gl.uniform1i(gl.getUniformLocation(ground,'waveCount'),pulses.length);
-    gl.uniform2fv(gl.getUniformLocation(ground,'waves[0]'),waves);
+    gl.uniform1f(gl.getUniformLocation(ground,'impact'),impact);
     gl.uniform1fv(gl.getUniformLocation(ground,'spectrum[0]'),spectrum);
     gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,coreCount);
     bindDistrict(wing);
@@ -1525,8 +1483,6 @@ varying vec3 worldPoint,toEye;
     gl.uniform2f(gl.getUniformLocation(finish,'pixel'),1/w,1/h);
     gl.uniform4fv(gl.getUniformLocation(finish,'look'),look);
     gl.uniform1f(gl.getUniformLocation(finish,'impact'),impact);
-    gl.uniform1i(gl.getUniformLocation(finish,'waveCount'),pulses.length);
-    gl.uniform2fv(gl.getUniformLocation(finish,'waves[0]'),waves);
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
     gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity*intensity);
     gl.uniform2fv(gl.getUniformLocation(finish,'eye'),pointer);fullscreen(finish);
@@ -1544,12 +1500,12 @@ varying vec3 worldPoint,toEye;
   function queue(){if(!scheduled && onscreen && !document.hidden)scheduled=requestAnimationFrame(render);}
   canvas.addEventListener('jam-spectrum', event => {
     if(!event.detail.bands || !performing || motion.matches){
-      pulses.length=0; spectrum.fill(0);
+      beatStrength=0; beatTime=null; spectrum.fill(0);
     }else{
       spectrum.set(event.detail.bands);
       if(event.detail.hit>0){
-        if(pulses.length===8)pulses.shift();
-        pulses.push({time:null,strength:event.detail.hit});
+        beatStrength=event.detail.hit;
+        beatTime=null;
       }
     }
     levels.bass = motion.matches ? 0 : event.detail.bass;
