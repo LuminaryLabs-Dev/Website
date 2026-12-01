@@ -21,6 +21,9 @@
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
     return p;
   }
+  // Blend the portrait and widescreen camera rigs. The post pass uses the same depth convention.
+  const cameraModel = `float wideView(float aspect){return smoothstep(.65,1.50,aspect);}
+    float setback(float aspect){return mix(15.,20.,wideView(aspect));}`;
   const ground = program(`attribute vec3 point, lot;
 attribute vec4 facade;
 uniform float aspect, trafficTime;
@@ -31,6 +34,7 @@ varying vec4 face;
 varying float distanceZ;
 varying vec3 musicLight;
 
+${cameraModel}
 float swell(float distanceFromDisc) {
   float height=0.;
   for(int i=0;i<8;i++){
@@ -44,13 +48,13 @@ float swell(float distanceFromDisc) {
 }
 void main(){
   vec3 pos=point;
-  // Invert the camera projection so the center lot stays directly beneath the CD.
-  vec2 origin=vec2(eye.x+.28*37.*aspect/1.48,32.);
+  float wide=wideView(aspect), back=setback(aspect), lens=mix(1.30,1.42,wide);
+  vec2 origin=vec2(eye.x,32.);
   musicLight=vec3(0.);
   if(lot.z>0.){
     float wave=swell(distance(lot.xy,origin));
-    pos.y+=wave*min(pos.y/lot.z,1.2)*(2.8+.24*lot.z);
-    float screenX=.5+.74*(lot.x-eye.x)/((lot.y+5.)*aspect);
+    pos.y+=wave*min(pos.y/lot.z,1.2)*(1.35+.11*lot.z);
+    float screenX=.5+.5*lens*(lot.x-eye.x)/((lot.y+back)*aspect);
     float band=clamp((screenX-.04)/.92,0.,1.)*7.;
     int i=int(floor(band));
     float energy=mix(spectrum[i],spectrum[int(min(7.,float(i+1)))],fract(band));
@@ -64,8 +68,8 @@ void main(){
       pos.z+=roadZ-lot.y;
     }
     float wave=swell(distance(vec2(0.,roadZ),origin));
-    pos.x+=.85*wave;
-    pos.y+=1.26*wave;
+    pos.x+=.56*wave;
+    pos.y+=.77*wave;
     if(lot.z<0.){
       // A short parabolic hop starts where a bass crest reaches this car's lane.
       float hop=0.;
@@ -74,12 +78,12 @@ void main(){
         float phase=clamp((waves[i].x-distance(vec2(lot.x,roadZ),origin))/24.,0.,1.);
         hop=max(hop,4.*phase*(1.-phase)*waves[i].y);
       }
-      pos.y+=1.55*hop;
+      pos.y+=1.05*hop;
     }
   }
-  float z=pos.z+5.;
-  vec2 view=pos.xy-vec2(eye.x,9.+eye.y);
-  gl_Position=vec4(view.x*1.48/aspect,view.y*1.48+z*.06,z*.997-.7,z);
+  float z=pos.z+back;
+  vec2 view=pos.xy-vec2(eye.x,mix(19.5,28.,wide)+eye.y);
+  gl_Position=vec4(view.x*lens/aspect,view.y*lens+z*.24,z*.997-.7,z);
   face=facade; distanceZ=z;
 }
 `, `precision highp float;
@@ -107,7 +111,17 @@ void main(){
       float mullion = (1.-smoothstep(.018,.045,abs(uv.x-.50)))*pane;
       c += detail*(vec3(.18,.155,.14)*sill - light*.48*lit*mullion);
       c+=musicLight*(.10+.94*pane*(.42+.58*lit)+.19*sill);
-      if(side<0.) c=base*1.65;
+      // Vertical limestone piers and recessed mechanical floors break up the window grid.
+      float bay=1.-smoothstep(.025,.08,abs(fract(face.x*.46)-.5));
+      float mechanical=step(.86,fract((cell.y+floor(seed))*.1667));
+      c=mix(c,base+.12,detail*bay*.82);
+      c=mix(c,base+vec3(.055,.076,.087)*(.6+.4*cos(uv.y*23.)),mechanical*detail*.64);
+      if(side==-1.){
+        vec2 seam=abs(fract(face.xy*vec2(.52,.33))-.5);
+        float flashing=1.-smoothstep(.012,.045,min(seam.x,seam.y));
+        c=mix(vec3(.115,.14,.17),vec3(.24,.19,.18),fract(seed*.31));
+        c+=vec3(.075,.084,.089)*flashing*detail+.14*musicLight;
+      }
       if(side < -1.5) c=mix(vec3(.09,.10,.12),vec3(.44,.36,.30),clamp(-side-2.,0.,1.));
       if(side>1.5) c=vec3(1.,.55,.19);
       if(side>2.5) {
@@ -122,6 +136,10 @@ void main(){
       if(side==7.) c=vec3(.032,.038,.052);
       if(side==8.) c=vec3(1.,.97,.70);
       if(side==9.) c=vec3(1.,.075,.04);
+      if(side>=10. && side<12.) {
+        c=vec3(.18,.23,.27)*(.74+.55*fract(side))+.085*step(.84,fract(face.y*3.));
+      }
+      if(side==12.) c=vec3(.12,.125,.14);
       gl_FragColor=vec4(mix(c,vec3(.31,.255,.31),min(.62,distanceZ*.0018)),min(distanceZ/240.,.985));
     }`);
   const quadVertex='attribute vec2 point; varying vec2 uv; void main(){uv=point*.5+.5;gl_Position=vec4(point,0.,1.);}';
@@ -147,24 +165,38 @@ void main(){
   const finish=program(quadVertex,`precision highp float;
     varying vec2 uv; uniform sampler2D city; uniform vec2 pixel, eye;
     uniform float highs, bass, show, spin, radius;
+    uniform float bands[8];
+    ${cameraModel}
+    const vec2 discCenter=vec2(.5,.85);
+    float bandEnergy(float x){
+      float energy=0.;
+      for(int i=0;i<8;i++) energy+=bands[i]*max(0.,1.-abs(clamp(x,0.,1.)*7.-float(i)));
+      return energy;
+    }
     // Project a thin annulus into the tilted sky plane. The hole reveals the moving rays.
     vec3 compactDisc(vec2 p, vec3 skyColor, float aa){
-      float roll=.28+.13*sin(spin*.8);
-      float tilt=.54+.11*cos(spin);
+      float roll=.009*sin(spin*.55);
+      float tilt=min(.25,.062/radius)*(.98+.035*bass);
       vec2 plane=mat2(cos(roll),-sin(roll),sin(roll),cos(roll))*p;
       vec2 face=vec2(plane.x,plane.y/tilt);
       float r=length(face), a=atan(face.y,face.x);
       float edge=1.-smoothstep(1.-aa,1.+aa,r);
-      float lower=length(vec2(plane.x,(plane.y+.039)/tilt));
+      float lower=length(vec2(plane.x,(plane.y+.005/radius)/tilt));
       float rim=1.-smoothstep(1.-aa,1.+aa,lower);
       vec3 result=mix(skyColor,vec3(.38,.51,.65),rim*smoothstep(.20,.23,r));
       float streak=cos(a-spin);
       float silver=.52+.29*streak+.12*cos(3.*(a-spin)+.45);
       vec3 metal=vec3(.90,.96,1.)*silver;
       vec3 spectrum=.55+.45*cos(a*2.+r*2.5-spin*2.+vec3(.0,2.1,4.2));
+      float energy=bandEnergy(.5+.5*cos(a));
       float fan=pow(abs(sin(a-spin+.22)),5.);
       float grooves=cos(r*136.)*.022*smoothstep(.34,.43,r);
-      metal+=fan*(spectrum-.25)*.86+grooves;
+      metal+=fan*(spectrum-.25)*(.57+.42*energy)+grooves;
+      // Fine radial etching acts as an eight-band spectrum on the underside.
+      float tracks=smoothstep(.27,.68,cos((a+.12*spin)*100.));
+      float meters=tracks*smoothstep(.64,.65,r)*(1.-smoothstep(.65+.26*energy,.67+.26*energy,r));
+      metal+=meters*(vec3(.10,.17,.22)+.45*spectrum)*energy;
+      metal+=vec3(.22,.39,.48)*highs*smoothstep(.94,.99,r);
       metal+=vec3(.72,.78,.85)*pow(max(0.,cos(a-spin-.36)),42.);
       metal+=.31*smoothstep(.963,.992,r);
       float hub=1.-smoothstep(.29,.32,r);
@@ -176,13 +208,13 @@ void main(){
     }
     // Test the path from the airborne light to a layer of haze against the live scene depth.
     // Depth follows the animated mesh, including tower crowns and passing wave crests.
-    float openPath(vec2 at, float layerZ, float surfaceZ){
+    float openPath(vec2 emitter, vec2 at, float lightZ, float layerZ, float surfaceZ){
       float visibility=smoothstep(layerZ,layerZ+2.,surfaceZ);
       if(visibility<=0.)return 0.;
       for(int j=1;j<=12;j++){
         float t=float(j)/13.;
-        vec2 along=mix(vec2(.64,.79),at,t);
-        float rayZ=1./mix(1./37.,1./layerZ,t);
+        vec2 along=mix(emitter,at,t);
+        float rayZ=1./mix(1./lightZ,1./layerZ,t);
         float blocker=240.*texture2D(city,along).a;
         visibility=min(visibility,smoothstep(rayZ-1.,rayZ+1.,blocker));
       }
@@ -190,9 +222,9 @@ void main(){
     }
     void main(){
       float aspect=pixel.y/pixel.x;
-      vec2 delta=(uv-vec2(.64,.79))*vec2(aspect,1.);
+      vec2 delta=(uv-discCenter)*vec2(aspect,1.);
       float dist=length(delta), angle=atan(delta.y,delta.x);
-      vec2 d=pixel*vec2(2.8+abs(eye.x)*3.5+highs*10.,.6+highs*1.3);
+      vec2 d=pixel*vec2(2.2+abs(eye.x)*3.5+highs*8.,.6+highs*1.3);
       d*=.62+length((uv-.5)*1.5);
       vec3 c=vec3(texture2D(city,uv+d).r,texture2D(city,uv).g,texture2D(city,uv-d).b);
       if(abs(eye.x)+abs(eye.y)>.02){
@@ -200,18 +232,28 @@ void main(){
         c=mix(c,bloom,.12*length(eye));
       }
       if(show>.001){
-        float sweep=angle+spin*.63;
-        float shaft=pow(.5+.5*cos(9.*sweep+1.85*sin(3.*sweep)),14.);
-        float fine=pow(.5+.5*cos(27.*sweep+.8*sin(6.*sweep)),36.);
-        vec3 tint=mix(vec3(.28,.69,1.),vec3(1.,.54,.30),.5+.5*sin(sweep*5.));
-        float cloud=.84+.16*sin(24.*dist+2.*sin(7.*angle));
+        // Three separate pools of haze sit under the disc. Towers occlude each source independently.
         float surfaceZ=240.*texture2D(city,uv).a;
-        float visible=.65*openPath(uv,40.,surfaceZ)+.35*openPath(uv,66.,surfaceZ);
-        c+=show*visible*tint*exp(-2.05*dist)*cloud*((.50+.21*bass)*shaft+.16*fine);
-        c+=show*visible*vec3(.21,.38,.57)*exp(-dist*18.);
-        if(dist<radius*1.05+pixel.y){
+        float lightZ=32.+setback(aspect);
+        for(int i=0;i<3;i++){
+          float k=float(i), sector=.18+.32*k;
+          vec2 emitter=vec2(sector+.026*sin(spin*.56+k*2.),discCenter.y-.034);
+          float drop=emitter.y-uv.y;
+          if(drop>0.){
+            float across=(uv.x-emitter.x)*aspect;
+            float axis=(.15*(1.-k)+.18*sin(spin*.55+k*2.))*drop;
+            float width=.018+.32*drop;
+            float cone=exp(-2.2*pow(abs(across-axis)/width,2.));
+            float strands=.42+.58*pow(.5+.5*cos(19.*atan(across,drop+.03)+k+spin*.4),3.);
+            float level=bandEnergy(sector);
+            vec3 tint=mix(vec3(.27,.70,.95),vec3(.99,.57,.31),k*.5);
+            float visibility=openPath(emitter,uv,lightZ,lightZ+7.+k*7.,surfaceZ);
+            c+=show*visibility*tint*cone*strands*(.37+.72*level+.18*bass)*exp(-drop*1.6);
+          }
+        }
+        if(abs(delta.y)<.085 && dist<radius*1.05+pixel.y){
           vec2 p=delta/radius;
-          c=mix(c,compactDisc(p,c,pixel.y/radius),show);
+          c=mix(c,compactDisc(p,c,pixel.y/radius),show*smoothstep(lightZ-1.,lightZ+1.,surfaceZ));
         }
       }
       gl_FragColor=vec4(c,1.);
@@ -230,6 +272,14 @@ void main(){
     quad([[x,y,c],[x,y,z],[x,b,z],[x,b,c]],d,h,seed,material || (trim ? -2.2 : .4));
     quad([[a,y,z],[a,y,c],[a,b,c],[a,b,z]],d,h,seed,material || (trim ? -2.42 : .58));
     quad([[x,b,z],[a,b,z],[a,b,c],[x,b,c]],w,d,seed,material || (trim ? -3 : -1));
+  }
+  function tank(x,y,z,r,h,seed){
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4, b=(i+1)*Math.PI/4;
+      const ax=x+r*Math.cos(a), az=z+r*Math.sin(a), bx=x+r*Math.cos(b), bz=z+r*Math.sin(b);
+      quad([[ax,y,az],[bx,y,bz],[bx,y+h,bz],[ax,y+h,az]],r,h,seed,10.1+.7*(1+Math.cos(a))/2);
+      quad([[ax,y+h,az],[bx,y+h,bz],[x,y+h+r*.55,z],[x,y+h+r*.55,z]],r,r,seed,11.5);
+    }
   }
   for(let row=0;row<26;row++) for(let col=-9;col<9;col++){
     const z=row*8+4+random()*2;
@@ -255,11 +305,29 @@ void main(){
       block(x+w*.14,h+.1,z+d*.18,w*.25,.53,d*.25,seed,true);
       block(x+w*.55,h+.1,z+d*.18,w*.25,.53,d*.25,seed,true);
     }
+    if(row<13 && seed%5<1.4){
+      // Service tanks, raised on plinths, stay attached to the same moving roof.
+      const r=w*.15, tx=x+w*.78, tz=z+d*.68;
+      block(tx-r*.65,h,tz-r*.65,r*1.3,.55,r*1.3,seed,true);
+      tank(tx,h+.55,tz,r,1.42*r,seed);
+    }else if(row<10 && h>7){
+      for(let i=1;i<=2;i++) block(x+i*w*.29,.16,z-.09,.12,h-.36,.15,seed,true);
+      for(let floor=3;floor<h-.7;floor+=3.6){
+        block(x+w*.67,floor,z-.35,w*.27,.11,.38,seed,true);
+      }
+    }
     if(random()>.46) block(x+w*.18,h,z+.8,w*.62,.8+random()*2,d*.6,seed);
     if(h>25&&random()>.42) block(x+w*.49,h,z+2,.12,2+random()*4,.12,seed);
   }
   lot=[0,0,0];
-  for(let z=-4;z<230;z+=1.5){
+  // Continuous pavement under the blocks closes the sightlines exposed by the raised camera.
+  for(let z=-4;z<220;z+=8) for(const side of [-1,1]){
+    for(let i=0;i<9;i++){
+      const x=side*(4+i*7.4), end=x+side*7.4;
+      quad([[x,-1.,z],[end,-1.,z],[end,-1.,z+8],[x,-1.,z+8]],7.4,8,0,12);
+    }
+  }
+  for(let z=-14;z<230;z+=1.5){
     quad([[-4,0,z],[4,0,z],[4,0,z+1.5],[-4,0,z+1.5]],8,1.5,0,3,z);
   }
   for(let z=3;z<207;z+=5.2){
@@ -333,11 +401,12 @@ void main(){
     gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,vertices.length/10);gl.disableVertexAttribArray(face);gl.disableVertexAttribArray(anchor);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.useProgram(finish);gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.uniform2f(gl.getUniformLocation(finish,'pixel'),1/w,1/h);
+    gl.uniform1fv(gl.getUniformLocation(finish,'bands[0]'),spectrum);
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
     gl.uniform1f(gl.getUniformLocation(finish,'bass'),levels.bass);
     gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity);
     gl.uniform1f(gl.getUniformLocation(finish,'spin'),spin);
-    gl.uniform1f(gl.getUniformLocation(finish,'radius'),Math.max(80,Math.min(150,innerWidth*.12))/(2*canvas.clientHeight));
+    gl.uniform1f(gl.getUniformLocation(finish,'radius'),.455*w/h);
     gl.uniform2fv(gl.getUniformLocation(finish,'eye'),pointer);fullscreen(finish);
     canvas.dataset.ready='true';
     if(!motion.matches) queue();
