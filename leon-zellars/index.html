@@ -22,17 +22,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Leon Zellers home"><span class="wordmark-mark">LZ</span><span class="wordmark-name">LEON ZELLERS</span></a>
-    <nav class="primary-nav" aria-label="Primary navigation">
+  <details class="edge-menu">
+    <summary aria-label="Section navigation">Menu</summary>
+    <nav class="edge-links" aria-label="Sections">
       <a href="#music">Music</a><a href="#story">Story</a><a href="#watch">Watch</a><a href="#connect">Connect</a>
     </nav>
-    <a class="header-cta" href="#music">Explore music ↗</a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-      <a href="#music">Music <span>01</span></a><a href="#story">Story <span>02</span></a><a href="#watch">Watch <span>03</span></a><a href="#connect">Connect <span>04</span></a>
-    </nav>
-  </header>
+  </details>
   <main id="main">
     <section class="rooftop" id="top" aria-labelledby="hero-title">
       <canvas id="city" aria-hidden="true"></canvas>
@@ -57,17 +52,15 @@
       <audio id="jam-audio" aria-label="Nocturnal by HoliznaCC0" controls preload="none" src="assets/nocturnal.mp3"></audio>
       <span id="jam-message" role="status"></span>
     </div>
-    <section class="section story-section" id="story" aria-labelledby="story-title">
+    <section class="section story-section" id="story" tabindex="-1" aria-labelledby="story-title">
       <div class="section-kicker"><span>02</span> / THE STORY</div>
       <div class="story-grid">
         <div class="story-visual">
           <h2 id="story-title">More than<br>one lane.</h2>
-          <!-- Replace this slot with an approved studio, editorial or behind-the-scenes still. -->
-          <div class="image-slot image-slot--wide story-image-slot" data-image-slot="story-still" data-image-ratio="16:9" data-recommended-file="assets/story-still.webp" role="img" aria-label="Placeholder for an approved studio or behind-the-scenes photograph">
-            <span class="image-slot-kicker">02 / STUDIO OR EDITORIAL STILL</span>
-            <span class="image-slot-title">STORY<br>IMAGE</span>
-            <span class="image-slot-note">APPROVED PHOTOGRAPHY · 16:9</span>
-          </div>
+          <figure class="story-image-slot" data-image-slot="story-still">
+            <img class="editorial-still" src="assets/story-still.webp" width="1280" height="720" alt="Leon smiling at the studio microphone during his Get Off the Mic interview." loading="lazy" decoding="async">
+            <figcaption><a href="https://www.youtube.com/watch?v=qRCgN9Pk4EE" target="_blank" rel="noopener noreferrer">Get Off the Mic · TheCast</a></figcaption>
+          </figure>
         </div>
         <div class="story-copy">
           <p class="lead">A voice that moves between music, performance and the frame.</p>
@@ -77,22 +70,13 @@
       </div>
       <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>ARTIST</span><i>✳</i><span>CREATOR</span><i>✳</i><span>ACTOR</span><i>✳</i><span>ARTIST</span><i>✳</i><span>CREATOR</span><i>✳</i><span>ACTOR</span><i>✳</i></div></div>
     </section>
-    <section class="section music-section" id="music" aria-labelledby="music-title">
+    <section class="section music-section" id="music" tabindex="-1" aria-labelledby="music-title">
       <div class="section-heading"><div><div class="section-kicker"><span>03</span> / THE MUSIC</div><h2 id="music-title">On repeat.</h2></div><a class="section-link" href="https://music.apple.com/us/artist/leon-zellers/1621168586" target="_blank" rel="noopener noreferrer">Full catalog on Apple Music <span>↗</span></a></div>
       <div class="featured-release">
         <div class="release-art">
-          <div class="art-orbit" aria-hidden="true"></div>
-          <div class="art-lines" aria-hidden="true"></div>
-          <span class="art-kicker">FEATURED RELEASE / 2026</span>
-          <strong>FIND<br>A WAY</strong>
-          <small>LEON ZELLERS <i>×</i> SPICE 1 <i>×</i> RICCROCC</small>
-          <span class="art-index">01</span>
-          <!-- Replace this slot with the official single cover artwork when supplied. -->
-          <div class="image-slot image-slot--square featured-cover-slot" data-image-slot="find-a-way-cover" data-image-ratio="1:1" data-recommended-file="assets/find-a-way-cover.webp" role="img" aria-label="Placeholder for official Find A Way single cover artwork">
-            <span class="image-slot-kicker">03 / SINGLE COVER</span>
-            <span class="image-slot-title">COVER<br>ARTWORK</span>
-            <span class="image-slot-note">OFFICIAL ART · 1:1</span>
-          </div>
+          <a class="cover-link" data-image-slot="find-a-way-cover" href="https://music.apple.com/us/album/find-a-way-single/6776851876" target="_blank" rel="noopener noreferrer" aria-label="Listen to Find A Way on Apple Music">
+            <img src="assets/find-a-way-cover.webp" width="632" height="632" alt="Find A Way — official cover artwork" loading="lazy" decoding="async">
+          </a>
         </div>
         <div class="release-info"><div class="release-meta">FEATURED TRACK <span>2026</span></div><h3>Find A Way</h3><p>With Spice 1 &amp; RiccRocc</p><p class="release-date">2026 RELEASE</p><p class="release-note">A new chapter in the catalog. Listen on Apple Music.</p><div class="release-actions"><a class="button button-primary" href="https://music.apple.com/us/album/find-a-way-single/6776851876" target="_blank" rel="noopener noreferrer">Listen on Apple Music <span>↗</span></a></div></div>
       </div>
@@ -100,75 +84,56 @@
       <div class="release-grid">
         <article class="release-card">
           <div class="release-card-top"><span>01 / SINGLE</span><span>2026</span></div>
-          <!-- Replace this slot with approved artwork for Hands on Me. -->
-          <div class="image-slot image-slot--square release-card-image" data-image-slot="hands-on-me-cover" data-image-ratio="1:1" data-recommended-file="assets/hands-on-me-cover.webp" role="img" aria-label="Placeholder for Hands on Me release artwork">
-            <span class="image-slot-kicker">RELEASE ARTWORK</span>
-            <span class="image-slot-title">COVER<br>PLACEHOLDER</span>
-            <span class="image-slot-note">OFFICIAL ART · 1:1</span>
-          </div>
+          <a class="cover-link" data-image-slot="hands-on-me-cover" href="https://music.apple.com/us/album/hands-on-me-feat-leon-zellers-single/6780049156" target="_blank" rel="noopener noreferrer" aria-label="Listen to Hands on Me on Apple Music">
+            <img src="assets/hands-on-me-cover.webp" width="632" height="632" alt="Hands on Me — official cover artwork" loading="lazy" decoding="async">
+          </a>
           <h3>HANDS<br>ON ME</h3>
           <p>Stephen Leap &amp; THE GRINDE<br>feat. Leon Zellers</p>
-          <a href="https://music.apple.com/us/artist/leon-zellers/1621168586" target="_blank" rel="noopener noreferrer">Browse artist catalog <span>↗</span></a>
+          <a href="https://music.apple.com/us/album/hands-on-me-feat-leon-zellers-single/6780049156" target="_blank" rel="noopener noreferrer">Listen on Apple Music <span>↗</span></a>
         </article>
         <article class="release-card">
           <div class="release-card-top"><span>02 / SINGLE</span><span>2025</span></div>
-          <!-- Replace this slot with approved artwork for Wanna Know. -->
-          <div class="image-slot image-slot--square release-card-image" data-image-slot="wanna-know-cover" data-image-ratio="1:1" data-recommended-file="assets/wanna-know-cover.webp" role="img" aria-label="Placeholder for Wanna Know release artwork">
-            <span class="image-slot-kicker">RELEASE ARTWORK</span>
-            <span class="image-slot-title">COVER<br>PLACEHOLDER</span>
-            <span class="image-slot-note">OFFICIAL ART · 1:1</span>
-          </div>
+          <a class="cover-link" data-image-slot="wanna-know-cover" href="https://music.apple.com/us/album/wanna-know-single/1805992579" target="_blank" rel="noopener noreferrer" aria-label="Listen to Wanna Know on Apple Music">
+            <img src="assets/wanna-know-cover.webp" width="632" height="632" alt="Wanna Know — official cover artwork" loading="lazy" decoding="async">
+          </a>
           <h3>Wanna<br>Know</h3>
           <p>Leon Zellers<br>Single release</p>
-          <a href="https://music.apple.com/us/artist/leon-zellers/1621168586" target="_blank" rel="noopener noreferrer">Browse artist catalog <span>↗</span></a>
+          <a href="https://music.apple.com/us/album/wanna-know-single/1805992579" target="_blank" rel="noopener noreferrer">Listen on Apple Music <span>↗</span></a>
         </article>
         <article class="release-card">
           <div class="release-card-top"><span>03 / EP</span><span>2024</span></div>
-          <!-- Replace this slot with approved artwork for Undeniable. -->
-          <div class="image-slot image-slot--square release-card-image" data-image-slot="undeniable-cover" data-image-ratio="1:1" data-recommended-file="assets/undeniable-cover.webp" role="img" aria-label="Placeholder for Undeniable release artwork">
-            <span class="image-slot-kicker">RELEASE ARTWORK</span>
-            <span class="image-slot-title">COVER<br>PLACEHOLDER</span>
-            <span class="image-slot-note">OFFICIAL ART · 1:1</span>
-          </div>
+          <a class="cover-link" data-image-slot="undeniable-cover" href="https://music.apple.com/us/album/undeniable-ep/1756539075" target="_blank" rel="noopener noreferrer" aria-label="Listen to Undeniable on Apple Music">
+            <img src="assets/undeniable-cover.webp" width="632" height="632" alt="Undeniable — official cover artwork" loading="lazy" decoding="async">
+          </a>
           <h3>Undeniable</h3>
           <p>Four-track EP<br>Leon Zellers</p>
-          <a href="https://music.apple.com/us/artist/leon-zellers/1621168586" target="_blank" rel="noopener noreferrer">Browse artist catalog <span>↗</span></a>
+          <a href="https://music.apple.com/us/album/undeniable-ep/1756539075" target="_blank" rel="noopener noreferrer">Listen on Apple Music <span>↗</span></a>
         </article>
         <article class="release-card">
           <div class="release-card-top"><span>04 / SINGLE</span><span>2022</span></div>
-          <!-- Replace this slot with approved artwork for Ventura Blvd. -->
-          <div class="image-slot image-slot--square release-card-image" data-image-slot="ventura-blvd-cover" data-image-ratio="1:1" data-recommended-file="assets/ventura-blvd-cover.webp" role="img" aria-label="Placeholder for Ventura Blvd release artwork">
-            <span class="image-slot-kicker">RELEASE ARTWORK</span>
-            <span class="image-slot-title">COVER<br>PLACEHOLDER</span>
-            <span class="image-slot-note">OFFICIAL ART · 1:1</span>
-          </div>
+          <a class="cover-link" data-image-slot="ventura-blvd-cover" href="https://music.apple.com/us/album/ventura-blvd-single/1623524614" target="_blank" rel="noopener noreferrer" aria-label="Listen to Ventura Blvd on Apple Music">
+            <img src="assets/ventura-blvd-cover.webp" width="632" height="632" alt="Ventura Blvd — official cover artwork" loading="lazy" decoding="async">
+          </a>
           <h3>Ventura<br>Blvd</h3>
           <p>Leon Zellers<br>Single release</p>
-          <a href="https://music.apple.com/us/artist/leon-zellers/1621168586" target="_blank" rel="noopener noreferrer">Browse artist catalog <span>↗</span></a>
+          <a href="https://music.apple.com/us/album/ventura-blvd-single/1623524614" target="_blank" rel="noopener noreferrer">Listen on Apple Music <span>↗</span></a>
         </article>
       </div>
     </section>
-    <section class="section watch-section" id="watch" aria-labelledby="watch-title">
+    <section class="section watch-section" id="watch" tabindex="-1" aria-labelledby="watch-title">
       <div class="section-kicker"><span>04</span> / IN MOTION</div>
       <div class="watch-heading"><h2 id="watch-title">Seen in<br>motion.</h2><p>Beyond the track: conversations, performance and the moments that bring the personality into focus.</p></div>
       <div class="watch-card">
         <div class="watch-art">
-          <!-- Replace this slot with an approved performance or short-form video still. -->
-          <div class="image-slot image-slot--wide watch-image-slot" data-image-slot="performance-still" data-image-ratio="16:9" data-recommended-file="assets/performance-still.webp" role="img" aria-label="Placeholder for an approved performance or short-form video still">
-            <span class="image-slot-kicker">08 / PERFORMANCE STILL</span>
-            <span class="image-slot-title">PERFORMANCE<br>STILL</span>
-            <span class="image-slot-note">APPROVED FRAME · 16:9</span>
-          </div>
-          <div class="watch-art-glow" aria-hidden="true"></div>
-          <div class="watch-art-label">SHORT-FORM <span>@LEONZELLERS</span></div>
-          <div class="watch-art-title">IN<br>MOTION</div>
-          <button class="play-button" type="button" data-open-dialog aria-label="Open profile details"><span aria-hidden="true">▶︎</span></button>
-          <div class="watch-art-bottom">LEON ZELLERS <span>CREATOR / 01</span></div>
+          <a class="performance-link" data-image-slot="performance-still" href="https://www.youtube.com/watch?v=AsyFu_eEG8s" target="_blank" rel="noopener noreferrer" aria-label="Watch Favorite Time of the Year on YouTube">
+            <img class="editorial-still" src="assets/performance-still.webp" width="1280" height="720" alt="Leon in green sleeves holding a microphone at the edge of the stage." loading="lazy" decoding="async">
+            <span class="play-button" aria-hidden="true">▶</span>
+          </a>
         </div>
         <div class="watch-info"><p class="release-meta">PUBLIC PROFILE <span>01</span></p><h3>The latest feed</h3><p>Short-form videos, performance moments and new work, gathered in one place.</p><button class="text-link watch-open" type="button" data-open-dialog>Explore the feed <span>↗</span></button></div>
       </div>
     </section>
-    <section class="section connect-section" id="connect" aria-labelledby="connect-title">
+    <section class="section connect-section" id="connect" tabindex="-1" aria-labelledby="connect-title">
       <div class="connect-top"><div><div class="section-kicker"><span>05</span> / CONNECT</div><h2 id="connect-title">Stay in<br>the loop.</h2></div><p>Follow the next release, the next performance and everything in between.</p></div>
       <div class="social-grid">
         <a class="social-link" href="https://www.tiktok.com/@leonzellers" target="_blank" rel="noopener noreferrer"><span class="social-name">TikTok</span><span class="social-handle">@leonzellers</span><span class="social-arrow">↗</span></a>
