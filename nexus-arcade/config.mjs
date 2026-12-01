@@ -18,7 +18,7 @@ function assertSlug(slug) {
 
 export function publicGameUrl(slug) {
   const safe = assertSlug(slug);
-  return new URL(`/arcade/${safe}/`, PUBLIC_ARCADE_ORIGIN).href;
+  return new URL(`/nexus-arcade/?game=${safe}#library`, PUBLIC_ARCADE_ORIGIN).href;
 }
 
 export function hostedGameUrl(slug) {

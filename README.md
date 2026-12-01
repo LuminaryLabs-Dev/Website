@@ -82,23 +82,19 @@ powershell -ExecutionPolicy Bypass -File scripts/run-content-audit.ps1
 
 ## Nexus Arcade
 
-- `/nexus-arcade/`: cabinet overview, existing CAD drawings, and Play Games links.
-- `/nexus-arcade/play/`: prototype library, installation, verification, and player.
-- `/gemini-arcade.html`: legacy redirect to the cabinet overview.
-- `nexus-arcade/styles.css`: legacy library base; the cabinet overview uses the shared studio components.
-- `nexus-arcade/play/styles.css`: library and player layout.
+- `/nexus-arcade/`: game catalog, verified browser installation, player, and the cabinet CAD showcase.
+- `/nexus-arcade/?game=<slug>#library`: shareable entry for one game.
+- `/arcade/`, `/arcade/<slug>/`, `/nexus-arcade/play/`, and `/gemini-arcade.html`: compatibility redirects only.
 
-Serve the exact checkout with `python -m http.server 4173 --bind 127.0.0.1` and visit
-`http://127.0.0.1:4173/nexus-arcade/`. Run `npm run test:nexus-arcade` for route and
-installer contract checks. Use a browser for desktop/mobile layout, navigation,
-installation/cancellation, gameplay/fullscreen, cleanup, and returning-session checks.
-The external catalog and pinned installer require network access.
+Serve the checkout with `python -m http.server 4173 --bind 127.0.0.1` and visit
+`http://127.0.0.1:4173/nexus-arcade/`. Run `npm run test:nexus-arcade` for the route
+and installer contract, and `node --test tests/session-storage.test.mjs` for storage.
+The catalog and pinned installer require network access.
 
-The player imports `../app.mjs`. The service worker stays at `/nexus-arcade/sw.js`
-with scope `/nexus-arcade/`, covering both routes and preserving existing game URLs.
-The manifest keeps the original application identity (`/nexus-arcade/`) and scope,
-but launches `/nexus-arcade/play/`. Package pins and storage keys are unchanged.
-Temporary game assets are removed on player close/session exit; game saves are retained.
+The canonical worker is scoped to `/nexus-arcade/`. The old `/arcade/sw.js` remains
+only to serve already-open legacy sessions; the redirects do not register it.
+Verified game files stay available in the current tab after closing the player.
+Session cleanup does not clear game saves, and there is no native installer.
 
 ### Hero scenes
 

@@ -1,8 +1,8 @@
 {
-  "name": "Nexus Arcade Library",
+  "name": "Nexus Arcade",
   "short_name": "Nexus Arcade",
   "description": "Install and play integrity-verified Nexus Arcade prototypes.",
-  "start_url": "/nexus-arcade/play/",
+  "start_url": "/nexus-arcade/",
   "scope": "/nexus-arcade/",
   "display": "standalone",
   "background_color": "#f2f1ed",

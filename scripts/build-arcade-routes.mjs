@@ -1,49 +1,61 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { LATEST_URL } from "../nexus-arcade/config.mjs";
+import { REGISTRY_PIN, publicGameUrl } from "../nexus-arcade/config.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const arcadeRoot = path.join(root, "arcade");
-const baseHtml = await fs.readFile(path.join(arcadeRoot, "index.html"), "utf8");
+const arcade = path.join(root, "arcade");
+const canonical = "/nexus-arcade/";
 
-async function fetchJson(url) {
-  const response = await fetch(url, { cache: "no-store" });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response.json();
+export function redirectPage(slug) {
+  const destination = slug
+    ? ((url) => url.pathname + url.search + url.hash)(new URL(publicGameUrl(slug)))
+    : canonical;
+  const js = slug ? "" : `<script>
+    const game = new URLSearchParams(location.search).get("game");
+    const destination = /^(?:NXA-[0-9]{6}|[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(game || "")
+      ? "/nexus-arcade/?game=" + encodeURIComponent(game) + "#library"
+      : "/nexus-arcade/" + (location.hash === "#library" ? "#library" : "");
+    location.replace(destination);
+  </script>`;
+  return `<!-- generated:arcade-redirect -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Nexus Arcade has moved</title>
+  <link rel="canonical" href="https://luminarylabs.dev${canonical}">
+${js}
+  <meta http-equiv="refresh" content="0;url=${destination}">
+</head>
+<body><p>Nexus Arcade has moved. <a href="${destination}">Continue to Nexus Arcade</a>.</p></body>
+</html>
+`;
 }
 
-const latest = await fetchJson(LATEST_URL);
-if (!/^(?:registry-v[0-9]+\.[0-9]+\.[0-9]+|[a-f0-9]{40})$/.test(latest?.ref || "")) throw new Error("Registry latest pointer is not immutable");
-if (latest.indexPath !== "registry/index.json") throw new Error("Unexpected registry index path");
-const indexUrl = `https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/NexusArcade-Games@${latest.ref}/registry/index.json`;
-const index = await fetchJson(indexUrl);
-if (!Array.isArray(index.games)) throw new Error("Registry index has no games array");
-
-function gamePage(game) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(game.slug || "")) throw new Error(`Invalid game slug: ${game.slug}`);
-  const marker = "<!-- generated:arcade-game-route -->\n";
-  return marker + baseHtml
-    .replace("<title>Nexus Arcade Games — Luminary Labs</title>", `<title>${game.title} — Nexus Arcade — Luminary Labs</title>`)
-    .replace(/(<link\b[^>]*\brel="canonical"[^>]*\bhref=")[^"]*(")/, `$1https://luminarylabs.dev/arcade/${game.slug}/$2`)
-    .replace('<body class="ll-site arcade-player-page">', `<body class="ll-site arcade-player-page" data-game-slug="${game.slug}">`);
-}
-
-const live = new Set();
-for (const game of index.games) {
-  live.add(game.slug);
-  const dir = path.join(arcadeRoot, game.slug);
+async function writeRoute(dir, slug) {
   await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(path.join(dir, "index.html"), gamePage(game));
+  await fs.writeFile(path.join(dir, "index.html"), redirectPage(slug));
 }
 
-for (const entry of await fs.readdir(arcadeRoot, { withFileTypes: true })) {
-  if (!entry.isDirectory() || live.has(entry.name)) continue;
-  const file = path.join(arcadeRoot, entry.name, "index.html");
-  try {
-    const current = await fs.readFile(file, "utf8");
-    if (current.startsWith("<!-- generated:arcade-game-route -->")) await fs.rm(path.join(arcadeRoot, entry.name), { recursive: true, force: true });
-  } catch {}
+async function main() {
+  const response = await fetch(`https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/NexusArcade-Games@${REGISTRY_PIN}/registry/index.json`, { signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error(`Registry index: HTTP ${response.status}`);
+  const index = await response.json();
+  if (!Array.isArray(index.games) || !index.games.length) throw new Error("Registry index has no games");
+  const slugs = new Set(index.games.map(({slug}) => { publicGameUrl(slug); return slug; }));
+  // Keep all recognized historical bookmarks, including former catalog titles.
+  for (const entry of await fs.readdir(arcade, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.name)) continue;
+    const html = await fs.readFile(path.join(arcade, entry.name, "index.html"), "utf8").catch(() => "");
+    if (html.startsWith("<!-- generated:arcade-game-route -->") || html.startsWith("<!-- generated:arcade-redirect -->")) slugs.add(entry.name);
+  }
+  await writeRoute(arcade);
+  await writeRoute(path.join(root, "nexus-arcade", "play"));
+  for (const slug of slugs) await writeRoute(path.join(arcade, slug), slug);
+  console.log(`Wrote ${slugs.size + 2} compatibility redirects to /nexus-arcade/.`);
 }
 
-console.log(`Generated ${index.games.length} /arcade/<slug>/ routes from registry ${index.registryVersion}.`);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

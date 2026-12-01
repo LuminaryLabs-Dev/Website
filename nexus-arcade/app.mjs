@@ -7,7 +7,7 @@ import {
   REGISTRY_VERSION,
   publicGameUrl,
   trustedThumbnailUrl,
-} from "./config.mjs?v=20261002-1";
+} from "./config.mjs?v=arcade-cutover-1";
 
 const grid = document.querySelector("#game-grid");
 const status = document.querySelector("#library-status");
@@ -26,17 +26,14 @@ const MANIFEST_STORAGE_KEY = "nexus-arcade-manifests";
 const SESSION_STORAGE_KEY = "nexus-arcade-session";
 const SESSION_ID_PATTERN = /^[a-zA-Z0-9_-]{16,128}$/;
 const gameViews = new Map();
-const PUBLIC_ARCADE_ROUTE = location.pathname === "/arcade/" || location.pathname.startsWith("/arcade/");
-const RUNTIME_SCOPE_PATH = PUBLIC_ARCADE_ROUTE ? "/arcade/" : "/nexus-arcade/";
-const SERVICE_WORKER_PATH = `${RUNTIME_SCOPE_PATH}sw.js?v=20261016-2`;
+const RUNTIME_SCOPE_PATH = "/nexus-arcade/";
+const SERVICE_WORKER_PATH = `${RUNTIME_SCOPE_PATH}sw.js?v=arcade-cutover-1`;
 
 function requestedGameSelector() {
   const query = new URLSearchParams(location.search).get("game");
   if (query && /^NXA-[0-9]{6}$/.test(query)) return { gameId: query, slug: null };
   if (query && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(query)) return { gameId: null, slug: query };
-  const match = location.pathname.match(/^\/arcade\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);
-  const slug = match?.[1] || document.body.dataset.gameSlug || null;
-  return slug ? { gameId: null, slug } : null;
+  return null;
 }
 
 const REQUESTED_GAME = requestedGameSelector();
@@ -46,6 +43,7 @@ let installer;
 let player;
 let activeGame = null;
 let sessionReleased = false;
+const pageRegions = [...document.querySelectorAll(".site-header, main, .site-footer, .extras-rail")];
 
 function currentSessionId() {
   let existing = null;
@@ -139,6 +137,7 @@ function openPlayer(game, manifest) {
   const launchPath = player.play(manifest);
   newTabButton.href = launchPath;
   playerShell.hidden = false;
+  for (const region of pageRegions) region.inert = true;
   document.body.style.overflow = "hidden";
   activeGame = { game, manifest };
   closePlayerButton.focus();
@@ -153,15 +152,21 @@ function renderGame(game) {
   cover.className = "cover";
   let thumbnail = null;
   try { thumbnail = trustedThumbnailUrl(game.thumbnail); } catch { thumbnail = null; }
+  const fallbackArt = () => {
+    const mark = textElement("span", "cover-fallback", game.title.split(/\s+/).slice(0, 2).map((word) => word.charAt(0)).join("").toUpperCase());
+    mark.setAttribute("aria-hidden", "true");
+    return mark;
+  };
+  cover.append(fallbackArt());
   if (thumbnail) {
     const image = document.createElement("img");
-    image.src = thumbnail;
     image.alt = `${game.title} cover art`;
     image.loading = "lazy";
     image.decoding = "async";
+    image.addEventListener("load", () => image.classList.add("loaded"), { once: true });
+    image.addEventListener("error", () => image.remove(), { once: true });
     cover.append(image);
-  } else {
-    cover.append(textElement("span", "cover-fallback", game.id.slice(-2)));
+    image.src = thumbnail;
   }
   cover.append(textElement("span", "game-id", game.id));
 
@@ -181,12 +186,12 @@ function renderGame(game) {
   primary.setAttribute("aria-label", `${primary.textContent} ${game.title}`);
   const hosted = document.createElement("a");
   hosted.className = "hosted-link";
-  hosted.href = REQUESTED_GAME ? "/arcade/" : publicGameUrl(game.slug);
+  hosted.href = REQUESTED_GAME ? "/nexus-arcade/#library" : publicGameUrl(game.slug);
   if (REQUESTED_GAME) {
     hosted.textContent = "All games →";
     hosted.setAttribute("aria-label", "Browse all Nexus Arcade games");
   } else {
-    hosted.textContent = "Game page →";
+    hosted.textContent = "Game details →";
     hosted.setAttribute("aria-label", `Open ${game.title} game page`);
   }
   actions.append(primary, hosted);
@@ -195,6 +200,7 @@ function renderGame(game) {
   progressWrap.className = "progress-wrap";
   progressWrap.hidden = true;
   const progress = document.createElement("progress");
+  progress.setAttribute("aria-label", `Installing ${game.title}`);
   progress.max = 100;
   progress.value = 0;
   const progressText = textElement("span", "", "0%");
@@ -224,6 +230,7 @@ function renderGame(game) {
       installs.set(game.id, controller);
       primary.disabled = false;
       primary.textContent = "Cancel";
+      primary.setAttribute("aria-label", `Cancel installing ${game.title}`);
       progressWrap.hidden = false;
       setStatus(`Installing ${game.title}… files are verified before activation.`);
       await installer.install(manifest, (update) => {
@@ -234,8 +241,7 @@ function renderGame(game) {
       syncPrimaryAction(game);
       setStatus(`${game.title} ${game.version} is verified and ready. Press Play to launch.`);
     } catch (error) {
-      console.error("[nexus-arcade] install failed", error);
-      status.title = error.stack || error.message;
+      if (error.name !== "AbortError") console.error("[nexus-arcade] install failed", error);
       progressWrap.hidden = true;
       syncPrimaryAction(game);
       setStatus(error.name === "AbortError" ? `${game.title} installation cancelled. No partial version was activated.` : `${game.title} was not installed: ${error.message}`, error.name === "AbortError" ? "ready" : "error");
@@ -289,7 +295,9 @@ async function initialize() {
       const requested = REQUESTED_GAME.gameId || REQUESTED_GAME.slug;
       count.textContent = "0";
       setStatus(`Game "${requested}" is not in the public NexusArcade registry.`, "error");
-      grid.replaceChildren(textElement("p", "", "This game is not currently available."));
+      const browse = textElement("a", "", "Browse all games");
+      browse.href = "/nexus-arcade/#library";
+      grid.replaceChildren(browse);
       return;
     }
     count.textContent = String(visibleGames.length);
@@ -297,11 +305,10 @@ async function initialize() {
     if (REQUESTED_GAME) {
       const game = visibleGames[0];
       document.title = `${game.title} — Nexus Arcade — Luminary Labs`;
-      document.querySelector("#page-title")?.replaceChildren(document.createTextNode(game.title));
-      document.querySelector("#library-title")?.replaceChildren(document.createTextNode("Install and play"));
+      document.querySelector("#library-title")?.replaceChildren(document.createTextNode(game.title));
       if (!catalogFromCache) setStatus(`${game.title} v${game.version} loaded from registry ${catalogVersion}. Nothing downloads until you choose Install.`);
     } else if (!catalogFromCache) {
-      setStatus(`${games.length} games loaded from registry ${library.catalogClient.latest.registryVersion}. Nothing downloads until you choose Install.`);
+      setStatus("Game files download only when you choose Install.");
     }
   } catch (error) {
     console.error("[nexus-arcade] initialization failed", error);
@@ -324,6 +331,7 @@ async function unloadPlayerFrame() {
 async function closePlayer() {
   const closing = activeGame;
   playerShell.hidden = true;
+  for (const region of pageRegions) region.inert = false;
   document.body.style.overflow = "";
   await unloadPlayerFrame();
   activeGame = null;
@@ -331,13 +339,14 @@ async function closePlayer() {
   // Keep this session alive for a game opened in another tab. Reclaimed on exit
   // only when the service worker can establish there are no remaining clients.
   syncPrimaryAction(closing.game);
+  gameViews.get(closing.game.id)?.primary.focus({ preventScroll: true });
   setStatus(`${closing.game.title} closed. Verified files remain for this tab; saved game data was kept.`);
 }
 
 closePlayerButton.addEventListener("click", () => {
   closePlayer().catch((error) => {
     console.error("[nexus-arcade] cleanup failed", error);
-    setStatus(`The player closed, but temporary files could not be removed: ${error.message}`, "error");
+    setStatus(`The player could not finish closing: ${error.message}`, "error");
   });
 });
 
