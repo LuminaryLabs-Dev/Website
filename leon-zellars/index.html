@@ -19,6 +19,7 @@
   <script defer src="app.js"></script>
   <script defer src="city.js"></script>
   <script defer src="jam.js"></script>
+  <script defer src="story-player.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,13 +58,29 @@
         <div class="story-visual">
           <h2 id="story-title">More than<br>one lane.</h2>
           <figure class="story-image-slot" data-image-slot="story-still">
-            <img class="editorial-still" src="assets/story-still.webp" width="1280" height="720" alt="Leon smiling at the studio microphone during his Get Off the Mic interview." loading="lazy" decoding="async">
-            <figcaption><a href="https://www.youtube.com/watch?v=qRCgN9Pk4EE" target="_blank" rel="noopener noreferrer">Get Off the Mic · TheCast</a></figcaption>
+            <div class="episode-screen">
+              <a class="episode-poster" href="https://www.youtube.com/watch?v=qRCgN9Pk4EE" aria-label="Play Leon’s Get Off the Mic interview">
+                <img class="editorial-still" src="assets/story-still.webp" width="1280" height="720" alt="Leon smiling at the studio microphone." loading="lazy" decoding="async">
+                <span class="episode-poster-play" aria-hidden="true"></span>
+              </a>
+            </div>
+            <figcaption><a href="https://www.youtube.com/watch?v=qRCgN9Pk4EE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
           </figure>
         </div>
         <div class="story-copy">
-          <p class="lead">A voice that moves between music, performance and the frame.</p>
-          <p>Leon Zellers is a singer, artist and actor. His public work spans short-form video, recorded music and on-camera appearances — bringing the different sides of his creative world into one place. Explore selected releases, watch short-form videos and follow the channels where new work appears.</p>
+          <p class="lead">Leon joins DJ L3XI to talk street busking and the stranger side of TikTok.</p>
+          <div class="episode-player" aria-labelledby="episode-title" role="group">
+            <div class="episode-head">
+              <div><span class="episode-credit">TheCast / Episode 06</span><h3 id="episode-title">Get Off the Mic</h3></div>
+              <button class="episode-toggle" type="button" aria-label="Play interview" hidden></button>
+            </div>
+            <div class="episode-wave" hidden>
+              <div class="episode-bars" aria-hidden="true"></div>
+              <input class="episode-seek" type="range" min="0" max="2074" step="1" value="0" aria-label="Seek through the interview" aria-valuetext="0:00 of 34:34">
+            </div>
+            <div class="episode-times" hidden><span class="episode-time">0:00</span><span class="episode-duration">34:34</span></div>
+            <small class="episode-status" role="status"></small>
+          </div>
           <a class="text-link" href="#connect">Stay connected <span>↗</span></a>
         </div>
       </div>

@@ -217,3 +217,43 @@ p {
 .story-image-slot figcaption { margin-top: .4rem; font: .78rem/1.5 var(--mono); }
 .story-image-slot a:hover { text-decoration: underline; }
 .performance-link .play-button { display: grid; place-items: center; }
+
+/* Interview player */
+.episode-screen { position: relative; aspect-ratio: 16/9; min-height: 200px; background: #101310; }
+.episode-screen iframe, .episode-poster, .episode-poster img { display: block; width: 100%; height: 100%; }
+.episode-screen iframe { position: absolute; inset: 0; border: 0; }
+.episode-poster { position: absolute; inset: 0; }
+.episode-poster img { object-fit: cover; }
+.episode-poster-play, .episode-toggle {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border: 1px solid var(--acid); border-radius: 50%; color: var(--acid);
+  background: #080a08; font: 18px/1 Arial, sans-serif; cursor: pointer;
+}
+.episode-poster-play { position: absolute; right: 12px; bottom: 12px; }
+.episode-poster:hover .episode-poster-play, .episode-toggle:hover { color: #000; background: var(--acid); }
+.episode-player { border-block: 1px solid #41483b; padding: 1.1rem 0 .8rem; }
+.episode-head, .episode-times { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.episode-credit, .episode-times, .episode-status { font: .75rem/1.5 var(--mono); }
+.episode-credit { color: var(--acid); }
+.episode-head h3 { margin: .25rem 0 0; font: 400 clamp(1.35rem, 2.7vw, 2.4rem)/1.2 "Game of Squids", sans-serif; }
+.episode-toggle { flex: none; }
+.episode-wave { position: relative; margin-top: 1rem; }
+.episode-bars { display: flex; align-items: center; gap: 1px; height: 62px; }
+.episode-bars i { flex: 1; min-width: 0; background: #64815d; }
+.episode-bars i.heard { background: var(--acid); }
+.episode-bars i.cursor { background: #fff; }
+.episode-seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.episode-wave:focus-within, .episode-toggle:focus-visible, .episode-poster:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+.episode-times { margin-top: .2rem; color: #bdc7b8; font-variant-numeric: tabular-nums; }
+.episode-time { color: var(--acid); }
+.episode-status:not(:empty) { display: block; margin-top: .65rem; color: #fff; }
+.episode-player [hidden], .episode-screen [hidden] { display: none; }
+
+.episode-poster-play::before, .episode-toggle::before {
+  content: ""; width: 0; height: 0; margin-left: 3px;
+  border-block: 7px solid transparent; border-left: 11px solid currentColor;
+}
+.episode-toggle.is-playing::before {
+  box-sizing: border-box; width: 12px; height: 15px; margin-left: 0;
+  border: 0; border-inline: 4px solid currentColor;
+}
