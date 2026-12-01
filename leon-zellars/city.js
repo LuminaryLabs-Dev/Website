@@ -30,10 +30,13 @@
   const cameraModel = `float wideView(float aspect){return smoothstep(.65,1.50,aspect);}
     float setback(float aspect){return mix(15.,20.,wideView(aspect));}
     const float impactZ=20.;
+    // These viewport-relative dimensions also position the flying sparks and the control.
+    float discDiameter(float aspect){return min(.40*aspect,.56);}
     vec3 discCameraCenter(float aspect){
       float lens=mix(1.30,1.42,wideView(aspect));
       float depth=setback(aspect)+impactZ;
-      return vec3(aspect/3.,.64-.24,0.)*depth/lens+vec3(0.,0.,depth);
+      float fromTop=max(.18,.035+.425*discDiameter(aspect));
+      return vec3(aspect/3.,1.-2.*fromTop-.24,0.)*depth/lens+vec3(0.,0.,depth);
     }
     vec3 impactPoint(float aspect){
       return vec3(discCameraCenter(aspect).x,.32,impactZ);
@@ -206,23 +209,39 @@ void main(){
     vec3 musicBeam(vec3 ray,vec3 camera,float surfaceZ,float aspect){
       vec3 top=discCameraCenter(aspect)+camera;
       vec3 touchdown=impactPoint(aspect);
-      vec3 path=touchdown-top,axis=normalize(path),offset=camera-top;
-      float ra=dot(ray,axis),alongRay=clamp((ra*dot(axis,offset)-dot(ray,offset))/
-        max(.001,dot(ray,ray)-ra*ra),.1,surfaceZ);
-      vec3 samplePos=offset+ray*alongRay;
-      float t=dot(samplePos,axis)/length(path);
-      if(t<0. || t>1.05)return vec3(0.);
-      vec3 radial=samplePos-t*path;
-      float width=(.42+1.15*t)*look.z;
-      float body=exp(-2.6*dot(radial,radial)/(width*width));
-      float front=1.-smoothstep(.02,.13,abs(t-packet.x));
-      float halo=exp(-.65*dot(radial,radial)/(width*width));
-      vec3 tint=.62+.38*cos(6.283*(look.x+vec3(.55,.32,.12)));
-      float glow=body*(.30+.38*beamBass+.84*front*packet.y)+.11*halo;
+      float lengthY=top.y-touchdown.y;
+      float base=min(7.2,(top.z-camera.z)*aspect*.26)*look.z;
+      float slope=(base-.24)/lengthY, h0=top.y-camera.y;
+      // Intersect the eye ray with the widening cone, then clip it against the city.
+      vec2 offset=camera.xz-top.xz;
+      float r0=.24+slope*h0, dr=-slope*ray.y;
+      float a=dot(ray.xz,ray.xz)-dr*dr;
+      float b=dot(offset,ray.xz)-r0*dr;
+      float c=dot(offset,offset)-r0*r0, discriminant=b*b-a*c;
+      if(discriminant<=0.)return vec3(0.);
+      float root=sqrt(discriminant);
+      float entry=max(.1,(-b-root)/a), leave=min(surfaceZ,(-b+root)/a);
+      if(abs(ray.y)>.0001){
+        vec2 caps=vec2(h0,h0-lengthY)/ray.y;
+        entry=max(entry,min(caps.x,caps.y));leave=min(leave,max(caps.x,caps.y));
+      }else if(h0<0. || h0>lengthY)return vec3(0.);
+      if(leave<=entry)return vec3(0.);
+      float stride=(leave-entry)/6., glow=0.;
+      for(int i=0;i<6;i++){
+        float z=entry+(float(i)+.5)*stride;
+        float t=clamp((h0-ray.y*z)/lengthY,0.,1.);
+        float radius=mix(.24,base,t);
+        float radial=length(offset+ray.xz*z)/radius;
+        float edge=1.-smoothstep(.82,1.,radial);
+        float shell=smoothstep(.51,.85,radial);
+        float pulse=1.-smoothstep(.015,.14,abs(t-packet.x));
+        glow+=stride/radius*edge*(.19+.15*shell+.15*beamBass+.52*pulse*packet.y);
+      }
       vec3 surface=camera+ray*surfaceZ;
-      float footprint=exp(-.55*dot(surface.xz-touchdown.xz,surface.xz-touchdown.xz))*
-        (1.-smoothstep(.25,1.8,abs(surface.y-touchdown.y)));
-      return tint*(glow+footprint*(.3+.7*beamBass));
+      float footprint=(1.-smoothstep(.65,1.,length(surface.xz-touchdown.xz)/base))*
+        (1.-smoothstep(.3,1.9,abs(surface.y-touchdown.y)));
+      vec3 tint=.64+.36*cos(6.283*(look.x+vec3(.55,.32,.12)));
+      return tint*(1.-exp(-glow)+footprint*(.13+.25*beamBass));
     }
     void main(){
       float aspect=pixel.y/pixel.x;
@@ -335,24 +354,27 @@ void main(){
   // The model shares the city's camera and depth attachment. Its material reflects a dusk
   // environment and has no emissive term or associated scene light.
   const discProgram=program(`attribute vec3 position, normal; attribute vec2 texcoord;
-    uniform float aspect, spin, reveal; varying vec3 N,V; varying vec2 st; varying float distanceZ;
+    uniform float aspect, spin; varying vec3 N,V; varying vec2 st; varying float distanceZ;
     ${cameraModel}
     void main(){
       float lens=mix(1.30,1.42,wideView(aspect)), depth=setback(aspect)+impactZ;
-      float angle=spin*.78, tilt=mix(.19,-.115,wideView(aspect))+.018*sin(spin*.46);
+      float angle=spin*.78, tilt=1.02+.035*sin(spin*.46);
       mat3 yaw=mat3(cos(angle),0.,-sin(angle), 0.,1.,0., sin(angle),0.,cos(angle));
       mat3 pitch=mat3(1.,0.,0., 0.,cos(tilt),sin(tilt), 0.,-sin(tilt),cos(tilt));
       mat3 roll=mat3(.9997,.024,0., -.024,.9997,0., 0.,0.,1.);
       mat3 rot=roll*pitch*yaw;
-      float size=min(.082*aspect,.148)*2.*depth/lens*2.4;
+      float size=discDiameter(aspect)*depth/lens;
       vec3 center=discCameraCenter(aspect);
-      vec3 local=rot*position*size*reveal;
+      vec3 local=rot*position*size;
       vec3 pos=center+local;
       N=rot*normal; V=-pos; st=texcoord;
-      gl_Position=vec4(pos.x*lens/aspect,pos.y*lens+.24*pos.z,pos.z*.997-.7,pos.z);
+      // Project the recording surface around its hub, preserving its round outline
+      // at the off-axis composition point. Retain mesh depth for city occlusion.
+      vec2 ndc=vec2(1./3.,.24+center.y*lens/depth)+local.xy*lens/(depth*vec2(aspect,1.));
+      gl_Position=vec4(ndc*pos.z,pos.z*.997-.7,pos.z);
       distanceZ=pos.z;
     }`,`precision highp float; varying vec3 N,V; varying vec2 st; varying float distanceZ;
-    uniform vec3 baseColor; uniform float metallic,roughness,film,ior,thickness;
+    uniform vec3 baseColor; uniform float metallic,roughness,film,ior,thickness,reveal;
     vec3 environment(vec3 r,float rough){
       float horizon=exp(-abs(r.y+.12)*(6.-3.*rough));
       vec3 sky=mix(vec3(.14,.165,.195),vec3(.42,.55,.68),smoothstep(-.4,.74,r.y));
@@ -365,6 +387,9 @@ void main(){
       if(dot(n,v)<0.)n=-n;
       float nv=max(.015,dot(n,v));
       vec2 radial=st-.5;
+      // Assemble the chrome in arcs at full diameter as the travelling shards land.
+      float sweep=fract(atan(radial.y,radial.x)/6.283185+.5+length(radial)*.82);
+      if(sweep>reveal)discard;
       // Shallow grooves perturb the reflection without emitting light.
       n=normalize(n+film*.075*vec3(radial.x,.08*cos(length(radial)*90.),radial.y));
       vec3 refl=reflect(-v,n);
@@ -378,7 +403,14 @@ void main(){
       vec2 ab=vec2(-1.04,1.04)*a004+r.zw;
       vec3 diffuse=baseColor*(1.-metallic)*(1.-f0)*environment(n,1.)*.5;
       vec3 color=diffuse+environment(refl,roughness)*max(vec3(0.),f0*ab.x+ab.y);
-      color*=1.+film*.044*cos(length(radial)*320.);
+      // Circular grooves throw narrow spectral reflections across the metallic face.
+      vec2 groove=radial/max(length(radial),.001);
+      float alignment=dot(groove,normalize(vec2(.92,-.38)+v.xy*.24));
+      float fan=exp(-4.*alignment*alignment),glint=exp(-48.*alignment*alignment);
+      vec3 spectrum=.55+.45*cos(6.283*(1.35*alignment+length(radial)*.56+vec3(.01,.67,.34)));
+      vec3 reflectedStrip=environment(refl,.55)+vec3(.68,.78,.89);
+      color+=film*metallic*reflectedStrip*(.14+fan*(.14+.83*spectrum)+glint*.90);
+      color*=1.+film*.055*cos(length(radial)*320.);
       gl_FragColor=vec4(pow(color/(1.+.38*color),vec3(1./2.2)),min(distanceZ/240.,.985));
     }`);
   let compactDisc=null;
@@ -681,7 +713,7 @@ void main(){
     scheduled=0;
     if(!motion.matches && now-lastTime<(performing?30:55)){ queue(); return; }
     const elapsed=Math.max(0,now-changedAt);
-    const fade=motion.matches ? 1 : Math.min(1, Math.max(0, (elapsed-(performing?630:0))/(performing?380:180)));
+    const fade=motion.matches ? 1 : Math.min(1,Math.max(0,(elapsed-(performing?690:0))/(performing?460:160)));
     intensity=startShow+((performing?1:0)-startShow)*fade;
     if(performing && !motion.matches) spin=(spin+Math.min(.08,(now-lastTime)/1000)*(.92+.62*levels.bass))%(Math.PI*20);
     if(!motion.matches) trafficTime+=Math.min(.1,(now-lastTime)/1000);
@@ -739,7 +771,7 @@ void main(){
     const hit=pulses[pulses.length-1];
     gl.uniform2f(gl.getUniformLocation(finish,'packet'),hit?(now-hit.time)/descentMs:2,hit?hit.strength:0);
     gl.uniform1f(gl.getUniformLocation(finish,'highs'),levels.highs);
-    gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity);
+    gl.uniform1f(gl.getUniformLocation(finish,'show'),intensity*intensity);
     gl.uniform2fv(gl.getUniformLocation(finish,'eye'),pointer);fullscreen(finish);
     drawShafts(w,h,wingPairs);
     canvas.dataset.ready='true';

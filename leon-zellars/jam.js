@@ -11,6 +11,88 @@
   const trackList = document.getElementById('jam-track');
   const credit = document.getElementById('jam-credit');
   let selectionVersion = 0;
+  const flight = document.querySelector('.disc-flight');
+  let flightFrame = 0;
+  function stopFlight(){
+    cancelAnimationFrame(flightFrame);
+    flightFrame=0;
+    flight.hidden=true;
+  }
+  function launchDisc(source){
+    stopFlight();
+    if(reduced.matches)return;
+    const ctx=flight.getContext('2d');
+    if(!ctx)return;
+    const bounds=city.getBoundingClientRect();
+    if(!bounds.width || !bounds.height)return;
+    const w=bounds.width,h=bounds.height;
+    const startX=source.left+source.width/2-bounds.left;
+    const startY=source.top+source.height/2-bounds.top;
+    const startR=disc.offsetWidth/2;
+    const skyR=Math.min(w*.40,h*.56)/2;
+    const skyX=w*2/3,skyY=Math.max(h*.18,h*.035+skyR*.85);
+    const scale=Math.min(devicePixelRatio,1.5,1600/w);
+    flight.width=Math.round(w*scale);flight.height=Math.round(h*scale);
+    ctx.setTransform(flight.width/w,0,0,flight.height/h,0,0);
+    const palette=['#e4ffff','#adfcff','#f0e4ff','#ffe7b0','#92caff'];
+    const fragments=Array.from({length:84},(_,i)=>{
+      const angle=i*2.399963, cx=Math.cos(angle),cy=Math.sin(angle);
+      const band=[.23,.78,.97][i%3],spread=.9+.74*Math.random();
+      const ring=startR*Math.sqrt(Math.random())*.90;
+      return {
+        x:startX+cx*ring,y:startY+cy*ring,
+        burstX:startX+cx*startR*spread,burstY:startY+cy*startR*spread,
+        bendX:(startX+skyX)*.5+cx*startR*.87-w*.06,
+        bendY:Math.min(startY,skyY+h*.20)+cy*h*.15,
+        endX:skyX+skyR*band*cx,endY:skyY+skyR*.85*band*cy,
+        delay:(i%9)*.007, size:.9+Math.random()*1.55, color:palette[i%palette.length]
+      };
+    });
+    function point(p,t){
+      if(t<.19){
+        const q=1-(1-Math.max(0,t)/.19)**3;
+        return [p.x+(p.burstX-p.x)*q,p.y+(p.burstY-p.y)*q];
+      }
+      const q=Math.min(1,(t-.19)/(.64+p.delay));
+      const e=q*q*(3-2*q),v=1-e;
+      return [v*v*p.burstX+2*v*e*p.bendX+e*e*p.endX,
+              v*v*p.burstY+2*v*e*p.bendY+e*e*p.endY];
+    }
+    const started=performance.now();
+    flight.hidden=false;
+    function draw(now){
+      const t=Math.max(0,(now-started)/1150);
+      if(t>=1 || reduced.matches || city.clientWidth!==Math.round(w) || city.clientHeight!==Math.round(h)){
+        stopFlight();return;
+      }
+      ctx.clearRect(0,0,w,h);
+      ctx.globalCompositeOperation='lighter';
+      if(t<.32){
+        const q=t/.32,r=startR*(.71+.99*q);
+        const flash=ctx.createRadialGradient(startX,startY,0,startX,startY,r);
+        flash.addColorStop(0,'rgba(255,255,242,.93)');
+        flash.addColorStop(.38,'rgba(203,253,255,.76)');
+        flash.addColorStop(.74,'rgba(152,151,255,.32)');
+        flash.addColorStop(1,'rgba(130,190,255,0)');
+        ctx.globalAlpha=(1-q)**2;ctx.fillStyle=flash;
+        ctx.fillRect(startX-r,startY-r,2*r,2*r);
+        ctx.strokeStyle='#ceffff';ctx.lineWidth=1.8;
+        ctx.beginPath();ctx.arc(startX,startY,r*.83,0,Math.PI*2);ctx.stroke();
+      }
+      for(const p of fragments){
+        const [x,y]=point(p,t),[tailX,tailY]=point(p,t-.035);
+        const alpha=Math.min(1,(1-t)/(.08+p.delay));
+        ctx.strokeStyle=ctx.fillStyle=p.color;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(tailX,tailY);ctx.lineTo(x,y);
+        ctx.globalAlpha=.22*alpha;ctx.lineWidth=p.size*3.6;ctx.stroke();
+        ctx.globalAlpha=.92*alpha;ctx.lineWidth=p.size;ctx.stroke();
+        ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      flightFrame=requestAnimationFrame(draw);
+    }
+    draw(started);
+  }
   function playCurrent(){
     const version = selectionVersion;
     status.textContent = '';
@@ -22,7 +104,7 @@
     });
   }
   trackList.addEventListener('change', () => {
-    const playing = !audio.paused && !audio.ended;
+    const playing = !audio.paused && !audio.ended && !audio.error;
     const index = trackList.selectedIndex;
     const option = trackList.options[index];
     selectionVersion++;
@@ -91,10 +173,11 @@
   }
   function refresh() {
     cancelAnimationFrame(frame);
-    const playing = !audio.paused && !audio.ended;
+    const playing = !audio.paused && !audio.ended && !audio.error;
     disc.setAttribute('aria-pressed', String(playing));
     const stage = city.parentElement;
     if (stage.classList.contains('performing') !== playing) {
+      if(playing)launchDisc(disc.getBoundingClientRect()); else stopFlight();
       stage.classList.toggle('performing', playing);
       stage.querySelector('.ticket').inert = playing;
       city.dispatchEvent(new CustomEvent('jam-show', { detail: playing }));
@@ -108,7 +191,7 @@
     }
   }
   disc.addEventListener('click', () => {
-    if (!audio.paused && !audio.ended) { audio.pause(); return; }
+    if (!audio.paused && !audio.ended && !audio.error) { audio.pause(); return; }
     status.textContent = '';
     if (audio.error) audio.load();
     playCurrent();
