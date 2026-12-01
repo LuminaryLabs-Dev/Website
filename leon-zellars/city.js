@@ -653,8 +653,8 @@ void main(){
   function fullscreen(p){gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,screen);attribute(p,'point',2);gl.drawArrays(gl.TRIANGLES,0,6);}
   let performing=false, changedAt=0, startShow=0, intensity=0, spin=0, lastTime=0, onscreen=true;
   // Hue, crest width, beam width and treble sweep speed differ by recording.
-  const looks=[[.54,.82,.92,1.2],[.09,1.39,1.10,.60],[.88,1.08,.78,.93]];
-  const trebleRanges=[[.04,.79],[.005,.36],[.36,1.]];
+  const looks=[[0,1,1,1],[.54,.82,.92,1.2],[.09,1.39,1.10,.60],[.88,1.08,.78,.93]];
+  const trebleRanges=[[.06,.65],[.04,.79],[.005,.36],[.36,1.]];
   let track=0,look=looks[track],trafficTime=0;
   const shaftMesh=gl.createBuffer();
   const corners=[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]];
