@@ -120,9 +120,14 @@ void main(){
     float registerIndex=clamp(7.-2.45*log2(max(1.,lot.z/2.5)),0.,7.);
     int reg=int(registerIndex);
     float drive=mix(spectrum[reg],spectrum[int(min(7.,float(reg+1)))],fract(registerIndex));
-    float pulse=drive*(.76+.24*impact)*localGain(parcel,origin);
+    float pulse=3.*drive*(.76+.24*impact)*localGain(parcel,origin);
     float vertical=2.*smoothstep(2.,5.,registerIndex)-1.;
     float lift=pulse*vertical*min(1.35+.10*lot.z,.29*lot.z);
+    // Ease extreme downward hits so a tower keeps its silhouette and upright normals.
+    if(lift<-.5*lot.z){
+      float excess=-lift/lot.z-.5;
+      lift=-lot.z*(.5+.32*excess/(.32+excess));
+    }
     float lean=.72*pulse*(1.-abs(vertical));
     float weight=min(pos.y/lot.z,1.2);
     if(pos.y<1.2*lot.z) geometry.y=(geometry.y-geometry.x*lean/lot.z)/(1.+lift/lot.z);
