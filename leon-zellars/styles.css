@@ -80,7 +80,8 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
   font-weight: 400;
   font-display: swap;
 }
-.poster h1, .section h2, .disc b {
+.poster h1, .section h2, .section h3, .dialog-content h2, .disc b,
+.poster .tape, .poster .main-event, .marquee-track {
   font-family: "Dripping Marker", var(--display);
   font-style: normal;
   font-weight: 400;
@@ -156,17 +157,17 @@ dialog{color:var(--paper);background:#1a1d17;border:2px solid var(--paper);width
   src: url(assets/game-of-squids.otf) format("opentype");
   font-display: swap;
 }
-.section h2, .section h3, .dialog-content h2 {
-  font-family: "Game of Squids", var(--display);
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.08;
-  letter-spacing: 0;
-  text-transform: uppercase;
+p {
+  font-family: "Game of Squids", Arial, sans-serif;
 }
-.section h2 { font-size: clamp(2.1rem, 5.2vw, 5.25rem); }
-.release-info h3, .watch-info h3 { font-size: clamp(1.7rem, 3vw, 3.4rem); }
-.release-card h3 { font-size: clamp(1.05rem, 1.52vw, 1.8rem); }
+.section p, .dialog-content p {
+  font-family: "Game of Squids", Arial, sans-serif;
+  line-height: 1.6;
+}
+.story-copy .lead {
+  line-height: 1.25;
+  letter-spacing: 0;
+}
 .edge-menu {
   position: fixed;
   z-index: 20;
