@@ -84,29 +84,32 @@
   const finish=program(quadVertex,`precision highp float;
     varying vec2 uv; uniform sampler2D city; uniform vec2 pixel, eye;
     uniform float highs, bass, show, spin, radius;
-    const float pi=3.14159265;
-    float hash(vec2 p){return fract(sin(dot(p,vec2(17.17,71.13)))*4375.12);}
-    vec3 mirror(vec2 p){
-      float z=sqrt(max(0.,1.-dot(p,p)));
-      // Tilt the axis, snap the spherical normal to a mirror tile, then sample the reflected skyline.
-      p=mat2(.963,-.269,.269,.963)*p;
-      float lat=asin(clamp(p.y,-1.,1.)), lon=atan(p.x,z);
-      float row=floor((lat/pi+.5)*18.);
-      float count=max(8.,floor(38.*cos(((row+.5)/18.-.5)*pi)));
-      vec2 grid=vec2((lon+spin)*count/(2.*pi)+mod(row,2.)*.5,(lat/pi+.5)*18.);
-      vec2 tile=floor(grid), edge=min(fract(grid),1.-fract(grid));
-      float a=(tile.x+.5-mod(row,2.)*.5)*2.*pi/count-spin;
-      float b=((tile.y+.5)/18.-.5)*pi;
-      vec3 n=vec3(sin(a)*cos(b),sin(b),cos(a)*cos(b));
-      vec3 r=reflect(vec3(0.,0.,-1.),n);
-      vec3 cityLight=texture2D(city,clamp(vec2(.5+.48*r.x,.48+.42*r.y),.003,.997)).rgb;
-      vec3 chrome=mix(vec3(.12,.20,.32),vec3(.75,.82,.91),.5+.5*r.y);
-      float stripe=.5+.5*cos(4.*r.y+2.*r.x);
-      vec3 tileColor=chrome*(.23+.64*stripe)+cityLight*.7;
-      tileColor+=vec3(.52,.85,1.)*pow(max(0.,dot(r,normalize(vec3(-.72,.63,.29)))),9.);
-      tileColor+=vec3(1.,.53,.32)*pow(max(0.,dot(r,normalize(vec3(.87,-.2,.45)))),8.);
-      tileColor*=.74+.44*hash(vec2(mod(tile.x,count),row));
-      return tileColor*mix(.38,1.,smoothstep(.014,.09,min(edge.x,edge.y)))+vec3(.26,.43,.59)*pow(1.-z,3.);
+    // Project a thin annulus into the tilted sky plane. The hole reveals the moving rays.
+    vec3 compactDisc(vec2 p, vec3 skyColor, float aa){
+      float roll=.28+.13*sin(spin*.8);
+      float tilt=.54+.11*cos(spin);
+      vec2 plane=mat2(cos(roll),-sin(roll),sin(roll),cos(roll))*p;
+      vec2 face=vec2(plane.x,plane.y/tilt);
+      float r=length(face), a=atan(face.y,face.x);
+      float edge=1.-smoothstep(1.-aa,1.+aa,r);
+      float lower=length(vec2(plane.x,(plane.y+.039)/tilt));
+      float rim=1.-smoothstep(1.-aa,1.+aa,lower);
+      vec3 result=mix(skyColor,vec3(.38,.51,.65),rim*smoothstep(.20,.23,r));
+      float streak=cos(a-spin);
+      float silver=.52+.29*streak+.12*cos(3.*(a-spin)+.45);
+      vec3 metal=vec3(.90,.96,1.)*silver;
+      vec3 spectrum=.55+.45*cos(a*2.+r*2.5-spin*2.+vec3(.0,2.1,4.2));
+      float fan=pow(abs(sin(a-spin+.22)),5.);
+      float grooves=cos(r*136.)*.022*smoothstep(.34,.43,r);
+      metal+=fan*(spectrum-.25)*.86+grooves;
+      metal+=vec3(.72,.78,.85)*pow(max(0.,cos(a-spin-.36)),42.);
+      metal+=.31*smoothstep(.963,.992,r);
+      float hub=1.-smoothstep(.29,.32,r);
+      vec3 hubColor=mix(skyColor,vec3(.74,.83,.89),.51);
+      metal=mix(metal,hubColor,hub);
+      metal+=vec3(.4)*((1.-smoothstep(.0,.017,abs(r-.31)))+(1.-smoothstep(.0,.025,abs(r-.15))));
+      float hole=smoothstep(.132-aa,.132+aa,r);
+      return mix(result,metal,edge*hole);
     }
     void main(){
       float aspect=pixel.y/pixel.x;
@@ -127,9 +130,9 @@
         float cloud=.84+.16*sin(24.*dist+2.*sin(7.*angle));
         c+=show*tint*exp(-2.05*dist)*cloud*((.50+.21*bass)*shaft+.16*fine);
         c+=show*vec3(.21,.38,.57)*exp(-dist*18.);
-        if(dist<radius+pixel.y){
+        if(dist<radius*1.05+pixel.y){
           vec2 p=delta/radius;
-          c=mix(c,mirror(p),show*(1.-smoothstep(radius-pixel.y,radius+pixel.y,dist)));
+          c=mix(c,compactDisc(p,c,pixel.y/radius),show);
         }
       }
       gl_FragColor=vec4(c,1.);
