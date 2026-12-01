@@ -59,7 +59,15 @@
     c+=vec3(.26,.14,.085)*exp(-length((uv-vec2(.72,.59))*vec2(3.2,6.)));
     return c;
   }`;
-  const ground = program(`attribute vec3 point, lot, surfaceNormal;
+  // Orthographic light space shared by the caster and receiver shaders.
+  const sunSpace=`const vec3 sunDirection=vec3(-.612,.381,-.693);
+    vec3 projectSun(vec3 world){
+      vec3 p=world-vec3(0.,6.,64.);
+      vec3 right=normalize(cross(sunDirection,vec3(0.,1.,0.)));
+      vec3 up=normalize(cross(right,sunDirection));
+      return .5+vec3(dot(p,right)/194.,dot(p,up)/90.,-dot(p,sunDirection)/230.);
+    }`;
+  const districtVertex=`attribute vec3 point, lot, surfaceNormal;
 attribute vec4 facade;
 uniform float aspect, trafficTime, districtOffset;
 uniform vec4 look;
@@ -73,6 +81,7 @@ varying vec4 geometry;
 varying vec3 worldPoint,toEye;
 
 ${cameraModel}
+${sunSpace}
 float swell(float distanceFromDisc) {
   if(distanceFromDisc>240.)return 0.;
   float height=0.;
@@ -128,16 +137,43 @@ void main(){
   float z=pos.z+back;
   vec2 view=pos.xy-vec2(eye.x,mix(21.5,31.5,wide)+eye.y);
   worldPoint=pos;toEye=vec3(-view,-z);
+  #ifdef CASTING
+  gl_Position=vec4(projectSun(pos)*2.-1.,1.);
+  #else
   gl_Position=vec4(view.x*lens/aspect,view.y*lens+z*.24,z*.997-.7,z);
+  #endif
   face=facade;
   if(facade.w==3.)face.xy=point.xz;
   distanceZ=z;
-}
-`, `precision highp float;
+}`;
+  const shadowCaster=program('#define CASTING\n'+districtVertex,`precision highp float;
+    void main(){
+      float depth=gl_FragCoord.z;
+      gl_FragColor=vec4(floor(depth*255.)/255.,fract(depth*255.),0.,1.);
+    }`);
+  const ground=program(districtVertex,`precision highp float;
     varying vec4 face; varying float distanceZ; varying vec3 musicLight;
 varying vec4 geometry;
 varying vec3 worldPoint,toEye;
-    uniform vec2 pixel; uniform sampler2D cityProbe,signAtlas; uniform bool probeReady;
+    ${sunSpace}
+    uniform sampler2D shadowMap;
+    uniform bool shadowsReady;
+    float sunTap(vec2 uv,float depth){
+      return step(depth,dot(texture2D(shadowMap,uv).rg,vec2(1.,1./255.)));
+    }
+    float sunVisibility(vec3 world,vec3 normal){
+      if(!shadowsReady || world.z>170. || abs(world.x)>72.)return 1.;
+      vec3 sc=projectSun(world+.12*normal);
+      vec2 border=min(sc.xy,1.-sc.xy);
+      float weight=smoothstep(.008,.06,min(border.x,border.y))*
+        (1.-smoothstep(59.,72.,abs(world.x)))*(1.-smoothstep(136.,170.,world.z));
+      vec2 texel=vec2(1./1024.);
+      float depth=sc.z-.0012;
+      float pcf=.25*(sunTap(sc.xy+vec2(-.8,-.4)*texel,depth)+sunTap(sc.xy+vec2(.4,-.8)*texel,depth)+
+        sunTap(sc.xy+vec2(.8,.4)*texel,depth)+sunTap(sc.xy+vec2(-.4,.8)*texel,depth));
+      return mix(1.,pcf,weight);
+    }
+    uniform vec2 pixel; uniform sampler2D cityProbe,signAtlas,wallColor,wallSurface; uniform bool masonryReady; uniform bool probeReady;
     ${atmosphere}
     ${sceneDepth}
     const float avenueHalf=${avenueHalf.toFixed(2)}, sideHalf=${sideHalf.toFixed(2)}, crossHalf=${crossHalf.toFixed(2)};
@@ -223,6 +259,17 @@ varying vec3 worldPoint,toEye;
       vec3 diffuse=probe(m.normal,6.)*m.albedo*(1.-m.metal)*(1.-fresnel(f0,nv));
       return m.ao*diffuse+mix(m.ao,1.,m.rough)*env*max(vec3(0.),f0*ab.x+ab.y);
     }
+    // Four tileable scanned materials. Wrapped gutters keep bilinear samples
+    // within their material; filtering fades microdetail down the boulevard.
+    void masonry(inout Surface m,inout vec2 bump,vec2 local,float tile,float weight){
+      if(!masonryReady || weight<.015)return;
+      vec2 uv=(vec2(mod(tile,2.),floor(tile*.5))+(8.+496.*fract(local))/512.)*.5;
+      vec3 raw=texture2D(wallColor,uv).rgb,channels=texture2D(wallSurface,uv).rgb;
+      vec3 linear=raw*raw;
+      m.albedo=mix(m.albedo,linear,weight*.79);
+      m.rough=mix(m.rough,clamp(channels.b,.33,.97),weight*.76);
+      bump+=(channels.rg*2.-1.)*weight*.73;
+    }
     Surface buildingSurface(float kind,float seed,float tag){
       vec3 n=normalize(geometry.xyz);
       if(dot(n,toEye)<0.)n=-n;
@@ -238,7 +285,36 @@ varying vec3 worldPoint,toEye;
       bool concrete=kind==${BuildingType.BRUTALIST}.;
       bool roof=tag== -1., trim=tag< -1.5, tank=tag>=10.;
       vec2 bump=vec2(0.);
-      if(tag>=21. && tag<=27.){
+      if(tag>=30. && tag<=36.){
+        if(tag==30. || tag==31.){
+          m.albedo=vec3(.285,.31,.295);m.metal=.70;m.rough=.52;
+          if(tag==30.){
+            float vents=step(.23,fract(face.y*15.))*step(.15,fract(face.x*1.6));
+            m.albedo*=1.-.49*vents*detail;
+          }else{
+            vec2 fan=(face.xy-.5)*vec2(1.30,1.);
+            float radius=length(fan);
+            float blade=.5+.5*cos(7.*atan(fan.y,fan.x)+radius*11.);
+            m.albedo*=mix(1.,.17+.20*blade+.26*step(.70,fract(radius*19.)),(1.-smoothstep(.37,.41,radius))*detail);
+          }
+        }else if(tag==36.){
+          m.albedo=vec3(.54,.28,.075);m.metal=.82;m.rough=.34;
+        }else if(tag==34.){
+          vec2 shop=fract(face.xy*vec2(.59,.62));
+          float frame=step(.055,shop.x)*step(.08,shop.y);
+          m.albedo=mix(vec3(.20,.18,.15),vec3(.022,.043,.053),frame);
+          m.metal=.32*(1.-frame);m.rough=mix(.48,.15,frame);
+          m.emission=frame*(vec3(.38,.205,.084)*(.27+.73*shop.y)+musicLight*.23);
+        }else if(tag==35.){
+          float tile=fract(face.x*4.5),row=fract(face.y*4.);
+          m.albedo=mix(vec3(.23,.058,.029),vec3(.46,.156,.074),.5+.5*cos(tile*6.283));
+          m.albedo*=.74+.26*smoothstep(0.,.13,row);m.rough=.72;
+          bump.x=.24*sin(tile*6.283)*detail;
+        }else{
+          m.albedo=vec3(.40,.335,.25);m.rough=.83;
+          masonry(m,bump,face.xy*.37,1.,detail*.65);
+        }
+      }else if(tag>=21. && tag<=27.){
         m.metal=.37;m.rough=.34;m.ao=.91;
         if(tag<24.){
           vec2 uv=clamp(face.xy,vec2(.003),vec2(.997));
@@ -248,9 +324,11 @@ varying vec3 worldPoint,toEye;
           m.albedo=mix(vec3(.30,.12,.085),vec3(.74,.52,.32),step(.52,fract(face.x*1.25)));
           m.metal=.02;m.rough=.84;
         }else if(tag==25.){
-          m.albedo=vec3(.026,.13,.13);
+          float tile=fract(face.x*3.1),overlap=fract(face.y*3.6);
+          m.albedo=mix(vec3(.026,.092,.078),vec3(.11,.24,.19),.5+.5*cos(tile*6.283));
+          m.albedo*=.70+.30*smoothstep(0.,.16,overlap);
           m.metal=.09;m.rough=.38;
-          bump.x=.08*detail*sin(face.x*13.);
+          bump.x=.40*detail*sin(tile*6.283);
         }else{
           m.albedo=tag==24.?vec3(.48,.052,.027):vec3(.84,.61,.33);
           m.emission=tag==24.?vec3(.60,.036,.010):vec3(1.55,.91,.37);
@@ -259,6 +337,8 @@ varying vec3 worldPoint,toEye;
         bool sheet=glass || (!deco && !brick && !concrete && !balcony);
         m.albedo=sheet?vec3(.41,.46,.51):mix(vec3(.071,.073,.085),vec3(.16,.137,.126),variation);
         m.metal=sheet?.90:0.;m.rough=sheet?.39:.88;
+        masonry(m,bump,worldPoint.xz*.47,2.,detail*(sheet?.27:.64));
+        m.albedo*=sheet?.92:.65;
         vec2 seams=fract(face.xy*vec2(1.12,.43));
         float rib=1.-smoothstep(.015,.075,abs(seams.x-.5));
         m.ao-=detail*.22*rib;
@@ -274,7 +354,9 @@ varying vec3 worldPoint,toEye;
         m.ao-=detail*.19*seam;
         bump.y=detail*seam*.10;
       }else{
-        vec2 pitch=glass?vec2(.97,1.1):brick?vec2(.85,.88):vec2(1.08,.94);
+        float floorHeight=glass?1.64:brick?1.55:balcony?1.62:1.56;
+        float bayWidth=glass?1.15:brick?1.53:concrete?2.07:1.46;
+        vec2 pitch=1./vec2(bayWidth,floorHeight);
         vec2 grid=face.xy*pitch,cell=floor(grid),uv=fract(grid);
         vec2 center=uv-.5;
         vec2 halfPane=glass?vec2(.465,.43):concrete?vec2(.36,.185):vec2(.305,.33);
@@ -282,6 +364,8 @@ varying vec3 worldPoint,toEye;
         if(brick)edge=max(edge,length(vec2(center.x,max(0.,center.y-.09)))-.31);
         float softness=clamp(distanceZ*.00045,.023,.15);
         float pane=1.-smoothstep(-softness,softness,edge);
+        float sill=(1.-smoothstep(.015,.052,abs(center.y+halfPane.y+.045)))*
+          (1.-smoothstep(.01,.055,abs(center.x)-halfPane.x));
         float frame=1.-smoothstep(.024,.075,abs(edge));
         float noise=hash(cell+seed);
         if(brick){
@@ -303,16 +387,38 @@ varying vec3 worldPoint,toEye;
           m.albedo=mix(vec3(.17,.21,.22),vec3(.32,.215,.16),variation);
           m.metal=.64;m.rough=.53;bump.x=.20*detail*sin(face.x*16.);
         }
+        if(!glass){
+          float tile=brick?(variation>.48?3.:0.):(concrete?2.:1.);
+          masonry(m,bump,face.xy*(brick?.40:.27)+variation,tile,detail*(1.-pane));
+        }
         m.albedo=mix(m.albedo,vec3(.021,.049,.069)*(.78+.40*variation),pane);
+        m.albedo+=vec3(.13,.103,.076)*sill*detail;
         m.metal=mix(m.metal,0.,pane);
         m.rough=mix(m.rough,.12+.09*noise,pane);
         m.ao=clamp(.94-.30*frame*detail-.10*(1.-smoothstep(0.,2.2,worldPoint.y)),.50,1.);
         bump=mix(bump,vec2(noise-.5,hash(cell.yx+seed+4.)-.5)*.062,pane);
         bump+=detail*frame*.18*(abs(center.x)-halfPane.x>abs(center.y)-halfPane.y?
           vec2(sign(center.x),0.):vec2(0.,sign(center.y)));
-        vec3 glow=mix(vec3(1.45,.70,.24),vec3(.36,.83,1.13),step(.66,fract(seed*.32+noise*.29)));
-        float lit=step(.59,noise)*(.34+.66*hash(vec2(cell.y,seed)));
-        m.emission=pane*(glow*lit*.54+musicLight*(.18+.68*lit));
+        // View-dependent interior reveal, sash, blinds and ceiling light. Dark
+        // bays still reflect the sky; occupancy varies by floor and by room.
+        vec3 view=normalize(toEye);
+        vec2 offset=.12*vec2(dot(view,tangent),dot(view,bitangent))/max(.34,dot(view,n));
+        vec2 room=center-offset;
+        vec2 backWall=halfPane*.88-abs(room);
+        float inner=smoothstep(-.02,.06,min(backWall.x,backWall.y));
+        float sash=(1.-smoothstep(.018,.044,abs(center.x)))*step(.3,noise);
+        float transom=1.-smoothstep(.014,.032,abs(center.y-halfPane.y*.42));
+        float glazing=1.-max(sash*.90,transom*.76)*detail;
+        float blinds=step(.55,noise)*step(.32-noise*.51,room.y)*
+          (.34+.46*smoothstep(.26,.75,fract(room.y*16.)))*detail;
+        float rowLight=hash(vec2(cell.y,floor(seed)));
+        float occupied=smoothstep(.49,.65,noise*.68+rowLight*.32);
+        vec3 tungsten=mix(vec3(.64,.285,.097),vec3(1.18,.77,.38),rowLight);
+        vec3 lamp=mix(tungsten,vec3(.44,.64,.72),step(.78,variation));
+        float ceiling=smoothstep(.10,.28,room.y)*.27;
+        m.ao*=1.-pane*(1.-inner)*.27*detail;
+        m.albedo+=pane*(1.-glazing)*vec3(.062,.069,.071);
+        m.emission=pane*glazing*(lamp*occupied*(.09+.43*inner+ceiling)*(1.-blinds)+musicLight*(.14+.66*occupied));
       }
       m.normal=normalize(n+tangent*bump.x+bitangent*bump.y);
       return m;
@@ -320,8 +426,9 @@ varying vec3 worldPoint,toEye;
     vec3 shadeBuilding(float kind,float seed,float tag){
       Surface m=buildingSurface(kind,seed,tag);
       vec3 v=normalize(toEye),f0=mix(vec3(.04),m.albedo,m.metal);
-      vec3 color=indirectLight(m,v,f0);
-      color+=directLight(m,v,normalize(vec3(-.61,.38,-.70)),vec3(1.56,.89,.64),f0);
+      float sun=sunVisibility(worldPoint,m.normal);
+      vec3 color=indirectLight(m,v,f0)*mix(.73,1.,sun);
+      color+=directLight(m,v,sunDirection,vec3(2.21,1.39,.94)*sun,f0);
       color+=directLight(m,v,normalize(vec3(.79,.47,.39)),vec3(.37,.51,.82),f0);
       // Nearest avenue luminaire. Use the same stagger and intersection clearances as its mesh.
       float signX=worldPoint.x<0.?-1.:1.;
@@ -345,7 +452,7 @@ varying vec3 worldPoint,toEye;
       vec3 c;
       if(geometry.w>.5){
         c=shadeBuilding(kind,seed,side);
-      }else if(side==3.)c=streets(face.xy);
+      }else if(side==3.)c=streets(face.xy)*mix(vec3(.62,.68,.80),vec3(1.),sunVisibility(worldPoint,vec3(0.,1.,0.)));
       else if(side>=5. && side<6.)c=mix(vec3(.09,.25,.35),vec3(.78,.22,.09),fract(seed*.73))*(side-4.);
       else if(side==6.)c=vec3(.18,.32,.40);
       else if(side==7.)c=vec3(.032,.038,.052);
@@ -448,7 +555,10 @@ varying vec3 worldPoint,toEye;
     }
     void main(){
       float aspect=pixel.y/pixel.x;
+      float surfaceDepth=unpackDepth(texture2D(city,uv).a);
+      float architecture=1.-smoothstep(95.,210.,surfaceDepth);
       vec2 d=pixel*vec2(2.2+abs(eye.x)*3.5+highs*8.,.6+highs*1.3);
+      d*=mix(1.,.24+.76*max(show,highs),architecture);
       float distant=smoothstep(.29,.62,uv.y)*(1.-smoothstep(.62,.78,uv.y));
       d*=(.62+length((uv-.5)*1.5))*(1.-.40*distant*(1.-show));
       vec3 c=vec3(texture2D(city,uv+d).r,texture2D(city,uv).g,texture2D(city,uv-d).b);
@@ -460,8 +570,7 @@ varying vec3 worldPoint,toEye;
         float wide=wideView(aspect), lens=mix(1.30,1.42,wide);
         vec3 ray=vec3((uv.x*2.-1.)*aspect/lens,(uv.y*2.-1.-.24)/lens,1.);
         vec3 camera=vec3(eye.x,mix(21.5,31.5,wide)+eye.y,-setback(aspect));
-        float depth=unpackDepth(texture2D(city,uv).a);
-        c+=show*musicBeam(ray,camera,depth,aspect);
+        c+=show*musicBeam(ray,camera,surfaceDepth,aspect);
 
       }
       gl_FragColor=vec4(c,1.);
@@ -680,6 +789,7 @@ varying vec3 worldPoint,toEye;
   let state=83521;
   const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
   function quad(points, width, height, seed, side, offset=0) {
+    if(lot[2]>0 && side>0 && side<1)offset=points[0][1];
     const uv=[[0,offset],[width,offset],[width,height+offset],[0,height+offset]];
     const [p,q,r]=points;
     const ux=q[0]-p[0],uy=q[1]-p[1],uz=q[2]-p[2];
@@ -704,6 +814,75 @@ varying vec3 worldPoint,toEye;
       quad([[ax,y,az],[bx,y,bz],[bx,y+h,bz],[ax,y+h,az]],r,h,seed,10.1+.7*(1+Math.cos(a))/2);
       quad([[ax,y+h,az],[bx,y+h,bz],[x,y+h+r*.55,z],[x,y+h+r*.55,z]],r,r,seed,11.5);
     }
+  }
+  // The parapet is hollow: the lower membrane, curb and roof plant remain visible
+  // from the rooftop camera. Every piece inherits the containing lot's wave.
+  function serviceRoof(x,y,z,w,d,seed){
+    const curb=.14, parapet=.24+(seed%1)*.16;
+    const part=(dx,dy,dz,sx,sy,sz,material)=>block(x+dx,y+dy,z+dz,sx,sy,sz,seed,false,material);
+    part(0,0,0,w,parapet,curb,32);part(0,0,d-curb,w,parapet,curb,32);
+    part(0,0,curb,curb,parapet,d-2*curb,32);part(w-curb,0,curb,curb,parapet,d-2*curb,32);
+    const plantX=w*(.17+.28*(seed%1)),plantZ=d*.56;
+    const units=w>7?2:1;
+    for(let i=0;i<units;i++){
+      const dx=plantX+i*1.55;
+      part(dx-.07,0,plantZ-.06,1.3,.14,.93,32);
+      part(dx,.14,plantZ,1.17,.49,.81,30);
+      quad([[x+dx,y+.64,z+plantZ],[x+dx+1.17,y+.64,z+plantZ],
+        [x+dx+1.17,y+.64,z+plantZ+.81],[x+dx,y+.64,z+plantZ+.81]],1,1,seed,31);
+    }
+    if(w>6){
+      part(.48,0,.5,1.42,.88,1.23,32);part(.40,.88,.42,1.58,.12,1.39,30);
+      part(2,.04,.62,w*.37,.10,.15,30);
+    }
+  }
+  function shopfront(x,z,w,h,d,seed){
+    const facingLeft=x>0, lobby=1.75, recess=.70;
+    const outer=facingLeft?x:x+w-recess;
+    block(x+(facingLeft?recess:0),0,z,w-recess,lobby,d,seed,false,34);
+    block(x,lobby,z,w,h-lobby,d,seed);
+    for(let i=0;i<4;i++){
+      const dz=i*(d-.21)/3;
+      block(outer,0,z+dz,recess,lobby,.21,seed,false,32);
+    }
+    block(x-.07,h-.26,z-.10,w+.14,.28,d+.20,seed,true);
+    serviceRoof(x,h+.02,z,w,d,seed);
+    const canopy=facingLeft?x-.54:x+w-.14;
+    block(canopy,lobby-.04,z-.12,.68,.18,d+.24,seed,false,27);
+  }
+  function tiledRoof(x,y,z,w,d,seed){
+    const eave=y+.12,ridge=y+Math.min(1.12,d*.38);
+    const a=x-.13,b=x+w+.13,c=z-.19,e=z+d+.19,mid=(c+e)*.5;
+    quad([[a,eave,c],[b,eave,c],[b,ridge,mid],[a,ridge,mid]],w,d*.59,seed,35);
+    quad([[b,eave,e],[a,eave,e],[a,ridge,mid],[b,ridge,mid]],w,d*.59,seed,35);
+    for(const end of [a,b])quad([[end,eave,c],[end,eave,e],[end,ridge,mid],[end,ridge,mid]],d,ridge-eave,seed,32);
+  }
+  function courtyardHotel(x,z,w,h,d,seed){
+    activeType=BuildingType.BALCONY;lot=[x+w*.5,z+d*.5,h];
+    const side=w*.245, back=d*.38, hall=d-back;
+    // A rear range and two projecting wings enclose a real open court.
+    block(x,0,z+hall,w,h,back,seed);
+    tiledRoof(x,h,z+hall,w,back,seed);
+    for(const dx of [0,w-side]){
+      block(x+dx,0,z,side,h-.70,hall,seed);
+      tiledRoof(x+dx,h-.70,z,side,hall,seed);
+    }
+    const span=w-2*side,arc=span/3, spring=1.0,apex=1.78;
+    const yy=Math.min(h-.50,2.08),front=z+hall-.70;
+    // An open three-bay arcade, with masonry intrados under each arch.
+    for(let bay=0;bay<3;bay++){
+      const left=x+side+bay*arc,opening=arc*.41,center=left+arc*.50;
+      block(left,0,front,arc*.09,yy,.54,seed,false,32);
+      block(left+arc*.91,0,front,arc*.09,yy,.54,seed,false,32);
+      for(let j=0;j<8;j++){
+        const aa=Math.PI*j/8,bb=Math.PI*(j+1)/8;
+        const a=[center+opening*Math.cos(aa),spring+(apex-spring)*Math.sin(aa),front];
+        const b=[center+opening*Math.cos(bb),spring+(apex-spring)*Math.sin(bb),front];
+        quad([a,b,[b[0],yy,front],[a[0],yy,front]],arc/8,yy-spring,seed,32);
+        quad([a,[a[0],a[1],front+.53],[b[0],b[1],front+.53],b],.53,arc/8,seed,32);
+      }
+    }
+    block(x+side,yy,front,span,.16,.80,seed,false,32);
   }
   function building(x,z,w,h,d,seed,detail){
     activeType=Math.floor(seed)%typeCount;
@@ -743,6 +922,7 @@ varying vec3 worldPoint,toEye;
         for(let i=0;i<fins;i++)
           trim(i*(w-.12)/(fins-1),.08,-.21,.12,h+.4+variant*.26,.35);
         trim(-.16,h,d*.08,w+.32,.24,d*.85);
+        if(detail)serviceRoof(x,h+.06,z,w,d,seed);
         if(variant!==0)body(w*.15,h,d*.27,w*.66,.67+variant*.4,d*.52);
         break;
       }
@@ -751,6 +931,7 @@ varying vec3 worldPoint,toEye;
         cornice(h-.52,.14,.20); cornice(h-.08,.29,.25);
         const teeth=detail?4+variant:2;
         for(let i=0;i<teeth;i++)trim(i*(w-.36)/(teeth-1),h-.35,-.25,.36,.45,.31);
+        if(detail)serviceRoof(x,h+.17,z,w,d,seed);
         if(variant===0)tank(x+w*.69,h+.15,z+d*.54,w*.18,1.42,seed);
         else trim(w*.14,h,d*.28,w*(.18+.07*variant),.84+variant*.24,d*.22);
         break;
@@ -762,7 +943,10 @@ varying vec3 worldPoint,toEye;
         for(let y=1.05;y<h-.25;y+=spacing){
           const dx=i++%2?w-width:0;
           trim(dx-.13,y,-.51,width+.26,.17,d*.31);
-          if(detail)trim(dx-.13,y+.17,-.51,width+.26,.22,.09);
+          if(detail){
+            trim(dx-.13,y+.53,-.51,width+.26,.057,.065);
+            for(let rail=0;rail<=4;rail++)trim(dx-.10+width*rail/4,y+.17,-.51,.045,.38,.06);
+          }
         }
         trim(w*.09,h,d*.13,w*.82,.3,d*.74); break;
       }
@@ -773,6 +957,7 @@ varying vec3 worldPoint,toEye;
         body(0,podium+.62,0,w,Math.max(.3,h-podium-.62),d);
         cornice(podium-.45,.27,.44);
         cornice(h-.44,.24+variant*.08,.50);
+        if(detail)serviceRoof(x,h+.07,z,w,d,seed);
         if(detail)trim(w*.15,0,-.2,.47,h+.35,.43);
         break;
       }
@@ -849,7 +1034,26 @@ varying vec3 worldPoint,toEye;
           quad([hip[k],hip[n],top[n],top[k]],w,rise,seed,25);
         }
         quad(top,w,d,seed,25);
+        for(let k=0;k<4;k++){
+          const n=(k+1)%4,rimA=outer[k].slice(),rimB=outer[n].slice();
+          const val=outer[k].map((v,j)=>(v+outer[n][j])*.5);val[1]=floor+.14;
+          const low=val.slice();low[1]-=.14;rimA[1]-=.14;rimB[1]-=.14;
+          quad([rimA,low,val,outer[k]],w*.5,.14,seed,36);
+          quad([low,rimB,outer[n],val],w*.5,.14,seed,36);
+        }
       }
+    }else if(style===1){
+      // Offset tower and tiled penthouse leave a usable roof terrace around them.
+      serviceRoof(x,h,z,w,d,seed);
+      const tx=w*.50,tw=w*.35,tz=d*.18,td=d*.64;
+      slab(tx,h,tz,tw,2.75,td,0);
+      slab(tx-.12,h+2.57,tz-.12,tw+.24,.22,td+.24,32);
+      tiledRoof(x+tx,h+2.79,z+tz,tw,td,seed);
+      for(const f of [.12,.74])slab(w*f,h,.56,.13,2.18,.18,30);
+      const signX=x+w*.075,signW=w*.72,signY=h+.77,signH=1.40,signZ=z+.53;
+      slab(w*.075,signY+.02,.54,signW,signH,.19,30);
+      quad([[signX,signY,signZ-.1],[signX+signW,signY,signZ-.1],
+        [signX+signW,signY+signH,signZ-.1],[signX,signY+signH,signZ-.1]],1,1,seed,22);
     }else{
       for(let k=0;k<3;k++){
         const inset=(k+1)*.12;
@@ -922,14 +1126,27 @@ varying vec3 worldPoint,toEye;
     if(frontage && row<nearRows){
       activeType=row%3===0?BuildingType.BRICK_LOFT:BuildingType.DECO;
       lot=[x+w*.5,z+d*.5,h];
-      block(x,0,z,w,h,d,seed);
-      block(x-.09,h-.27,z-.13,w+.18,.34,d+.26,seed,true);
-      const outward=col<0?x+w:x-.68;
-      block(outward,2.05,z-.08,.68,.23,d+.16,seed,false,27);
+      shopfront(x,z,w,h,d,seed);
       return;
     }
     if(!wing && col===3 && row===6){
       roundTower(x,z,w,18,d,seed);
+      return;
+    }
+    // Combine selected adjacent parcels within a block to vary street-wall length.
+    // The reserved circular tower and cross-street clearances take precedence.
+    const paired=i%4>=2 && row<nearRows && !(row===6 && col>=2 && col<=3) &&
+      (row+(col<0?2:0)+Math.floor(i/4))%4!==0;
+    if(paired){
+      if(i%4===3)return;
+      const extra=6.35,wideX=col<0?x-extra:x,width=w+extra;
+      if(!wing && (row+(col<0?1:0))%3===0){
+        courtyardHotel(wideX,z,width,Math.max(3.8,h),d,seed);
+      }else{
+        const family=row%3===0?BuildingType.CURTAIN_WALL:row%3===1?BuildingType.BRICK_LOFT:BuildingType.DECO;
+        const baySeed=6*Math.floor(seed/6)+family+seed%1;
+        building(wideX,z,width,h,d,baySeed,row<12 && !wing);
+      }
       return;
     }
     if(row<nearRows){
@@ -940,7 +1157,9 @@ varying vec3 worldPoint,toEye;
       block(x,0,z,w,h,d,seed);
     }
   }
+  let casterCount=0;
   for(let row=0;row<totalRows;row++){
+    if(row===19)casterCount=vertices.length/13;
     for(let col=0;col<16;col++)makeLot(row,col,false);
   }
   lot=[0,0,0];
@@ -1040,6 +1259,53 @@ varying vec3 worldPoint,toEye;
     gl.activeTexture(gl.TEXTURE0);queue();
   };
   signImage.src='assets/boulevard-signs.png';
+  let masonryImages=0;
+  function loadMasonryMap(unit,file){
+    const tex=gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([128,128,192]));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.activeTexture(gl.TEXTURE0);
+    const image=new Image();
+    image.onload=()=>{
+      gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
+      const conversion=gl.getParameter(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,conversion);
+      gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.activeTexture(gl.TEXTURE0);masonryImages++;queue();
+    };
+    image.src='assets/'+file;
+  }
+  loadMasonryMap(3,'masonry-color.webp');loadMasonryMap(4,'masonry-surface.webp');
+  const shadowTarget=gl.createFramebuffer(),shadowTexture=gl.createTexture(),shadowDepth=gl.createRenderbuffer();
+  gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,shadowTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1024,1024,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  for(const [key,value] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],
+    [gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,key,value);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,shadowTarget);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,shadowTexture,0);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,shadowDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,1024,1024);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,shadowDepth);
+  const shadowsReady=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);
+  let lastShadowAspect=0,lastShadowMoving=false;
+  function updateShadows(aspect){
+    const moving=pulses.length>0;
+    if(!shadowsReady || (!moving && !lastShadowMoving && lastShadowAspect===aspect))return;
+    lastShadowMoving=moving;lastShadowAspect=aspect;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,shadowTarget);gl.viewport(0,0,1024,1024);
+    gl.clearColor(1.,1.,1.,1.);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+    gl.useProgram(shadowCaster);gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
+    const point=attribute(shadowCaster,'point',3,52),anchor=attribute(shadowCaster,'lot',3,52,28);
+    gl.uniform1f(gl.getUniformLocation(shadowCaster,'aspect'),aspect);
+    gl.uniform4fv(gl.getUniformLocation(shadowCaster,'look'),look);
+    gl.uniform1i(gl.getUniformLocation(shadowCaster,'waveCount'),pulses.length);
+    gl.uniform2fv(gl.getUniformLocation(shadowCaster,'waves[0]'),waves);
+    gl.drawArrays(gl.TRIANGLES,0,casterCount);
+    gl.disableVertexAttribArray(anchor);gl.disableVertexAttribArray(point);
+  }
   function attribute(p,name,size,stride=0,offset=0){
     const loc=gl.getAttribLocation(p,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,stride,offset);return loc;
   }
@@ -1118,6 +1384,7 @@ varying vec3 worldPoint,toEye;
     }
     const scale=Math.min(1.25,devicePixelRatio,1600/canvas.clientWidth);
     const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
+    updateShadows(w/h);
     gl.bindFramebuffer(gl.FRAMEBUFFER,target);
     if(canvas.width!==w||canvas.height!==h||!canvas.dataset.ready){
       canvas.width=w;canvas.height=h;gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -1137,6 +1404,11 @@ varying vec3 worldPoint,toEye;
       attribute(ground,'surfaceNormal',3,52,40);
     }
     bindDistrict(mesh);
+    gl.uniform1i(gl.getUniformLocation(ground,'shadowMap'),5);
+    gl.uniform1i(gl.getUniformLocation(ground,'shadowsReady'),shadowsReady);
+    gl.uniform1i(gl.getUniformLocation(ground,'wallColor'),3);
+    gl.uniform1i(gl.getUniformLocation(ground,'wallSurface'),4);
+    gl.uniform1i(gl.getUniformLocation(ground,'masonryReady'),masonryImages===2);
     gl.uniform1i(gl.getUniformLocation(ground,'signAtlas'),2);
     gl.uniform1i(gl.getUniformLocation(ground,'cityProbe'),1);
     gl.uniform1i(gl.getUniformLocation(ground,'probeReady'),probeLoaded?1:0);
