@@ -41,6 +41,24 @@
     vec3 impactPoint(float aspect){
       return vec3(discCameraCenter(aspect).x,.32,impactZ);
     }`;
+  const avenueHalf=7.5, sideHalf=1.9, crossHalf=2.3;
+  const blockWidth=4*6.8+5., streetOrigin=avenueHalf+1.-sideHalf;
+  const crossPeriod=30, crossOrigin=1, nearRows=26, totalRows=72;
+  const travelLength=720, tileWidth=2*blockWidth, boundary=streetOrigin+tileWidth;
+  function crossDistance(z){
+    return Math.abs(z-crossOrigin-Math.round((z-crossOrigin)/crossPeriod)*crossPeriod);
+  }
+  function rowFront(row){return 4+8*row+6*Math.floor(row/3);}
+  function columnFront(i){return sideHalf+.55+blockWidth*Math.floor(i/4)+6.8*(i%4);}
+  // Close surfaces keep fine depth precision for occluding the CD and shafts.
+  const sceneDepth=`float packDepth(float z){return z<240.?z/300.:.8+.2*clamp((z-240.)/800.,0.,1.);}
+    float unpackDepth(float a){return a<.8?a*300.:240.+(a-.8)*4000.;}`;
+  const atmosphere=`vec3 skyAir(vec2 uv){
+    float haze=exp(-abs(uv.y-.62)*7.);
+    vec3 c=mix(vec3(.030,.044,.11),vec3(.55,.455,.535),haze);
+    c+=vec3(.26,.14,.085)*exp(-length((uv-vec2(.72,.59))*vec2(3.2,6.)));
+    return c;
+  }`;
   const ground = program(`attribute vec3 point, lot;
 attribute vec4 facade;
 uniform float aspect, trafficTime, districtOffset;
@@ -54,6 +72,7 @@ varying vec3 musicLight;
 
 ${cameraModel}
 float swell(float distanceFromDisc) {
+  if(distanceFromDisc>240.)return 0.;
   float height=0.;
   for(int i=0;i<8;i++){
     if(i>=waveCount)break;
@@ -84,10 +103,10 @@ void main(){
     float roadZ=point.z;
     if(lot.z<0.){
       float direction=sign(lot.x);
-      roadZ=mod(lot.y+direction*trafficTime*(-lot.z)+8.,216.)-8.;
+      roadZ=mod(lot.y+direction*trafficTime*(-lot.z)+8.,${travelLength.toFixed(1)})-8.;
       pos.z+=roadZ-lot.y;
     }
-    float wave=swell(distance(vec2(0.,roadZ),origin));
+    float wave=swell(distance(vec2(0.,roadZ),origin))*(1.-smoothstep(${avenueHalf.toFixed(1)},${(avenueHalf+4).toFixed(1)},abs(point.x)));
     pos.x+=.56*wave;
     pos.y+=.77*wave;
     if(lot.z<0.){
@@ -102,12 +121,53 @@ void main(){
     }
   }
   float z=pos.z+back;
-  vec2 view=pos.xy-vec2(eye.x,mix(19.5,28.,wide)+eye.y);
+  vec2 view=pos.xy-vec2(eye.x,mix(21.5,31.5,wide)+eye.y);
   gl_Position=vec4(view.x*lens/aspect,view.y*lens+z*.24,z*.997-.7,z);
-  face=facade; distanceZ=z;
+  face=facade;
+  if(facade.w==3.)face.xy=point.xz;
+  distanceZ=z;
 }
 `, `precision highp float;
     varying vec4 face; varying float distanceZ; varying vec3 musicLight;
+    uniform vec2 pixel;
+    ${atmosphere}
+    ${sceneDepth}
+    const float avenueHalf=${avenueHalf.toFixed(2)}, sideHalf=${sideHalf.toFixed(2)}, crossHalf=${crossHalf.toFixed(2)};
+    float crossing(float z){return abs(mod(z-${crossOrigin.toFixed(1)}+15.,${crossPeriod.toFixed(1)})-15.);}
+    vec3 streets(vec2 world){
+      float x=abs(world.x), z=world.y;
+      float cross=crossing(z),side=abs(mod(x-${streetOrigin.toFixed(2)}+${(blockWidth/2).toFixed(2)},${blockWidth.toFixed(2)})-${(blockWidth/2).toFixed(2)});
+      if(x<avenueHalf+4.)side=100.;
+      float arterial=x-avenueHalf, local=side-sideHalf, lateral=cross-crossHalf;
+      float edge=min(arterial,min(local,lateral));
+      float aa=clamp(distanceZ*.00055,.035,.55);
+      vec3 asphalt=mix(vec3(.128,.130,.158),vec3(.083,.089,.118),1.-smoothstep(-aa,aa,arterial));
+      vec3 paving=vec3(.18,.175,.19)+.025*step(.91,fract(z*.67));
+      vec3 c=mix(asphalt,paving,smoothstep(-aa,aa,edge));
+      float curb=1.-smoothstep(.06,.18+aa,abs(edge-.12));
+      c+=vec3(.34,.32,.30)*curb;
+      float openJunction=smoothstep(crossHalf+.45,crossHalf+.85,cross);
+      float dash=smoothstep(.16,.25,fract(z/4.8))*(1.-smoothstep(.66,.76,fract(z/4.8)));
+      float stripe=1.-smoothstep(.055,.10+aa,abs(x-avenueHalf*.5));
+      float yellow=1.-smoothstep(.040,.080+aa,abs(x-.13));
+      c+=openJunction*(vec3(.40,.37,.34)*stripe*dash+vec3(.68,.49,.19)*yellow);
+      float crossDash=1.-smoothstep(.045,.10+aa,cross);
+      c+=vec3(.48,.37,.24)*crossDash*step(.60,fract(world.x/4.6))*smoothstep(.35,.85,min(arterial,local));
+      float localDash=(1.-smoothstep(.04,.10+aa,side))*step(.61,fract(z/4.2));
+      c+=vec3(.34,.32,.28)*localDash*openJunction;
+      float stopBar=(1.-smoothstep(.065,.13+aa,abs(arterial-1.05)))*(1.-smoothstep(-.28,-.1,lateral));
+      c+=vec3(.48,.46,.42)*stopBar;
+      float zebras=(1.-smoothstep(.42,.55+aa,abs(cross-crossHalf-.93)))*step(.33,fract((world.x+.11)/.94));
+      c+=vec3(.47,.44,.40)*zebras*(1.-smoothstep(-.35,-.1,arterial));
+      for(int i=0;i<2;i++){
+        float signX=float(i)*2.-1.;
+        float dz=mod(z+3.-float(i)*6.,12.)-6.;
+        vec2 delta=vec2(world.x-signX*(avenueHalf-1.15),dz);
+        float pool=exp(-dot(delta*vec2(.53,.42),delta*vec2(.53,.42)));
+        if(crossing(z-dz)>crossHalf+1.)c+=vec3(.39,.225,.10)*pool;
+      }
+      return c;
+    }
     float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     void main(){
       float kind=floor(face.z/128.),seed=mod(face.z,128.),side=face.w;
@@ -158,19 +218,7 @@ void main(){
       }
       if(side < -1.5) c=mix(vec3(.09,.10,.12),vec3(.44,.36,.30),clamp(-side-2.,0.,1.));
       if(side>1.5) c=vec3(1.,.55,.19);
-      if(side==3.) {
-        float lane=fract(face.x*.5);
-        float paint=step(.965,lane)*step(.48,fract(face.y*.23));
-        float reflection=pow(max(0.,sin(face.x*7.+sin(face.y*1.3)*.37)),7.);
-        c=vec3(.085,.087,.108)+paint*vec3(.41,.36,.25)+reflection*vec3(.12,.067,.033);
-        // A staggered pair of luminaires every 12 units, matching the lamp mesh.
-        for(int i=0;i<2;i++){
-          float edge=float(i)*2.-1.;
-          vec2 delta=vec2(face.x-4.-edge*2.65,mod(face.y+3.-float(i)*6.,12.)-6.);
-          float pool=exp(-dot(delta*vec2(.61,.42),delta*vec2(.61,.42)));
-          c+=vec3(.50,.278,.095)*pool*(.70+.52*reflection);
-        }
-      }
+      if(side==3.)c=streets(face.xy);
       if(side>3.5)c=vec3(.95,.9,.65);
       if(side>=5. && side<6.) c=mix(vec3(.09,.25,.35),vec3(.78,.22,.09),fract(seed*.73))*(side-4.);
       if(side==6.) c=vec3(.18,.32,.40);
@@ -183,21 +231,21 @@ void main(){
       if(side==12.) c=vec3(.12,.125,.14);
       if(side==13.) c=vec3(.20,.22,.25);
       if(side==14.) c=vec3(1.,.84,.55);
-      gl_FragColor=vec4(mix(c,vec3(.31,.255,.31),min(.62,distanceZ*.0018)),min(distanceZ/240.,.985));
+      float mist=max(distanceZ-28.,0.);
+      float visibility=exp(-.000022*mist*mist);
+      gl_FragColor=vec4(mix(skyAir(gl_FragCoord.xy*pixel),c,visibility),packDepth(distanceZ));
     }`);
   const quadVertex='attribute vec2 point; varying vec2 uv; void main(){uv=point*.5+.5;gl_Position=vec4(point,0.,1.);}';
   const sky=program(quadVertex,`precision highp float; varying vec2 uv;
+    ${atmosphere}
     float noise(vec2 p) {
       vec2 cell=floor(p), f=fract(p); f=f*f*(3.-2.*f);
       vec4 v=fract(sin(dot(cell,vec2(37.,17.))+vec4(0.,37.,17.,54.))*4375.23);
       return mix(mix(v.x,v.y,f.x),mix(v.z,v.w,f.x),f.y);
     }
     void main(){
-      float haze=exp(-abs(uv.y-.53)*6.);
-      vec3 c=mix(vec3(.023,.039,.105),vec3(.53,.29,.35),haze);
-      vec2 sun=uv-vec2(.73,.55);
-      c+=vec3(.38,.18,.11)*exp(-length(sun*vec2(2.5,4.7)));
-      c+=vec3(.09,.10,.16)*noise(uv*vec2(7.,29.))*smoothstep(.48,.84,uv.y);
+      vec3 c=skyAir(uv);
+      c+=vec3(.09,.10,.16)*noise(uv*vec2(7.,29.))*smoothstep(.69,.84,uv.y);
       gl_FragColor=vec4(c,1.);
     }`);
   const finish=program(quadVertex,`precision highp float;
@@ -206,6 +254,7 @@ void main(){
     uniform vec4 look;
     uniform vec2 packet;
     ${cameraModel}
+    ${sceneDepth}
     vec3 musicBeam(vec3 ray,vec3 camera,float surfaceZ,float aspect){
       vec3 top=discCameraCenter(aspect)+camera;
       vec3 touchdown=impactPoint(aspect);
@@ -255,8 +304,8 @@ void main(){
       if(show>.001){
         float wide=wideView(aspect), lens=mix(1.30,1.42,wide);
         vec3 ray=vec3((uv.x*2.-1.)*aspect/lens,(uv.y*2.-1.-.24)/lens,1.);
-        vec3 camera=vec3(eye.x,mix(19.5,28.,wide)+eye.y,-setback(aspect));
-        float depth=240.*texture2D(city,uv).a;
+        vec3 camera=vec3(eye.x,mix(21.5,31.5,wide)+eye.y,-setback(aspect));
+        float depth=unpackDepth(texture2D(city,uv).a);
         c+=show*musicBeam(ray,camera,depth,aspect);
 
       }
@@ -284,7 +333,7 @@ void main(){
     }
     void main(){
       float wide=wideView(aspect),f=mix(1.30,1.42,wide);
-      vec3 camera=vec3(eye.x,mix(19.5,28.,wide)+eye.y,-setback(aspect));
+      vec3 camera=vec3(eye.x,mix(21.5,31.5,wide)+eye.y,-setback(aspect));
       origin=vec3(emitter.x,.45,emitter.y)-camera;
       float id=emitter.z, head=emitter.w, group=mod(id,3.);
       float band=group<1.?treble.x:group<2.?treble.y:treble.z;
@@ -297,7 +346,8 @@ void main(){
       vec3 color=.50+.50*cos(6.283*(look.x+group*.125+id*.019+vec3(.63,.31,.04)));
       // Apply atmospheric extinction in depth so the two edges have exactly
       // the same brightness as the central district at the same distance.
-      radiance=(.10+.90*color)*power*show*exp(-.011*max(0.,origin.z-58.));
+      float transmission=exp(-.011*max(0.,origin.z-58.));
+      radiance=(.10+.90*color)*power*show*transmission;
       vec2 lens=vec2(f/aspect,f);
       vec3 tip=origin+axis*limits.x;
       float tipRadius=(.20+limits.x*limits.y)*3.4;
@@ -306,7 +356,7 @@ void main(){
       vec2 sides=vec2(1.,-1.);
       vec2 baseOutside=sides*origin.x-origin.z*slope-sideNormal;
       vec2 tipOutside=sides*tip.x-tip.z*slope-tipRadius*sideNormal;
-      if(power*show<.001 || max(min(baseOutside.x,tipOutside.x),min(baseOutside.y,tipOutside.y))>0.){
+      if(power*show*transmission<.003 || max(min(baseOutside.x,tipOutside.x),min(baseOutside.y,tipOutside.y))>0.){
         gl_Position=vec4(2.,2.,0.,1.);return;
       }
       vec4 base=projectedBounds(origin,1.,lens);
@@ -320,12 +370,13 @@ void main(){
     varying vec2 limits;
     varying float phase;
     ${cameraModel}
+    ${sceneDepth}
     float integral(float x){return x*inversesqrt(1.+x*x);}
     void main(){
       vec2 uv=gl_FragCoord.xy*pixel;
       float aspect=pixel.y/pixel.x, f=mix(1.30,1.42,wideView(aspect));
       vec3 ray=vec3((uv.x*2.-1.)*aspect/f,(uv.y*2.-1.-.24)/f,1.);
-      float surface=240.*texture2D(city,uv).a;
+      float surface=unpackDepth(texture2D(city,uv).a);
       float along=dot(ray,axis),start=dot(-origin,axis);
       vec3 v=ray-axis*along, offset=-origin-axis*start;
       float v2=max(.0001,dot(v,v));
@@ -374,6 +425,7 @@ void main(){
       gl_Position=vec4(ndc*pos.z,pos.z*.997-.7,pos.z);
       distanceZ=pos.z;
     }`,`precision highp float; varying vec3 N,V; varying vec2 st; varying float distanceZ;
+    ${sceneDepth}
     uniform vec3 baseColor; uniform float metallic,roughness,film,ior,thickness,reveal;
     vec3 environment(vec3 r,float rough){
       float horizon=exp(-abs(r.y+.12)*(6.-3.*rough));
@@ -411,7 +463,7 @@ void main(){
       vec3 reflectedStrip=environment(refl,.55)+vec3(.68,.78,.89);
       color+=film*metallic*reflectedStrip*(.14+fan*(.14+.83*spectrum)+glint*.90);
       color*=1.+film*.055*cos(length(radial)*320.);
-      gl_FragColor=vec4(pow(color/(1.+.38*color),vec3(1./2.2)),min(distanceZ/240.,.985));
+      gl_FragColor=vec4(pow(color/(1.+.38*color),vec3(1./2.2)),packDepth(distanceZ));
     }`);
   let compactDisc=null;
   async function loadDisc(){
@@ -460,12 +512,12 @@ void main(){
   function recordAlley(cells,column,row,midX,front,depth){
     const back=previousBack[column];
     previousBack[column]=front+depth;
-    if(row===0 || front-back<=1.6)return;
-    if(cells===coreAlleys && Math.abs(midX)<=5.6)return;
+    if(row===0 || row%3===0 || front-back<=1.6)return;
+    if(cells===coreAlleys && Math.abs(midX)<=avenueHalf+1.)return;
     // Each adjacent pair of columns has four depth bands. Use the same zoning
     // in the core and every wing so light density follows the building grid.
     const depthBand=Math.floor((row-1)*4/25);
-    const key=4*Math.floor(column/2)+depthBand;
+    const key=Math.floor(column/2)+":"+depthBand;
     if(!cells.has(key))cells.set(key,[]);
     cells.get(key).push([midX,(front+back)/2]);
   }
@@ -580,28 +632,43 @@ void main(){
       }
     }
   }
-  for(let row=0;row<26;row++) for(let col=-9;col<9;col++){
-    const z=row*8+4+random()*2;
-    const x=(col<0?col*6.8-1.8:col*6.8+3.3)+random();
-    const w=3.9+random()*2, d=4+random()*2, seed=random()*99;
-    const h=2+random()*7+Math.min(row/8,1)*Math.pow(random(),2)*27;
-    recordAlley(coreAlleys,col+9,row,x+w*.5,z,d);
-    building(x,z,w,h,d,seed,row<12 && Math.abs(col)<6);
-  }
-  lot=[0,0,0];
-  // Continuous pavement under the blocks closes the sightlines exposed by the raised camera.
-  for(let z=-4;z<220;z+=8) for(const side of [-1,1]){
-    for(let i=0;i<9;i++){
-      const x=side*(4+i*7.4), end=x+side*7.4;
-      quad([[x,-1.,z],[end,-1.,z],[end,-1.,z+8],[x,-1.,z+8]],7.4,8,0,12);
+  function makeLot(row,column,wing){
+    const z=rowFront(row)+random()*1.4;
+    const w=3.9+random()*2,d=4+random()*2,seed=random()*99;
+    const col=wing?column:column-8, i=col<0?-col-1:col;
+    let x=(wing?0:streetOrigin)+columnFront(i)+random()*.55;
+    if(col<0)x=-x-w;
+    // Low corner lots reveal the side-street mouths; taller buildings sit behind them.
+    const corner=(row%3===2 && (i<2 || i%4===3)) ? .53 : 1.;
+    const h=(2+random()*7+Math.min(row/8,1)*random()**2*27)*corner;
+    recordAlley(wing?wingAlleys:coreAlleys,column,row,x+w*.5,z,d);
+    if(row<nearRows){
+      building(x,z,w,h,d,seed,row<12 && Math.abs(col)<6);
+    }else{
+      // Simple roof silhouettes and facade windows carry the street grid into haze.
+      activeType=Math.floor(seed)%typeCount;lot=[x+w/2,z+d/2,h];
+      block(x,0,z,w,h,d,seed);
     }
   }
-  for(let z=-14;z<230;z+=1.5){
-    quad([[-4,0,z],[4,0,z],[4,0,z+1.5],[-4,0,z+1.5]],8,1.5,0,3,z);
+  for(let row=0;row<totalRows;row++){
+    for(let col=0;col<16;col++)makeLot(row,col,false);
   }
-  for(let z=3;z<207;z+=12){
+  lot=[0,0,0];
+  // The continuous street surface deforms on both sides of each intersection.
+  // Beyond visible blocks it meets a fully opaque layer of distance fog.
+  const pavementEdges=[-16000,-avenueHalf-4,-avenueHalf,avenueHalf,avenueHalf+4,16000];
+  for(let z=-14;z<1100;){
+    const step=z<260?1.5:12;
+    for(let i=1;i<pavementEdges.length;i++){
+      const x=pavementEdges[i-1],end=pavementEdges[i];
+      quad([[x,0,z],[end,0,z],[end,0,z+step],[x,0,z+step]],end-x,step,0,3,z);
+    }
+    z+=step;
+  }
+  for(let z=3;z<travelLength;z+=12){
     for(const edge of [-1,1]){
-      const pole=edge*3.76, head=edge*2.65, station=z+(edge>0?6:0);
+      const pole=edge*(avenueHalf-.22),head=edge*(avenueHalf-1.15),station=z+(edge>0?6:0);
+      if(crossDistance(station)<=crossHalf+1.)continue;
       block(pole-.14,0,station-.16,.28,.34,.32,0,false,13);
       block(pole-.065,.34,station-.065,.13,3.20,.13,0,false,13);
       block(Math.min(head,pole)-.065,3.43,station-.08,Math.abs(head-pole)+.13,.14,.16,0,false,13);
@@ -610,8 +677,9 @@ void main(){
     }
   }
   // All pieces of a vehicle share one anchor, speed and suspension.
-  for(const direction of [-1,1]) for(let i=0;i<22;i++){
-    const x=direction*1.35, z=i*(216/22)+random()*3, seed=random()*20;
+  for(const direction of [-1,1]) for(let i=0;i<72;i++){
+    const lane=i%2===0 ? .25 : .75;
+    const x=direction*avenueHalf*lane,z=i*(travelLength/72)+random()*5,seed=random()*20;
     lot=[x,z,direction<0?-5.8:-6.6];
     block(x-.52,.16,z-1.08,1.04,.37,2.16,seed,false,5.85);
     block(x-.42,.53,z-.56,.84,.28,1.05,seed,false,6);
@@ -626,21 +694,13 @@ void main(){
   function buffer(data){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return b;}
   const coreCount=vertices.length/10, mesh=buffer(vertices);
   // Repeat a low-detail lateral district until even the far corners of the viewport are covered.
-  const tileWidth=8*6.8, boundary=63.;
   vertices=[];
   const wingRows=[];
-  for(let row=0;row<26;row++){
+  for(let row=0;row<totalRows;row++){
     wingRows.push(vertices.length/10);
-    for(let col=0;col<8;col++){
-      const x=col*6.8+random(), z=4+row*8+random()*1.3;
-      const w=4.2+random()*1.4,d=4.6+random(),h=3.+random()*8+Math.min(row/8,1)*random()**2*26,seed=random()*99;
-      recordAlley(wingAlleys,col,row,x+w*.5,z,d);
-      building(x,z,w,h,d,seed,false);
-    }
+    for(let col=0;col<8;col++)makeLot(row,col,true);
   }
   wingRows.push(vertices.length/10);
-  lot=[0,0,0];
-  for(let z=-4;z<220;z+=8)quad([[0,-1,z],[tileWidth,-1,z],[tileWidth,-1,z+8],[0,-1,z+8]],tileWidth,8,0,12);
   const wing=buffer(vertices),wingCount=vertices.length/10;
   vertices=[];
   const screen=buffer([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]);
@@ -744,19 +804,20 @@ void main(){
     const district=gl.getUniformLocation(ground,'districtOffset');
     gl.uniform1f(district,0);gl.uniform4fv(gl.getUniformLocation(ground,'look'),look);
     gl.uniform1f(gl.getUniformLocation(ground,'aspect'),w/h);
+    gl.uniform2f(gl.getUniformLocation(ground,'pixel'),1/w,1/h);
     gl.uniform1f(gl.getUniformLocation(ground,'trafficTime'),trafficTime);
     gl.uniform1i(gl.getUniformLocation(ground,'waveCount'),pulses.length);
     gl.uniform2fv(gl.getUniformLocation(ground,'waves[0]'),waves);
     gl.uniform1fv(gl.getUniformLocation(ground,'spectrum[0]'),spectrum);
     gl.uniform2fv(gl.getUniformLocation(ground,'eye'),pointer);gl.drawArrays(gl.TRIANGLES,0,coreCount);
     bindDistrict(wing);
-    const halfWidth=(w/h)*235/1.30+5;
+    const halfWidth=(w/h)*(rowFront(totalRows)+24)/1.30+5;
     const wingPairs=Math.max(0,Math.ceil((halfWidth-boundary)/tileWidth));
     for(let tile=0;tile<wingPairs;tile++){
       const edge=boundary+tile*tileWidth;
       // Rows before the near edge of this tile's view frustum never enter the frame.
       // Include a row of margin for camera sway, overhanging trim and both tile edges.
-      const firstRow=Math.min(26,Math.max(0,Math.floor((((edge-4)*1.30*h/w)-20)/8)-1));
+      const firstRow=Math.min(totalRows,Math.max(0,Math.floor((((edge-4)*1.30*h/w)-20)/10)-2));
       const start=wingRows[firstRow];
       gl.uniform1f(district,edge);gl.drawArrays(gl.TRIANGLES,start,wingCount-start);
       gl.uniform1f(district,-edge-tileWidth);gl.drawArrays(gl.TRIANGLES,start,wingCount-start);
