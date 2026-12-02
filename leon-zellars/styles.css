@@ -513,3 +513,9 @@ body{background:var(--ink)}
 .music-section .gallery-frame .release-grid::-webkit-scrollbar{display:none;width:0;height:0}
 .gallery-frame .release-card[data-reveal]{animation:none!important;opacity:1;transform:none}
 @media(min-width:2050px){.music-section .gallery-frame{max-width:1800px;margin-inline:auto}}
+
+/* Full-bleed album reel and icon-only transport control. */
+.music-section > .gallery-frame{width:auto;max-width:none;margin-inline:-6vw;padding-inline:clamp(10px,1.5vw,24px)}
+.gallery-frame .gallery-buttons [data-gallery-auto]{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%}
+.gallery-frame [data-gallery-auto] svg{width:18px;height:18px;display:none;fill:currentColor;pointer-events:none}
+.gallery-frame [data-gallery-auto][data-gallery-state="pause"] .gallery-pause-icon,.gallery-frame [data-gallery-auto][data-gallery-state="play"] .gallery-play-icon{display:block}

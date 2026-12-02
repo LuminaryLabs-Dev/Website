@@ -9,7 +9,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!originals.length || !toggle) return;
   let enabled = !reduced.matches, visible = !('IntersectionObserver' in window);
-  let hovering = false, pointerDown = false, focused = false;
+  let hovering = false, pointerDown = false, focused = false, pointerKind = "";
   let copies = [], period = 0, position = 0, raf = 0, last = 0, holdUntil = 0;
   const speed = 42; // CSS pixels per second; decreasing scrollLeft moves the covers right.
   const limit = () => Math.max(0, gallery.scrollWidth - gallery.clientWidth);
@@ -41,6 +41,17 @@
     copy.querySelectorAll('img').forEach(img => img.loading = 'eager');
     return copy;
   }
+  function ensureTrailingCopies() {
+    if (!period || !copies.length) return;
+    // One preceding cycle and enough following cycles for a full-width reel,
+    // including ultrawide screens and the next manual navigation step.
+    const needed = (1 + Math.ceil((gallery.clientWidth + 64) / period)) * originals.length;
+    while (copies.length < needed) {
+      const extra = originals.map(makeCopy);
+      copies.push(...extra);
+      gallery.append(...extra);
+    }
+  }
   function measure() {
     if (!copies.length) { period = 0; return; }
     const next = originals[0].getBoundingClientRect().left - copies[0].getBoundingClientRect().left;
@@ -48,10 +59,11 @@
     if (Math.abs(next - period) > .05) {
       const phase = period ? mod(gallery.scrollLeft, period) / period : 0;
       period = next;
+      ensureTrailingCopies();
       if (!focused && !pointerDown) gallery.scrollLeft = period * (1 + phase);
       position = gallery.scrollLeft;
       last = 0;
-    }
+    } else { ensureTrailingCopies(); }
   }
   function setupCopies() {
     if (!reduced.matches && !copies.length) {
@@ -70,18 +82,22 @@
       position = gallery.scrollLeft;
     }
   }
+  const canLoop = () => period > 0 && limit() >= 2 * period - 2;
   function sync() {
-    const max = limit(), looping = period > gallery.clientWidth;
+    const max = limit(), looping = canLoop();
     arrows.forEach(button => {
       button.disabled = !looping && (Number(button.dataset.galleryDirection) < 0
         ? gallery.scrollLeft <= 1 : gallery.scrollLeft >= max - 1);
     });
     toggle.disabled = reduced.matches || !looping;
-    toggle.textContent = reduced.matches ? 'Auto-scroll off' : enabled ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-label', reduced.matches ? 'Auto-scroll disabled by reduced motion' : enabled ? 'Pause auto-scroll' : 'Resume auto-scroll');
+    const state = enabled && !reduced.matches ? 'pause' : 'play';
+    const label = reduced.matches ? 'Auto-scroll disabled by reduced motion' : enabled ? 'Pause auto-scroll' : 'Resume auto-scroll';
+    if (toggle.dataset.galleryState !== state) toggle.dataset.galleryState = state;
+    if (toggle.getAttribute('aria-label') !== label) toggle.setAttribute('aria-label', label);
+    if (toggle.title !== label) toggle.title = label;
   }
   function eligible() {
-    return enabled && !reduced.matches && visible && !document.hidden && !hovering && !pointerDown && !focused && period > gallery.clientWidth;
+    return enabled && !reduced.matches && visible && !document.hidden && !hovering && !pointerDown && !focused && canLoop();
   }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; }
   function schedule() {
@@ -101,9 +117,10 @@
     raf = requestAnimationFrame(tick);
   }
   function manual() { holdUntil = performance.now() + 3500; last = 0; position = gallery.scrollLeft; schedule(); }
+  function resumeAfterHover() { holdUntil = 0; last = 0; position = gallery.scrollLeft; schedule(); }
   arrows.forEach(button => button.addEventListener('click', () => {
     manual();
-    if (period > gallery.clientWidth) gallery.scrollLeft = middle(gallery.scrollLeft);
+    if (canLoop()) gallery.scrollLeft = middle(gallery.scrollLeft);
     const cards = [...gallery.querySelectorAll('.release-card')];
     const offset = gallery.getBoundingClientRect().left + gallery.clientLeft;
     const padding = parseFloat(getComputedStyle(gallery).paddingInlineStart) || 0;
@@ -117,16 +134,27 @@
   toggle.addEventListener('click', () => { enabled = !enabled; if (enabled) holdUntil = 0; sync(); schedule(); });
   gallery.addEventListener('scroll', sync, {passive:true});
   gallery.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; schedule(); } });
-  gallery.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovering = false; manual(); } });
-  gallery.addEventListener('pointerdown', () => { pointerDown = true; schedule(); }, {passive:true});
-  const release = () => { if (pointerDown) { pointerDown = false; manual(); } };
+  gallery.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') { hovering = false; resumeAfterHover(); }
+  });
+  gallery.addEventListener('pointerdown', event => {
+    pointerDown = true; pointerKind = event.pointerType; focused = false; schedule();
+  }, {passive:true});
+  const release = () => {
+    if (!pointerDown) return;
+    pointerDown = false;
+    if (pointerKind === 'mouse' && !hovering) resumeAfterHover();
+    else manual();
+  };
   window.addEventListener('pointerup', release, {passive:true});
   window.addEventListener('pointercancel', release, {passive:true});
-  window.addEventListener('blur', release);
+  window.addEventListener('blur', () => { release(); hovering = false; schedule(); });
   gallery.addEventListener('wheel', manual, {passive:true});
-  gallery.addEventListener('keydown', manual);
-  gallery.addEventListener('focusin', () => { focused = true; schedule(); });
-  gallery.addEventListener('focusout', event => { if (!gallery.contains(event.relatedTarget)) { focused = false; manual(); } });
+  gallery.addEventListener('keydown', () => { focused = true; manual(); });
+  gallery.addEventListener('focusin', event => { focused = event.target.matches(':focus-visible'); schedule(); });
+  gallery.addEventListener('focusout', event => {
+    if (!gallery.contains(event.relatedTarget)) { focused = false; resumeAfterHover(); }
+  });
   const resize = () => { measure(); sync(); schedule(); };
   window.addEventListener('resize', resize, {passive:true});
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(gallery);
