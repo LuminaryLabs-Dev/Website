@@ -15,7 +15,7 @@
   <link href="/assets/css/site-motion.css?v=20260906-unified-1" rel="stylesheet"/>
   <link href="/assets/css/shader-renderer.css?v=20260901-1" rel="stylesheet"/>
   <link rel="manifest" href="/nexus-arcade/manifest.webmanifest">
-  <link rel="stylesheet" href="/nexus-arcade/styles.css?v=arcade-record-3">
+  <link rel="stylesheet" href="/nexus-arcade/styles.css?v=arcade-cabinet-corridor-1">
  <link rel="preload" href="/public/fonts/rajdhani-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/page-presentation.css?v=20260908-loading-1">
 <link rel="preload" as="image" href="/public/home/hero-loading-bulb.png?v=20260908-loading-1" media="(prefers-reduced-motion: no-preference)">
@@ -85,14 +85,31 @@
    </div>
    <section class="presentation-hero cabinet-hero" id="cabinet-showcase" aria-labelledby="cabinet-title">
  <div class="presentation-heading"><div class="presentation-panel" aria-hidden="true"></div><div class="presentation-copy"><p class="eyebrow">Cabinet study</p><h2 id="cabinet-title" tabindex="-1">The Nexus Arcade cabinet</h2><p class="presentation-subtitle">Modern play Retro arcade soul</p></div></div>
- <div class="presentation-visual"><div class="hero-loading-cover" aria-hidden="true"><img class="hero-loading-still" src="/public/home/hero-loading-bulb.png?v=20260908-loading-1" alt="" fetchpriority="high" width="720" height="720"></div><div aria-hidden="true" class="page-scene" data-ambient="" data-scene-src="/assets/shaders/arcade-infinite.glsl?v=20260907-presentation-1">
-<img alt="" class="scene-poster" height="554" src="/public/scenes/arcade-infinite.webp?v=20260907-presentation-1" width="1440"/>
-</div><figure class="cabinet-drawing">
+ <div class="presentation-visual"><div class="hero-loading-cover" aria-hidden="true"><img class="hero-loading-still" src="/public/home/hero-loading-bulb.png?v=20260908-loading-1" alt="" fetchpriority="high" width="720" height="720"></div><div aria-hidden="true" class="page-scene" data-ambient="" data-scene-src="/assets/shaders/arcade-infinite.glsl?v=20261202-cabinet-corridor-1">
+<img alt="" class="scene-poster" height="554" src="/public/scenes/arcade-infinite.webp?v=20261202-cabinet-corridor-1" width="1440"/>
+</div><svg class="cabinet-filter-defs" aria-hidden="true" focusable="false" width="0" height="0">
+<defs>
+<filter id="cabinet-background-key" color-interpolation-filters="sRGB" filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse" x="-20%" y="-20%" width="140%" height="140%">
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.333333 -.333333 -.333333 0 1" result="key-raw"/>
+<feComponentTransfer in="key-raw" result="key"><feFuncA type="linear" slope="10" intercept="-0.8"/></feComponentTransfer>
+<feComposite in="SourceGraphic" in2="key" operator="in" result="cutout"/>
+<feGaussianBlur in="cutout" stdDeviation="6" result="shadow-blur"/>
+<feOffset in="shadow-blur" dx="0" dy="5" result="shadow-offset"/>
+<feFlood flood-color="#000000" flood-opacity=".62" result="shadow-color"/>
+<feComposite in="shadow-color" in2="shadow-offset" operator="in" result="shadow"/>
+<feMorphology in="cutout" operator="dilate" radius="1.3" result="expanded"/>
+<feFlood flood-color="#ffffff" flood-opacity=".96" result="white"/>
+<feComposite in="white" in2="expanded" operator="in" result="white-shape"/>
+<feComposite in="white-shape" in2="cutout" operator="out" result="outline"/>
+<feGaussianBlur in="outline" stdDeviation="1.2" result="glow"/>
+<feMerge><feMergeNode in="shadow"/><feMergeNode in="glow"/><feMergeNode in="outline"/><feMergeNode in="cutout"/></feMerge>
+</filter>
+</defs>
+</svg><figure class="cabinet-drawing">
 <div class="cad-views">
-<img alt="Nexus Arcade cabinet perspective CAD drawing" loading="lazy" src="/public/NexusArcadePics/cad/cabinet-perspective.png"/>
-<img alt="Nexus Arcade cabinet front elevation CAD drawing" loading="lazy" src="/public/NexusArcadePics/cad/cabinet-front.png"/>
+<div class="cad-view cad-view-perspective"><img alt="Nexus Arcade cabinet perspective CAD drawing" loading="lazy" src="/public/NexusArcadePics/cad/cabinet-perspective.png"/></div>
+<div class="cad-view cad-view-front"><img alt="Nexus Arcade cabinet front elevation CAD drawing" loading="lazy" src="/public/NexusArcadePics/cad/cabinet-front.png"/></div>
 </div>
-
 </figure></div>
  <div class="presentation-actions"><div class="presentation-links"><a class="site-button " href="#library">Back to games <span aria-hidden="true">↑</span></a><a class="text-action" href="#arcade-revival">Explore the cabinet <span aria-hidden="true">↓</span></a></div><button class="motion-toggle" data-motion-toggle="" hidden="" type="button">
      Pause motion

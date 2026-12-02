@@ -26,6 +26,14 @@ vec2 scene(vec3 p){
  vec3 buttons=q-vec3(-.62,1.67,.22);buttons.z=mod(buttons.z+.12,.24)-.12;
  if(abs(q.z-.22)<.36)hit=closer(hit,vec2(length(buttons)-.062,6.));
  hit=closer(hit,vec2(box3(q-vec3(-.754,.73,0.),vec3(.025,.28,.25))-.008,8.));
+ // Optional cabinet side panel and base trim. These stay within the existing
+ // corridor silhouette and are disabled by the host's light quality tier.
+ if(uDetail>.5){
+  float sidePanel=box3(q-vec3(.706,1.08,0.),vec3(.014,.52,.45))-.006;
+  hit=closer(hit,vec2(sidePanel,9.));
+  float baseTrim=box3(q-vec3(0.,.105,0.),vec3(.704,.055,.675))-.012;
+  hit=closer(hit,vec2(baseTrim,10.));
+ }
  vec3 beam=vec3(p.x,p.y-5.12,mod(p.z+1.7,3.4)-1.7);
  hit=closer(hit,vec2(box3(beam,vec3(4.5,.06,.10)),7.));
  return hit;
@@ -44,27 +52,46 @@ vec3 palette(float id,vec3 p,vec3 n,vec3 rd,float aa){
  float cell=floor((p.z+1.7)/3.4);
  vec3 accent=.48+.42*cos(vec3(.1,2.1,4.2)+cell*1.73+step(0.,p.x)*1.4);
  vec3 base=vec3(.15,.18,.22);
+ float detail=step(.5,uDetail);
  if(id<1.5){
   vec2 grid=abs(fract(p.xz*.42)-.5);
   float seam=1.-smoothstep(.47-aa,.49,max(grid.x,grid.y));
   base=vec3(.12,.15,.19)*(.75+.25*seam);
   base+=accent*.24*exp(-abs(abs(p.x-route(p.z).x)-3.0)*1.6)*(0.5+0.5*cos(p.z*1.848));
- }else if(id<2.5){base=vec3(.17,.22,.26);}
- else if(id<3.5){base=mix(vec3(.12,.16,.21),accent*.42,smoothstep(.61,.69,abs(mod(p.z+1.7,3.4)-1.7)));}
- else if(id<4.5){
+  float aisleGlow=exp(-abs(abs(p.x-route(p.z).x)-1.18)*13.);
+  base+=vec3(.035,.075,.09)*aisleGlow;
+  if(detail>.5)base+=accent*.035*aisleGlow*(.5+.5*sin(p.z*3.2));
+ }else if(id<2.5){
+  float panelLine=1.-smoothstep(.012,.03,abs(fract(p.y*.42)-.5));
+  base=vec3(.15,.19,.23)+vec3(.025)*panelLine;
+ }else if(id<3.5){
+  base=mix(vec3(.105,.135,.17),accent*.34,smoothstep(.61,.69,abs(mod(p.z+1.7,3.4)-1.7)));
+  float brushed=.5+.5*sin(p.y*82.+sin(p.z*21.));
+  base*=.94+.06*brushed*(1.-smoothstep(.003,.015,aa));
+ }else if(id<4.5){
   vec2 uv=vec2(mod(p.z+1.7,3.4)-1.7,p.y-2.12);
   float ring=1.-smoothstep(.025,.05,abs(length(uv*vec2(1.,1.2))-.24-.04*sin(iTime*.6+cell)));
   float bars=step(.65,sin(uv.x*15.+cell))*step(abs(uv.y+.30),.03);
+  float scan=.5+.5*sin(uv.y*86.+iTime*1.8);
+  float pixels=step(.72,sin(uv.x*42.+cell*2.)*sin(uv.y*29.-iTime*.35));
   float glass=pow(max(dot(reflect(rd,n),normalize(vec3(.3,.85,-.4))),0.),42.);
-  return accent*(.22+1.25*ring+.42*bars)+vec3(.03,.05,.08)+vec3(.45,.60,.72)*glass;
- }else if(id<5.5){return accent*1.15+vec3(.18);}
- else if(id<6.5){return accent*.75+vec3(.08);}
- else if(id<7.5){return vec3(.65,.82,.95);}
- else{float slot=1.-smoothstep(.016,.026,abs(p.y-.81));return vec3(.10,.13,.16)+accent*.16*slot;}
- // Brushed case panels, bevel highlights and a restrained rough reflection.
- if(id>2.5&&id<3.5){
-  float brushed=.5+.5*sin(p.y*100.+sin(p.z*25.));
-  base*=.94+.06*brushed*(1.-smoothstep(.003,.015,aa));
+  return accent*(.20+1.08*ring+.34*bars+detail*.10*pixels*scan)+vec3(.025,.045,.065)+vec3(.45,.60,.72)*glass;
+ }else if(id<5.5){
+  float marquee=1.-smoothstep(.01,.035,abs(sin(p.z*4.8+cell)*.035));
+  return accent*(.92+.14*marquee)+vec3(.12,.14,.17);
+ }else if(id<6.5){
+  float metal=pow(max(dot(n,normalize(vec3(-.35,.8,-.4))),0.),3.);
+  return accent*.62+vec3(.075,.09,.105)+vec3(.22,.25,.28)*metal;
+ }else if(id<7.5){return vec3(.72,.86,.98);}
+ else if(id<8.5){
+  float slot=1.-smoothstep(.016,.026,abs(p.y-.81));
+  return vec3(.075,.095,.12)+accent*.13*slot;
+ }else if(id<9.5){
+  float vents=1.-smoothstep(.035,.075,abs(fract(p.y*8.)-.5));
+  float panelEdge=1.-smoothstep(.005,.025,abs(abs(mod(p.z+1.7,3.4)-1.7)-.42));
+  return mix(vec3(.035,.05,.065),accent*.20,.12+.24*vents)+vec3(.12,.16,.19)*panelEdge;
+ }else{
+  return vec3(.075,.095,.115)+accent*.16;
  }
  float spill=exp(-abs(p.y-2.8)*1.6)*exp(-abs(abs(p.x-route(p.z).x)-2.85)*2.);
  base+=accent*.10*spill;
