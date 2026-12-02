@@ -53,17 +53,13 @@
       trigger.focus();
     }
   });
-  const revealNodes = document.querySelectorAll('.story-grid > *, .featured-release, .release-card, .watch-heading > *, .watch-card > *, .connect-top > *, .social-link');
+  const revealNodes = document.querySelectorAll('.story-grid > *, .featured-release, .release-card, .closing-performance, .social-link');
   revealNodes.forEach((node,index)=>{node.dataset.reveal=index%3===0?'left':index%3===1?'up':'right';});
   if ('IntersectionObserver' in window) { const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});revealNodes.forEach(node=>observer.observe(node)); } else revealNodes.forEach(node=>node.classList.add('is-visible'));
-  const dialog = document.querySelector('#watch-dialog');
-  document.querySelectorAll('[data-open-dialog]').forEach(button=>button.addEventListener('click',()=>{if(dialog?.showModal)dialog.showModal();}));
-  document.querySelectorAll('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>dialog?.close()));
-  dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
   const navLinks = [...links.querySelectorAll('a')];
   const sections = ['#music','#story','#watch','#connect'].map(id=>document.querySelector(id)).filter(Boolean);
   if ('IntersectionObserver' in window) { const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-40% 0px -48% 0px'}); sections.forEach(section=>navObserver.observe(section)); }
-  window.addEventListener('keydown',event=>{if(event.key==='Escape'){if(menu.open)closeMenu();if(dialog?.open)dialog.close();}});
+  window.addEventListener('keydown',event=>{if(event.key==='Escape' && menu.open)closeMenu();});
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   if(reduced.matches)document.documentElement.classList.add('reduced-motion');
 })();

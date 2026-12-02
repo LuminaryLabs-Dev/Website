@@ -301,3 +301,38 @@ p {
   .single-spotlight h2 { font-size: clamp(3.7rem, 14vw, 6rem); line-height: 1; margin: .1em 0 .18em; }
   .single-spotlight h2 span { display: inline; }
 }
+
+/* The performance, follow links and sign-off share one closing block. */
+.closing-section {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 70px) clamp(20px, 5vw, 64px) 0;
+}
+.closing-performance .performance-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3.2vw, 46px);
+}
+.performance-caption h2 {
+  max-width: 11ch;
+  font-size: clamp(44px, 5.7vw, 84px);
+  line-height: 1;
+}
+.performance-caption .text-link { margin-top: 1.15rem; }
+.performance-link:hover .text-link, .performance-link:focus-visible .text-link { text-decoration: underline; }
+.closing-connect { margin-top: clamp(20px, 3vw, 38px); }
+.closing-connect h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1.1; }
+.closing-connect .social-grid { margin-top: .75rem; gap: .65rem 1.25rem; }
+.closing-connect .social-link {
+  grid-template-columns: 1fr auto; align-content: start; align-items: baseline;
+  column-gap: .35rem; row-gap: .12rem; min-width: 0; padding-block: .6rem;
+}
+.closing-connect .social-arrow { grid-area: 1 / 2; }
+.closing-connect .social-handle { grid-column: 1 / -1; }
+.closing-section .connect-signoff { margin: 1.25rem 0 0; padding-block: .5rem; gap: .75rem; flex-wrap: wrap; }
+@media (max-width: 650px) {
+  .closing-performance .performance-link { grid-template-columns: 1fr; gap: .85rem; }
+  .performance-caption h2 { max-width: none; font-size: clamp(36px, 8vw, 50px); }
+  .performance-caption .text-link { margin-top: .75rem; }
+}
