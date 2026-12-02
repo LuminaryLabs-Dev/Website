@@ -161,23 +161,46 @@ vec2 scene(vec3 p, float phase) {
                              vec3(0.012, 0.105, 0.34));
     hit = closer(hit, vec2(lowerAccess, 8.0));
 
-    // Side service panel, vents and deterministic decorative trim.
+    // Side service panels sit on the cabinet's actual +/-Z side faces.
+    // The corridor camera sees these long side profiles as the machines recede.
     if (uDetail > 0.5) {
-        float sidePanel = box3(q - vec3(0.515, 1.08, 0.0),
-                               vec3(0.018, 0.47, 0.37));
-        hit = closer(hit, vec2(sidePanel, 9.0));
-        float sideStripe = box3(q - vec3(0.536, 1.40, 0.0),
-                                vec3(0.009, 0.045, 0.42));
-        hit = closer(hit, vec2(sideStripe, 9.0));
-        float ventA = box3(q - vec3(0.538, 0.93, -0.16),
-                           vec3(0.008, 0.012, 0.14));
-        float ventB = box3(q - vec3(0.538, 0.99, -0.16),
-                           vec3(0.008, 0.012, 0.14));
-        float ventC = box3(q - vec3(0.538, 1.05, -0.16),
-                           vec3(0.008, 0.012, 0.14));
-        hit = closer(hit, vec2(ventA, 9.0));
-        hit = closer(hit, vec2(ventB, 9.0));
-        hit = closer(hit, vec2(ventC, 9.0));
+        float sidePanelA = box3(q - vec3(0.0, 1.08, bodyWidth + 0.008),
+                                vec3(0.475, 0.455, 0.014));
+        float sidePanelB = box3(q - vec3(0.0, 1.08, -bodyWidth - 0.008),
+                                vec3(0.475, 0.455, 0.014));
+        hit = closer(hit, vec2(min(sidePanelA, sidePanelB), 9.0));
+
+        // Raised perimeter rails give the side panel a molded 3D border.
+        float railTopA = box3(q - vec3(0.0, 1.545, bodyWidth + 0.027),
+                              vec3(0.49, 0.018, 0.010));
+        float railTopB = box3(q - vec3(0.0, 1.545, -bodyWidth - 0.027),
+                              vec3(0.49, 0.018, 0.010));
+        float railBottomA = box3(q - vec3(0.0, 0.615, bodyWidth + 0.027),
+                                 vec3(0.49, 0.018, 0.010));
+        float railBottomB = box3(q - vec3(0.0, 0.615, -bodyWidth - 0.027),
+                                 vec3(0.49, 0.018, 0.010));
+        hit = closer(hit, vec2(min(min(railTopA, railTopB),
+                                   min(railBottomA, railBottomB)), 9.0));
+
+        // Side-art stripe and three recessed ventilation slots.
+        float sideStripeA = box3(q - vec3(-0.02, 1.39, bodyWidth + 0.030),
+                                 vec3(0.39, 0.032, 0.008));
+        float sideStripeB = box3(q - vec3(-0.02, 1.39, -bodyWidth - 0.030),
+                                 vec3(0.39, 0.032, 0.008));
+        hit = closer(hit, vec2(min(sideStripeA, sideStripeB), 9.0));
+        float ventA = box3(q - vec3(0.25, 0.88, bodyWidth + 0.029),
+                           vec3(0.13, 0.010, 0.007));
+        float ventB = box3(q - vec3(0.25, 0.95, bodyWidth + 0.029),
+                           vec3(0.13, 0.010, 0.007));
+        float ventC = box3(q - vec3(0.25, 1.02, bodyWidth + 0.029),
+                           vec3(0.13, 0.010, 0.007));
+        float ventD = box3(q - vec3(0.25, 0.88, -bodyWidth - 0.029),
+                           vec3(0.13, 0.010, 0.007));
+        float ventE = box3(q - vec3(0.25, 0.95, -bodyWidth - 0.029),
+                           vec3(0.13, 0.010, 0.007));
+        float ventF = box3(q - vec3(0.25, 1.02, -bodyWidth - 0.029),
+                           vec3(0.13, 0.010, 0.007));
+        hit = closer(hit, vec2(min(min(ventA, ventB), min(ventC, min(ventD, min(ventE, ventF)))), 9.0));
     }
 
     // Lower base trim and four leveling feet.
@@ -242,22 +265,33 @@ vec3 palette(float id, vec3 p, vec3 n, vec3 rd, float aa, float travel, float ph
         float floorPulse = 0.55 + 0.45 * sin(2.0 * PI * phase + 2.0 * PI * p.z * (5.0 / LOOP_LENGTH));
         base += accent * (0.10 * leftGlow + 0.045 * rightGlow) * floorPulse;
         base += vec3(0.015, 0.035, 0.055) * seam;
+        base = mix(base, vec3(0.82, 0.88, 0.96), seam * 0.46);
     } else if (id < 2.5) {
         float panel = 1.0 - smoothstep(0.008, 0.025, abs(fract(p.y * 0.34) - 0.5));
         base = vec3(0.045, 0.065, 0.09) + vec3(0.018) * panel;
+        base = mix(base, vec3(0.76, 0.84, 0.94), panel * 0.24);
         base += vec3(0.018, 0.035, 0.055) * (0.5 + 0.5 * sin(2.0 * PI * p.z * (3.0 / LOOP_LENGTH)));
     } else if (id < 3.5) {
         // Graphite cabinet carcass with different side-art treatments.
         vec3 q = vec3(abs(p.x) - 3.55, p.y, mod(p.z + 1.7, CABINET_PITCH) - 1.7);
-        float sideFace = smoothstep(-0.10, 0.38, q.x);
-        float brushed = 0.5 + 0.5 * sin(p.y * 76.0 + sin(q.z * 19.0));
-        base = mix(vec3(0.075, 0.09, 0.115), vec3(0.035, 0.05, 0.07), sideFace);
-        base *= 0.94 + 0.06 * brushed;
+        float sideWidth = style < 0.5 ? 0.52 :
+                          style < 1.5 ? 0.49 :
+                          style < 2.5 ? 0.54 : 0.50;
+        float sideFace = smoothstep(sideWidth - 0.10, sideWidth - 0.012, abs(q.z));
+        float brushed = 0.5 + 0.5 * sin(q.x * 76.0 + sin(p.y * 19.0));
+        base = mix(vec3(0.075, 0.09, 0.115), vec3(0.028, 0.040, 0.058), sideFace);
+        base *= 0.93 + 0.07 * brushed;
+        // Graphic stripes now run over the broad side panel, not through its depth.
         float stripe = 1.0 - smoothstep(0.012, 0.035,
-                         abs(fract((q.y + q.z * 0.08) * (style < 1.5 ? 1.8 : 2.4)) - 0.5));
+                         abs(fract((p.y + q.x * 0.08) * (style < 1.5 ? 1.8 : 2.4)) - 0.5));
         float lightning = 1.0 - smoothstep(0.018, 0.055,
-                            abs(q.z - 0.12 * sin(q.y * 4.0 + style)));
-        base += accent * detail * detailFade * sideFace * (0.11 * stripe + 0.10 * lightning);
+                            abs(q.x - 0.12 * sin(p.y * 4.0 + style)));
+        float sideBadge = 1.0 - smoothstep(0.018, 0.055,
+                           abs(length(vec2(q.x + 0.22, p.y - 1.30)) - 0.105));
+        base += accent * detail * detailFade * sideFace *
+                (0.13 * stripe + 0.14 * lightning + 0.18 * sideBadge);
+        float metalRim = pow(max(dot(n, normalize(vec3(-0.35, 0.78, -0.42))), 0.0), 8.0);
+        base += vec3(0.48, 0.57, 0.68) * metalRim * sideFace * 0.12;
         float edge = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
         base += accent * edge * 0.12;
     } else if (id < 5.5) {
@@ -285,9 +319,16 @@ vec3 palette(float id, vec3 p, vec3 n, vec3 rd, float aa, float travel, float ph
         base = vec3(0.045, 0.055, 0.07);
         base += accent * 0.08;
     } else if (id < 9.5) {
-        float vent = 1.0 - smoothstep(0.02, 0.055, abs(fract(p.y * 13.0) - 0.5));
+        vec3 q = vec3(abs(p.x) - 3.55, p.y, mod(p.z + 1.7, CABINET_PITCH) - 1.7);
+        float sideWidth = style < 0.5 ? 0.52 :
+                          style < 1.5 ? 0.49 :
+                          style < 2.5 ? 0.54 : 0.50;
+        float sideFace = smoothstep(sideWidth - 0.02, sideWidth + 0.025, abs(q.z));
+        float vent = 1.0 - smoothstep(0.004, 0.012, abs(fract(q.y * 13.0) - 0.5));
+        float rail = 1.0 - smoothstep(0.008, 0.025, abs(abs(q.x) - 0.475));
         base = vec3(0.025, 0.035, 0.05) + vec3(0.10, 0.13, 0.16) * vent;
-        base += accent * 0.10;
+        base = mix(base, vec3(0.10, 0.13, 0.17) + accent * 0.10, sideFace);
+        base += accent * (0.12 * rail + 0.06 * vent);
     } else if (id < 10.5) {
         base = vec3(0.035, 0.045, 0.055) + accent * 0.18;
     } else if (id < 11.5) {
@@ -386,6 +427,25 @@ vec3 palette(float id, vec3 p, vec3 n, vec3 rd, float aa, float travel, float ph
     return base * (0.52 + 0.88 * diff) + accent * rimLight * 0.14;
 }
 
+// Four-band technical toon response. Emissive screens and marquees retain
+// their color, while diffuse form and specular accents become graphic cel bands.
+vec3 technicalToon(vec3 color, vec3 n, vec3 rd) {
+    vec3 lightDir = normalize(vec3(-0.48, 0.86, -0.32));
+    vec3 viewDir = normalize(-rd);
+    float diffuse = max(dot(n, lightDir), 0.0);
+    float band = diffuse < 0.20 ? 0.30 :
+                 diffuse < 0.44 ? 0.52 :
+                 diffuse < 0.72 ? 0.79 : 1.0;
+    float specular = pow(max(dot(reflect(-lightDir, n), viewDir), 0.0), 28.0);
+    float specularBand = step(0.72, specular);
+    float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 2.8);
+    float rimBand = step(0.82, rim);
+    color *= 0.58 + 0.52 * band;
+    color += vec3(0.88, 0.93, 1.0) * specularBand * 0.13;
+    color += vec3(0.08, 0.10, 0.13) * rimBand * 0.08;
+    return color;
+}
+
 vec3 normalAt(vec3 p, float phase) {
     vec2 e = vec2(0.001732, -0.001732);
     return normalize(
@@ -426,8 +486,33 @@ void mainImage(out vec4 O, in vec2 f) {
         vec3 n = normalAt(p, phase);
         float aa = clamp(travel / iResolution.y, 0.001, 0.08);
         col = palette(hit.y, p, n, rd, aa, travel, phase);
+        col = technicalToon(col, n, rd);
         float ao = clamp(scene(p + n * 0.16, phase).x / 0.16, 0.35, 1.0);
         col *= 0.80 + 0.20 * ao;
+
+        // Screen-space tangent probes find the seams between cabinet parts,
+        // side-panel rails, monitor bezel, controls, coin door and room surfaces.
+        // Probe only the readable near/mid field; distance haze handles the rest.
+        float pixelWorld = max(travel / max(iResolution.y, 1.0), 0.001);
+        float silhouette = 1.0 - smoothstep(0.10, 0.29, abs(dot(n, rd)));
+        float outline = silhouette;
+        if (travel < 25.0) {
+            vec3 tangentX = right - n * dot(right, n);
+            vec3 tangentY = up - n * dot(up, n);
+            float tangentXLength = length(tangentX);
+            float tangentYLength = length(tangentY);
+            vec2 sampleX = scene(p + tangentX / max(tangentXLength, 0.001) *
+                                 (pixelWorld * 1.35), phase);
+            vec2 sampleY = scene(p + tangentY / max(tangentYLength, 0.001) *
+                                 (pixelWorld * 1.35), phase);
+            float distanceEdge = max(abs(sampleX.x), abs(sampleY.x));
+            float geometryEdge = smoothstep(pixelWorld * 0.38,
+                                             pixelWorld * 1.18, distanceEdge);
+            float materialEdge = max(step(0.5, abs(sampleX.y - hit.y)),
+                                     step(0.5, abs(sampleY.y - hit.y)));
+            outline = max(outline, max(geometryEdge * 0.88, materialEdge * 0.96));
+        }
+        col = mix(col, vec3(0.97, 0.985, 1.0), clamp(outline, 0.0, 1.0));
     }
 
     // Strong atmospheric perspective: close machines remain crisp while
