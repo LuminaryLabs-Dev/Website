@@ -1,0 +1,17 @@
+export const descriptions = {
+  'NXA-000001': 'Explore ten kingdoms and descend into crypts and castles as the Blood Maiden. Master witchcraft to face their guardians while the empire closes in.',
+  'NXA-000002': 'Aim long shots through fog, rock spires, and passing flocks. Adapt to new battlefields across 100 turn-based engagements.',
+  'NXA-000003': 'Fly through a pixel garden and gather five pollen for the hive. Break sightlines behind cover and dash home before the hornets catch you.',
+  'NXA-000004': 'Bank shots through a neon grid and chain bursts of color. Catch falling data before the firewall collapses.',
+  'NXA-000005': 'Explore a persistent gothic world of roads, settlements, and permanent shortcuts in five-minute expeditions. Bring back loot and survive escalating armies.',
+  'NXA-000006': 'Fight five robot bosses and stack circuit upgrades between bouts. Take your build into a separate online match.',
+  'NXA-000007': 'Race through fast three-dimensional encounters from an over-the-shoulder view. Dodge incoming fire and shoot your way through each wave.',
+  'NXA-000008': 'Drive a freight truck along generated roads and deliver cargo to its marked destination. Plan your route and keep the shipment intact.',
+  'NXA-000009': 'Steer through rogue waves and lightning in a small vessel. Manage flooding and pump heat, then take shelter at a lighthouse to repair.',
+  'NXA-000010': 'Ride a thirty-floor elevator and pay attention to what changes when the doors open. Close them in time to keep the wrong thing outside.',
+  'NXA-000011': 'Route night trains through four junctions to the platforms shown on their lights. Chain correct arrivals to keep the station open.',
+  'NXA-000013': 'Swing a tiny repair rover across a giant desk and retrieve the missing fuse. Restore the fan, then ride its airflow to the battery.',
+  'NXA-000014': 'Land on instruments in phrase order to gain speed across five musical stages. Collect bonus notes and reach the last pad to improve your score.',
+  'NXA-000015': 'Prepare espresso, lattes, and food in order during a five-minute café rush. Keep customers moving, earn tips, and pick upgrades between waves.',
+  'NXA-000016': 'Glide between rooftops, land, and pick up survivors during a city evacuation. Bring them to the marked pad to unload, refuel, and repair.',
+};

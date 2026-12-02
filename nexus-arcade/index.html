@@ -15,7 +15,7 @@
   <link href="/assets/css/site-motion.css?v=20260906-unified-1" rel="stylesheet"/>
   <link href="/assets/css/shader-renderer.css?v=20260901-1" rel="stylesheet"/>
   <link rel="manifest" href="/nexus-arcade/manifest.webmanifest">
-  <link rel="stylesheet" href="/nexus-arcade/styles.css?v=arcade-cutover-1">
+  <link rel="stylesheet" href="/nexus-arcade/styles.css?v=arcade-record-3">
  <link rel="preload" href="/public/fonts/rajdhani-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/page-presentation.css?v=20260908-loading-1">
 <link rel="preload" as="image" href="/public/home/hero-loading-bulb.png?v=20260908-loading-1" media="(prefers-reduced-motion: no-preference)">
@@ -49,38 +49,34 @@
 </header>
 <!-- site:header:end -->
   <main id="main" tabindex="-1">
-   <section class="arcade-heading" aria-labelledby="page-title">
-    <p class="eyebrow">Luminary Labs / Games</p>
-    <h1 id="page-title">Nexus Arcade</h1>
-    <p>Pick a game, install its verified files, and play right here in your browser.</p>
-    <a class="text-action" href="#cabinet-showcase">Explore the cabinet <span aria-hidden="true">↓</span></a>
-   </section>
    <div class="arcade-library">
-    <section class="library-section site-inner" id="library" aria-labelledby="library-title">
-      <div class="arcade-section-heading">
-        <div>
-          <p class="eyebrow">The collection</p>
-          <h2 id="library-title">Game library</h2>
+    <section class="library-section arcade-stage" id="library" aria-labelledby="library-title">
+      <div class="library-backdrop" aria-hidden="true"><img alt="" decoding="async" hidden><img alt="" decoding="async" hidden></div>
+      <button id="art-action" class="art-action" type="button" disabled aria-label="Loading game library">
+        <span class="art-cta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="art-verb">Install</span></span>
+      </button>
+      <div class="arcade-stage-inner">
+        <header class="arcade-stage-heading"><h1 id="library-title">Nexus Arcade</h1></header>
+        <div id="record-controls" class="record-controls" hidden>
+          <button type="button" id="wheel-prev" class="edge-arrow edge-prev" aria-label="Previous game"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M38 11 15 32l23 21 7-8-14-13 14-13z"/><path d="M48 19 34 32l14 13 5-6-8-7 8-7z"/></svg></button>
+          <div class="record-dial" role="group" aria-label="Game selector dial">
+            <div class="record-disc" aria-hidden="true"><span></span></div>
+            <button type="button" id="dial-prev" class="dial-half dial-prev" aria-label="Spin to previous game"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 12 6-6 6 6"/></svg></button>
+            <button type="button" id="dial-next" class="dial-half dial-next" aria-label="Spin to next game"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 8 6 6 6-6"/></svg></button>
+          </div>
+          <button type="button" id="wheel-next" class="edge-arrow edge-next" aria-label="Next game"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M38 11 15 32l23 21 7-8-14-13 14-13z"/><path d="M48 19 34 32l14 13 5-6-8-7 8-7z"/></svg></button>
         </div>
-        <p class="catalog-count"><strong id="game-count">—</strong> games</p>
-        <p id="library-status" class="status" role="status" aria-live="polite">Loading games…</p>
+        <div id="game-grid" class="game-grid"></div>
+        <p id="library-status" class="status" role="status">Loading games…</p>
+        <p id="selected-game-status" class="arcade-sr-only" role="status"></p>
+        <a class="cabinet-jump" href="#cabinet-showcase" aria-label="Scroll to arcade machines"><span aria-hidden="true">↓</span></a>
       </div>
-      <div id="game-grid" class="game-grid" aria-live="polite"></div>
       <noscript>Nexus Arcade requires JavaScript to verify and install game files.</noscript>
     </section>
 
-    <section class="how-it-works site-inner" aria-labelledby="how-title">
-      <div><p class="eyebrow">Getting started</p><h2 id="how-title">Pick. Install. Play.</h2></div>
-      <ol>
-        <li><span>01</span><div><strong>Choose your next game</strong><p>Browse the collection. Only the game you choose is downloaded.</p></div></li>
-        <li><span>02</span><div><strong>Install, then press Play</strong><p>Arcade verifies the downloaded files before Play becomes available. No separate app is required.</p></div></li>
-        <li><span>03</span><div><strong>Keep your progress</strong><p>Verified files stay available in this tab after you close the player. Games that save progress in this browser keep their saved data.</p></div></li>
-      </ol>
-    </section>
-  <p class="installer-source site-inner"><a href="https://github.com/LuminaryLabs-Dev/NexusArcade" target="_blank" rel="noopener noreferrer">Installer source ↗</a></p>
    </div>
    <section class="presentation-hero cabinet-hero" id="cabinet-showcase" aria-labelledby="cabinet-title">
- <div class="presentation-heading"><div class="presentation-panel" aria-hidden="true"></div><div class="presentation-copy"><p class="eyebrow">Cabinet study</p><h2 id="cabinet-title">The Nexus Arcade cabinet</h2><p class="presentation-subtitle">Modern play Retro arcade soul</p></div></div>
+ <div class="presentation-heading"><div class="presentation-panel" aria-hidden="true"></div><div class="presentation-copy"><p class="eyebrow">Cabinet study</p><h2 id="cabinet-title" tabindex="-1">The Nexus Arcade cabinet</h2><p class="presentation-subtitle">Modern play Retro arcade soul</p></div></div>
  <div class="presentation-visual"><div class="hero-loading-cover" aria-hidden="true"><img class="hero-loading-still" src="/public/home/hero-loading-bulb.png?v=20260908-loading-1" alt="" fetchpriority="high" width="720" height="720"></div><div aria-hidden="true" class="page-scene" data-ambient="" data-scene-src="/assets/shaders/arcade-infinite.glsl?v=20260907-presentation-1">
 <img alt="" class="scene-poster" height="554" src="/public/scenes/arcade-infinite.webp?v=20260907-presentation-1" width="1440"/>
 </div><figure class="cabinet-drawing">
@@ -101,6 +97,17 @@
        </span>
 </div>
  </section>
+   <div class="arcade-library arcade-explainer">
+    <section class="how-it-works site-inner" aria-labelledby="how-title">
+      <div><p class="eyebrow">Getting started</p><h2 id="how-title">Pick. Install. Play.</h2></div>
+      <ol>
+        <li><span>01</span><div><strong>Choose your next game</strong><p>Browse the collection. Only the game you choose is downloaded.</p></div></li>
+        <li><span>02</span><div><strong>Install, then press Play</strong><p>Arcade verifies the downloaded files before Play becomes available. No separate app is required.</p></div></li>
+        <li><span>03</span><div><strong>Keep your progress</strong><p>Verified files stay available in this tab after you close the player. Games that save progress in this browser keep their saved data.</p></div></li>
+      </ol>
+    </section>
+  <p class="installer-source site-inner"><a href="https://github.com/LuminaryLabs-Dev/NexusArcade" target="_blank" rel="noopener noreferrer">Installer source ↗</a></p>
+   </div>
    <section aria-labelledby="revival-title" class="site-section revival" id="arcade-revival">
     <div class="site-inner">
 <p class="presentation-context">A hands-on approach to gaming. Explore the cabinet, discover new worlds, and find your next five-minute adventure.</p>
@@ -216,6 +223,6 @@
   <script src="/assets/js/shader-renderer.js?v=20260908-loading-1"></script>
   <script src="/assets/js/hero-loading.js?v=20260908-loading-1"></script>
   <script src="/assets/js/page-scenes.js?v=20260908-loading-1"></script>
- <script type="module" src="/nexus-arcade/app.mjs?v=arcade-cutover-1"></script>
+ <script type="module" src="/nexus-arcade/app.mjs?v=arcade-record-3"></script>
 </body>
 </html>

@@ -1,3 +1,5 @@
+import { descriptions } from './library-copy.mjs';
+import { art } from './library-art.mjs';
 import {SessionStorageAdapter,sessionScope} from './session-storage.mjs?v=20261016-2';
 import {
   LATEST_URL,
@@ -5,13 +7,12 @@ import {
   PACKAGE_URL,
   REGISTRY_PIN,
   REGISTRY_VERSION,
-  publicGameUrl,
   trustedThumbnailUrl,
 } from "./config.mjs?v=arcade-cutover-1";
 
 const grid = document.querySelector("#game-grid");
 const status = document.querySelector("#library-status");
-const count = document.querySelector("#game-count");
+
 const playerShell = document.querySelector("#player-shell");
 const playerTitle = document.querySelector("#player-title");
 const frame = document.querySelector("#game-frame");
@@ -61,6 +62,7 @@ const SESSION_ID = currentSessionId();
 function setStatus(message, state = "ready") {
   status.textContent = message;
   status.dataset.state = state;
+  if (artAction) status.classList.toggle("status-visible", state === "error" || installs.size > 0 || !entries.length);
 }
 
 function readStored(key, fallback) {
@@ -125,6 +127,7 @@ function syncPrimaryAction(game) {
   view.primary.textContent = installed ? "Play" : "Install";
   view.primary.setAttribute("aria-label", `${view.primary.textContent} ${game.title}`);
   view.progressWrap.hidden = true;
+  syncSurface();
   if (!installed) {
     view.progress.value = 0;
     view.progressText.textContent = "0%";
@@ -140,43 +143,139 @@ function openPlayer(game, manifest) {
   for (const region of pageRegions) region.inert = true;
   document.body.style.overflow = "hidden";
   activeGame = { game, manifest };
+  historyRecords[game.id] = Date.now();
+  writeStored(HISTORY_KEY, historyRecords);
+  updateHistory(game.id);
   closePlayerButton.focus();
 }
 
+const stage = document.querySelector('.arcade-stage');
+const artAction = document.querySelector('#art-action');
+const artVerb = document.querySelector('#art-verb');
+const controls = document.querySelector('#record-controls');
+const disc = document.querySelector('.record-disc');
+const selectionStatus = document.querySelector('#selected-game-status');
+const artLayers = [...document.querySelectorAll('.library-backdrop img')];
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const HISTORY_KEY = 'nexus-arcade-last-played-v1';
+let historyRecords = readStored(HISTORY_KEY, {});
+if (!historyRecords || typeof historyRecords !== 'object' || Array.isArray(historyRecords)) historyRecords = {};
+let entries = [], selected = -1, artRequest = 0, currentLayer = 0, rotation = 0;
+let copyAnimations = [], installFocus = new Set();
+function syncSurface() {
+  const entry = entries[selected];
+  if (!entry) return;
+  const primary = gameViews.get(entry.game.id).primary;
+  artAction.disabled = primary.disabled;
+  artVerb.textContent = primary.textContent;
+  artAction.dataset.action = primary.textContent.toLowerCase();
+  artAction.setAttribute('aria-label', primary.getAttribute('aria-label'));
+  stage.classList.toggle('art-sharp', installFocus.has(entry.game.id) || installedVersion(entry.game));
+}
+function updateHistory(gameId) {
+  const view = gameViews.get(gameId);
+  if (!view) return;
+  const n = historyRecords[gameId], date = new Date(n);
+  view.last.textContent = typeof n === 'number' && Number.isFinite(date.valueOf())
+    ? 'Last played ' + new Intl.DateTimeFormat(undefined, { dateStyle:'medium', timeStyle:'short' }).format(date)
+    : 'Not played yet';
+}
+function selectGame(i, direction = 0) {
+  if (!entries.length) return;
+  i = (i + entries.length) % entries.length;
+  if (selected === i) return;
+  for (const a of copyAnimations) a.cancel();
+  copyAnimations = [];
+  const previous = entries[selected]?.panel;
+  for (const e of entries) { e.panel.hidden = true; e.panel.inert = true; }
+  selected = i;
+  const { game, panel } = entries[i];
+  panel.hidden = false;
+  panel.inert = false;
+  if (previous && !motion.matches && !previous.matches(':focus-within')) {
+    previous.hidden = false;
+    copyAnimations = [
+      previous.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(-40px)',opacity:0}],{duration:180,easing:'ease-in',fill:'both'}),
+      panel.animate([{transform:'translateX(28px)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:290,delay:65,easing:'cubic-bezier(.18,.74,.19,1)',fill:'both'})
+    ];
+    const prior = copyAnimations[0];
+    prior.finished.then(() => { if (entries[selected]?.panel !== previous) previous.hidden = true; prior.cancel(); }).catch(() => {});
+  }
+  rotation += direction * 68;
+  disc.style.setProperty('--rotation', rotation + 'deg');
+  selectionStatus.textContent = game.title + ', game ' + (i+1) + ' of ' + entries.length;
+  syncSurface();
+  const requested = ++artRequest;
+  const nextLayer = 1 - currentLayer;
+  const layer = artLayers[nextLayer];
+  let artwork = art[game.id];
+  try { artwork ||= trustedThumbnailUrl(game.thumbnail); } catch {}
+  if (!artwork) { artLayers[currentLayer].classList.remove('is-active'); return; }
+  const preload = new Image();
+  preload.onload = async () => {
+    try { await preload.decode(); } catch {}
+    if (requested !== artRequest) return;
+    layer.hidden = false;
+    layer.src = artwork;
+    artLayers[currentLayer].classList.remove('is-active');
+    layer.classList.add('is-active');
+    currentLayer = nextLayer;
+  };
+  preload.onerror = () => { if (requested === artRequest) artLayers[currentLayer].classList.remove('is-active'); };
+  preload.src = artwork;
+}
+function installWheel(games) {
+  entries = games.map(game => ({game,panel:renderGame(game)}));
+  grid.replaceChildren(...entries.map(e => e.panel));
+  controls.hidden = entries.length < 2;
+  selectGame(0);
+}
+const browse = delta => selectGame(selected + delta, delta);
+for (const [id,delta] of [['wheel-prev',-1],['wheel-next',1],['dial-prev',-1],['dial-next',1]]) {
+  document.querySelector('#'+id).addEventListener('click',() => browse(delta));
+}
+stage.addEventListener('keydown', e => {
+  if (entries.length < 2 || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    browse(e.key === 'ArrowRight' ? 1 : -1);
+  }
+  if (e.key === 'Home' || e.key === 'End') {
+    e.preventDefault();
+    selectGame(e.key === 'Home' ? 0 : entries.length-1, e.key === 'Home' ? -1 : 1);
+  }
+});
+let touchStart, ignoreClickUntil=0;
+artAction.addEventListener('pointerdown', e => { if(e.pointerType==='touch') touchStart={x:e.clientX,y:e.clientY}; });
+artAction.addEventListener('pointercancel',()=>{touchStart=null;});
+artAction.addEventListener('pointerup', e => {
+  if (!touchStart) return;
+  const x=e.clientX-touchStart.x, y=e.clientY-touchStart.y;
+  touchStart=null;
+  if(Math.abs(x)>42 && Math.abs(x)>Math.abs(y)*1.35){
+    ignoreClickUntil=performance.now()+550;
+    browse(x<0?1:-1);
+  }
+});
+artAction.addEventListener('click', () => {
+  if (performance.now()<ignoreClickUntil) return;
+  const entry = entries[selected];
+  if (!entry) return;
+  if (!installedVersion(entry.game)) {installFocus.add(entry.game.id);syncSurface();}
+  gameViews.get(entry.game.id)?.primary.click();
+});
 function renderGame(game) {
   const article = document.createElement("article");
   article.className = "game-card";
+  article.id = 'game-card-' + game.id;
   article.dataset.gameId = game.id;
-
-  const cover = document.createElement("div");
-  cover.className = "cover";
-  let thumbnail = null;
-  try { thumbnail = trustedThumbnailUrl(game.thumbnail); } catch { thumbnail = null; }
-  const fallbackArt = () => {
-    const mark = textElement("span", "cover-fallback", game.title.split(/\s+/).slice(0, 2).map((word) => word.charAt(0)).join("").toUpperCase());
-    mark.setAttribute("aria-hidden", "true");
-    return mark;
-  };
-  cover.append(fallbackArt());
-  if (thumbnail) {
-    const image = document.createElement("img");
-    image.alt = `${game.title} cover art`;
-    image.loading = "lazy";
-    image.decoding = "async";
-    image.addEventListener("load", () => image.classList.add("loaded"), { once: true });
-    image.addEventListener("error", () => image.remove(), { once: true });
-    cover.append(image);
-    image.src = thumbnail;
-  }
-  cover.append(textElement("span", "game-id", game.id));
-
   const body = document.createElement("div");
   body.className = "game-body";
-  body.append(textElement("span", "game-meta", `${game.genre} · v${game.version}`));
-  body.append(textElement("h3", "", game.title));
-  body.append(textElement("p", "", game.description || "Public Nexus Arcade prototype."));
-  body.append(textElement("div", "controls", game.controls?.length ? game.controls.join(" · ") : "See game for controls"));
-
+  body.append(textElement("h2", "", game.title));
+  body.append(textElement("p", "game-description", descriptions[game.id] || game.description || "Play this game in Nexus Arcade. Choose Install when you’re ready."));
+  const last = textElement('p', 'last-played', '');
+  last.className = "last-played arcade-sr-only";
+  body.append(last);
   const actions = document.createElement("div");
   actions.className = "card-actions";
   const primary = document.createElement("button");
@@ -184,18 +283,14 @@ function renderGame(game) {
   primary.className = installedVersion(game) ? "play-button" : "install-button";
   primary.textContent = installedVersion(game) ? "Play" : "Install";
   primary.setAttribute("aria-label", `${primary.textContent} ${game.title}`);
-  const hosted = document.createElement("a");
-  hosted.className = "hosted-link";
-  hosted.href = REQUESTED_GAME ? "/nexus-arcade/#library" : publicGameUrl(game.slug);
+  primary.hidden = true;
+  primary.tabIndex = -1;
+  actions.append(primary);
   if (REQUESTED_GAME) {
-    hosted.textContent = "All games →";
-    hosted.setAttribute("aria-label", "Browse all Nexus Arcade games");
-  } else {
-    hosted.textContent = "Game details →";
-    hosted.setAttribute("aria-label", `Open ${game.title} game page`);
+    const all = textElement('a','hosted-link','All games');
+    all.href = '/nexus-arcade/#library';
+    actions.append(all);
   }
-  actions.append(primary, hosted);
-
   const progressWrap = document.createElement("div");
   progressWrap.className = "progress-wrap";
   progressWrap.hidden = true;
@@ -207,8 +302,9 @@ function renderGame(game) {
   progressWrap.append(progress, progressText);
   actions.append(progressWrap);
   body.append(actions);
-  article.append(cover, body);
-  gameViews.set(game.id, { primary, progressWrap, progress, progressText });
+  article.append(body);
+  gameViews.set(game.id, { primary, progressWrap, progress, progressText, last });
+  updateHistory(game.id);
 
   primary.addEventListener("click", async () => {
     const active = installs.get(game.id);
@@ -218,6 +314,7 @@ function renderGame(game) {
     }
     if (installs.size) { setStatus("Another game is installing. Wait for it to finish or cancel it first."); return; }
     primary.disabled = true;
+    syncSurface();
     const pending = new AbortController();
     installs.set(game.id, pending);
     try {
@@ -231,6 +328,7 @@ function renderGame(game) {
       primary.disabled = false;
       primary.textContent = "Cancel";
       primary.setAttribute("aria-label", `Cancel installing ${game.title}`);
+      syncSurface();
       progressWrap.hidden = false;
       setStatus(`Installing ${game.title}… files are verified before activation.`);
       await installer.install(manifest, (update) => {
@@ -244,10 +342,14 @@ function renderGame(game) {
       if (error.name !== "AbortError") console.error("[nexus-arcade] install failed", error);
       progressWrap.hidden = true;
       syncPrimaryAction(game);
+      installFocus.delete(game.id);
+      syncSurface();
       setStatus(error.name === "AbortError" ? `${game.title} installation cancelled. No partial version was activated.` : `${game.title} was not installed: ${error.message}`, error.name === "AbortError" ? "ready" : "error");
     } finally {
       installs.delete(game.id);
+      status.classList.toggle("status-visible", status.dataset.state === "error" || installs.size > 0);
       primary.disabled = false;
+      syncSurface();
     }
   });
   return article;
@@ -293,19 +395,18 @@ async function initialize() {
       : games;
     if (REQUESTED_GAME && !visibleGames.length) {
       const requested = REQUESTED_GAME.gameId || REQUESTED_GAME.slug;
-      count.textContent = "0";
+  
       setStatus(`Game "${requested}" is not in the public NexusArcade registry.`, "error");
       const browse = textElement("a", "", "Browse all games");
       browse.href = "/nexus-arcade/#library";
       grid.replaceChildren(browse);
       return;
     }
-    count.textContent = String(visibleGames.length);
-    grid.replaceChildren(...visibleGames.map(renderGame));
+
+    installWheel(visibleGames);
     if (REQUESTED_GAME) {
       const game = visibleGames[0];
       document.title = `${game.title} — Nexus Arcade — Luminary Labs`;
-      document.querySelector("#library-title")?.replaceChildren(document.createTextNode(game.title));
       if (!catalogFromCache) setStatus(`${game.title} v${game.version} loaded from registry ${catalogVersion}. Nothing downloads until you choose Install.`);
     } else if (!catalogFromCache) {
       setStatus("Game files download only when you choose Install.");
@@ -339,7 +440,10 @@ async function closePlayer() {
   // Keep this session alive for a game opened in another tab. Reclaimed on exit
   // only when the service worker can establish there are no remaining clients.
   syncPrimaryAction(closing.game);
-  gameViews.get(closing.game.id)?.primary.focus({ preventScroll: true });
+  const i = entries.findIndex(e => e.game.id === closing.game.id);
+  if (i >= 0) selectGame(i);
+  syncSurface();
+  artAction.focus({ preventScroll: true });
   setStatus(`${closing.game.title} closed. Verified files remain for this tab; saved game data was kept.`);
 }
 
@@ -371,3 +475,14 @@ window.addEventListener("pageshow", (event) => {
 
 initialize();
 
+
+const cabinetJump = document.querySelector('.cabinet-jump');
+cabinetJump.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const cabinet = document.querySelector('#cabinet-showcase');
+  if (!cabinet) return;
+  e.preventDefault();
+  if (location.hash !== '#cabinet-showcase') history.pushState(null, '', '#cabinet-showcase');
+  cabinet.scrollIntoView({ block:'start', behavior:motion.matches ? 'instant' : 'smooth' });
+  cabinet.querySelector('h2')?.focus({preventScroll:true});
+});
