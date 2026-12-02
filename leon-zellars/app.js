@@ -64,26 +64,10 @@
   if(reduced.matches)document.documentElement.classList.add('reduced-motion');
 })();
 
-/* Native horizontal catalog controls and exact provider-sourced cover art. */
+/* Exact provider-sourced cover art. Gallery motion lives in gallery.js. */
 (() => {
   const gallery = document.querySelector('#release-gallery');
   if (!gallery) return;
-  const buttons = [...document.querySelectorAll('[data-gallery-direction]')];
-  const sync = () => {
-    const max = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
-    buttons.forEach(button => {
-      button.disabled = Number(button.dataset.galleryDirection) < 0
-        ? gallery.scrollLeft < 2 : gallery.scrollLeft >= max - 2;
-    });
-  };
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const card = gallery.querySelector('.release-card');
-    const step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(gallery).columnGap) || 0);
-    gallery.scrollBy({left: Number(button.dataset.galleryDirection) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-  }));
-  gallery.addEventListener('scroll', sync, {passive:true});
-  window.addEventListener('resize', sync, {passive:true});
-  sync();
   const card = gallery.querySelector('[data-official-art="1821432936"]');
   if (!card) return;
   const cover = card.querySelector('img');

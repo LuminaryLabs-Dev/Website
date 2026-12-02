@@ -17,6 +17,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
+  <script defer src="gallery.js"></script>
   <script defer src="city.js"></script>
   <script defer src="jam.js"></script>
   <script defer src="story-player.js"></script>
@@ -67,6 +68,7 @@
           <a class="single-listen" href="https://music.apple.com/us/album/find-a-way-single/6776851876" target="_blank" rel="noopener noreferrer">Listen on Apple Music <span aria-hidden="true">↗︎</span></a>
         </div>
       </div>
+      <div class="gallery-frame">
       <div class="release-grid" id="release-gallery" role="region" aria-label="Selected releases — scroll horizontally" tabindex="0">
         <article class="release-card">
           <a class="cover-link" href="https://music.apple.com/us/album/hands-on-me-feat-leon-zellers-single/6780049156" target="_blank" rel="noopener noreferrer" aria-label="Listen to HANDS ON ME on Apple Music">
@@ -108,8 +110,10 @@
         <a href="https://music.apple.com/us/artist/leon-zellers/1621168586" target="_blank" rel="noopener noreferrer">More on Apple Music ↗︎</a>
         <div class="gallery-buttons">
           <button type="button" data-gallery-direction="-1" aria-label="Previous releases" aria-controls="release-gallery">←</button>
+          <button type="button" data-gallery-auto hidden aria-controls="release-gallery" aria-label="Pause auto-scroll">Pause</button>
           <button type="button" data-gallery-direction="1" aria-label="Next releases" aria-controls="release-gallery">→</button>
         </div>
+      </div>
       </div>
     </section>
     <section class="section story-section" id="story" tabindex="-1" aria-labelledby="story-title">
