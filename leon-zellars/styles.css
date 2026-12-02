@@ -534,3 +534,29 @@ body{background:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   .closing-cutout .leon-layer--red,.closing-cutout .leon-layer--cyan{transition:none!important;transform:translate3d(0,0,0)!important;opacity:.14!important}
 }
+
+/* Optical rack focus, independent of layout, the city renderer and RGB hover layers. */
+@media(prefers-reduced-motion:no-preference){
+  .rack-focus-active .hero-portrait img,
+  .rack-focus-active .single-sleeve img,
+  .rack-focus-active #release-gallery .release-artwork img,
+  .rack-focus-active .episode-poster img,
+  .rack-focus-active .closing-cutout .leon-aberration{
+    filter:var(--rack-filter,none);
+    transition:filter 180ms cubic-bezier(.2,.65,.25,1);
+  }
+  .rack-focus-active .rooftop:not(.performing) #city[data-ready]{
+    filter:saturate(.96) contrast(.96) blur(var(--rack-city-blur,0px));
+    transition:filter 180ms cubic-bezier(.2,.65,.25,1);
+  }
+  .rack-focus-active .single-sleeve:focus-visible img,
+  .rack-focus-active #release-gallery .cover-link:focus-visible img,
+  .rack-focus-active .episode-poster:focus-visible img,
+  .rack-focus-active .closing-cutout:focus-within .leon-aberration{filter:none}
+  @media(hover:hover) and (pointer:fine){
+    .rack-focus-active .single-sleeve:hover img,
+    .rack-focus-active #release-gallery .cover-link:hover img,
+    .rack-focus-active .episode-poster:hover img,
+    .rack-focus-active .closing-cutout .leon-aberration:hover{filter:none}
+  }
+}
