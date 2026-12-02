@@ -519,3 +519,18 @@ body{background:var(--ink)}
 .gallery-frame .gallery-buttons [data-gallery-auto]{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%}
 .gallery-frame [data-gallery-auto] svg{width:18px;height:18px;display:none;fill:currentColor;pointer-events:none}
 .gallery-frame [data-gallery-auto][data-gallery-state="pause"] .gallery-pause-icon,.gallery-frame [data-gallery-auto][data-gallery-state="play"] .gallery-play-icon{display:block}
+
+/* Closing portrait: original photo stays sharp; separated color layers stretch without affecting grid geometry. */
+.closing-cutout .leon-aberration{position:relative;display:block;width:100%;isolation:isolate;overflow:visible;cursor:default}
+.closing-cutout .leon-layer{display:block;width:100%;height:auto;aspect-ratio:2000/1440;object-fit:contain;object-position:left bottom;user-select:none;-webkit-user-drag:none;transform-origin:left bottom}
+.closing-cutout .leon-layer--base{position:relative;z-index:2}
+.closing-cutout .leon-layer--red,.closing-cutout .leon-layer--cyan{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;transition:transform 280ms cubic-bezier(.2,.7,.2,1),opacity 240ms ease;mix-blend-mode:screen}
+.closing-cutout .leon-layer--red{filter:grayscale(1) sepia(1) saturate(5.5) hue-rotate(317deg) brightness(1.15);transform:translate3d(3px,0,0) scaleX(1.004)}
+.closing-cutout .leon-layer--cyan{filter:grayscale(1) sepia(1) saturate(5.5) hue-rotate(145deg) brightness(1.1);transform:translate3d(-3px,0,0) scaleX(.996)}
+@media(hover:hover) and (pointer:fine){
+  .closing-cutout .leon-aberration:hover .leon-layer--red{opacity:.62;transform:translate3d(clamp(12px,1.4vw,24px),-2px,0) scaleX(1.07) scaleY(1.025) skewX(1deg)}
+  .closing-cutout .leon-aberration:hover .leon-layer--cyan{opacity:.62;transform:translate3d(clamp(-24px,-1.4vw,-12px),2px,0) scaleX(.945) scaleY(1.015) skewX(-1deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .closing-cutout .leon-layer--red,.closing-cutout .leon-layer--cyan{transition:none!important;transform:translate3d(0,0,0)!important;opacity:.14!important}
+}
