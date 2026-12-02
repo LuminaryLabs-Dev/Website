@@ -9,7 +9,6 @@
   // Keep the source anchors (including active-page state) and hrefs intact.
   const extras = [
     ['/nexus-engine-studio/', 'Nexus Engine Studio', '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7m-3.5-3.5v7"/>'],
-    ['/opensource.html', 'Open Source', '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 18"/>'],
     ['/assets/', 'Assets', '<path d="m12 2 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V7M12 12v10"/>'],
     ['/articles/', 'Articles', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7m-7 4h7"/>'],
     ['/nexus-arcade/', 'Nexus Arcade', '<rect x="3" y="8" width="18" height="11" rx="5"/><path d="M8 11v5m-2.5-2.5h5M15.5 12.5h.01M18 15h.01"/>']
