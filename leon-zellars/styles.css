@@ -330,7 +330,7 @@ p {
 }
 .closing-connect .social-arrow { grid-area: 1 / 2; }
 .closing-connect .social-handle { grid-column: 1 / -1; }
-.closing-section .connect-signoff { margin: 1.25rem 0 0; padding-block: .5rem; gap: .75rem; flex-wrap: wrap; }
+.closing-section .connect-signoff { justify-content: center; margin: 1.25rem 0 0; padding-block: .5rem; }
 @media (max-width: 650px) {
   .closing-performance .performance-link { grid-template-columns: 1fr; gap: .85rem; }
   .performance-caption h2 { max-width: none; font-size: clamp(36px, 8vw, 50px); }
