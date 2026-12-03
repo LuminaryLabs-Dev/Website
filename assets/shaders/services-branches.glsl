@@ -1,77 +1,154 @@
-// Standalone WebGL1 hero. Host supplies iTime, iResolution and iMouse.
-// Bounded scene work; continuous coordinates, no camera resets.
-uniform float uDetail;
-float box3(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
-float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-mat2 turn(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-vec2 route(float z){return vec2(.55*sin(z*.085),.28*sin(z*.11));}
-vec2 closer(vec2 a,vec2 b){return a.x<b.x?a:b;}
+precision highp float;
 
-vec2 scene(vec3 p){
- vec2 center=route(p.z);p.xy-=center;
- float radial=length(p.xy),theta=atan(p.y,p.x);
- float d=100.;
- // Three nested branch scales with connected helical trunks around a clear lumen.
- for(int i=0;i<3;i++){
-  float f=pow(2.,float(i));
-  float angle=theta+p.z*.12+sin(p.z*.19)*.2;
-  float a=mod(angle*4.*f+3.141593,6.283185)-3.141593;
-  float radius=3.6+float(i)*.32+.20*sin(p.z*.6+theta*3.);
-  vec2 q=vec2(radial-radius,a*radius/(4.*f));
-  d=min(d,length(q)-(.40/f));
- }
- // Smaller transverse connections reveal the hierarchy between trunks.
- float twigZ=mod(p.z+2.,4.)-2.;
- float twig=length(vec2(radial-4.1,twigZ))-.065;
- d=min(d,twig);
- float chamber=5.2-radial;
- return closer(vec2(d,2.),vec2(chamber,1.));
+// Luminary website host adapter. Original GLSL Shader Studio scene math is preserved.
+#define u_resolution iResolution.xy
+#define u_time iTime
+#define u_mouse (iMouse.xy / max(iResolution.xy, vec2(1.0)))
+#define u_intensity 1.0
+
+
+// 2D rotation matrix helper
+mat2 rot(float a) {
+  float s = sin(a), c = cos(a);
+  return mat2(c, -s, s, c);
 }
 
-vec3 palette(float id,vec3 p,vec3 n,vec3 rd,float aa){
- vec3 base=vec3(.22,.30,.32),accent=vec3(.32,.80,.55);
- float bands=.5+.5*sin(p.z*2.2+sin(p.x*3.)+p.y*2.);
- float fine=(.5+.5*sin(p.z*34.+p.y*12.))* (1.-smoothstep(.008,.035,aa));
- base*=.86+.14*bands;
- if(uDetail>.5)base*=.96+.04*fine;
- float diff=max(dot(n,normalize(vec3(-.35,.8,-.4))),0.);
- float facing=max(dot(n,-rd),0.);
- float rim=pow(1.-facing,3.);
- float vein=pow(max(0.,sin(p.z*.8+atan(p.y,p.x)*6.)),28.);
- vec3 col=base*(.58+.7*diff)+accent*(.13*rim+.18*vein);
- if(id>1.5)col+=accent*(.12+.14*rim);
- col+=vec3(.55,.48,.34)*pow(max(dot(reflect(rd,n),normalize(vec3(.2,.8,-.5))),0.),48.);
- // Surface seams carry warm light while the original branch hierarchy stays fixed.
- col+=vec3(.66,.37,.12)*vein*.16*max(dot(n,normalize(vec3(.3,.7,-.6))),0.);
- return col;
+// Smooth minimum for organic metaball blending
+float smin(float a, float b, float k) {
+  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+  return mix(b, a, h) - k * h * (1.0 - h);
 }
 
-// Tetrahedral normal uses four evaluations instead of six.
-vec3 normalAt(vec3 p){vec2 e=vec2(.001732,-.001732);return normalize(e.xyy*scene(p+e.xyy).x+e.yyx*scene(p+e.yyx).x+e.yxy*scene(p+e.yxy).x+e.xxx*scene(p+e.xxx).x);}
-void mainImage(out vec4 O,in vec2 f){
- vec2 uv=(2.*f-iResolution.xy)/iResolution.y;
- float z=iTime*.38;
- vec3 ro=vec3(route(z)+vec2(0.),z);
- vec3 target=vec3(route(z+5.)+vec2(0.),z+5.);
- vec3 forward=normalize(target-ro),right=normalize(cross(vec3(0,1,0),forward)),up=cross(forward,right);
- // Optical framing keeps the main reveal to the right of desktop text.
- float shift=0.; // Text now lives above the visual, so use the full scene frame.
- vec3 rd=normalize(right*(uv.x-shift)+up*(uv.y+.04)+forward*1.65);
- float t=0.;vec2 hit=vec2(1.,0.);vec3 p=ro;
- for(int i=0;i<88;i++){
-  p=ro+rd*t;hit=scene(p);
-  if(hit.x<.0025||t>48.)break;
-  t+=max(hit.x*.68,.001);
- }
- vec3 col=vec3(.07,.105,.14);
- if(hit.x<.012&&t<48.){
-  vec3 n=normalAt(p);float aa=clamp(t/iResolution.y,.001,.08);
-  col=palette(hit.y,p,n,rd,aa);
-  float ao=clamp(scene(p+n*.16).x/.16,.35,1.);
-  col*=.78+.22*ao;
- }
- // Physical distance haze, no screen-space vignette or dimming mask.
- col=mix(col,vec3(.075,.11,.15),1.-exp(-t*t*.00055));
- col=col/(1.+col);
- O=vec4(pow(max(col,0.),vec3(.72)),1.);
+// Gentle winding flight path along Z
+vec2 tunnelPath(float z) {
+  return vec2(sin(z * 0.18) * 0.9, cos(z * 0.15) * 0.65);
+}
+
+// Signed Distance Function (SDF) for a Torus in the XY plane
+float sdTorusXY(vec3 p, vec2 t) {
+  vec2 q = vec2(length(p.xy) - t.x, p.z);
+  return length(q) - t.y;
+}
+
+// Infinite 3D liquid-chrome tunnel with morphing rings & orbiting metaballs
+float map(vec3 p) {
+  // Follow the winding camera corridor
+  p.xy -= tunnelPath(p.z);
+
+  // Repeat geometry infinitely along the Z axis
+  float spacing = 4.5;
+  float cellId = floor((p.z + spacing * 0.5) / spacing);
+  vec3 q = p;
+  q.z = mod(p.z + spacing * 0.5, spacing) - spacing * 0.5;
+
+  // Per-cell twist and organic wobble
+  q.xy *= rot(cellId * 0.65 + u_time * 0.25);
+
+  float torus = sdTorusXY(q, vec2(1.85, 0.34));
+  float d = torus;
+
+  // Three orbiting chrome spheres smoothly blended into each ring
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i);
+    float angle = u_time * (0.8 + fi * 0.2) + cellId * 1.3 + fi * 2.094;
+    vec3 offset = vec3(
+      cos(angle) * 1.65,
+      sin(angle) * 1.65,
+      sin(angle * 1.5 + cellId) * 0.75
+    );
+    float sphere = length(q - offset) - 0.42;
+    d = smin(d, sphere, 0.55);
+  }
+
+  // Subtle liquid-chrome surface ripples
+  d += 0.025 * sin(p.x * 4.5 + u_time) * sin(p.y * 4.5) * sin(p.z * 3.5);
+  return d;
+}
+
+// Estimate surface normal via tetrahedron gradient
+vec3 calcNormal(vec3 p) {
+  vec2 e = vec2(0.0015, -0.0015);
+  return normalize(
+    e.xyy * map(p + e.xyy) +
+    e.yyx * map(p + e.yyx) +
+    e.yxy * map(p + e.yxy) +
+    e.xxx * map(p + e.xxx)
+  );
+}
+
+// Iridescent cosine color palette
+vec3 palette(float t) {
+  vec3 a = vec3(0.5, 0.5, 0.55);
+  vec3 b = vec3(0.5, 0.45, 0.5);
+  vec3 c = vec3(1.0, 1.0, 1.0);
+  vec3 d = vec3(0.05, 0.35, 0.65);
+  return a + b * cos(6.28318 * (c * t + d));
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+  vec2 uv = (fragCoord - 0.5 * u_resolution.xy) / u_resolution.y;
+  vec2 mouse = (u_mouse - 0.5) * 1.2;
+
+  // Camera flying continuously forward along +Z
+  float zPos = u_time * 3.2;
+  vec3 ro = vec3(tunnelPath(zPos), zPos);
+  vec3 target = vec3(tunnelPath(zPos + 2.5), zPos + 2.5);
+
+  vec3 forward = normalize(target - ro);
+  vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));
+  vec3 up = cross(forward, right);
+
+  vec3 rd = normalize(forward * 1.35 + right * uv.x + up * uv.y);
+
+  // Interactive mouse look + gentle banking roll
+  rd.xz *= rot(mouse.x * 0.65);
+  rd.yz *= rot(-mouse.y * 0.5);
+  rd.xy *= rot(sin(u_time * 0.25) * 0.18);
+
+  // Raymarching loop
+  float t = 0.0;
+  float glow = 0.0;
+  bool hit = false;
+
+  for (int i = 0; i < 88; i++) {
+    vec3 p = ro + rd * t;
+    float d = map(p);
+    glow += 0.011 / (0.05 + abs(d));
+    if (d < 0.002) {
+      hit = true;
+      break;
+    }
+    if (t > 38.0) break;
+    t += d * 0.82;
+  }
+
+  // Deep atmospheric background gradient
+  vec3 bgCol = mix(vec3(0.02, 0.03, 0.07), vec3(0.06, 0.04, 0.14), uv.y + 0.5);
+  vec3 col = bgCol;
+
+  if (hit) {
+    vec3 p = ro + rd * t;
+    vec3 n = calcNormal(p);
+    vec3 viewDir = -rd;
+
+    float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
+    vec3 lightDir = normalize(vec3(0.8, 1.4, -0.9));
+    float diff = max(dot(n, lightDir), 0.0);
+    float spec = pow(max(dot(reflect(-lightDir, n), viewDir), 0.0), 36.0);
+
+    vec3 irid = palette(dot(n, viewDir) * 0.8 + p.z * 0.08 + u_time * 0.15);
+    col = irid * (0.28 + 0.72 * diff) + vec3(0.88, 0.94, 1.0) * spec * 0.95;
+    col += palette(fresnel + u_time * 0.12) * fresnel * 1.15 * u_intensity;
+
+    // Smooth atmospheric depth fog
+    float fog = exp(-t * 0.055);
+    col = mix(bgCol, col, fog);
+  }
+
+  // Soft volumetric glow halo
+  col += vec3(0.18, 0.48, 0.88) * glow * 0.012 * u_intensity;
+
+  // Gamma correction
+  col = pow(max(col, 0.0), vec3(0.4545));
+  fragColor = vec4(col, 1.0);
 }
