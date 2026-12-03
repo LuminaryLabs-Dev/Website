@@ -64,24 +64,33 @@
  <body class="presentation-page ll-site home-page">
   <!-- site:header:start -->
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="container nav universal-nav"><details class="primary-disclosure"><summary class="nav-toggle" aria-controls="site-nav">Menu</summary></details><nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<header class="site-header">
+  <div class="container nav universal-nav">
+    <details class="primary-disclosure"><summary class="nav-toggle" aria-controls="site-nav">Menu</summary></details>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
       <a href="/index.html" class="active" aria-current="page">Home</a>
       <a href="/team.html">Team</a>
       <a href="/opensource.html">Open Source</a>
       <a href="/services.html">Services</a>
       <a href="/portfolio.html">Portfolio</a>
       <a href="/contact.html">Contact</a>
-</nav><a class="universal-signature" href="/index.html" aria-label="Luminary Labs home"><img src="/public/brand/luminary-bulb-transparent.png" width="36" height="36" alt=""></a></div></header>
+    </nav>
+    <a class="universal-signature" href="/index.html" aria-label="Luminary Labs home"><img src="/public/brand/luminary-bulb-transparent.png" width="36" height="36" alt=""></a>
+  </div>
+</header>
 <!-- site:header:end -->
 <!-- site:extras:start -->
-<aside class="extras-rail" aria-label="Additional navigation"><details class="extras-disclosure"><summary class="extras-rail-toggle" aria-controls="extras-nav">Extras</summary></details><nav id="extras-nav" class="extras-rail-links" aria-label="Extra pages">
+<aside class="extras-rail" aria-label="Additional navigation">
+  <details class="extras-disclosure"><summary class="extras-rail-toggle" aria-controls="extras-nav">Extras</summary></details>
+  <nav id="extras-nav" class="extras-rail-links" aria-label="Extra pages">
     <a href="/nexus-engine-studio/" class="extras-rail-link" data-label="Nexus Engine Studio" aria-label="Nexus Engine Studio" title="Nexus Engine Studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7m-3.5-3.5v7"/></svg></a>
     <a href="/assets/" class="extras-rail-link" data-label="Assets" aria-label="Assets" title="Assets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V7M12 12v10"/></svg></a>
     <a href="/articles/" class="extras-rail-link" data-label="Articles" aria-label="Articles" title="Articles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7m-7 4h7"/></svg></a>
     <a href="/nexus-arcade/" class="extras-rail-link" data-label="Nexus Arcade" aria-label="Nexus Arcade" title="Nexus Arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="5"/><path d="M8 11v5m-2.5-2.5h5M15.5 12.5h.01M18 15h.01"/></svg></a>
     <a href="/apex" class="extras-rail-link" data-label="APEX Benchworks" aria-label="APEX Benchworks" title="APEX Benchworks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 18 9-13 9 13M8 15h8"/></svg></a>
     <a href="/stitchlm/" class="extras-rail-link" data-label="StitchLM" aria-label="StitchLM" title="StitchLM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg></a>
-</nav></aside>
+  </nav>
+</aside>
 <!-- site:extras:end -->
   <luminary-intro aria-label="Luminary Labs interactive introduction" fragment-src="assets/shaders/fractal-filament.glsl?v=20261123-interactive-3" passes="spark-particles" version="20261123-interactive-3">
   </luminary-intro>
@@ -391,7 +400,17 @@
    </section>
   </main>
   <!-- site:footer:start -->
-<footer class="site-footer"><div class="site-inner"><p>© <span id="year">2026</span> Luminary Labs LLC<br>AI Consultants and Software Developers</p><nav class="footer-links" aria-label="Footer navigation"><a href="/opensource.html">Open Source</a><a href="/services.html">Services</a><a href="/contact.html">Contact</a><a href="/ai/index.html">AI Knowledge Base</a></nav></div></footer>
+<footer class="site-footer">
+  <div class="site-inner">
+    <p>© <span id="year">2026</span> Luminary Labs LLC<br>AI Consultants and Software Developers</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/opensource.html">Open Source</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/ai/index.html">AI Knowledge Base</a>
+    </nav>
+  </div>
+</footer>
 <!-- site:footer:end -->
   <script src="assets/js/spark-particle-pass.js?v=20261123-interactive-3">
   </script>
