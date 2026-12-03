@@ -8,6 +8,7 @@ const pages = [
   'services/apex-benchworks/index.html', 'portfolio.html', 'team.html', 'contact.html',
   'articles/index.html', 'articles/prompt-engineering-isnt-dead/index.html',
   'privacy/cosmic-crafter/index.html', 'assets/index.html', 'assets/medieval-marketplace/index.html',
+  'stitchlm/index.html', 'stitchlm/thanks/index.html',
 ];
 // Ordered by appearance within each navigation landmark.
 const links = [
@@ -22,6 +23,7 @@ const links = [
   { label:'Articles', href:'/articles/', placement:'extras', icon:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7m-7 4h7"/>' },
   { label:'Nexus Arcade', href:'/nexus-arcade/', placement:'extras', icon:'<rect x="3" y="8" width="18" height="11" rx="5"/><path d="M8 11v5m-2.5-2.5h5M15.5 12.5h.01M18 15h.01"/>' },
   { label:'APEX Benchworks', href:'/apex', placement:'extras', icon:'<path d="m3 18 9-13 9 13M8 15h8"/>' },
+  { label:'StitchLM', href:'/stitchlm/', placement:'extras', icon:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/>' },
 ];
 const unique = new Set();
 for (const {href,label,placement,icon} of links) {
@@ -40,6 +42,7 @@ const check = process.argv.includes('--check');
 const shellRevision = 'static-nav-1';
 
 function activeFor(pathname) {
+  if (pathname.startsWith('/stitchlm/')) return '/stitchlm/';
   if (pathname.startsWith('/nexus-arcade/')) return '/nexus-arcade/';
   if (pathname.startsWith('/services/')) return '/services.html';
   if (pathname === '/articles/index.html') return '/articles/';

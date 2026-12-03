@@ -6,7 +6,8 @@
     "test:nexus-arcade": "node nexus-arcade/tests.mjs",
     "build:shell": "node scripts/build-site-shell.mjs",
     "check:shell": "node scripts/build-site-shell.mjs --check",
-    "build:arcade-routes": "node scripts/build-arcade-routes.mjs"
+    "build:arcade-routes": "node scripts/build-arcade-routes.mjs",
+    "test:stitchlm": "node --test tests/stitchlm-page.test.mjs"
   },
   "devDependencies": {
     "sharp": "0.35.4"

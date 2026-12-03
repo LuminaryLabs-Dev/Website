@@ -1,0 +1,1 @@
+window.STITCHLM_CONFIG=Object.freeze({productName:"StitchLM Complete Bundle",releaseStatus:"preview",paymentLink:"",priceLabel:"One-time purchase"});
