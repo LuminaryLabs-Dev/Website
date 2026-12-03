@@ -150,16 +150,13 @@ vec2 scene(vec3 p, float phase) {
 
     // Front coin door, coin slot, indicator and lower access panel.
     float coinDoor = box3(q - vec3(-0.665, 0.68, 0.0),
-                          vec3(0.018, 0.245, 0.255)) - 0.008;
+                          vec3(0.018, 0.275, 0.195)) - 0.008;
     hit = closer(hit, vec2(coinDoor, 17.0));
     float coinSlot = box3(q - vec3(-0.690, 0.825, 0.0),
                           vec3(0.008, 0.018, 0.092));
     hit = closer(hit, vec2(coinSlot, 18.0));
     float coinLamp = sdSphere(q - vec3(-0.690, 0.575, 0.155), 0.026);
     hit = closer(hit, vec2(coinLamp, 18.0));
-    float lowerAccess = box3(q - vec3(-0.665, 0.245, 0.0),
-                             vec3(0.012, 0.105, 0.34));
-    hit = closer(hit, vec2(lowerAccess, 8.0));
 
     // The CAD model has a clean, broad side skin with one inset lower access panel.
     // Build a shallow raised frame and a recessed face on both +/-Z side surfaces.
@@ -266,14 +263,10 @@ vec3 palette(float id, vec3 p, vec3 n, vec3 rd, float aa, float travel, float ph
         base = vec3(0.035, 0.045, 0.06) + vec3(0.16, 0.19, 0.23) * metal;
         base += accent * 0.12;
     } else if (id < 6.5) {
-        // Illuminated marquee face with per-cabinet pixel motifs.
-        vec3 q = vec3(abs(p.x) - 3.55, p.y, mod(p.z + 1.7, CABINET_PITCH) - 1.7);
-        vec2 uv = vec2(q.z * 1.8, (q.y - 3.015) * 4.0);
-        float checker = step(0.0, sin(uv.x * 9.0 + cell) * sin(uv.y * 8.0));
-        float bars = 0.5 + 0.5 * sin(uv.x * (style < 1.5 ? 10.0 : 15.0) + cell);
-        float pulse = 0.84 + 0.16 * sin(2.0 * PI * phase + cell * 0.7);
-        float emblem = smoothstep(0.50, 0.82, checker * bars);
-        return accent * (0.72 + 0.35 * emblem) * pulse + vec3(0.10, 0.12, 0.16);
+        // Warm amber inset marquee face, matching the cabinet CAD model.
+        float pulse = 0.94 + 0.06 * sin(2.0 * PI * phase + cell * 0.7);
+        float stripe = 0.5 + 0.5 * sin(p.z * 8.0 + cell * 1.7);
+        return (vec3(0.30, 0.19, 0.075) + accent * 0.055 * stripe) * pulse;
     } else if (id < 7.5) {
         // Ceiling light strips alternate cyan and magenta in the loop.
         float barCell = mod(floor((p.z + 1.7) / CABINET_PITCH), 12.0);
@@ -290,9 +283,9 @@ vec3 palette(float id, vec3 p, vec3 n, vec3 rd, float aa, float travel, float ph
     } else if (id < 10.5) {
         base = vec3(0.035, 0.045, 0.055) + accent * 0.18;
     } else if (id < 11.5) {
-        // Deep black bezel, with a restrained metallic outer edge.
+        // Silver-gray monitor surround, with a dark bevel at the glass edge.
         float rim = pow(1.0 - max(dot(n, -rd), 0.0), 2.0);
-        base = vec3(0.012, 0.018, 0.026) + vec3(0.15, 0.19, 0.23) * rim;
+        base = vec3(0.27, 0.30, 0.34) + vec3(0.16, 0.19, 0.23) * rim;
     } else if (id < 12.5) {
         // CRT artwork is authored in the monitor's local coordinates.
         vec3 q = vec3(abs(p.x) - 3.55, p.y, mod(p.z + 1.7, CABINET_PITCH) - 1.7);
