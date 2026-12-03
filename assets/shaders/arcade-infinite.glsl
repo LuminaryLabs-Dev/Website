@@ -161,49 +161,22 @@ vec2 scene(vec3 p, float phase) {
                              vec3(0.012, 0.105, 0.34));
     hit = closer(hit, vec2(lowerAccess, 8.0));
 
-    // Side service panels sit on the cabinet's actual +/-Z side faces.
-    // The corridor camera sees these long side profiles as the machines recede.
+    // The CAD model has a clean, broad side skin with one inset lower access panel.
+    // Build a shallow raised frame and a recessed face on both +/-Z side surfaces.
     if (uDetail > 0.5) {
-        float sidePanelA = box3(q - vec3(0.0, 1.08, bodyWidth + 0.008),
-                                vec3(0.475, 0.455, 0.014));
-        float sidePanelB = box3(q - vec3(0.0, 1.08, -bodyWidth - 0.008),
-                                vec3(0.475, 0.455, 0.014));
-        hit = closer(hit, vec2(min(sidePanelA, sidePanelB), 9.0));
-
-        // Raised perimeter rails give the side panel a molded 3D border.
-        float railTopA = box3(q - vec3(0.0, 1.545, bodyWidth + 0.027),
-                              vec3(0.49, 0.018, 0.010));
-        float railTopB = box3(q - vec3(0.0, 1.545, -bodyWidth - 0.027),
-                              vec3(0.49, 0.018, 0.010));
-        float railBottomA = box3(q - vec3(0.0, 0.615, bodyWidth + 0.027),
-                                 vec3(0.49, 0.018, 0.010));
-        float railBottomB = box3(q - vec3(0.0, 0.615, -bodyWidth - 0.027),
-                                 vec3(0.49, 0.018, 0.010));
-        hit = closer(hit, vec2(min(min(railTopA, railTopB),
-                                   min(railBottomA, railBottomB)), 9.0));
-
-        // Side-art stripe and three recessed ventilation slots.
-        float sideStripeA = box3(q - vec3(-0.02, 1.39, bodyWidth + 0.030),
-                                 vec3(0.39, 0.032, 0.008));
-        float sideStripeB = box3(q - vec3(-0.02, 1.39, -bodyWidth - 0.030),
-                                 vec3(0.39, 0.032, 0.008));
-        hit = closer(hit, vec2(min(sideStripeA, sideStripeB), 9.0));
-        float ventA = box3(q - vec3(0.25, 0.88, bodyWidth + 0.029),
-                           vec3(0.13, 0.010, 0.007));
-        float ventB = box3(q - vec3(0.25, 0.95, bodyWidth + 0.029),
-                           vec3(0.13, 0.010, 0.007));
-        float ventC = box3(q - vec3(0.25, 1.02, bodyWidth + 0.029),
-                           vec3(0.13, 0.010, 0.007));
-        float ventD = box3(q - vec3(0.25, 0.88, -bodyWidth - 0.029),
-                           vec3(0.13, 0.010, 0.007));
-        float ventE = box3(q - vec3(0.25, 0.95, -bodyWidth - 0.029),
-                           vec3(0.13, 0.010, 0.007));
-        float ventF = box3(q - vec3(0.25, 1.02, -bodyWidth - 0.029),
-                           vec3(0.13, 0.010, 0.007));
-        hit = closer(hit, vec2(min(min(ventA, ventB), min(ventC, min(ventD, min(ventE, ventF)))), 9.0));
+        float sideFrameA = box3(q - vec3(-0.02, 0.68, bodyWidth + 0.012),
+                                vec3(0.225, 0.300, 0.015));
+        float sideFrameB = box3(q - vec3(-0.02, 0.68, -bodyWidth - 0.012),
+                                vec3(0.225, 0.300, 0.015));
+        hit = closer(hit, vec2(min(sideFrameA, sideFrameB), 9.0));
+        float sideFaceA = box3(q - vec3(-0.02, 0.68, bodyWidth + 0.006),
+                               vec3(0.194, 0.269, 0.008));
+        float sideFaceB = box3(q - vec3(-0.02, 0.68, -bodyWidth - 0.006),
+                               vec3(0.194, 0.269, 0.008));
+        hit = closer(hit, vec2(min(sideFaceA, sideFaceB), 19.0));
     }
 
-    // Lower base trim and four leveling feet.
+        // Lower base trim and four leveling feet.
     float baseTrim = box3(q - vec3(0.0, 0.115, 0.0),
                           vec3(0.675, 0.045, bodyWidth + 0.01)) - 0.008;
     hit = closer(hit, vec2(baseTrim, 10.0));
@@ -279,21 +252,14 @@ vec3 palette(float id, vec3 p, vec3 n, vec3 rd, float aa, float travel, float ph
                           style < 2.5 ? 0.54 : 0.50;
         float sideFace = smoothstep(sideWidth - 0.10, sideWidth - 0.012, abs(q.z));
         float brushed = 0.5 + 0.5 * sin(q.x * 76.0 + sin(p.y * 19.0));
-        base = mix(vec3(0.075, 0.09, 0.115), vec3(0.028, 0.040, 0.058), sideFace);
-        base *= 0.93 + 0.07 * brushed;
-        // Graphic stripes now run over the broad side panel, not through its depth.
-        float stripe = 1.0 - smoothstep(0.012, 0.035,
-                         abs(fract((p.y + q.x * 0.08) * (style < 1.5 ? 1.8 : 2.4)) - 0.5));
-        float lightning = 1.0 - smoothstep(0.018, 0.055,
-                            abs(q.x - 0.12 * sin(p.y * 4.0 + style)));
-        float sideBadge = 1.0 - smoothstep(0.018, 0.055,
-                           abs(length(vec2(q.x + 0.22, p.y - 1.30)) - 0.105));
-        base += accent * detail * detailFade * sideFace *
-                (0.13 * stripe + 0.14 * lightning + 0.18 * sideBadge);
-        float metalRim = pow(max(dot(n, normalize(vec3(-0.35, 0.78, -0.42))), 0.0), 8.0);
-        base += vec3(0.48, 0.57, 0.68) * metalRim * sideFace * 0.12;
+        base = mix(vec3(0.075, 0.09, 0.115), vec3(0.028, 0.036, 0.048), sideFace);
+        base *= 0.95 + 0.05 * brushed;
+        // Keep the side skin understated like the supplied model; edge light
+        // and the inset access panel provide the construction detail.
+        base += vec3(0.18, 0.22, 0.28) * sideFace *
+                (1.0 - smoothstep(sideWidth - 0.025, sideWidth + 0.005, abs(q.z))) * 0.12;
         float edge = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
-        base += accent * edge * 0.12;
+        base += accent * edge * 0.08;
     } else if (id < 5.5) {
         // Marquee housing: dark metal casing and visible top bevel.
         float metal = pow(max(dot(n, normalize(vec3(-0.35, 0.82, -0.40))), 0.0), 3.0);
@@ -319,16 +285,8 @@ vec3 palette(float id, vec3 p, vec3 n, vec3 rd, float aa, float travel, float ph
         base = vec3(0.045, 0.055, 0.07);
         base += accent * 0.08;
     } else if (id < 9.5) {
-        vec3 q = vec3(abs(p.x) - 3.55, p.y, mod(p.z + 1.7, CABINET_PITCH) - 1.7);
-        float sideWidth = style < 0.5 ? 0.52 :
-                          style < 1.5 ? 0.49 :
-                          style < 2.5 ? 0.54 : 0.50;
-        float sideFace = smoothstep(sideWidth - 0.02, sideWidth + 0.025, abs(q.z));
-        float vent = 1.0 - smoothstep(0.004, 0.012, abs(fract(q.y * 13.0) - 0.5));
-        float rail = 1.0 - smoothstep(0.008, 0.025, abs(abs(q.x) - 0.475));
-        base = vec3(0.025, 0.035, 0.05) + vec3(0.10, 0.13, 0.16) * vent;
-        base = mix(base, vec3(0.10, 0.13, 0.17) + accent * 0.10, sideFace);
-        base += accent * (0.12 * rail + 0.06 * vent);
+        float metal = pow(max(dot(n, normalize(vec3(-0.45, 0.82, -0.28))), 0.0), 5.0);
+        base = vec3(0.035, 0.043, 0.055) + vec3(0.22, 0.25, 0.30) * metal;
     } else if (id < 10.5) {
         base = vec3(0.035, 0.045, 0.055) + accent * 0.18;
     } else if (id < 11.5) {
@@ -411,10 +369,11 @@ vec3 palette(float id, vec3 p, vec3 n, vec3 rd, float aa, float travel, float ph
         float metal = pow(max(dot(n, normalize(vec3(-0.5, 0.8, -0.4))), 0.0), 4.0);
         base = vec3(0.055, 0.07, 0.09) + vec3(0.24, 0.29, 0.34) * metal;
     } else if (id < 18.5) {
-        return vec3(1.0, 0.22, 0.055) * (0.85 + 0.15 * sin(2.0 * PI * phase + cell));
+        return vec3(0.10, 0.075, 0.045);
     } else if (id < 19.5) {
-        return vec3(0.10, 0.15, 0.20);
-    } else {
+        return vec3(0.045, 0.055, 0.070) + vec3(0.06, 0.075, 0.09) *
+               pow(max(dot(n, normalize(vec3(-0.45, 0.82, -0.28))), 0.0), 5.0);
+    } else if (id < 20.5) {
         float metal = pow(max(dot(n, normalize(vec3(-0.35, 0.9, -0.25))), 0.0), 5.0);
         base = vec3(0.16, 0.19, 0.23) + vec3(0.38) * metal;
     }
@@ -496,7 +455,7 @@ void mainImage(out vec4 O, in vec2 f) {
         float pixelWorld = max(travel / max(iResolution.y, 1.0), 0.001);
         float silhouette = 1.0 - smoothstep(0.10, 0.29, abs(dot(n, rd)));
         float outline = silhouette;
-        if (travel < 25.0) {
+        if (uDetail > 0.5 && travel < 22.0) {
             vec3 tangentX = right - n * dot(right, n);
             vec3 tangentY = up - n * dot(up, n);
             float tangentXLength = length(tangentX);
