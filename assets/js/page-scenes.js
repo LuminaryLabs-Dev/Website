@@ -26,7 +26,19 @@
         renderer.setAttribute('max-fps','30');
         renderer.setAttribute('max-pixels',String(budgets[tier]));
         renderer.setAttribute('pixel-ratio-cap','1');
-        renderer.addEventListener('shader-ready',quality);
+        renderer.addEventListener('shader-ready',() => {
+          // The original shader studio centers u_mouse at (0.5, 0.5).
+          // This page-scene adapter uses drawing-buffer pixels, so seed the
+          // pointer at the actual canvas center before the next browser paint.
+          if (scene.dataset.sceneSrc.includes('services-branches.glsl')
+            || scene.dataset.sceneSrc.includes('portfolio-terraces.glsl')) {
+            const x = renderer.canvas.width * 0.5;
+            const y = renderer.canvas.height * 0.5;
+            renderer.setUniform('iMouse',[x,y,0,0],false);
+            renderer.draw(renderer.lastElapsed);
+          }
+          quality();
+        });
         scene.append(renderer);
         window.HeroLoading?.attach(renderer);
       }
