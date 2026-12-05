@@ -2,17 +2,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asset Store — Luminary Labs</title>
-<meta name="description" content="3D models, shaders, VFX and developer tools from Luminary Labs. Explore our first free medieval market evaluation pack.">
+<meta name="description" content="Original 3D environments, props, skyboxes, shaders, VFX, pixel art and developer tools from Luminary Labs. Explore available evaluation collections.">
 <link rel="canonical" href="https://luminarylabs.dev/assets/">
 <link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Asset Store — Luminary Labs">
-<meta property="og:description" content="3D models, shaders, VFX and developer tools from Luminary Labs. Explore our first free medieval market evaluation pack.">
+<meta property="og:description" content="Original 3D environments, props, skyboxes, shaders, VFX, pixel art and developer tools from Luminary Labs. Explore available evaluation collections.">
 <meta property="og:image" content="https://luminarylabs.dev/assets/media/medieval-marketplace-preview.webp">
 <link rel="stylesheet" href="/assets/css/site-tokens.css">
 <link rel="stylesheet" href="/assets/css/site-shell.css?v=static-nav-1">
-<link rel="stylesheet" href="/assets/asset-store.css?v=20261121">
-</head><body class="ll-site asset-store">
+<link rel="stylesheet" href="/assets/storefront-v2.css?v=20261205">
+</head><body class="ll-site asset-store-front">
 <!-- site:header:start -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -43,41 +43,29 @@
   </nav>
 </aside>
 <!-- site:extras:end -->
-<div class="store-bar"><div class="store-container store-bar-inner"><strong>Store opening in stages</strong><span>Free model evaluation sample available · Stripe checkout not yet enabled</span></div></div>
-<main id="main" tabindex="-1">
-<section class="store-hero"><div class="store-container">
-<p class="store-kicker">Luminary Labs / Asset Store</p>
-<div class="store-hero-grid"><h1>Assets for worlds <em>worth building.</em></h1>
-<p class="store-lead"><strong>Purpose-built assets for creators.</strong> Explore our first original 3D collection, try a real evaluation sampler, and follow our work toward a Stripe-powered storefront.</p></div>
-</div></section>
-<section class="store-section" aria-labelledby="catalog-title"><div class="store-container">
-<div class="store-toolbar">
-<div class="store-filter-row" role="group" aria-label="Filter asset categories">
-<button class="store-filter" type="button" data-store-filter="all" aria-pressed="true">All assets</button>
-<button class="store-filter" type="button" data-store-filter="models" aria-pressed="false">3D models</button>
-<button class="store-filter" type="button" data-store-filter="shaders" aria-pressed="false">Shaders</button>
-<button class="store-filter" type="button" data-store-filter="vfx" aria-pressed="false">VFX</button>
-<button class="store-filter" type="button" data-store-filter="tools" aria-pressed="false">Tools</button>
-</div>
-<input class="store-search" type="search" aria-label="Search assets" placeholder="Search assets..." data-store-search>
-</div>
-<div class="store-shelf-head"><h2 id="catalog-title">Explore the catalog</h2><span data-store-count>1 asset collection</span></div>
-<article class="store-card" data-store-card data-category="models" data-search="medieval marketplace market stall chest stool signpost crate barrel cart 3d glb blender low poly">
-<a href="/assets/medieval-marketplace/" class="store-art" aria-label="View Medieval Marketplace sample">
-<img src="/assets/media/medieval-marketplace-preview.webp" width="540" height="360" alt="Six actual source renders showing medieval market structures and props">
-<span class="store-art-flag">Draft collection / Free sample</span></a>
-<div class="store-card-copy">
-<div class="store-tags"><span class="store-tag store-tag--gold">Free evaluation sample</span><span class="store-tag">3D models</span></div>
-<h3>Medieval Marketplace</h3>
-<p>Market structures, furniture and props for a medieval setting. Preview a collection of 66 draft models and download four actual GLBs for evaluation.</p>
-<div class="store-spec-line"><span><strong>66</strong> draft models</span><span><strong>4</strong> free sample models</span><span>GLB</span></div>
-<div class="store-buttons"><a href="/assets/medieval-marketplace/" class="store-button">View collection</a><a href="/assets/downloads/Medieval-Marketplace-4-Model-Evaluation-Sampler.zip" class="store-button store-button--outline" download>Download free sample</a></div>
-</div></article>
-<div class="store-empty" data-store-empty hidden>No asset collections match your search or filter.</div>
-<div class="store-bottom"><div><h3>Made to be used</h3><p>Our planned catalog includes 3D environments, shaders, effects, and development utilities. New releases will be listed after source and compatibility checks.</p></div>
-<div><h3>Direct storefront in progress</h3><p>Paid purchasing will use Stripe exclusively once configured. No paid checkout links or protected downloads are active today.</p></div></div>
-</div></section></main>
-<div class="store-container store-disclaimer">The sample is for private evaluation. The complete 66-model collection is a draft, not a production-certified commercial release.</div>
+<main id="main" tabindex="-1" class="sf-store" data-storefront>
+<div class="sf-top"><div class="sf-wrap sf-top-inner"><a class="sf-wordmark" href="/assets/">Luminary <span>Assets</span></a><nav class="sf-tabs" aria-label="Asset store"><a href="#catalog" aria-current="page">Shop</a><a href="#collections">Collections</a><a href="#catalog" data-show-samples>Free samples</a><a href="#customer-library">My Assets</a></nav><span class="sf-state">Evaluation storefront</span></div></div>
+<div class="sf-wrap">
+<section class="sf-hero" aria-labelledby="store-title"><div class="sf-hero-copy"><p class="sf-kicker">Luminary Labs / Creator library</p><h1 id="store-title">Build worlds.<br>Make them yours.</h1><p>Original environments, models, shaders, visual effects and tools, designed for creators building games and interactive experiences.</p><div class="sf-actions"><a class="sf-btn sf-btn-primary" href="#collections">Explore collections</a><a class="sf-btn sf-btn-secondary" href="/assets/medieval-marketplace/">Featured collection</a></div></div><div class="sf-feature"><figure class="sf-feature-card"><a href="/assets/medieval-marketplace/"><img src="/assets/media/medieval-marketplace-preview.webp" width="540" height="360" alt="Actual draft renders from Medieval Marketplace"></a><figcaption><strong>Medieval Marketplace</strong><span>Evaluation preview</span></figcaption></figure></div></section>
+<section class="sf-section" id="collections" aria-labelledby="collections-title"><div class="sf-section-head"><div><p class="sf-kicker">Browse by discipline</p><h2 id="collections-title">Find the right assets</h2><p>Explore the studio’s core asset disciplines. Categories expand as collections qualify for release.</p></div></div><div class="sf-categories"><button type="button" class="sf-category" data-category-tile data-category-filter="environments" data-category-name="Environments &amp; Nature" aria-pressed="false"><span class="sf-glyph sf-tone-sage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 7-11 4 6 3-4 6 9H2Z"/><path d="m7 11 2 3 2-3"/><circle cx="17" cy="5" r="2"/></svg></span><span><span class="sf-category-name">Environments &amp; Nature</span><span class="sf-category-description">Modular worlds, architecture, biomes and natural scenery.</span></span></button>
+<button type="button" class="sf-category" data-category-tile data-category-filter="models" data-category-name="3D Models &amp; Props" aria-pressed="false"><span class="sf-glyph sf-tone-sand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z M3 7l9 5 9-5M12 12v10"/></svg></span><span><span class="sf-category-name">3D Models &amp; Props</span><span class="sf-category-description">Reusable objects, furniture, structures and set dressing.</span></span></button>
+<button type="button" class="sf-category" data-category-tile data-category-filter="skyboxes" data-category-name="Skyboxes &amp; Lighting" aria-pressed="false"><span class="sf-glyph sf-tone-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span><span><span class="sf-category-name">Skyboxes &amp; Lighting</span><span class="sf-category-description">Day-night skies, weather, stylized and cosmic atmospheres.</span></span></button>
+<button type="button" class="sf-category" data-category-tile data-category-filter="shaders" data-category-name="Shaders &amp; Materials" aria-pressed="false"><span class="sf-glyph sf-tone-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span><span><span class="sf-category-name">Shaders &amp; Materials</span><span class="sf-category-description">Surface shaders, PBR textures and procedural materials.</span></span></button>
+<button type="button" class="sf-category" data-category-tile data-category-filter="vfx" data-category-name="VFX &amp; Animation" aria-pressed="false"><span class="sf-glyph sf-tone-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z"/></svg></span><span><span class="sf-category-name">VFX &amp; Animation</span><span class="sf-category-description">Particles, volumetric effects, trails and motion systems.</span></span></button>
+<button type="button" class="sf-category" data-category-tile data-category-filter="pixel-art" data-category-name="Pixel Art &amp; Sprites" aria-pressed="false"><span class="sf-glyph sf-tone-rose"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17 14v7m-3-3h7"/></svg></span><span><span class="sf-category-name">Pixel Art &amp; Sprites</span><span class="sf-category-description">Animated sprites, tile sets, icons and 2D game art.</span></span></button>
+<button type="button" class="sf-category" data-category-tile data-category-filter="tools" data-category-name="Developer Tools" aria-pressed="false"><span class="sf-glyph sf-tone-steel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span><span><span class="sf-category-name">Developer Tools</span><span class="sf-category-description">Authoring utilities, reusable game systems and integrations.</span></span></button>
+<button type="button" class="sf-category" data-category-tile data-category-filter="audio" data-category-name="Audio" aria-pressed="false"><span class="sf-glyph sf-tone-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h2l3-7 4 14 4-14 3 7h4"/></svg></span><span><span class="sf-category-name">Audio</span><span class="sf-category-description">Music, ambience and sound assets for interactive worlds.</span></span></button></div></section>
+<section class="sf-section" id="catalog" aria-labelledby="catalog-title"><div class="sf-section-head"><div><p class="sf-kicker">The catalog</p><h2 id="catalog-title">Explore assets</h2><p>Direct previews and evaluation packages currently listed by Luminary Labs.</p></div></div>
+<div class="sf-catalog"><aside class="sf-sidebar" aria-label="Catalog categories"><h3>Categories</h3><button type="button" data-category-filter="all" data-category-name="All assets" aria-pressed="true">All assets <span class="sf-count">1</span></button><button type="button" data-category-filter="environments" data-category-name="Environments &amp; Nature" aria-pressed="false">Environments &amp; Nature <span class="sf-count">1</span></button><button type="button" data-category-filter="models" data-category-name="3D Models &amp; Props" aria-pressed="false">3D Models &amp; Props <span class="sf-count">1</span></button><button type="button" data-category-filter="skyboxes" data-category-name="Skyboxes &amp; Lighting" aria-pressed="false">Skyboxes &amp; Lighting <span class="sf-count">0</span></button><button type="button" data-category-filter="shaders" data-category-name="Shaders &amp; Materials" aria-pressed="false">Shaders &amp; Materials <span class="sf-count">0</span></button><button type="button" data-category-filter="vfx" data-category-name="VFX &amp; Animation" aria-pressed="false">VFX &amp; Animation <span class="sf-count">0</span></button><button type="button" data-category-filter="pixel-art" data-category-name="Pixel Art &amp; Sprites" aria-pressed="false">Pixel Art &amp; Sprites <span class="sf-count">0</span></button><button type="button" data-category-filter="tools" data-category-name="Developer Tools" aria-pressed="false">Developer Tools <span class="sf-count">0</span></button><button type="button" data-category-filter="audio" data-category-name="Audio" aria-pressed="false">Audio <span class="sf-count">0</span></button></aside><div>
+<div class="sf-controls"><label class="sf-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sf-screen-reader">Search assets</span><input type="search" data-search placeholder="Search assets…" autocomplete="off"></label><label><span class="sf-screen-reader">Availability</span><select data-availability><option value="all">All availability</option><option value="sample">Free evaluation</option></select></label><label><span class="sf-screen-reader">Sort assets</span><select data-sort><option value="featured">Featured first</option><option value="name">Name A–Z</option></select></label></div>
+<div class="sf-results-bar"><div><strong data-results-title>All assets</strong> · <span data-results aria-live="polite">1 collection available to explore</span></div><button data-reset type="button" hidden>Clear filters</button></div>
+<div class="sf-products" data-products><article class="sf-card" data-product data-categories="models environments" data-availability="sample" data-search="Medieval Marketplace Market structures, furniture and props. Explore 66 draft models and evaluate four representative GLBs. GLB environment nature world architecture landscape botanical neighborhood models props meshes glb fbx blender furniture structures stall chest stool signpost crate barrel cart low poly medieval market" data-name="Medieval Marketplace" data-order="0">
+      <a class="sf-card-art" href="/assets/medieval-marketplace/"><img src="/assets/media/medieval-marketplace-preview.webp" width="540" height="360" alt="Preview of Medieval Marketplace"><span class="sf-tag">Evaluation sampler</span></a>
+      <div class="sf-card-copy"><h3><a href="/assets/medieval-marketplace/">Medieval Marketplace</a></h3><p>Market structures, furniture and props. Explore 66 draft models and evaluate four representative GLBs.</p><div class="sf-card-meta"><span>4 sample models</span><span>GLB</span><span>v0.1</span><span>3D Models &amp; Props</span></div><div class="sf-card-price">Free<small>Private evaluation only</small></div><a class="sf-btn sf-btn-primary" href="/assets/medieval-marketplace/">View collection</a><a class="sf-download" href="/assets/downloads/Medieval-Marketplace-4-Model-Evaluation-Sampler.zip" download>Download sample ↓</a></div></article></div>
+<div class="sf-empty" data-empty hidden><h3>No matching collections</h3><p data-empty-text>No collections are listed for this category yet.</p><button type="button" class="sf-btn" data-empty-reset>See all assets</button></div>
+<div class="sf-release-note"><strong>Store opening in stages.</strong> Commercial checkout is not enabled. Evaluation downloads do not grant commercial rights; target-engine certification is product-specific.</div></div></div></section>
+<section class="sf-section sf-foot" aria-label="Store information"><div id="customer-library"><h3>My Assets</h3><p>Customer accounts, purchase history and commercial downloads will be available after checkout and secure delivery are validated. No account is required for the current evaluation sampler.</p></div><div><h3>Created by Luminary Labs</h3><p>Assets grow from our own game development, technical art and reusable systems. New collections are listed after source review, compatibility checks and release approval.</p></div></section>
+</div></main>
 <!-- site:footer:start -->
 <footer class="site-footer">
   <div class="site-inner">
@@ -92,5 +80,5 @@
 </footer>
 <!-- site:footer:end -->
 <script defer src="/assets/js/site-nav.js?v=static-nav-1"></script>
-<script defer src="/assets/asset-store.js"></script>
+<script defer src="/assets/storefront-v2.js?v=20261205"></script>
 </body></html>

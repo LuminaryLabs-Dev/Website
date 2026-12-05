@@ -1,0 +1,10 @@
+[
+ {"id":"environments","name":"Environments & Nature","description":"Modular worlds, architecture, biomes and natural scenery.","glyph":"mountain","tone":"sage","keywords":"environment nature world architecture landscape botanical neighborhood"},
+ {"id":"models","name":"3D Models & Props","description":"Reusable objects, furniture, structures and set dressing.","glyph":"cube","tone":"sand","keywords":"models props meshes glb fbx blender furniture structures"},
+ {"id":"skyboxes","name":"Skyboxes & Lighting","description":"Day-night skies, weather, stylized and cosmic atmospheres.","glyph":"sun","tone":"violet","keywords":"skybox lighting atmosphere weather cloud day night cosmic"},
+ {"id":"shaders","name":"Shaders & Materials","description":"Surface shaders, PBR textures and procedural materials.","glyph":"layers","tone":"blue","keywords":"shader materials textures pbr urp surface noise"},
+ {"id":"vfx","name":"VFX & Animation","description":"Particles, volumetric effects, trails and motion systems.","glyph":"spark","tone":"amber","keywords":"vfx animation particle trail volumetric morph blendshape"},
+ {"id":"pixel-art","name":"Pixel Art & Sprites","description":"Animated sprites, tile sets, icons and 2D game art.","glyph":"pixels","tone":"rose","keywords":"pixel art sprite tileset 2d ui icons"},
+ {"id":"tools","name":"Developer Tools","description":"Authoring utilities, reusable game systems and integrations.","glyph":"code","tone":"steel","keywords":"tools developer unity nexus systems authoring"},
+ {"id":"audio","name":"Audio","description":"Music, ambience and sound assets for interactive worlds.","glyph":"wave","tone":"teal","keywords":"audio sound music ambient loops"}
+]
