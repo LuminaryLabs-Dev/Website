@@ -47,3 +47,5 @@
 .article-card h2 { margin-block: .5rem 1rem; }
 .article-card .article-kicker { margin-bottom: .5rem; }
 @media (max-width: 480px) { .articles-content { padding-inline: 1rem; } .article-prompt { padding-inline: .8rem; } .article-toc { display: grid; gap: .6rem; } }
+
+.article-card + .article-card { margin-top: 1rem; }
