@@ -7,6 +7,154 @@
   },
   "products": [
     {
+      "id": "LAU-PACK-013",
+      "pack_id": "LAU-PACK-013",
+      "slug": "night-shift",
+      "name": "Night Shift — Emergency Response Pixel Kit",
+      "category": "pixel-art",
+      "categories": [
+        "pixel-art"
+      ],
+      "status": "media-preview",
+      "product_url": "/assets/night-shift/",
+      "preview": "/assets/media/previews/night-shift/street.png",
+      "description": "Top-down emergency-response pixel art with road tiles, vehicles, service buildings, props and character frames.",
+      "facts": [
+        "184 distinct 64×64 sprite entries",
+        "3 example Tiled maps",
+        "RC1 review candidate"
+      ],
+      "gallery": [
+        {
+          "file": "/assets/media/previews/night-shift/street.png",
+          "label": "Street response staging",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/night-shift/firehouse.png",
+          "label": "Firehouse showcase",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/night-shift/triage.png",
+          "label": "Triage scene",
+          "kind": "image"
+        }
+      ],
+      "notes": "Rendered asset showcases composed from the original sprites; not live gameplay. Native engine imports and commercial release remain unverified.",
+      "paid_release_available": false,
+      "engine_certification": "unverified"
+    },
+    {
+      "id": "LAU-PACK-017",
+      "pack_id": "LAU-PACK-017",
+      "slug": "pixel-fish-studio",
+      "name": "Pixel Fish Studio V2.1",
+      "category": "pixel-art",
+      "categories": [
+        "pixel-art",
+        "tools"
+      ],
+      "status": "media-preview",
+      "product_url": "/assets/pixel-fish-studio/",
+      "preview": "/assets/media/previews/pixel-fish-studio/gallery.png",
+      "description": "A procedural aquatic sprite collection with 100 distinct fish, eight-frame swimming animations and five habitat groups.",
+      "facts": [
+        "100 fish",
+        "8 swim frames",
+        "96×64 native cells"
+      ],
+      "gallery": [
+        {
+          "file": "/assets/media/previews/pixel-fish-studio/gallery.png",
+          "label": "Complete V2.1 fish review gallery",
+          "kind": "image"
+        }
+      ],
+      "notes": "The gallery shows original candidate art; the complete editor, animation source and export packages are not included in this web preview. Commercial release remains pending.",
+      "paid_release_available": false,
+      "engine_certification": "unverified"
+    },
+    {
+      "id": "nexus-magic-effects",
+      "slug": "nexus-magic-effects",
+      "name": "Nexus Magic Effects Collection",
+      "category": "vfx",
+      "categories": [
+        "vfx",
+        "pixel-art"
+      ],
+      "status": "media-preview",
+      "product_url": "/assets/nexus-magic-effects/",
+      "preview": "/assets/media/previews/nexus-magic-effects/overview.png",
+      "description": "Procedural pixel-art spell effects across ten elemental themes, including animated one-shots and sustained loops.",
+      "facts": [
+        "260 animations",
+        "5,440 32×32 frames",
+        "10 elemental themes"
+      ],
+      "gallery": [
+        {
+          "file": "/assets/media/previews/nexus-magic-effects/overview.png",
+          "label": "Elemental effects overview",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/nexus-magic-effects/fire.gif",
+          "label": "Fire animation",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/nexus-magic-effects/frost.gif",
+          "label": "Frost animation",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/nexus-magic-effects/lightning.gif",
+          "label": "Lightning animation",
+          "kind": "image"
+        }
+      ],
+      "notes": "These are rendered animation samples, not an engine runtime or the full sprite package. Game integration and commercial release are pending.",
+      "paid_release_available": false,
+      "engine_certification": "unverified"
+    },
+    {
+      "id": "LAU-PACK-014",
+      "pack_id": "LAU-PACK-014",
+      "slug": "low-poly-neighborhood",
+      "name": "Low Poly Neighborhood",
+      "category": "environments",
+      "categories": [
+        "environments",
+        "models"
+      ],
+      "status": "media-preview",
+      "product_url": "/assets/low-poly-neighborhood/",
+      "preview": "/assets/media/previews/low-poly-neighborhood/neighborhood.png",
+      "description": "Modular low-poly suburban architecture, roads, vehicles and props for constructing neighborhood environments.",
+      "facts": [
+        "77 original GLB/OBJ models",
+        "8 m road grid",
+        "12-asset sample pictured"
+      ],
+      "gallery": [
+        {
+          "file": "/assets/media/previews/low-poly-neighborhood/neighborhood.png",
+          "label": "Evaluation sample neighborhood",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/low-poly-neighborhood/roads.png",
+          "label": "Roads and props sample",
+          "kind": "image"
+        }
+      ],
+      "notes": "Media is from the saved 12-asset evaluation sample. The full 77-model review candidate is not downloadable here; native-engine compatibility and commercial release remain pending.",
+      "paid_release_available": false,
+      "engine_certification": "unverified"
+    },
+    {
       "id": "LAU-PACK-018",
       "slug": "medieval-marketplace",
       "name": "Medieval Marketplace",
@@ -36,6 +184,131 @@
         "license": "private evaluation only; no commercial use granted"
       },
       "preview": "/assets/media/medieval-marketplace-preview.webp",
+      "engine_certification": "unverified",
+      "categories": [
+        "models",
+        "environments"
+      ],
+      "description": "Modular medieval stalls, furniture, market props and structures, shown in a collection of draft models and a composed market scene.",
+      "facts": [
+        "66 draft models",
+        "4 GLB evaluation models",
+        "Editable source held internally"
+      ],
+      "gallery": [
+        {
+          "file": "/assets/media/medieval-marketplace-preview.webp",
+          "label": "Original draft model previews",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/medieval-marketplace/market.jpg",
+          "label": "Composed market environment — review media",
+          "kind": "image"
+        }
+      ],
+      "notes": "The environment image is saved composition-review media; the 66-model collection remains a draft. The previously available four-model GLB sampler is for private evaluation only, not commercial use."
+    },
+    {
+      "id": "cozy-herbalist",
+      "slug": "cozy-herbalist",
+      "name": "Cozy Herbalist Shop UI & Inventory",
+      "category": "pixel-art",
+      "categories": [
+        "pixel-art",
+        "tools"
+      ],
+      "status": "media-preview",
+      "product_url": "/assets/cozy-herbalist/",
+      "preview": "/assets/media/previews/cozy-herbalist/shop.png",
+      "description": "Original cozy herbalist shop, crafting and inventory artwork with reusable pixel UI components and icons.",
+      "facts": [
+        "Shop and crafting UI",
+        "Inventory artwork",
+        "V0.2.3 candidate"
+      ],
+      "gallery": [
+        {
+          "file": "/assets/media/previews/cozy-herbalist/shop.png",
+          "label": "Dawn market shop layout",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/cozy-herbalist/crafting.png",
+          "label": "Crafting layout",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/cozy-herbalist/atlas.png",
+          "label": "Original UI atlas",
+          "kind": "image"
+        }
+      ],
+      "notes": "Saved marketing images are composed layout studies from exported art, not native Unity gameplay or editor captures. Media shows an earlier artwork revision; the current V0.2.3 candidate remains unpublished.",
+      "paid_release_available": false,
+      "engine_certification": "unverified"
+    },
+    {
+      "id": "LAU-PACK-025",
+      "pack_id": "LAU-PACK-025",
+      "slug": "living-neighborhoods",
+      "name": "Living Neighborhoods Vol. 1",
+      "category": "environments",
+      "categories": [
+        "environments",
+        "models"
+      ],
+      "status": "media-preview",
+      "product_url": "/assets/living-neighborhoods/",
+      "preview": "/assets/media/previews/living-neighborhoods/scene.webp",
+      "description": "Prebuilt neighborhood-scene collection in development, featuring residential streets, roads, structures and vegetation.",
+      "facts": [
+        "Volume 01",
+        "Residential environment study",
+        "Rendered composition"
+      ],
+      "gallery": [
+        {
+          "file": "/assets/media/previews/living-neighborhoods/scene.webp",
+          "label": "Cul-de-sac — media pack render",
+          "kind": "image"
+        }
+      ],
+      "notes": "This lightweight image is resized from the saved RC1 media pack. It demonstrates scene composition, not native Unity playback. Scene generation and commercial release are not certified.",
+      "paid_release_available": false,
+      "engine_certification": "unverified"
+    },
+    {
+      "id": "bezier-studio",
+      "slug": "bezier-studio",
+      "name": "Bezier Studio",
+      "category": "tools",
+      "categories": [
+        "tools"
+      ],
+      "status": "media-preview",
+      "product_url": "/assets/bezier-studio/",
+      "preview": "/assets/media/previews/bezier-studio/cover.png",
+      "description": "Spline-based 3D authoring workspace for shaping curves, materials and exportable forms.",
+      "facts": [
+        "Spline authoring",
+        "Material controls",
+        "V0.0.1 review media"
+      ],
+      "gallery": [
+        {
+          "file": "/assets/media/previews/bezier-studio/cover.png",
+          "label": "Studio runtime review screenshot",
+          "kind": "image"
+        },
+        {
+          "file": "/assets/media/previews/bezier-studio/teaser.mp4",
+          "label": "15-second saved review teaser",
+          "kind": "video"
+        }
+      ],
+      "notes": "Recorded review media only. This page is not the live editor; browser and export compatibility have not been certified.",
+      "paid_release_available": false,
       "engine_certification": "unverified"
     }
   ]
