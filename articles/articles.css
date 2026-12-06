@@ -49,3 +49,8 @@
 @media (max-width: 480px) { .articles-content { padding-inline: 1rem; } .article-prompt { padding-inline: .8rem; } .article-toc { display: grid; gap: .6rem; } }
 
 .article-card + .article-card { margin-top: 1rem; }
+
+.article-cover { margin: 1.7rem 0 2rem; }
+.article-cover img, .article-card-cover img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.article-card-cover { display: block; margin-bottom: 1.25rem; }
+.article-card-cover img { aspect-ratio: 16 / 9; object-fit: cover; }

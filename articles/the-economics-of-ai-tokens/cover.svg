@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">The Economics of AI Tokens</title><desc id="desc">Dark editorial technology illustration with golden token stacks beneath a transparent layered computing architecture and a planetary horizon.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#050b14"/><stop offset=".65" stop-color="#11283b"/><stop offset="1" stop-color="#071019"/></linearGradient>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff1b9"/><stop offset=".6" stop-color="#f5b968"/><stop offset="1" stop-color="#a96930"/></linearGradient>
+<radialGradient id="planet"><stop stop-color="#a5d6f4"/><stop offset=".32" stop-color="#346e91"/><stop offset="1" stop-color="#0a1c31"/></radialGradient>
+<linearGradient id="glass"><stop stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#b1d8ee" stop-opacity=".04"/><stop offset="1" stop-color="#ffe6b3" stop-opacity=".16"/></linearGradient>
+<linearGradient id="panel" x2="0" y2="1"><stop stop-color="#293646"/><stop offset="1" stop-color="#111c2a"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="1110" cy="-55" r="320" fill="url(#planet)" opacity=".8"/>
+<ellipse cx="1090" cy="10" rx="340" ry="75" transform="rotate(-12 1090 10)" fill="none" stroke="#b8e8ff" stroke-width="7" opacity=".7"/>
+<ellipse cx="1090" cy="10" rx="340" ry="75" transform="rotate(-12 1090 10)" fill="none" stroke="#78c8ff" stroke-width="18" opacity=".5" filter="url(#glow)"/>
+<path d="M510 601 1200 561V675H500Z" fill="#131d29"/><path d="M565 597 1192 569" stroke="#647f90" opacity=".5" fill="none"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="76" y="95" fill="#f2f0e9" letter-spacing="5" font-size="21">✦  LUMINARY LABS</text>
+<text x="75" y="260" fill="#f7f4ef" font-family="Georgia,serif" font-size="63">The Economics</text>
+<text x="75" y="348" fill="url(#gold)" font-family="Georgia,serif" font-size="76">of AI Tokens</text>
+<path d="M76 385H345" stroke="#ffc477" stroke-width="3"/>
+<text x="76" y="435" fill="#e5e7e9" letter-spacing="2.5" font-size="20">ENGINEERING INTELLIGENCE</text>
+<text x="76" y="465" fill="#e5e7e9" letter-spacing="2.5" font-size="20">FOR A RESOURCE-CONSTRAINED</text>
+<text x="76" y="495" fill="#e5e7e9" letter-spacing="2.5" font-size="20">FUTURE.</text>
+</g>
+<path d="M620 156 866 122 1075 169 1083 507 847 546 611 495Z" fill="url(#glass)" stroke="#d0e4ed" stroke-width="3"/>
+<path d="M620 156 847 208 1075 169M847 208V546" fill="none" stroke="#cde8ef" stroke-width="2" opacity=".55"/>
+<path d="M620 156 866 122 1075 169" fill="none" stroke="#ffe3a0" stroke-width="8" filter="url(#glow)" opacity=".7"/>
+<path d="M611 495 847 546 1083 507" fill="none" stroke="#ffce78" stroke-width="9" filter="url(#glow)" opacity=".7"/>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" letter-spacing="3" font-size="22" fill="#f6f4ed">
+<g><rect x="699" y="227" width="319" height="53" rx="5" fill="url(#panel)" stroke="#ffe3ae" stroke-width="2"/><path d="M702 280H1015" stroke="#f2a653" stroke-width="4"/><text x="859" y="261">CONTEXT</text></g>
+<g><rect x="699" y="293" width="319" height="53" rx="5" fill="url(#panel)" stroke="#ffe3ae" stroke-width="2"/><path d="M702 346H1015" stroke="#f2a653" stroke-width="4"/><text x="859" y="327">MEMORY</text></g>
+<g><rect x="699" y="359" width="319" height="53" rx="5" fill="url(#panel)" stroke="#ffe3ae" stroke-width="2"/><path d="M702 412H1015" stroke="#f2a653" stroke-width="4"/><text x="859" y="393">EXECUTION</text></g>
+<g><rect x="699" y="425" width="319" height="53" rx="5" fill="url(#panel)" stroke="#ffe3ae" stroke-width="2"/><path d="M702 478H1015" stroke="#f2a653" stroke-width="4"/><text x="859" y="459">EFFICIENCY</text></g>
+</g>
+<ellipse cx="815" cy="586" rx="220" ry="31" fill="#d78e48" opacity=".25" filter="url(#glow)"/>
+<g stroke="#f5c68b" stroke-width="2">
+<g><rect x="596" y="596" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="637" cy="596" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="596" y="581" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="637" cy="581" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="596" y="566" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="637" cy="566" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="596" y="551" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="637" cy="551" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="596" y="536" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="637" cy="536" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="596" y="521" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="637" cy="521" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="714" y="619" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="755" cy="619" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="714" y="604" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="755" cy="604" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="714" y="589" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="755" cy="589" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="714" y="574" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="755" cy="574" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="796" y="629" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="837" cy="629" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="796" y="614" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="837" cy="614" rx="41" ry="10" fill="#c88844"/></g>
+<g><rect x="796" y="599" width="82" height="13" rx="5" fill="#84512b"/><ellipse cx="837" cy="599" rx="41" ry="10" fill="#c88844"/></g>
+</g></svg>
