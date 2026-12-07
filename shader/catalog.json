@@ -5951,5 +5951,99 @@
   {"id":338,"name":"McMullen Filigree","source":"library/338.glsl","category":"fractals","tags":["rational-map","escape-time","orbit-trap","fractal"],"description":"A slowly rotating complex rational-map parameter forms nested teal and gold escape-time filigree, with subpixel sampling at high quality.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
   {"id":339,"name":"Night of the Falling Star","source":"library/339.glsl","category":"storytelling","tags":["timeline","landscape","meteor","illustration","approximation"],"description":"A 24-second illustrated night landscape follows a meteor's entry, flare, lingering blue train and quiet reset over layered mountain ridges.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"night-sky","duration":24},
   {"id":340,"name":"Counterpoint Roll Duet","source":"library/340.glsl","category":"rhythmic","tags":["bpm","polyrhythm","mechanical","motion-graphics","illustration"],"description":"Opposed gold and cyan perforated rolls advance in a three-against-four tempo relationship, with synchronized tracker ports and mechanical levers. Visual rhythm only.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical","bpm":108},
-  {"id":341,"name":"Toroidal Plasma Cutaway","source":"library/341.glsl","category":"volumetric","tags":["ray-integration","emission","attenuation","plasma","approximation"],"description":"A rotating wedge reveals the hot luminous core and cool filamentary mantle of a stylized toroidal plasma volume. Bounded emission and extinction integration, not a plasma simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"plasma"}
+  {"id":341,"name":"Toroidal Plasma Cutaway","source":"library/341.glsl","category":"volumetric","tags":["ray-integration","emission","attenuation","plasma","approximation"],"description":"A rotating wedge reveals the hot luminous core and cool filamentary mantle of a stylized toroidal plasma volume. Bounded emission and extinction integration, not a plasma simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"plasma"},
+  {
+    "id": 342,
+    "name": "Lagrange Point Atlas",
+    "source": "library/342.glsl",
+    "category": "procedural",
+    "tags": [
+      "equipotential",
+      "gravity",
+      "contours",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Animated rotating-frame effective-potential contours for two gravitating bodies, with highlighted triangular equilibrium locations and an approximate saddle-level contour.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  },
+  {
+    "id": 343,
+    "name": "Coded Aperture",
+    "source": "library/343.glsl",
+    "category": "optics",
+    "tags": [
+      "coded-aperture",
+      "scientific-visualization",
+      "computational-imaging",
+      "approximation"
+    ],
+    "description": "Three color-separated point emitters project shifted binary aperture patterns; landscape views include the reference mask and emitter positions. A geometric imaging illustration, not an image reconstruction.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 344,
+    "name": "Euler Spiral Duet",
+    "source": "library/344.glsl",
+    "category": "geometry",
+    "tags": [
+      "clothoid",
+      "parametric",
+      "curvature",
+      "scientific-visualization"
+    ],
+    "description": "Two illuminated midpoint-integrated Euler spirals with linearly increasing curvature, traveling accents, and quality-dependent polyline sampling.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 345,
+    "name": "Lacustrine Varves",
+    "source": "library/345.glsl",
+    "category": "materials",
+    "tags": [
+      "laminar",
+      "grain",
+      "geology",
+      "relief",
+      "approximation"
+    ],
+    "description": "A procedural lake-sediment specimen with alternating seasonal beds, a displaced lamination boundary, mineral grain and animated directional relief lighting.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  }
 ]
