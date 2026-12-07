@@ -9216,5 +9216,99 @@
       "high"
     ],
     "theme": "watercolor"
+  },
+  {
+    "id": 402,
+    "name": "Lapis Lazuli Cabochon",
+    "source": "library/402.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "mineral",
+      "pyrite",
+      "approximation"
+    ],
+    "description": "Polished cobalt-blue mineral with gold-colored inclusions, a brass rim and slowly shifting illumination.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 403,
+    "name": "Spherical Pendulum Trace",
+    "source": "library/403.glsl",
+    "category": "geometry",
+    "tags": [
+      "parametric",
+      "pendulums",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A projected, fixed-radius spherical trajectory with a moving bob and a color-coded historical trace; kinematic approximation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 404,
+    "name": "Glasshouse After Rain",
+    "source": "library/404.glsl",
+    "category": "environments",
+    "tags": [
+      "analytic-intersection",
+      "architecture",
+      "perspective",
+      "rain",
+      "illustration"
+    ],
+    "description": "A moving view down a stylized greenhouse aisle with repeated glazing ribs, potted foliage, wet flooring and atmospheric haze.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
+  },
+  {
+    "id": 405,
+    "name": "Vortex Phase Plate",
+    "source": "library/405.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "phase",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Fivefold helical phase and radial phase curvature mapped to rotating false-color interference fringes within a calibrated optical dial.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
   }
 ]
