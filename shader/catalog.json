@@ -10662,5 +10662,102 @@
     ],
     "theme": "electronics",
     "bpm": 120
+  },
+  {
+    "id": 474,
+    "source": "library/474.glsl",
+    "name": "Etched Iron Meteorite",
+    "category": "materials",
+    "tags": [
+      "mesh",
+      "metal",
+      "crystal",
+      "pbr",
+      "meteorite"
+    ],
+    "description": "A rotating etched iron specimen with intersecting Widmanstatten-inspired lamellae, oxidized patina, and studio lighting.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "theme": "mineralogy",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 475,
+    "source": "library/475.glsl",
+    "name": "Cherenkov Event Chamber",
+    "category": "volumetric",
+    "tags": [
+      "volumetric",
+      "raymarching",
+      "cherenkov",
+      "detector",
+      "scientific-visualization"
+    ],
+    "description": "A stylized luminous cone and traveling blue wavefronts inside a dark instrumented chamber; bounded emission-absorption integration, not a physical detector simulation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "theme": "particle-physics",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 476,
+    "source": "library/476.glsl",
+    "name": "Fresco Recovery",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "fresco",
+      "landscape",
+      "illustration",
+      "pigment"
+    ],
+    "description": "A 32-second conservation-inspired reveal of an invented Tuscan-style mural beneath cracked plaster, followed by a reset.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "theme": "art-conservation",
+    "duration": 32,
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 477,
+    "source": "library/477.glsl",
+    "name": "Reversible Quartet Loom",
+    "category": "simulations",
+    "tags": [
+      "margolus",
+      "block-automaton",
+      "reversible",
+      "feedback",
+      "cellular-automata"
+    ],
+    "description": "A persistent binary Margolus block automaton evolves a seeded rosette for 120 updates, then applies 120 inverse updates to restore its original occupancy.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "multipass",
+    "theme": "reversible-computation",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
   }
 ]
