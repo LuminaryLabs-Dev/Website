@@ -1195,5 +1195,120 @@
     ],
     "theme": "emergent",
     "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 51,
+    "name": "Cartographic Relief",
+    "source": "library/051.glsl",
+    "category": "procedural",
+    "tags": [
+      "contours",
+      "terrain",
+      "fbm",
+      "cartography"
+    ],
+    "description": "Animated coastal topography with indexed elevation contours, bathymetry, and printed paper texture.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "cartographic"
+  },
+  {
+    "id": 52,
+    "name": "Jacquard Loom",
+    "source": "library/052.glsl",
+    "category": "materials",
+    "tags": [
+      "weave",
+      "textile",
+      "geometric",
+      "approximation"
+    ],
+    "description": "Interlaced warp and weft yarns form a gold diamond motif with shifting folds and thread highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 53,
+    "name": "Paperwood",
+    "source": "library/053.glsl",
+    "category": "environments",
+    "tags": [
+      "papercut",
+      "landscape",
+      "parallax",
+      "forest"
+    ],
+    "description": "Layered paper-cut pine silhouettes and hills drift beneath a warm sun with edge shadows and paper grain.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "nature"
+  },
+  {
+    "id": 54,
+    "name": "Polarized Crystal",
+    "source": "library/054.glsl",
+    "category": "optics",
+    "tags": [
+      "birefringence",
+      "faceting",
+      "spectral",
+      "approximation"
+    ],
+    "description": "Rotating hexagonal optical study with faceted polarization and wavelength-dependent retardation approximations.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "crystal"
+  },
+  {
+    "id": 55,
+    "name": "Cymatic Sand",
+    "source": "library/055.glsl",
+    "category": "procedural",
+    "tags": [
+      "standing-waves",
+      "harmonics",
+      "particles",
+      "approximation"
+    ],
+    "description": "Golden procedural grains trace evolving Chladni-inspired nodal patterns on a dark oscillating plate.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "acoustic"
   }
 ]
