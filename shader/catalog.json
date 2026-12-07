@@ -1429,5 +1429,120 @@
   {"id":62,"name":"Copperplate Tide","source":"library/062.glsl","category":"environments","tags":["engraving","ocean","waves","illustration"],"description":"Animated ink-hatched ocean swells beneath a vermilion sun on warm textured paper.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ocean"},
   {"id":63,"name":"Kinetic Bauhaus","source":"library/063.glsl","category":"geometry","tags":["geometric","cutout","motion-graphics","illustration"],"description":"An animated modernist print composition with independently moving cutout forms, stippled paper and rotating graphic accents.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"modernist"},
   {"id":64,"name":"Orbital Almanac","source":"library/064.glsl","category":"procedural","tags":["orbital-motion","geometry","astronomical-instrument"],"description":"A stylized brass orrery with independently orbiting bodies, graduated rings and a rotating arm; not a physical scale model.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomy"},
-  {"id":65,"name":"Diatom Atlas","source":"library/065.glsl","category":"procedural","tags":["microscopy","organic","radial-pattern","approximation"],"description":"Drifting silica-inspired diatom silhouettes with ribbed pores and darkfield-style illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopic"}
+  {"id":65,"name":"Diatom Atlas","source":"library/065.glsl","category":"procedural","tags":["microscopy","organic","radial-pattern","approximation"],"description":"Drifting silica-inspired diatom silhouettes with ribbed pores and darkfield-style illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopic"},
+  {
+    "id": 66,
+    "name": "Suminagashi Current",
+    "source": "library/066.glsl",
+    "category": "procedural",
+    "tags": [
+      "domain-warping",
+      "marbling",
+      "ink"
+    ],
+    "description": "Animated ink ribbons, fine turquoise veins and warm paper grain form a procedural marbling study.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ink"
+  },
+  {
+    "id": 67,
+    "name": "Amber Transit Glass",
+    "source": "library/067.glsl",
+    "category": "materials",
+    "tags": [
+      "voronoi",
+      "glass",
+      "transmitted-light",
+      "approximation"
+    ],
+    "description": "A leaded amber and teal glass mosaic with moving backlight, surface texture and a circular bronze frame.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "glass"
+  },
+  {
+    "id": 68,
+    "name": "Ferrofluid Rosette",
+    "source": "library/068.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "height-field",
+      "magnetic",
+      "approximation"
+    ],
+    "description": "An animated radial height field with metallic GGX lighting and a bronze rim, inspired by magnetic fluids rather than simulated.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "magnetic"
+  },
+  {
+    "id": 69,
+    "name": "Lunar Screenprint",
+    "source": "library/069.glsl",
+    "category": "procedural",
+    "tags": [
+      "halftone",
+      "illustration",
+      "craters",
+      "moon"
+    ],
+    "description": "A changing lunar illumination study rendered through a procedural halftone screen and textured paper.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "lunar"
+  },
+  {
+    "id": 70,
+    "name": "Brass Orrery",
+    "source": "library/070.glsl",
+    "category": "geometry",
+    "tags": [
+      "orbital",
+      "diagram",
+      "ellipses",
+      "mechanical"
+    ],
+    "description": "A stylized brass astronomical instrument with animated planets, elliptical paths and engraved dial markings.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  }
 ]
