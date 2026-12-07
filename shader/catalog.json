@@ -8924,5 +8924,103 @@
   {"id":382,"name":"Supercell Radar Sweep","source":"library/382.glsl","category":"procedural","tags":["scientific-visualization","radar","storm","approximation"],"description":"A stylized storm reflectivity display with a rotating sweep, hooked precipitation bands, and terrain-like contours. No live weather data.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"weather"},
   {"id":383,"name":"Catenoid Film Bridge","source":"library/383.glsl","category":"geometry","tags":["raymarching","catenoid","thin-film","approximation"],"description":"An animated hourglass-shaped catenoid with a bounded distance field, metallic rim accents and stylized iridescent film bands.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"kinetic-sculpture"},
   {"id":384,"name":"Dragonfly Wing Membrane","source":"library/384.glsl","category":"materials","tags":["voronoi","iridescence","microscopy","organic","approximation"],"description":"An illustrated macro specimen with cellular wing venation, longitudinal spars and a slowly drifting iridescent highlight.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"organic"},
-  {"id":385,"name":"Dufaycolor Mosaic","source":"library/385.glsl","category":"optics","tags":["color-screen","photography","magnification","illustration","approximation"],"description":"A stylized additive RGB color-screen photograph of a landscape, with a drifting magnifier revealing the coarse mosaic.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photography"}
+  {"id":385,"name":"Dufaycolor Mosaic","source":"library/385.glsl","category":"optics","tags":["color-screen","photography","magnification","illustration","approximation"],"description":"A stylized additive RGB color-screen photograph of a landscape, with a drifting magnifier revealing the coarse mosaic.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photography"},
+  {
+    "id": 386,
+    "name": "Chromatic Sandpile",
+    "source": "library/386.glsl",
+    "category": "simulations",
+    "tags": [
+      "cellular-automaton",
+      "abelian-sandpile",
+      "feedback",
+      "emergence"
+    ],
+    "description": "A persistent four-neighbor sandpile automaton releases seeded avalanches across a framed chromatic lattice with an absorbing boundary and recurring grain feed.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "emergent",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 387,
+    "name": "Geyser Basin",
+    "source": "library/387.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "geyser",
+      "geothermal",
+      "terrain",
+      "particles"
+    ],
+    "description": "A mineral-ringed geothermal pool beneath a sunset landscape builds into a steam-and-water eruption, scatters droplets, and settles in a recurring 24-second cycle.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 24,
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 388,
+    "name": "Xylem Perfusion",
+    "source": "library/388.glsl",
+    "category": "volumetric",
+    "tags": [
+      "volumetric-integration",
+      "xylem",
+      "botanical",
+      "perfusion",
+      "microscopy"
+    ],
+    "description": "A translucent bundle of stylized plant vessels carries luminous moving sap pulses through teal walls, integrating density and transmittance along each view ray.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 389,
+    "name": "Bowed String Quartet",
+    "source": "library/389.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "standing-waves",
+      "strings",
+      "harmonics",
+      "bowing"
+    ],
+    "description": "Four color-coded strings with different standing-wave modes, beat envelopes and traveling bows create a responsive instrument-panel composition that rotates for portrait screens.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 100,
+    "theme": "music-inspired"
+  }
 ]
