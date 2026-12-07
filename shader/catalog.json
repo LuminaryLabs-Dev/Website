@@ -3635,7 +3635,7 @@
       "scientific-visualization",
       "approximation"
     ],
-    "description": "Animated rotating-frame gravitational equipotential contours of a binary system, with an estimated inner saddle and critical lobe boundary.",
+    "description": "Fixed-mass Roche potential atlas with the critical L1 equipotential, all five Lagrange points, effective-force direction cues, and orbital-phase rotation.",
     "dimension": "2d",
     "complexity": "intermediate",
     "motion": "continuous",
