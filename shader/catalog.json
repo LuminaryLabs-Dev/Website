@@ -2352,5 +2352,10 @@
       "high"
     ],
     "theme": "architectural"
-  }
+  },
+  {"id":106,"name":"Harmonograph Etude","source":"library/106.glsl","category":"procedural","tags":["harmonics","parametric","illustration"],"description":"A luminous damped harmonic curve traces an evolving figure on a dark instrument dial.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
+  {"id":107,"name":"Fresnel Beacon","source":"library/107.glsl","category":"optics","tags":["fresnel-lens","faceting","approximation"],"description":"An illustrative segmented lighthouse lens with sweeping illumination, concentric glass facets and a bolted brass rim; not optical ray tracing.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
+  {"id":108,"name":"Basalt Organ","source":"library/108.glsl","category":"geometry","tags":["geometric","faceting","kinetic-sculpture","approximation"],"description":"Rows of illustrated hexagonal basalt columns rise and settle in a staggered wave, with layered stone shading and grain.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
+  {"id":109,"name":"Winter Glass","source":"library/109.glsl","category":"environments","tags":["landscape","snow","illustration","particles"],"description":"A miniature snow-globe landscape with pine silhouettes, layered mountains, falling snow, glass highlights and a carved wooden base.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter"},
+  {"id":110,"name":"Sgraffito Terracotta","source":"library/110.glsl","category":"materials","tags":["sgraffito","ceramic","geometric","approximation"],"description":"Incised floral terracotta tiles with exposed clay, imperfect cream slip, relief-inspired shading and slowly moving illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ceramics"}
 ]
