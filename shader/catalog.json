@@ -10564,5 +10564,103 @@
       "high"
     ],
     "theme": "textile"
+  },
+  {
+    "id": 470,
+    "name": "Enceladus Plumes",
+    "source": "library/470.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "ice",
+      "cosmic",
+      "approximation"
+    ],
+    "description": "Five animated ice-jet density fields rise above an illustrated icy moon limb, with depth-integrated emission and transmittance.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 471,
+    "name": "Capillary Crown",
+    "source": "library/471.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "water",
+      "illustration",
+      "kinematics",
+      "approximation"
+    ],
+    "description": "An eight-second stylized water-drop impact grows into a translucent crown with droplets, expanding ripples and a seamless return to stillness.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "water",
+    "duration": 8
+  },
+  {
+    "id": 472,
+    "name": "Spherulite Micrograph",
+    "source": "library/472.glsl",
+    "category": "optics",
+    "tags": [
+      "birefringence",
+      "polarization",
+      "microscopy",
+      "radial-pattern",
+      "approximation"
+    ],
+    "description": "Radial crystalline domains show rotating crossed-polarizer-inspired extinction crosses, interference colors and antialiased fiber detail.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microscopy"
+  },
+  {
+    "id": 473,
+    "name": "Neon Segment Quartet",
+    "source": "library/473.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "seven-segment",
+      "motion-graphics",
+      "electronics",
+      "approximation"
+    ],
+    "description": "Four glowing seven-segment displays advance a deterministic beat counter with warm tube-like illumination and a twelve-step indicator; no live audio.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "electronics",
+    "bpm": 120
   }
 ]
