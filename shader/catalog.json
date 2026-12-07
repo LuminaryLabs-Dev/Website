@@ -12298,5 +12298,99 @@
   {"id":558,"name":"Aquatint Rain","source":"library/558.glsl","category":"procedural","tags":["aquatint","printmaking","illustration","rain"],"description":"Sepia aquatint-inspired city print with etched facades, granular tonal masks, perspective street and gently animated rain and puddle highlights.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban-printmaking"},
   {"id":559,"name":"Czochralski Crystal Pull","source":"library/559.glsl","category":"storytelling","tags":["kinematics","scientific-visualization","crystal","growth","approximation"],"description":"A stylized crystal-growth apparatus raises and lowers a striated boule over a glowing, swirling melt. The extraction-length cycle is illustrative, not a thermal or growth simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"industrial"},
   {"id":560,"name":"Duffing Phase Loom","source":"library/560.glsl","category":"simulations","tags":["rk2","phase-space","nonlinear-oscillator","scientific-visualization","approximation"],"description":"Two driven damped Duffing oscillators are integrated over a bounded 14.4-time-unit interval using midpoint RK2. Colored trajectories and endpoints respond to the forcing phase; this is recomputed numerical visualization, not persistent feedback.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":561,"name":"Gnomonic Star Chart","source":"library/561.glsl","category":"geometry","tags":["gnomonic-projection","projection","scientific-visualization","astronomy","approximation"],"description":"A rotating tangent-plane projection of a synthetic celestial sphere, with projected coordinate grid, star field, equator, brass graduations and a sweeping pointer. Not an observational star atlas.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomical-instruments"}
+  {"id":561,"name":"Gnomonic Star Chart","source":"library/561.glsl","category":"geometry","tags":["gnomonic-projection","projection","scientific-visualization","astronomy","approximation"],"description":"A rotating tangent-plane projection of a synthetic celestial sphere, with projected coordinate grid, star field, equator, brass graduations and a sweeping pointer. Not an observational star atlas.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomical-instruments"},
+  {
+    "id": 562,
+    "name": "Complex Digit Brocade",
+    "source": "library/562.glsl",
+    "category": "fractals",
+    "tags": [
+      "complex-base",
+      "self-similarity",
+      "approximation",
+      "ornament"
+    ],
+    "description": "Teal-and-gold recursive complex-digit basins rotate within a fine ornamental frame; greedy inverse-branch construction, not exact twindragon membership.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 563,
+    "name": "Pendant Glass Canon",
+    "source": "library/563.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "glass",
+      "polyrhythm",
+      "illustration"
+    ],
+    "description": "Five suspended jewel-like glass pendants pulse and bob at three deterministic beat subdivisions, with warm and cool glints; stylized shading.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "glass",
+    "bpm": 96
+  },
+  {
+    "id": 564,
+    "name": "Coffee Ring Chronicle",
+    "source": "library/564.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "capillary-action",
+      "evaporation",
+      "illustration"
+    ],
+    "description": "A wet coffee stain retreats into layered pigment rings and paper fibers before a soft reset; a 24-second illustrative drying timeline, not a fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "paper",
+    "duration": 24
+  },
+  {
+    "id": 565,
+    "name": "Gyroid Pearl",
+    "source": "library/565.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "gyroid",
+      "porous",
+      "transmittance"
+    ],
+    "description": "A slowly rotating, warped gyroid density field enclosed in a sphere, with blue-to-gold depth-dependent emission and transmittance.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microstructure"
+  }
 ]
