@@ -74,9 +74,10 @@ void mainImage(out vec4 color,in vec2 pixel){
  float lightning=1.-smoothstep(.0,.06,abs(fract(t/22.)-.77));
  sky+=vec3(.12,.17,.20)*lightning*smoothstep(.34,.70,scene.y)*.28;
  vec3 c=sky;
- c=cityLayer(c,scene,9.,0.,mix(.305,.345,portrait),.12,.12,vec3(.047,.092,.13),.78);
- c=cityLayer(c,scene,8.,1.,mix(.245,.285,portrait),.16,.16,vec3(.024,.064,.087),.42);
- c=cityLayer(c,scene,7.,2.,mix(.185,.225,portrait),.12,.17,vec3(.010,.031,.047),.13);
+ float cityDensity=mix(8.,18.,smoothstep(.62,1.45,aspect));
+ c=cityLayer(c,scene,cityDensity*1.25,0.,mix(.31,.345,portrait),.20,.18,vec3(.047,.092,.13),.78);
+ c=cityLayer(c,scene,cityDensity,1.,mix(.255,.29,portrait),.18,.21,vec3(.024,.064,.087),.42);
+ c=cityLayer(c,scene,cityDensity*.75,2.,mix(.195,.23,portrait),.16,.23,vec3(.010,.031,.047),.13);
 
  float roofLine=mix(.148,.19,portrait)+.009*sin(uv.x*7.)+.003*sin(uv.x*13.7+.8);
  float roofMask=1.-smoothstep(roofLine-.003,roofLine+.003,scene.y);
@@ -115,14 +116,16 @@ void mainImage(out vec4 color,in vec2 pixel){
  roof+=vec3(.035,.075,.095)*roofEdgeGlow;
  c=mix(c,roof,roofMask);
 
- float tankX=mix(.725,.635,portrait);
- vec2 tankQ=vec2((uv.x-tankX)/.069,(scene.y-.292)/.086);
+ float tankX=mix(.655,.86,portrait);
+ float tankWidth=mix(.069,.085,portrait);
+ vec2 tankQ=vec2((uv.x-tankX)/tankWidth,(scene.y-.292)/.086);
  float curvedSide=.83+.14*sqrt(max(0.,1.-pow(clamp(tankQ.y/.62,-1.,1.),2.)));
  float bodyD=max(abs(tankQ.x)-curvedSide,abs(tankQ.y)-.60);
  float bodyMask=1.-smoothstep(-.025,.035,bodyD);
  float capD=length(vec2(tankQ.x,(tankQ.y-.58)*1.85))-.95;
  float capMask=1.-smoothstep(-.025,.04,capD);
- float legs=(1.-smoothstep(.010,.023,abs(uv.x-(tankX-.048))))*(1.-smoothstep(.010,.023,abs(uv.x-(tankX+.048))))*smoothstep(mix(.145,.18,portrait),mix(.158,.193,portrait),scene.y)*(1.-smoothstep(.205,.22,scene.y));
+ float legOffset=mix(.048,.058,portrait);
+ float legs=(1.-smoothstep(.010,.023,abs(uv.x-(tankX-legOffset))))*(1.-smoothstep(.010,.023,abs(uv.x-(tankX+legOffset))))*smoothstep(mix(.145,.18,portrait),mix(.158,.193,portrait),scene.y)*(1.-smoothstep(.205,.22,scene.y));
  float crossbar=(1.-smoothstep(.006,.014,abs(scene.y-mix(.174,.216,portrait))))*step(abs(uv.x-tankX),.052);
  float shadowD=length(vec2((uv.x-tankX)*21.,(scene.y-mix(.158,.20,portrait))*38.));
  float tankShadow=1.-smoothstep(.55,1.35,shadowD);
@@ -142,9 +145,9 @@ void mainImage(out vec4 color,in vec2 pixel){
  tank+=vec3(.10,.18,.21)*raindropTrack*.07;
  c=mix(c,tank,max(bodyMask,capMask));
  c=mix(c,vec3(.022,.060,.074),max(legs,crossbar));
- float tankPipe=(1.-smoothstep(.004,.009,abs(uv.x-(tankX-.096))))*smoothstep(mix(.14,.18,portrait),mix(.15,.19,portrait),scene.y)*(1.-smoothstep(.34,.35,scene.y));
+ float tankPipe=(1.-smoothstep(.004,.009,abs(uv.x-(tankX-mix(.096,.11,portrait)))))*smoothstep(mix(.14,.18,portrait),mix(.15,.19,portrait),scene.y)*(1.-smoothstep(.34,.35,scene.y));
  c=mix(c,vec3(.042,.092,.11),tankPipe);
- float ventX=mix(.22,.19,portrait);
+ float ventX=mix(.79,.90,portrait);
  float ventBody=(1.-smoothstep(.026,.038,abs(uv.x-ventX)))*smoothstep(roofLine+.005,roofLine+.015,scene.y)*(1.-smoothstep(roofLine+.052,roofLine+.063,scene.y));
  float ventCap=(1.-smoothstep(.030,.044,abs(uv.x-ventX)))*exp(-pow((scene.y-(roofLine+.057))*110.,2.));
  c=mix(c,vec3(.018,.044,.056),max(ventBody,ventCap));
