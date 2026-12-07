@@ -2479,5 +2479,122 @@
       "high"
     ],
     "theme": "astronomy"
+  },
+  {
+    "id": 121,
+    "name": "Pascal Prism",
+    "source": "library/121.glsl",
+    "category": "fractals",
+    "tags": [
+      "pascal-triangle",
+      "modular-arithmetic",
+      "lucas-theorem",
+      "fractal"
+    ],
+    "description": "Twenty-seven rows of Pascal's triangle colored by binomial residues modulo three, with animated row illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 122,
+    "name": "Embroidered Compass",
+    "source": "library/122.glsl",
+    "category": "materials",
+    "tags": [
+      "embroidery",
+      "cross-stitch",
+      "textile",
+      "approximation"
+    ],
+    "description": "A stitched eight-point compass motif with raised-looking colored thread, woven cloth and moving highlights; an illustrative textile approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 123,
+    "name": "Tidal Lighthouse",
+    "source": "library/123.glsl",
+    "category": "environments",
+    "tags": [
+      "coastal",
+      "lighthouse",
+      "illustration",
+      "water",
+      "light-beam"
+    ],
+    "description": "A striped lighthouse on a rocky islet with a sweeping beacon, sunset clouds and animated wave reflections.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 124,
+    "name": "Rolling Bearing",
+    "source": "library/124.glsl",
+    "category": "geometry",
+    "tags": [
+      "bearing",
+      "mechanical",
+      "analytic-normals",
+      "ggx",
+      "approximation"
+    ],
+    "description": "Ten orbiting steel bearing balls with analytic spherical normals and studio lighting inside concentric races and a bronze-colored cage.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 125,
+    "name": "Cloud Chamber",
+    "source": "library/125.glsl",
+    "category": "procedural",
+    "tags": [
+      "particle-tracks",
+      "curvature",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Stylized growing and fading curved particle tracks with luminous droplets in a dark chamber; not a physical particle simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-visualization"
   }
 ]
