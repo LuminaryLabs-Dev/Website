@@ -1999,5 +1999,120 @@
       "high"
     ],
     "theme": "botanical"
+  },
+  {
+    "id": 86,
+    "name": "Penumbral Theatre",
+    "source": "library/086.glsl",
+    "category": "optics",
+    "tags": [
+      "soft-shadows",
+      "occlusion",
+      "area-light",
+      "approximation"
+    ],
+    "description": "Moving area light and three occluders cast overlapping soft penumbras across a gridded surface.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light-study"
+  },
+  {
+    "id": 87,
+    "name": "Mechanical Iris",
+    "source": "library/087.glsl",
+    "category": "geometry",
+    "tags": [
+      "aperture",
+      "mechanical",
+      "geometric",
+      "approximation"
+    ],
+    "description": "A nine-blade stylized iris opens and closes inside a brass-trimmed optical assembly.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "instrument"
+  },
+  {
+    "id": 88,
+    "name": "Arc Discharge",
+    "source": "library/088.glsl",
+    "category": "procedural",
+    "tags": [
+      "lightning",
+      "branching",
+      "noise",
+      "approximation"
+    ],
+    "description": "A slowly evolving electric discharge with branching paths joined to a continuous luminous channel.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "electricity"
+  },
+  {
+    "id": 89,
+    "name": "Parhelion Sky",
+    "source": "library/089.glsl",
+    "category": "optics",
+    "tags": [
+      "atmospheric",
+      "halo",
+      "scattering-approximation",
+      "sun"
+    ],
+    "description": "A stylized solar halo and paired sundogs over drifting high clouds; an optical illustration rather than a physical ice-crystal simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "atmosphere"
+  },
+  {
+    "id": 90,
+    "name": "Chromatic Print Register",
+    "source": "library/090.glsl",
+    "category": "procedural",
+    "tags": [
+      "halftone",
+      "printmaking",
+      "registration",
+      "illustration"
+    ],
+    "description": "Three independently shifting screened color separations overlap on warm paper with registration marks.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking"
   }
 ]
