@@ -13290,5 +13290,102 @@
   {"id":638,"name":"Cayley Cubic","category":"geometry","tags":["implicit-surface","algebraic-geometry","ggx","scientific-visualization","approximation"],"description":"A rotating compact patch of the Cayley nodal cubic, found by bracketed ray sampling and shaded in cool metal with warm node accents.","dimension":"3d","complexity":"advanced","theme":"mathematics","source":"library/638.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
   {"id":639,"name":"Alpenglow Cirque","category":"environments","tags":["layered-landscape","mountains","water","illustration"],"description":"Five illustrated alpine ridgelines descend toward a twilight tarn, where slow mist and warm ripples animate the glacial valley.","dimension":"2d","complexity":"intermediate","theme":"alpine","source":"library/639.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
   {"id":640,"name":"Dirichlet Eta Portrait","category":"procedural","tags":["complex-plane","domain-coloring","scientific-visualization","approximation"],"description":"Phase colors and modulus contours reveal a slowly drifting view of the Dirichlet eta function using a finite alternating series with a simple tail correction.","dimension":"2d","complexity":"intermediate","theme":"mathematics","source":"library/640.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":641,"name":"Fulgurite Cross Section","category":"materials","tags":["glass","grain","relief","geology","approximation"],"description":"An irregular lightning-fused sand tube in cross section, with a dark hollow, greenish glass lining and granular gold-brown crust under a rotating illustrative light.","dimension":"2d","complexity":"intermediate","theme":"mineral","source":"library/641.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]}
+  {"id":641,"name":"Fulgurite Cross Section","category":"materials","tags":["glass","grain","relief","geology","approximation"],"description":"An irregular lightning-fused sand tube in cross section, with a dark hollow, greenish glass lining and granular gold-brown crust under a rotating illustrative light.","dimension":"2d","complexity":"intermediate","theme":"mineral","source":"library/641.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  {
+    "id": 642,
+    "name": "Glowworm Grotto",
+    "source": "library/642.glsl",
+    "category": "environments",
+    "tags": [
+      "layered-landscape",
+      "bioluminescence",
+      "particles",
+      "water",
+      "reflections",
+      "illustration"
+    ],
+    "description": "A dark concentric cavern filled with flickering cyan glowworm colonies, fine hanging threads, layered rock silhouettes and an animated illustrative water reflection.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "cave"
+  },
+  {
+    "id": 643,
+    "name": "Manganese Dendrite Limestone",
+    "source": "library/643.glsl",
+    "category": "materials",
+    "tags": [
+      "fractal",
+      "mineral",
+      "branching",
+      "noise",
+      "illustration"
+    ],
+    "description": "Recursive folded branching creates dark manganese-inspired mineral stains across a warm sedimentary stone specimen, with fine pitting, seams and moving illustrative illumination.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  },
+  {
+    "id": 644,
+    "name": "Orthogonal Elliptic Links",
+    "source": "library/644.glsl",
+    "category": "geometry",
+    "tags": [
+      "raymarching",
+      "kinetic-sculpture",
+      "pbr",
+      "ggx",
+      "approximation"
+    ],
+    "description": "Three elongated loops in perpendicular planes rotate together, with conservative distance estimates, brushed metal and studio BRDF highlights in gold, silver and teal.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic"
+  },
+  {
+    "id": 645,
+    "name": "Abel Shell Radiograph",
+    "source": "library/645.glsl",
+    "category": "optics",
+    "tags": [
+      "analytic-geometry",
+      "scientific-visualization",
+      "projection",
+      "emission",
+      "approximation"
+    ],
+    "description": "Seven pulsating concentric emissive spherical shells are projected using analytic chord lengths, with antialiased rims, calibration ticks and an illustrative rotating scan. Not a reconstructed tomogram.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific"
+  }
 ]
