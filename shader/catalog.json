@@ -6421,5 +6421,103 @@
       "high"
     ],
     "theme": "optics"
+  },
+  {
+    "id": 362,
+    "name": "Ising Domain Foundry",
+    "category": "simulations",
+    "tags": [
+      "ising-model",
+      "metropolis",
+      "feedback",
+      "phase-transition"
+    ],
+    "description": "A periodic checkerboard Metropolis spin lattice cools and reheats, coarsening into teal and gold magnetic domains from actual previous state.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical",
+    "requiresExtension": "EXT_color_buffer_float",
+    "source": "library/362.glsl"
+  },
+  {
+    "id": 363,
+    "name": "Lenticular Sundown",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "cloud",
+      "mountain-wave",
+      "approximation"
+    ],
+    "description": "Stacked lenticular cloud sheets drift in a sunset above layered mountain silhouettes, with bounded extinction and emission integration.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "atmospheric",
+    "source": "library/363.glsl"
+  },
+  {
+    "id": 364,
+    "name": "Letterpress Dawn",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "printmaking",
+      "illustration",
+      "paper",
+      "approximation"
+    ],
+    "description": "A roller reveals a two-ink mountain and lake print on textured paper, holds the finished impression, then fades to an unprinted sheet over a 24-second loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking",
+    "duration": 24,
+    "source": "library/364.glsl"
+  },
+  {
+    "id": 365,
+    "name": "Taiko Ember Trio",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "percussion",
+      "motion-graphics",
+      "illustration"
+    ],
+    "description": "Three amber taiko drums on a vermilion stage animate mallet strikes and outward pulses at deterministic 1, 1.5 and 0.75 beat-rate ratios. Visual rhythm only.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "music",
+    "bpm": 96,
+    "source": "library/365.glsl"
   }
 ]
