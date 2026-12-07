@@ -8921,10 +8921,100 @@
     ],
     "theme": "landscape"
   },
-  {"id":382,"name":"Supercell Radar Sweep","source":"library/382.glsl","category":"procedural","tags":["scientific-visualization","radar","storm","approximation"],"description":"A stylized storm reflectivity display with a rotating sweep, hooked precipitation bands, and terrain-like contours. No live weather data.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"weather"},
-  {"id":383,"name":"Catenoid Film Bridge","source":"library/383.glsl","category":"geometry","tags":["raymarching","catenoid","thin-film","approximation"],"description":"An animated hourglass-shaped catenoid with a bounded distance field, metallic rim accents and stylized iridescent film bands.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"kinetic-sculpture"},
-  {"id":384,"name":"Dragonfly Wing Membrane","source":"library/384.glsl","category":"materials","tags":["voronoi","iridescence","microscopy","organic","approximation"],"description":"An illustrated macro specimen with cellular wing venation, longitudinal spars and a slowly drifting iridescent highlight.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"organic"},
-  {"id":385,"name":"Dufaycolor Mosaic","source":"library/385.glsl","category":"optics","tags":["color-screen","photography","magnification","illustration","approximation"],"description":"A stylized additive RGB color-screen photograph of a landscape, with a drifting magnifier revealing the coarse mosaic.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photography"},
+  {
+    "id": 382,
+    "name": "Supercell Radar Sweep",
+    "source": "library/382.glsl",
+    "category": "procedural",
+    "tags": [
+      "scientific-visualization",
+      "radar",
+      "storm",
+      "approximation"
+    ],
+    "description": "A stylized storm reflectivity display with a rotating sweep, hooked precipitation bands, and terrain-like contours. No live weather data.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "weather"
+  },
+  {
+    "id": 383,
+    "name": "Catenoid Film Bridge",
+    "source": "library/383.glsl",
+    "category": "geometry",
+    "tags": [
+      "raymarching",
+      "catenoid",
+      "thin-film",
+      "approximation"
+    ],
+    "description": "An animated hourglass-shaped catenoid with a bounded distance field, metallic rim accents and stylized iridescent film bands.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-sculpture"
+  },
+  {
+    "id": 384,
+    "name": "Dragonfly Wing Membrane",
+    "source": "library/384.glsl",
+    "category": "materials",
+    "tags": [
+      "voronoi",
+      "iridescence",
+      "microscopy",
+      "organic",
+      "approximation"
+    ],
+    "description": "An illustrated macro specimen with cellular wing venation, longitudinal spars and a slowly drifting iridescent highlight.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "organic"
+  },
+  {
+    "id": 385,
+    "name": "Dufaycolor Mosaic",
+    "source": "library/385.glsl",
+    "category": "optics",
+    "tags": [
+      "color-screen",
+      "photography",
+      "magnification",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized additive RGB color-screen photograph of a landscape, with a drifting magnifier revealing the coarse mosaic.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "photography"
+  },
   {
     "id": 386,
     "name": "Chromatic Sandpile",
@@ -9023,10 +9113,101 @@
     "bpm": 100,
     "theme": "music-inspired"
   },
-  {"id":390,"name":"Coupled Phase Mosaic","source":"library/390.glsl","category":"simulations","tags":["kuramoto","coupled-oscillators","feedback","phase-field"],"description":"A locally coupled phase-oscillator lattice synchronizes and develops colored phase contours in a framed mosaic.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"multipass","requires":[],"quality":["standard","high"],"theme":"mathematics","requiresExtension":"EXT_color_buffer_float"},
-  {"id":391,"name":"Peristaltic Pump","source":"library/391.glsl","category":"geometry","tags":["kinematics","mechanical","technical-illustration","approximation"],"description":"Three rotating rollers compress a colored flexible tube in an illustrated pump cutaway with inlet and outlet leads.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"industrial"},
-  {"id":392,"name":"Glacial Calving","source":"library/392.glsl","category":"storytelling","tags":["timeline","glacier","landscape","illustration","approximation"],"description":"An illustrated ice front fractures and sheds a block into dark water, then restores the scene in a 32-second cycle.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"arctic","duration":32},
-  {"id":393,"name":"Reciprocal Timber Study","source":"library/393.glsl","category":"geometry","tags":["projection","kinetic-sculpture","wood","approximation"],"description":"A rotating projected study of a reciprocal-frame-inspired ring of timber members, shaded with wood grain and joinery details.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"},
+  {
+    "id": 390,
+    "name": "Coupled Phase Mosaic",
+    "source": "library/390.glsl",
+    "category": "simulations",
+    "tags": [
+      "kuramoto",
+      "coupled-oscillators",
+      "feedback",
+      "phase-field"
+    ],
+    "description": "A locally coupled phase-oscillator lattice synchronizes and develops colored phase contours in a framed mosaic.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 391,
+    "name": "Peristaltic Pump",
+    "source": "library/391.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "mechanical",
+      "technical-illustration",
+      "approximation"
+    ],
+    "description": "Three rotating rollers compress a colored flexible tube in an illustrated pump cutaway with inlet and outlet leads.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 392,
+    "name": "Glacial Calving",
+    "source": "library/392.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "glacier",
+      "landscape",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An illustrated ice front fractures and sheds a block into dark water, then restores the scene in a 32-second cycle.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "arctic",
+    "duration": 32
+  },
+  {
+    "id": 393,
+    "name": "Reciprocal Timber Study",
+    "source": "library/393.glsl",
+    "category": "geometry",
+    "tags": [
+      "projection",
+      "kinetic-sculpture",
+      "wood",
+      "approximation"
+    ],
+    "description": "A rotating projected study of a reciprocal-frame-inspired ring of timber members, shaded with wood grain and joinery details.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "architecture"
+  },
   {
     "id": 394,
     "name": "Cavitation Cascade",
@@ -9979,10 +10160,98 @@
     ],
     "theme": "abstract"
   },
-  {"id":434,"name":"Bark Beetle Palimpsest","source":"library/434.glsl","category":"materials","tags":["relief","wood-grain","organic","approximation"],"description":"Irregular insect-carved galleries on a wood specimen, with directional grain, frass and rotating screen-space relief illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"wood"},
-  {"id":435,"name":"Oxbow Floodplain","source":"library/435.glsl","category":"environments","tags":["aerial","landscape","water","illustration","approximation"],"description":"A stylized aerial river floodplain with a separated oxbow lake, variable-width meanders, cultivated parcels and animated water glints.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"landscape"},
-  {"id":436,"name":"Poncelet Porism","source":"library/436.glsl","category":"geometry","tags":["analytic-geometry","parametric","scientific-visualization"],"description":"An affine family of inscribed triangles tangent to an inner ellipse, shown with moving contact markers, a drafting grid and fading previous constructions.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":437,"name":"Fresnel Zone Plate","source":"library/437.glsl","category":"optics","tags":["diffraction","scientific-visualization","approximation","optical-instruments"],"description":"An alternating annular aperture with coherent on-axis Fresnel integrals for three wavelength ratios, a stylized transverse intensity envelope and a moving focal scan cursor.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
+  {
+    "id": 434,
+    "name": "Bark Beetle Palimpsest",
+    "source": "library/434.glsl",
+    "category": "materials",
+    "tags": [
+      "relief",
+      "wood-grain",
+      "organic",
+      "approximation"
+    ],
+    "description": "Irregular insect-carved galleries on a wood specimen, with directional grain, frass and rotating screen-space relief illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "wood"
+  },
+  {
+    "id": 435,
+    "name": "Oxbow Floodplain",
+    "source": "library/435.glsl",
+    "category": "environments",
+    "tags": [
+      "aerial",
+      "landscape",
+      "water",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized aerial river floodplain with a separated oxbow lake, variable-width meanders, cultivated parcels and animated water glints.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 436,
+    "name": "Poncelet Porism",
+    "source": "library/436.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-geometry",
+      "parametric",
+      "scientific-visualization"
+    ],
+    "description": "An affine family of inscribed triangles tangent to an inner ellipse, shown with moving contact markers, a drafting grid and fading previous constructions.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 437,
+    "name": "Fresnel Zone Plate",
+    "source": "library/437.glsl",
+    "category": "optics",
+    "tags": [
+      "diffraction",
+      "scientific-visualization",
+      "approximation",
+      "optical-instruments"
+    ],
+    "description": "An alternating annular aperture with coherent on-axis Fresnel integrals for three wavelength ratios, a stylized transverse intensity envelope and a moving focal scan cursor.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
   {
     "id": 438,
     "name": "Ceramic Radome",
@@ -10079,14 +10348,194 @@
     ],
     "theme": "optical-instruments"
   },
-  {"id":442,"name":"Karesansui","source":"library/442.glsl","category":"environments","tags":["landscape","sand","relief","stone","approximation"],"description":"An overhead dry garden of three moss-flecked stones, flowing raked sand contours and slowly changing directional sunlight.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"garden"},
-  {"id":443,"name":"Sevenfold Cabinet","source":"library/443.glsl","category":"geometry","tags":["geometric","dissection","kinematics","relief"],"description":"Seven colored rigid pieces partition a square, then slide apart and reassemble with beveled edges and softly offset shadows.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"kinetic-design"},
-  {"id":444,"name":"Ink Gesture","source":"library/444.glsl","category":"procedural","tags":["bezier","illustration","ink","paper-fibers"],"description":"A single invented calligraphic composition uses tapered cubic Bezier brush strokes, dry pigment, warm paper and a red seal; two strokes unfold and retract continuously.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"calligraphy"},
-  {"id":445,"name":"Book Fore-edge","source":"library/445.glsl","category":"materials","tags":["marbling","paper","leather","relief","approximation"],"description":"An oblique antique volume shows marbled page edges, horizontal leaf grain, gilded tooling and a gently changing viewing angle; stylized material approximation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"bookbinding"},
-  {"id":446,"name":"Perforated Bronze Torus","source":"library/446.glsl","category":"geometry","tags":["raymarching","toroidal","perforation","ggx","sculpture"],"description":"A rotating bronze toroidal shell with staggered perforations, visible interior walls and studio-lit metallic highlights.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"sculpture"},
-  {"id":447,"name":"Asterism Corundum","source":"library/447.glsl","category":"optics","tags":["asterism","gemstone","anisotropy","approximation"],"description":"A blue cabochon with a moving six-ray asterism highlight and softly banded mineral inclusions; an artistic approximation of star sapphire optics.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"gemstone"},
-  {"id":448,"name":"Domino Cascade","source":"library/448.glsl","category":"storytelling","tags":["timeline","kinematics","analytic-intersection","approximation"],"description":"Ivory and vermilion dominoes tilt in a timed cascade on a shadowed tabletop before returning upright. A stylized kinematic sequence, not a physics simulation.","dimension":"3d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"kinetic-sculpture","duration":32},
-  {"id":449,"name":"Vellum Labyrinth","source":"library/449.glsl","category":"procedural","tags":["binary-tree","maze","illustration","procedural"],"description":"A framed, inked binary-tree maze on aged vellum, with a vermilion trace following a connected route between opposite corners.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"printmaking"},
+  {
+    "id": 442,
+    "name": "Karesansui",
+    "source": "library/442.glsl",
+    "category": "environments",
+    "tags": [
+      "landscape",
+      "sand",
+      "relief",
+      "stone",
+      "approximation"
+    ],
+    "description": "An overhead dry garden of three moss-flecked stones, flowing raked sand contours and slowly changing directional sunlight.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "garden"
+  },
+  {
+    "id": 443,
+    "name": "Sevenfold Cabinet",
+    "source": "library/443.glsl",
+    "category": "geometry",
+    "tags": [
+      "geometric",
+      "dissection",
+      "kinematics",
+      "relief"
+    ],
+    "description": "Seven colored rigid pieces partition a square, then slide apart and reassemble with beveled edges and softly offset shadows.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-design"
+  },
+  {
+    "id": 444,
+    "name": "Ink Gesture",
+    "source": "library/444.glsl",
+    "category": "procedural",
+    "tags": [
+      "bezier",
+      "illustration",
+      "ink",
+      "paper-fibers"
+    ],
+    "description": "A single invented calligraphic composition uses tapered cubic Bezier brush strokes, dry pigment, warm paper and a red seal; two strokes unfold and retract continuously.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "calligraphy"
+  },
+  {
+    "id": 445,
+    "name": "Book Fore-edge",
+    "source": "library/445.glsl",
+    "category": "materials",
+    "tags": [
+      "marbling",
+      "paper",
+      "leather",
+      "relief",
+      "approximation"
+    ],
+    "description": "An oblique antique volume shows marbled page edges, horizontal leaf grain, gilded tooling and a gently changing viewing angle; stylized material approximation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "bookbinding"
+  },
+  {
+    "id": 446,
+    "name": "Perforated Bronze Torus",
+    "source": "library/446.glsl",
+    "category": "geometry",
+    "tags": [
+      "raymarching",
+      "toroidal",
+      "perforation",
+      "ggx",
+      "sculpture"
+    ],
+    "description": "A rotating bronze toroidal shell with staggered perforations, visible interior walls and studio-lit metallic highlights.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "sculpture"
+  },
+  {
+    "id": 447,
+    "name": "Asterism Corundum",
+    "source": "library/447.glsl",
+    "category": "optics",
+    "tags": [
+      "asterism",
+      "gemstone",
+      "anisotropy",
+      "approximation"
+    ],
+    "description": "A blue cabochon with a moving six-ray asterism highlight and softly banded mineral inclusions; an artistic approximation of star sapphire optics.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "gemstone"
+  },
+  {
+    "id": 448,
+    "name": "Domino Cascade",
+    "source": "library/448.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "kinematics",
+      "analytic-intersection",
+      "approximation"
+    ],
+    "description": "Ivory and vermilion dominoes tilt in a timed cascade on a shadowed tabletop before returning upright. A stylized kinematic sequence, not a physics simulation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-sculpture",
+    "duration": 32
+  },
+  {
+    "id": 449,
+    "name": "Vellum Labyrinth",
+    "source": "library/449.glsl",
+    "category": "procedural",
+    "tags": [
+      "binary-tree",
+      "maze",
+      "illustration",
+      "procedural"
+    ],
+    "description": "A framed, inked binary-tree maze on aged vellum, with a vermilion trace following a connected route between opposite corners.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking"
+  },
   {
     "id": 450,
     "name": "Resonant Tuning Forks",
@@ -11137,8 +11586,7 @@
       "high"
     ],
     "theme": "architecture"
-  }
-,
+  },
   {
     "id": 494,
     "name": "Sand Mandala",
@@ -12087,10 +12535,103 @@
     ],
     "theme": "mathematics"
   },
-  {"id":534,"name":"Snowbound Trackway","source":"library/534.glsl","category":"storytelling","tags":["timeline","snow","illustration","relief","approximation"],"description":"Overhead snow impressions appear along a winding trail, then fade into fresh snow.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter","duration":10},
-  {"id":535,"name":"Celadon Dimple Sphere","source":"library/535.glsl","category":"materials","tags":["pbr","ggx","dielectric","height-field","mesh","approximation"],"description":"A rotating jade ceramic sphere with recessed dimples, metallic bands and procedural normal relief.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"mesh","requires":[],"quality":["standard","high"],"theme":"ceramic"},
-  {"id":536,"name":"Bezier Curvature Comb","source":"library/536.glsl","category":"geometry","tags":["bezier-curve","curvature","scientific-visualization","approximation"],"description":"A deforming cubic Bezier curve with signed curvature normals, connected comb tips, control handles and a traveling sample marker.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":537,"name":"Supersonic Shock Cells","source":"library/537.glsl","category":"volumetric","tags":["ray-integration","density","emission","shockwave","approximation"],"description":"A stylized exhaust plume with a train of shock diamonds, animated emission and integrated density; not a CFD simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"propulsion"},
+  {
+    "id": 534,
+    "name": "Snowbound Trackway",
+    "source": "library/534.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "snow",
+      "illustration",
+      "relief",
+      "approximation"
+    ],
+    "description": "Overhead snow impressions appear along a winding trail, then fade into fresh snow.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter",
+    "duration": 10
+  },
+  {
+    "id": 535,
+    "name": "Celadon Dimple Sphere",
+    "source": "library/535.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "dielectric",
+      "height-field",
+      "mesh",
+      "approximation"
+    ],
+    "description": "A rotating jade ceramic sphere with recessed dimples, metallic bands and procedural normal relief.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ceramic"
+  },
+  {
+    "id": 536,
+    "name": "Bezier Curvature Comb",
+    "source": "library/536.glsl",
+    "category": "geometry",
+    "tags": [
+      "bezier-curve",
+      "curvature",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A deforming cubic Bezier curve with signed curvature normals, connected comb tips, control handles and a traveling sample marker.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 537,
+    "name": "Supersonic Shock Cells",
+    "source": "library/537.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "emission",
+      "shockwave",
+      "approximation"
+    ],
+    "description": "A stylized exhaust plume with a train of shock diamonds, animated emission and integrated density; not a CFD simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "propulsion"
+  },
   {
     "id": 538,
     "name": "Lloyd Mirror Fringe Bench",
@@ -12185,14 +12726,201 @@
     ],
     "theme": "mathematics"
   },
-  {"id":542,"name":"Jurin Meniscus Array","source":"library/542.glsl","category":"procedural","tags":["capillary-action","scientific-visualization","meniscus","illustration","approximation"],"description":"Five glass tubes of different radii share a liquid reservoir; inverse-radius capillary heights, curved menisci and slowly varying fluid levels form a luminous comparative instrument. Stylized Jurin-law illustration, not a fluid solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-mechanics"},
-  {"id":543,"name":"Scherk Bronze Study","source":"library/543.glsl","category":"geometry","tags":["scherk-surface","raymarching","ggx","kinetic-sculpture","approximation"],"description":"A bronze sculpture inspired by Scherk's logarithmic saddle surface, with bounded implicit ray traversal, finite-difference normals and moving studio highlights.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":544,"name":"Lenticular Dusk","source":"library/544.glsl","category":"environments","tags":["lenticular-cloud","landscape","atmospheric","illustration","approximation"],"description":"Five softly textured lenticular cloud layers drift above a sunset mountain landscape, with warm rim light, thin wisps and receding atmospheric ridges.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"landscape"},
-  {"id":545,"name":"Encaustic Phyllotaxis","source":"library/545.glsl","category":"materials","tags":["encaustic","wax","phyllotaxis","height-field","relief","approximation"],"description":"A framed burgundy wax relief with nine golden-angle botanical lobes, concentric engraved accents, surface grain and a slowly moving specular light; a stylized material study.","dimension":"2.5d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"craft"},
-  {"id":546,"name":"Banded Iron Specimen","source":"library/546.glsl","category":"materials","tags":["pbr","ggx","mineral","stratigraphy","approximation"],"description":"A polished ironstone ellipsoid reveals folded hematite-colored and metallic-dark strata, fine mineral laminae and slowly shifting studio reflections.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
-  {"id":547,"name":"Stroboscopic Droplet Train","source":"library/547.glsl","category":"rhythmic","tags":["bpm","polyrhythm","kinematics","droplets","approximation"],"description":"Three instrument-mounted droplet trains descend along accelerating paths, lit in cyan, silver and amber by gentle deterministic overlapping beat envelopes; not audio analysis or a fluid simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-instruments","bpm":120},
-  {"id":548,"name":"Capillary Meniscus Observatory","source":"library/548.glsl","category":"storytelling","tags":["capillary-action","timeline","scientific-visualization","illustration","approximation"],"description":"An illustrated laboratory plate follows teal liquid rising to different heights in four glass tubes of increasing radius, with curved menisci, a hold and a smooth return to the reservoir. A stylized 32-second cycle, not a calibrated fluid solver.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"laboratory","duration":32},
-  {"id":549,"name":"Thue–Morse Patchwork","source":"library/549.glsl","category":"fractals","tags":["thue-morse","substitution","textile","recursive-geometry","illustration"],"description":"A framed 16-by-16 patchwork uses binary-digit parity to arrange triangular blocks in a finite two-dimensional Thue–Morse substitution pattern, with stitched seams, warm binding and slowly traveling cloth-like illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
+  {
+    "id": 542,
+    "name": "Jurin Meniscus Array",
+    "source": "library/542.glsl",
+    "category": "procedural",
+    "tags": [
+      "capillary-action",
+      "scientific-visualization",
+      "meniscus",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Five glass tubes of different radii share a liquid reservoir; inverse-radius capillary heights, curved menisci and slowly varying fluid levels form a luminous comparative instrument. Stylized Jurin-law illustration, not a fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "fluid-mechanics"
+  },
+  {
+    "id": 543,
+    "name": "Scherk Bronze Study",
+    "source": "library/543.glsl",
+    "category": "geometry",
+    "tags": [
+      "scherk-surface",
+      "raymarching",
+      "ggx",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A bronze sculpture inspired by Scherk's logarithmic saddle surface, with bounded implicit ray traversal, finite-difference normals and moving studio highlights.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 544,
+    "name": "Lenticular Dusk",
+    "source": "library/544.glsl",
+    "category": "environments",
+    "tags": [
+      "lenticular-cloud",
+      "landscape",
+      "atmospheric",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Five softly textured lenticular cloud layers drift above a sunset mountain landscape, with warm rim light, thin wisps and receding atmospheric ridges.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 545,
+    "name": "Encaustic Phyllotaxis",
+    "source": "library/545.glsl",
+    "category": "materials",
+    "tags": [
+      "encaustic",
+      "wax",
+      "phyllotaxis",
+      "height-field",
+      "relief",
+      "approximation"
+    ],
+    "description": "A framed burgundy wax relief with nine golden-angle botanical lobes, concentric engraved accents, surface grain and a slowly moving specular light; a stylized material study.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "craft"
+  },
+  {
+    "id": 546,
+    "name": "Banded Iron Specimen",
+    "source": "library/546.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "mineral",
+      "stratigraphy",
+      "approximation"
+    ],
+    "description": "A polished ironstone ellipsoid reveals folded hematite-colored and metallic-dark strata, fine mineral laminae and slowly shifting studio reflections.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  },
+  {
+    "id": 547,
+    "name": "Stroboscopic Droplet Train",
+    "source": "library/547.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "kinematics",
+      "droplets",
+      "approximation"
+    ],
+    "description": "Three instrument-mounted droplet trains descend along accelerating paths, lit in cyan, silver and amber by gentle deterministic overlapping beat envelopes; not audio analysis or a fluid simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "fluid-instruments",
+    "bpm": 120
+  },
+  {
+    "id": 548,
+    "name": "Capillary Meniscus Observatory",
+    "source": "library/548.glsl",
+    "category": "storytelling",
+    "tags": [
+      "capillary-action",
+      "timeline",
+      "scientific-visualization",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An illustrated laboratory plate follows teal liquid rising to different heights in four glass tubes of increasing radius, with curved menisci, a hold and a smooth return to the reservoir. A stylized 32-second cycle, not a calibrated fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "laboratory",
+    "duration": 32
+  },
+  {
+    "id": 549,
+    "name": "Thue–Morse Patchwork",
+    "source": "library/549.glsl",
+    "category": "fractals",
+    "tags": [
+      "thue-morse",
+      "substitution",
+      "textile",
+      "recursive-geometry",
+      "illustration"
+    ],
+    "description": "A framed 16-by-16 patchwork uses binary-digit parity to arrange triangular blocks in a finite two-dimensional Thue–Morse substitution pattern, with stitched seams, warm binding and slowly traveling cloth-like illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
   {
     "id": 550,
     "name": "Thue–Morse Tesserae",
@@ -12291,14 +13019,197 @@
     "theme": "optical-phenomena",
     "duration": 16
   },
-{"id":554,"name":"Joukowski Wind Tunnel","source":"library/554.glsl","category":"procedural","tags":["complex-plane","potential-flow","streamlines","scientific-visualization","approximation"],"description":"A gold airfoil in an animated teal streamline field derived from inverse Joukowski mapping and idealized circulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"aerodynamics"},
-{"id":555,"name":"Millefiori Cane","source":"library/555.glsl","category":"materials","tags":["glass","floral","voronoi","surface-detail","approximation"],"description":"A rotating polished glass cane cross-section with multicolored floral inclusions and stationary studio highlights; stylized material lighting.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"glasswork"},
-{"id":556,"name":"Calcite Grotto","source":"library/556.glsl","category":"environments","tags":["layered-landscape","cave","water","reflections","illustration"],"description":"Layered calcite stalactites and stalagmites frame a turquoise grotto, reflected in animated rippling water.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"cave"},
-{"id":557,"name":"Cepheid Breath","source":"library/557.glsl","category":"procedural","tags":["stellar-pulsation","granulation","cosmic","scientific-visualization","approximation"],"description":"A variable star breathes through changing radius, temperature-inspired color and luminous granulation; stylized rather than physical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomy"},
-  {"id":558,"name":"Aquatint Rain","source":"library/558.glsl","category":"procedural","tags":["aquatint","printmaking","illustration","rain"],"description":"Sepia aquatint-inspired city print with etched facades, granular tonal masks, perspective street and gently animated rain and puddle highlights.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban-printmaking"},
-  {"id":559,"name":"Czochralski Crystal Pull","source":"library/559.glsl","category":"storytelling","tags":["kinematics","scientific-visualization","crystal","growth","approximation"],"description":"A stylized crystal-growth apparatus raises and lowers a striated boule over a glowing, swirling melt. The extraction-length cycle is illustrative, not a thermal or growth simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"industrial"},
-  {"id":560,"name":"Duffing Phase Loom","source":"library/560.glsl","category":"simulations","tags":["rk2","phase-space","nonlinear-oscillator","scientific-visualization","approximation"],"description":"Two driven damped Duffing oscillators are integrated over a bounded 14.4-time-unit interval using midpoint RK2. Colored trajectories and endpoints respond to the forcing phase; this is recomputed numerical visualization, not persistent feedback.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":561,"name":"Gnomonic Star Chart","source":"library/561.glsl","category":"geometry","tags":["gnomonic-projection","projection","scientific-visualization","astronomy","approximation"],"description":"A rotating tangent-plane projection of a synthetic celestial sphere, with projected coordinate grid, star field, equator, brass graduations and a sweeping pointer. Not an observational star atlas.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomical-instruments"},
+  {
+    "id": 554,
+    "name": "Joukowski Wind Tunnel",
+    "source": "library/554.glsl",
+    "category": "procedural",
+    "tags": [
+      "complex-plane",
+      "potential-flow",
+      "streamlines",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A gold airfoil in an animated teal streamline field derived from inverse Joukowski mapping and idealized circulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "aerodynamics"
+  },
+  {
+    "id": 555,
+    "name": "Millefiori Cane",
+    "source": "library/555.glsl",
+    "category": "materials",
+    "tags": [
+      "glass",
+      "floral",
+      "voronoi",
+      "surface-detail",
+      "approximation"
+    ],
+    "description": "A rotating polished glass cane cross-section with multicolored floral inclusions and stationary studio highlights; stylized material lighting.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "glasswork"
+  },
+  {
+    "id": 556,
+    "name": "Calcite Grotto",
+    "source": "library/556.glsl",
+    "category": "environments",
+    "tags": [
+      "layered-landscape",
+      "cave",
+      "water",
+      "reflections",
+      "illustration"
+    ],
+    "description": "Layered calcite stalactites and stalagmites frame a turquoise grotto, reflected in animated rippling water.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "cave"
+  },
+  {
+    "id": 557,
+    "name": "Cepheid Breath",
+    "source": "library/557.glsl",
+    "category": "procedural",
+    "tags": [
+      "stellar-pulsation",
+      "granulation",
+      "cosmic",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A variable star breathes through changing radius, temperature-inspired color and luminous granulation; stylized rather than physical simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  },
+  {
+    "id": 558,
+    "name": "Aquatint Rain",
+    "source": "library/558.glsl",
+    "category": "procedural",
+    "tags": [
+      "aquatint",
+      "printmaking",
+      "illustration",
+      "rain"
+    ],
+    "description": "Sepia aquatint-inspired city print with etched facades, granular tonal masks, perspective street and gently animated rain and puddle highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "urban-printmaking"
+  },
+  {
+    "id": 559,
+    "name": "Czochralski Crystal Pull",
+    "source": "library/559.glsl",
+    "category": "storytelling",
+    "tags": [
+      "kinematics",
+      "scientific-visualization",
+      "crystal",
+      "growth",
+      "approximation"
+    ],
+    "description": "A stylized crystal-growth apparatus raises and lowers a striated boule over a glowing, swirling melt. The extraction-length cycle is illustrative, not a thermal or growth simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 560,
+    "name": "Duffing Phase Loom",
+    "source": "library/560.glsl",
+    "category": "simulations",
+    "tags": [
+      "rk2",
+      "phase-space",
+      "nonlinear-oscillator",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Two driven damped Duffing oscillators are integrated over a bounded 14.4-time-unit interval using midpoint RK2. Colored trajectories and endpoints respond to the forcing phase; this is recomputed numerical visualization, not persistent feedback.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 561,
+    "name": "Gnomonic Star Chart",
+    "source": "library/561.glsl",
+    "category": "geometry",
+    "tags": [
+      "gnomonic-projection",
+      "projection",
+      "scientific-visualization",
+      "astronomy",
+      "approximation"
+    ],
+    "description": "A rotating tangent-plane projection of a synthetic celestial sphere, with projected coordinate grid, star field, equator, brass graduations and a sweeping pointer. Not an observational star atlas.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomical-instruments"
+  },
   {
     "id": 562,
     "name": "Complex Digit Brocade",
@@ -12491,10 +13402,105 @@
     ],
     "theme": "mathematics"
   },
-  {"id":570,"name":"Shoji Dawn","source":"library/570.glsl","category":"environments","tags":["soft-shadows","architecture","botanical","paper","illustration","approximation"],"description":"Warm daylight passes through a wooden shoji lattice as layered bamboo silhouettes sway across softly shaded paper panes.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"},
-  {"id":571,"name":"Pickover Biomorph","source":"library/571.glsl","category":"fractals","tags":["escape-time","complex-plane","biomorph","fractal","illustration"],"description":"A fifth-power complex recurrence with component-based escape classification produces an evolving ink-and-ivory biomorph in a circular specimen frame.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":572,"name":"Elastic Indenter","source":"library/572.glsl","category":"geometry","tags":["height-field","analytic-normals","pbr","ggx","deformation","approximation"],"description":"A gold sphere travels over a teal gridded surface with a moving Gaussian depression, analytic normals, depth shading and studio BRDF lighting; a geometric deformation study rather than a physical simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"scientific-visualization"},
-  {"id":573,"name":"Chrysanthemum Finale","source":"library/573.glsl","category":"storytelling","tags":["timeline","ballistic","particles","illustration","approximation"],"description":"An eight-second night-city sequence launches staggered golden, rose and cyan firework-inspired shells with dual spark crowns, ballistic-style trails and fading embers.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"night-sky","duration":8},
+  {
+    "id": 570,
+    "name": "Shoji Dawn",
+    "source": "library/570.glsl",
+    "category": "environments",
+    "tags": [
+      "soft-shadows",
+      "architecture",
+      "botanical",
+      "paper",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Warm daylight passes through a wooden shoji lattice as layered bamboo silhouettes sway across softly shaded paper panes.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "architecture"
+  },
+  {
+    "id": 571,
+    "name": "Pickover Biomorph",
+    "source": "library/571.glsl",
+    "category": "fractals",
+    "tags": [
+      "escape-time",
+      "complex-plane",
+      "biomorph",
+      "fractal",
+      "illustration"
+    ],
+    "description": "A fifth-power complex recurrence with component-based escape classification produces an evolving ink-and-ivory biomorph in a circular specimen frame.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 572,
+    "name": "Elastic Indenter",
+    "source": "library/572.glsl",
+    "category": "geometry",
+    "tags": [
+      "height-field",
+      "analytic-normals",
+      "pbr",
+      "ggx",
+      "deformation",
+      "approximation"
+    ],
+    "description": "A gold sphere travels over a teal gridded surface with a moving Gaussian depression, analytic normals, depth shading and studio BRDF lighting; a geometric deformation study rather than a physical simulation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-visualization"
+  },
+  {
+    "id": 573,
+    "name": "Chrysanthemum Finale",
+    "source": "library/573.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "ballistic",
+      "particles",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An eight-second night-city sequence launches staggered golden, rose and cyan firework-inspired shells with dual spark crowns, ballistic-style trails and fading embers.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "night-sky",
+    "duration": 8
+  },
   {
     "id": 574,
     "name": "Spherical Aberration Bench",
@@ -12589,10 +13595,98 @@
     ],
     "theme": "mycology"
   },
-{"id":578,"name":"Riemann Branch Loom","source":"library/578.glsl","category":"procedural","tags":["complex-plane","scientific-visualization","branch-cut","domain-coloring"],"description":"Paired phase-colored square-root branches with concentric magnitude contours, rotating branch cuts and a responsive two-panel composition.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"complex-analysis"},
-{"id":579,"name":"Twist-Fold Lantern","source":"library/579.glsl","category":"geometry","tags":["folded-paper","projection","kinetic-sculpture","approximation"],"description":"A rotating six-sided folded lantern expands and twists through depth-sorted perspective triangles, with contrasting teal and copper facets. Stylized rather than a rigid origami simulation.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"origami"},
-{"id":580,"name":"Rime Telegraph","source":"library/580.glsl","category":"environments","tags":["layered-landscape","snow","illustration","particles"],"description":"Rime-coated poles and sagging telegraph lines cross a textured snowy hillside beneath layered blue mountains and drifting snow.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter"},
-{"id":581,"name":"Thermochromic Foil","source":"library/581.glsl","category":"materials","tags":["thermochromic","heat-diffusion","surface-detail","approximation"],"description":"A framed brushed foil specimen changes from cool teal to amber and red under animated analytic heat spots, with concentric thermal bands and directional sheen; not a physical heat solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"thermal-materials"},
+  {
+    "id": 578,
+    "name": "Riemann Branch Loom",
+    "source": "library/578.glsl",
+    "category": "procedural",
+    "tags": [
+      "complex-plane",
+      "scientific-visualization",
+      "branch-cut",
+      "domain-coloring"
+    ],
+    "description": "Paired phase-colored square-root branches with concentric magnitude contours, rotating branch cuts and a responsive two-panel composition.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "complex-analysis"
+  },
+  {
+    "id": 579,
+    "name": "Twist-Fold Lantern",
+    "source": "library/579.glsl",
+    "category": "geometry",
+    "tags": [
+      "folded-paper",
+      "projection",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A rotating six-sided folded lantern expands and twists through depth-sorted perspective triangles, with contrasting teal and copper facets. Stylized rather than a rigid origami simulation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "origami"
+  },
+  {
+    "id": 580,
+    "name": "Rime Telegraph",
+    "source": "library/580.glsl",
+    "category": "environments",
+    "tags": [
+      "layered-landscape",
+      "snow",
+      "illustration",
+      "particles"
+    ],
+    "description": "Rime-coated poles and sagging telegraph lines cross a textured snowy hillside beneath layered blue mountains and drifting snow.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter"
+  },
+  {
+    "id": 581,
+    "name": "Thermochromic Foil",
+    "source": "library/581.glsl",
+    "category": "materials",
+    "tags": [
+      "thermochromic",
+      "heat-diffusion",
+      "surface-detail",
+      "approximation"
+    ],
+    "description": "A framed brushed foil specimen changes from cool teal to amber and red under animated analytic heat spots, with concentric thermal bands and directional sheen; not a physical heat solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "thermal-materials"
+  },
   {
     "id": 582,
     "name": "Riveted Duralumin",
@@ -12788,10 +13882,100 @@
     ],
     "theme": "cave"
   },
-  {"id":590,"name":"Microfluidic Junction","source":"library/590.glsl","category":"procedural","tags":["microfluidics","scientific-visualization","droplets","approximation"],"description":"A stylized microfluidic T-junction with alternating orange and cyan droplets, an animated inlet, glass-like channel boundaries and a calibrated plate. Illustrative transport, not a fluid solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-mechanics"},
-  {"id":591,"name":"Elytron Jewel","source":"library/591.glsl","category":"materials","tags":["pbr","ggx","iridescence","insect","approximation"],"description":"A jewel-like beetle specimen with paired iridescent wing cases, ribbed and pitted surface detail, analytic normals and animated thin-film-inspired color under studio lighting.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"entomology"},
-  {"id":592,"name":"Oldham Coupling","source":"library/592.glsl","category":"geometry","tags":["kinematics","mechanical","technical-illustration","analytic-geometry"],"description":"An overhead technical illustration of offset rotating flanges and the sliding intermediate disk of an Oldham coupling, with orthogonal slots and an orbital center trace.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"engineering"},
-  {"id":593,"name":"Night Market Umbrellas","source":"library/593.glsl","category":"environments","tags":["illustration","urban","rain","reflections","approximation"],"description":"A rainy night market with rows of warm segmented umbrellas, illuminated stalls, city windows and moving stylized reflections in wet pavement.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban"},
+  {
+    "id": 590,
+    "name": "Microfluidic Junction",
+    "source": "library/590.glsl",
+    "category": "procedural",
+    "tags": [
+      "microfluidics",
+      "scientific-visualization",
+      "droplets",
+      "approximation"
+    ],
+    "description": "A stylized microfluidic T-junction with alternating orange and cyan droplets, an animated inlet, glass-like channel boundaries and a calibrated plate. Illustrative transport, not a fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "fluid-mechanics"
+  },
+  {
+    "id": 591,
+    "name": "Elytron Jewel",
+    "source": "library/591.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "iridescence",
+      "insect",
+      "approximation"
+    ],
+    "description": "A jewel-like beetle specimen with paired iridescent wing cases, ribbed and pitted surface detail, analytic normals and animated thin-film-inspired color under studio lighting.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "entomology"
+  },
+  {
+    "id": 592,
+    "name": "Oldham Coupling",
+    "source": "library/592.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "mechanical",
+      "technical-illustration",
+      "analytic-geometry"
+    ],
+    "description": "An overhead technical illustration of offset rotating flanges and the sliding intermediate disk of an Oldham coupling, with orthogonal slots and an orbital center trace.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "engineering"
+  },
+  {
+    "id": 593,
+    "name": "Night Market Umbrellas",
+    "source": "library/593.glsl",
+    "category": "environments",
+    "tags": [
+      "illustration",
+      "urban",
+      "rain",
+      "reflections",
+      "approximation"
+    ],
+    "description": "A rainy night market with rows of warm segmented umbrellas, illuminated stalls, city windows and moving stylized reflections in wet pavement.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "urban"
+  },
   {
     "id": 594,
     "name": "Cobalt Smalt",
@@ -12984,24 +14168,397 @@
       "high"
     ],
     "theme": "landscape"
-  }
-,
-  {"id":602,"name":"Cathode Striation Chamber","source":"library/602.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","plasma","approximation"],"description":"An instrumented glass discharge tube contains orange-to-violet traveling density striations, integrated through depth with bounded emission and absorption; an illustrative plasma study, not a plasma solver.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"scientific-instruments"},
-  {"id":603,"name":"Glass Harmonica Canon","source":"library/603.glsl","category":"rhythmic","tags":["bpm","rhythm","glass","kinetic-sculpture","approximation"],"description":"Nine illustrated glass bowl rims on a wooden instrument flash in deterministic staggered pulses, with expanding vibration envelopes and synchronized indicators; no live audio.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instruments","bpm":120},
-  {"id":604,"name":"Fractal Percolation Plate","source":"library/604.glsl","category":"fractals","tags":["recursive-geometry","percolation","illustration"],"description":"A deterministic three-level ternary subdivision retains or removes cells using seeded occupancy decisions; moving warm illumination reveals beveled copper-colored survivors and nested voids.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical-art"},
-  {"id":605,"name":"Glacial Crevasse Survey","source":"library/605.glsl","category":"environments","tags":["height-field","glacial","aerial","relief","approximation"],"description":"An aerial drift across blue glacier ice with tapered branching crevasses, derivative-based relief normals, snow and meltwater tinting, antialiased striations and local occlusion; not an ice mechanics solver.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"glacier"},
-  {"id":606,"name":"Tea Blossom Infusion","source":"library/606.glsl","category":"storytelling","tags":["timeline","pigment","organic","glass","illustration","approximation"],"description":"A tea blossom opens at the base of a glass while amber pigment curls upward through the liquid; an illustrative 24-second loop, not a fluid simulation.","dimension":"2.5d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"tea-ceremony","duration":24},
-  {"id":607,"name":"Sand Dollar Test","source":"library/607.glsl","category":"materials","tags":["height-field","relief","organic","calcite","approximation"],"description":"An ivory echinoderm shell with five recessed petaloids, paired pores and granular relief sits under a gently shifting directional light; an illustrative material approximation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"marine-natural-history"},
-  {"id":608,"name":"Confocal Focus Section","source":"library/608.glsl","category":"optics","tags":["optical-sectioning","fluorescence","microscopy","scientific-visualization","approximation"],"description":"A scanning focal depth selectively sharpens crossing green and magenta fibers and blue cell-like structures within a circular microscope field; a stylized depth-selective fluorescence approximation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopy"},
-  {"id":609,"name":"Resonant Reed Bank","source":"library/609.glsl","category":"rhythmic","tags":["bpm","sequencer","kinetic-sculpture","resonance","approximation"],"description":"Twelve graduated brass reeds flex through a deterministic beat sequence with decaying oscillation, slotted steel backing and synchronized indicator lights; no live audio or sound generation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"music","bpm":120},
-  {"id":610,"name":"Bamboo Water Clock","category":"storytelling","tags":["timeline","kinematics","water","illustration","approximation"],"description":"A stylized shishi-odoshi in a bamboo garden fills, tips, drains and returns over a twelve-second loop.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"garden","duration":12,"source":"library/610.glsl"},
-  {"id":611,"name":"Son Clave Score","category":"rhythmic","tags":["bpm","rhythm","sequencer","woodblock","motion-graphics"],"description":"An illuminated woodblock score visualizes the 3-2 son clave across two eight-step bars with deterministic tempo, accents and a playhead; no live audio.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"music","bpm":120,"source":"library/611.glsl"},
-  {"id":612,"name":"Stellar Light Echo","category":"volumetric","tags":["ray-integration","light-echo","density","attenuation","cosmic","approximation"],"description":"A stylized equal-delay paraboloid sweeps a structured dust cloud; bounded adaptive depth sampling integrates emission and transmittance around the illuminated shell.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"cosmic","source":"library/612.glsl"},
-  {"id":613,"name":"Tribonacci Rauzy Window","category":"fractals","tags":["rauzy-fractal","tribonacci","complex-plane","voronoi","approximation"],"description":"Finite admissible binary prefixes without consecutive triples of ones are projected with the contracting complex Tribonacci root into a three-color, nearest-point faceted specimen; an approximation of Rauzy geometry.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics","source":"library/613.glsl"},
-  {"id":614,"name":"After-Hours Laundromat","category":"environments","tags":["illustration","architecture","rain","animation","approximation"],"description":"A retro laundromat at night with rotating fabric in five washer drums, rain streaking the window and warm light over a checkerboard floor.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"urban","source":"library/614.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":615,"name":"Triple-Channel Dispatch Panel","category":"procedural","tags":["illustration","kinematics","glass","brass","approximation"],"description":"Three brass capsules move through parallel glass tubes on a retro dispatch control panel, with animated pilot lights and stylized airflow.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"industrial","source":"library/615.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":616,"name":"Sarrus Lift","category":"geometry","tags":["kinematics","raymarching","ggx","kinetic-sculpture","approximation"],"description":"Two orthogonal equal-length folding link chains lift a rigid platform vertically; raymarched metal and studio lighting illustrate the Sarrus mechanism.","dimension":"3d","complexity":"advanced","motion":"continuous","theme":"mechanical","source":"library/616.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":617,"name":"Sandcastle Tide Cycle","category":"storytelling","tags":["timeline","illustration","water","erosion","approximation"],"description":"A sandcastle rises from a beach, holds, and crumbles as the tide advances, then the shoreline resets in a 24-second illustrative loop.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":24,"theme":"coastal","source":"library/617.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  },
+  {
+    "id": 602,
+    "name": "Cathode Striation Chamber",
+    "source": "library/602.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "plasma",
+      "approximation"
+    ],
+    "description": "An instrumented glass discharge tube contains orange-to-violet traveling density striations, integrated through depth with bounded emission and absorption; an illustrative plasma study, not a plasma solver.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-instruments"
+  },
+  {
+    "id": 603,
+    "name": "Glass Harmonica Canon",
+    "source": "library/603.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "rhythm",
+      "glass",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "Nine illustrated glass bowl rims on a wooden instrument flash in deterministic staggered pulses, with expanding vibration envelopes and synchronized indicators; no live audio.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "musical-instruments",
+    "bpm": 120
+  },
+  {
+    "id": 604,
+    "name": "Fractal Percolation Plate",
+    "source": "library/604.glsl",
+    "category": "fractals",
+    "tags": [
+      "recursive-geometry",
+      "percolation",
+      "illustration"
+    ],
+    "description": "A deterministic three-level ternary subdivision retains or removes cells using seeded occupancy decisions; moving warm illumination reveals beveled copper-colored survivors and nested voids.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical-art"
+  },
+  {
+    "id": 605,
+    "name": "Glacial Crevasse Survey",
+    "source": "library/605.glsl",
+    "category": "environments",
+    "tags": [
+      "height-field",
+      "glacial",
+      "aerial",
+      "relief",
+      "approximation"
+    ],
+    "description": "An aerial drift across blue glacier ice with tapered branching crevasses, derivative-based relief normals, snow and meltwater tinting, antialiased striations and local occlusion; not an ice mechanics solver.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "glacier"
+  },
+  {
+    "id": 606,
+    "name": "Tea Blossom Infusion",
+    "source": "library/606.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "pigment",
+      "organic",
+      "glass",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A tea blossom opens at the base of a glass while amber pigment curls upward through the liquid; an illustrative 24-second loop, not a fluid simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "tea-ceremony",
+    "duration": 24
+  },
+  {
+    "id": 607,
+    "name": "Sand Dollar Test",
+    "source": "library/607.glsl",
+    "category": "materials",
+    "tags": [
+      "height-field",
+      "relief",
+      "organic",
+      "calcite",
+      "approximation"
+    ],
+    "description": "An ivory echinoderm shell with five recessed petaloids, paired pores and granular relief sits under a gently shifting directional light; an illustrative material approximation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "marine-natural-history"
+  },
+  {
+    "id": 608,
+    "name": "Confocal Focus Section",
+    "source": "library/608.glsl",
+    "category": "optics",
+    "tags": [
+      "optical-sectioning",
+      "fluorescence",
+      "microscopy",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A scanning focal depth selectively sharpens crossing green and magenta fibers and blue cell-like structures within a circular microscope field; a stylized depth-selective fluorescence approximation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microscopy"
+  },
+  {
+    "id": 609,
+    "name": "Resonant Reed Bank",
+    "source": "library/609.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "sequencer",
+      "kinetic-sculpture",
+      "resonance",
+      "approximation"
+    ],
+    "description": "Twelve graduated brass reeds flex through a deterministic beat sequence with decaying oscillation, slotted steel backing and synchronized indicator lights; no live audio or sound generation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "music",
+    "bpm": 120
+  },
+  {
+    "id": 610,
+    "name": "Bamboo Water Clock",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "kinematics",
+      "water",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized shishi-odoshi in a bamboo garden fills, tips, drains and returns over a twelve-second loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "garden",
+    "duration": 12,
+    "source": "library/610.glsl"
+  },
+  {
+    "id": 611,
+    "name": "Son Clave Score",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "rhythm",
+      "sequencer",
+      "woodblock",
+      "motion-graphics"
+    ],
+    "description": "An illuminated woodblock score visualizes the 3-2 son clave across two eight-step bars with deterministic tempo, accents and a playhead; no live audio.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "music",
+    "bpm": 120,
+    "source": "library/611.glsl"
+  },
+  {
+    "id": 612,
+    "name": "Stellar Light Echo",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "light-echo",
+      "density",
+      "attenuation",
+      "cosmic",
+      "approximation"
+    ],
+    "description": "A stylized equal-delay paraboloid sweeps a structured dust cloud; bounded adaptive depth sampling integrates emission and transmittance around the illuminated shell.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "cosmic",
+    "source": "library/612.glsl"
+  },
+  {
+    "id": 613,
+    "name": "Tribonacci Rauzy Window",
+    "category": "fractals",
+    "tags": [
+      "rauzy-fractal",
+      "tribonacci",
+      "complex-plane",
+      "voronoi",
+      "approximation"
+    ],
+    "description": "Finite admissible binary prefixes without consecutive triples of ones are projected with the contracting complex Tribonacci root into a three-color, nearest-point faceted specimen; an approximation of Rauzy geometry.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics",
+    "source": "library/613.glsl"
+  },
+  {
+    "id": 614,
+    "name": "After-Hours Laundromat",
+    "category": "environments",
+    "tags": [
+      "illustration",
+      "architecture",
+      "rain",
+      "animation",
+      "approximation"
+    ],
+    "description": "A retro laundromat at night with rotating fabric in five washer drums, rain streaking the window and warm light over a checkerboard floor.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "urban",
+    "source": "library/614.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 615,
+    "name": "Triple-Channel Dispatch Panel",
+    "category": "procedural",
+    "tags": [
+      "illustration",
+      "kinematics",
+      "glass",
+      "brass",
+      "approximation"
+    ],
+    "description": "Three brass capsules move through parallel glass tubes on a retro dispatch control panel, with animated pilot lights and stylized airflow.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "industrial",
+    "source": "library/615.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 616,
+    "name": "Sarrus Lift",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "raymarching",
+      "ggx",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "Two orthogonal equal-length folding link chains lift a rigid platform vertically; raymarched metal and studio lighting illustrate the Sarrus mechanism.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "theme": "mechanical",
+    "source": "library/616.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 617,
+    "name": "Sandcastle Tide Cycle",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "illustration",
+      "water",
+      "erosion",
+      "approximation"
+    ],
+    "description": "A sandcastle rises from a beach, holds, and crumbles as the tide advances, then the shoreline resets in a 24-second illustrative loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "duration": 24,
+    "theme": "coastal",
+    "source": "library/617.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
   {
     "id": 618,
     "name": "Crown Glass Bullseye",
@@ -13094,10 +14651,100 @@
     ],
     "theme": "printmaking"
   },
-  {"id":622,"name":"Mollweide Graticule","source":"library/622.glsl","category":"procedural","tags":["mollweide-projection","cartography","scientific-visualization","approximation"],"description":"A rotating synthetic planet projected onto a framed equal-area Mollweide graticule, with bathymetric-style colors and relief shading; not an Earth map.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"cartography"},
-  {"id":623,"name":"Larmor Spin Ensemble","source":"library/623.glsl","category":"geometry","tags":["precession","scientific-visualization","kinetic-geometry","approximation"],"description":"Nine luminous vector diagrams precess on projected cones, with stylized periodic phase dispersion and regrouping; an illustrative spin ensemble, not an NMR solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"magnetic-resonance"},
-  {"id":624,"name":"Reticulated Silver","source":"library/624.glsl","category":"materials","tags":["pbr","ggx","voronoi","height-field","metallic","approximation"],"description":"An irregular raised silver relief with softly warped cellular boundaries, finely grained metal and rotating studio illumination using the shared GGX BRDF.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"metalwork"},
-  {"id":625,"name":"Evanescent Coupler","source":"library/625.glsl","category":"optics","tags":["evanescent-coupling","waveguide","scientific-visualization","approximation"],"description":"Two approaching waveguides show cyan-to-amber power transfer via a stylized sin-squared coupling envelope, exponential field tails and moving light packets; not a Maxwell solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photonics"},
+  {
+    "id": 622,
+    "name": "Mollweide Graticule",
+    "source": "library/622.glsl",
+    "category": "procedural",
+    "tags": [
+      "mollweide-projection",
+      "cartography",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A rotating synthetic planet projected onto a framed equal-area Mollweide graticule, with bathymetric-style colors and relief shading; not an Earth map.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "cartography"
+  },
+  {
+    "id": 623,
+    "name": "Larmor Spin Ensemble",
+    "source": "library/623.glsl",
+    "category": "geometry",
+    "tags": [
+      "precession",
+      "scientific-visualization",
+      "kinetic-geometry",
+      "approximation"
+    ],
+    "description": "Nine luminous vector diagrams precess on projected cones, with stylized periodic phase dispersion and regrouping; an illustrative spin ensemble, not an NMR solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "magnetic-resonance"
+  },
+  {
+    "id": 624,
+    "name": "Reticulated Silver",
+    "source": "library/624.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "voronoi",
+      "height-field",
+      "metallic",
+      "approximation"
+    ],
+    "description": "An irregular raised silver relief with softly warped cellular boundaries, finely grained metal and rotating studio illumination using the shared GGX BRDF.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "metalwork"
+  },
+  {
+    "id": 625,
+    "name": "Evanescent Coupler",
+    "source": "library/625.glsl",
+    "category": "optics",
+    "tags": [
+      "evanescent-coupling",
+      "waveguide",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Two approaching waveguides show cyan-to-amber power transfer via a stylized sin-squared coupling envelope, exponential field tails and moving light packets; not a Maxwell solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "photonics"
+  },
   {
     "id": 626,
     "name": "Nematic Schlieren Field",
@@ -13283,14 +14930,194 @@
     ],
     "theme": "mathematics"
   },
-  {"id":634,"name":"Sashiko Tidecloth","source":"library/634.glsl","category":"materials","tags":["embroidery","fabric","indigo","approximation"],"description":"Interlocking arcs of individually shaded running stitches ripple across an indigo cloth with subtle weave and thread relief. A procedural textile illustration, not a physical cloth simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
-  {"id":635,"name":"Thompson Morphometric Grid","source":"library/635.glsl","category":"procedural","tags":["domain-warping","illustration","morphometry","organic"],"description":"A stylized fish and its ruled paper coordinates deform together in a smooth nonlinear transformation inspired by comparative morphometry. An illustration rather than biological measurement.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"natural-history"},
-  {"id":636,"name":"Spherical Lune Instrument","source":"library/636.glsl","category":"geometry","tags":["analytic-geometry","spherical-geometry","geometric","illustration"],"description":"A rotating teal and copper sphere divided into spherical lunes, with latitude markings, a gold equator and a graduated outer bezel. Analytic sphere projection with illustrative lighting.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":637,"name":"Rijke Tube Standing Wave","source":"library/637.glsl","category":"rhythmic","tags":["bpm","standing-waves","thermoacoustics","illustration","approximation"],"description":"An illuminated open tube and heated gauze accompany two deterministic BPM-timed pressure and velocity profiles for an idealized standing wave. No audio input or coupled thermoacoustic simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"acoustics","bpm":120},
-  {"id":638,"name":"Cayley Cubic","category":"geometry","tags":["implicit-surface","algebraic-geometry","ggx","scientific-visualization","approximation"],"description":"A rotating compact patch of the Cayley nodal cubic, found by bracketed ray sampling and shaded in cool metal with warm node accents.","dimension":"3d","complexity":"advanced","theme":"mathematics","source":"library/638.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":639,"name":"Alpenglow Cirque","category":"environments","tags":["layered-landscape","mountains","water","illustration"],"description":"Five illustrated alpine ridgelines descend toward a twilight tarn, where slow mist and warm ripples animate the glacial valley.","dimension":"2d","complexity":"intermediate","theme":"alpine","source":"library/639.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":640,"name":"Dirichlet Eta Portrait","category":"procedural","tags":["complex-plane","domain-coloring","scientific-visualization","approximation"],"description":"Phase colors and modulus contours reveal a slowly drifting view of the Dirichlet eta function using a finite alternating series with a simple tail correction.","dimension":"2d","complexity":"intermediate","theme":"mathematics","source":"library/640.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":641,"name":"Fulgurite Cross Section","category":"materials","tags":["glass","grain","relief","geology","approximation"],"description":"An irregular lightning-fused sand tube in cross section, with a dark hollow, greenish glass lining and granular gold-brown crust under a rotating illustrative light.","dimension":"2d","complexity":"intermediate","theme":"mineral","source":"library/641.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  {
+    "id": 634,
+    "name": "Sashiko Tidecloth",
+    "source": "library/634.glsl",
+    "category": "materials",
+    "tags": [
+      "embroidery",
+      "fabric",
+      "indigo",
+      "approximation"
+    ],
+    "description": "Interlocking arcs of individually shaded running stitches ripple across an indigo cloth with subtle weave and thread relief. A procedural textile illustration, not a physical cloth simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 635,
+    "name": "Thompson Morphometric Grid",
+    "source": "library/635.glsl",
+    "category": "procedural",
+    "tags": [
+      "domain-warping",
+      "illustration",
+      "morphometry",
+      "organic"
+    ],
+    "description": "A stylized fish and its ruled paper coordinates deform together in a smooth nonlinear transformation inspired by comparative morphometry. An illustration rather than biological measurement.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-history"
+  },
+  {
+    "id": 636,
+    "name": "Spherical Lune Instrument",
+    "source": "library/636.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-geometry",
+      "spherical-geometry",
+      "geometric",
+      "illustration"
+    ],
+    "description": "A rotating teal and copper sphere divided into spherical lunes, with latitude markings, a gold equator and a graduated outer bezel. Analytic sphere projection with illustrative lighting.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 637,
+    "name": "Rijke Tube Standing Wave",
+    "source": "library/637.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "standing-waves",
+      "thermoacoustics",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An illuminated open tube and heated gauze accompany two deterministic BPM-timed pressure and velocity profiles for an idealized standing wave. No audio input or coupled thermoacoustic simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "acoustics",
+    "bpm": 120
+  },
+  {
+    "id": 638,
+    "name": "Cayley Cubic",
+    "category": "geometry",
+    "tags": [
+      "implicit-surface",
+      "algebraic-geometry",
+      "ggx",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A rotating compact patch of the Cayley nodal cubic, found by bracketed ray sampling and shaded in cool metal with warm node accents.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "theme": "mathematics",
+    "source": "library/638.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 639,
+    "name": "Alpenglow Cirque",
+    "category": "environments",
+    "tags": [
+      "layered-landscape",
+      "mountains",
+      "water",
+      "illustration"
+    ],
+    "description": "Five illustrated alpine ridgelines descend toward a twilight tarn, where slow mist and warm ripples animate the glacial valley.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "alpine",
+    "source": "library/639.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 640,
+    "name": "Dirichlet Eta Portrait",
+    "category": "procedural",
+    "tags": [
+      "complex-plane",
+      "domain-coloring",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Phase colors and modulus contours reveal a slowly drifting view of the Dirichlet eta function using a finite alternating series with a simple tail correction.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "mathematics",
+    "source": "library/640.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 641,
+    "name": "Fulgurite Cross Section",
+    "category": "materials",
+    "tags": [
+      "glass",
+      "grain",
+      "relief",
+      "geology",
+      "approximation"
+    ],
+    "description": "An irregular lightning-fused sand tube in cross section, with a dark hollow, greenish glass lining and granular gold-brown crust under a rotating illustrative light.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "mineral",
+    "source": "library/641.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
   {
     "id": 642,
     "name": "Glowworm Grotto",
@@ -13388,18 +15215,274 @@
     ],
     "theme": "scientific"
   },
-  {"id":646,"name":"Borromean Projection","source":"library/646.glsl","category":"geometry","tags":["topology","analytic-geometry","kinetic-sculpture","approximation"],"description":"Three colored metallic annuli rotate as a Borromean link projection with cyclic over-under crossing order and analytic tube shading.","dimension":"2.5d","complexity":"basic","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":647,"name":"Echelon Interferogram","source":"library/647.glsl","category":"optics","tags":["interference","phased-array","diffraction","scientific-visualization","approximation"],"description":"An animated eight-source progressive-phase array forms a spectral angular interference field using a normalized analytic array factor and three illustrative wavelengths.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":648,"name":"Fulgurite Reliquary","source":"library/648.glsl","category":"materials","tags":["geology","glass","branching","illustration","approximation"],"description":"A polished lightning-fused sand specimen with branching glassy channels, granular strata, beveled edges and a moving inspection highlight; a stylized material study.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
-  {"id":649,"name":"Nocturnal Switchback","source":"library/649.glsl","category":"environments","tags":["height-field","landscape","aerial","illustration","approximation"],"description":"A night-time aerial illustration of a winding mountain road, textured terrain relief and moving vehicles with headlight and taillight accents.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"landscape"},
-  {"id":650,"name":"Brittle Star Ballet","source":"library/650.glsl","category":"environments","tags":["organic","underwater","articulation","illustration"],"description":"A stylized five-armed brittle star bends twelve tapered segments per arm over a softly lit sediment bed. Procedural motion and painted shading, not a biological locomotion simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"marine-life"},
-  {"id":651,"name":"Pietra Dura Iris","source":"library/651.glsl","category":"materials","tags":["stone-inlay","mineral","veining","illustration"],"description":"A hardstone floral medallion of malachite-inspired leaves and rose-colored stone petals, individually shaped with seams and a moving polish highlight. Illustrative material rather than a physical BRDF.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"decorative-arts"},
-  {"id":652,"name":"Baker Map Observatory","source":"library/652.glsl","category":"procedural","tags":["baker-map","chaotic-map","scientific-visualization","geometric"],"description":"Three framed views of moving colored dye after zero, two and four iterations of the invertible baker map. The inverse coordinate transform reveals progressive stretching and stacking in a responsive triptych.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":653,"name":"Integral Lightfield Cabinet","source":"library/653.glsl","category":"optics","tags":["light-field","parallax","analytic-intersection","lens-array"],"description":"An elemental-image array of three lit moving spheres at different depths. Distinct ray origins create depth-dependent parallax across rectangular lenslet views; a visualization, not a physical autostereoscopic display.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":654,"name":"Dyadic Inlay","category":"fractals","tags":["recursive-geometry","dyadic-subdivision","geometric","illustration"],"description":"Five nested power-of-two diamond lattices animate between teal and brass within a framed relief-inspired geometric study.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical-art","source":"library/654.glsl","renderMode":"single-pass","requires":[]},
-  {"id":655,"name":"Clavichord Tangent Ballet","category":"rhythmic","tags":["bpm","polyrhythm","kinetic-sculpture","harmonics","approximation"],"description":"A stylized seven-note clavichord cutaway with ivory keys, moving brass tangents and paired vibrating strings driven by deterministic polyrhythms; no live audio or acoustic simulation.","dimension":"2.5d","complexity":"intermediate","motion":"rhythmic","bpm":96,"theme":"music-inspired","source":"library/655.glsl","renderMode":"single-pass","requires":[]},
-  {"id":656,"name":"Cryogenic Spill","category":"volumetric","tags":["ray-integration","density","attenuation","scattering-approximation","approximation"],"description":"A cold fog bank drifts around a laboratory vessel and spills over a raised platform using bounded density integration and transmittance; a stylized rather than physical fluid simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","theme":"laboratory","source":"library/656.glsl","renderMode":"single-pass","requires":[]},
-  {"id":657,"name":"Inkstone Ceremony","category":"storytelling","tags":["timeline","illustration","botanical","sdf","approximation"],"description":"An inkstone, brush and paper form a quiet 24-second illustrated sequence in which tapered bamboo stems and leaves appear, a red seal finishes the composition, and the scene returns to its starting state.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":24,"theme":"craft","source":"library/657.glsl","renderMode":"single-pass","requires":[]},
+  {
+    "id": 646,
+    "name": "Borromean Projection",
+    "source": "library/646.glsl",
+    "category": "geometry",
+    "tags": [
+      "topology",
+      "analytic-geometry",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "Three colored metallic annuli rotate as a Borromean link projection with cyclic over-under crossing order and analytic tube shading.",
+    "dimension": "2.5d",
+    "complexity": "basic",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 647,
+    "name": "Echelon Interferogram",
+    "source": "library/647.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "phased-array",
+      "diffraction",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "An animated eight-source progressive-phase array forms a spectral angular interference field using a normalized analytic array factor and three illustrative wavelengths.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 648,
+    "name": "Fulgurite Reliquary",
+    "source": "library/648.glsl",
+    "category": "materials",
+    "tags": [
+      "geology",
+      "glass",
+      "branching",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A polished lightning-fused sand specimen with branching glassy channels, granular strata, beveled edges and a moving inspection highlight; a stylized material study.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  },
+  {
+    "id": 649,
+    "name": "Nocturnal Switchback",
+    "source": "library/649.glsl",
+    "category": "environments",
+    "tags": [
+      "height-field",
+      "landscape",
+      "aerial",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A night-time aerial illustration of a winding mountain road, textured terrain relief and moving vehicles with headlight and taillight accents.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 650,
+    "name": "Brittle Star Ballet",
+    "source": "library/650.glsl",
+    "category": "environments",
+    "tags": [
+      "organic",
+      "underwater",
+      "articulation",
+      "illustration"
+    ],
+    "description": "A stylized five-armed brittle star bends twelve tapered segments per arm over a softly lit sediment bed. Procedural motion and painted shading, not a biological locomotion simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "marine-life"
+  },
+  {
+    "id": 651,
+    "name": "Pietra Dura Iris",
+    "source": "library/651.glsl",
+    "category": "materials",
+    "tags": [
+      "stone-inlay",
+      "mineral",
+      "veining",
+      "illustration"
+    ],
+    "description": "A hardstone floral medallion of malachite-inspired leaves and rose-colored stone petals, individually shaped with seams and a moving polish highlight. Illustrative material rather than a physical BRDF.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "decorative-arts"
+  },
+  {
+    "id": 652,
+    "name": "Baker Map Observatory",
+    "source": "library/652.glsl",
+    "category": "procedural",
+    "tags": [
+      "baker-map",
+      "chaotic-map",
+      "scientific-visualization",
+      "geometric"
+    ],
+    "description": "Three framed views of moving colored dye after zero, two and four iterations of the invertible baker map. The inverse coordinate transform reveals progressive stretching and stacking in a responsive triptych.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 653,
+    "name": "Integral Lightfield Cabinet",
+    "source": "library/653.glsl",
+    "category": "optics",
+    "tags": [
+      "light-field",
+      "parallax",
+      "analytic-intersection",
+      "lens-array"
+    ],
+    "description": "An elemental-image array of three lit moving spheres at different depths. Distinct ray origins create depth-dependent parallax across rectangular lenslet views; a visualization, not a physical autostereoscopic display.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 654,
+    "name": "Dyadic Inlay",
+    "category": "fractals",
+    "tags": [
+      "recursive-geometry",
+      "dyadic-subdivision",
+      "geometric",
+      "illustration"
+    ],
+    "description": "Five nested power-of-two diamond lattices animate between teal and brass within a framed relief-inspired geometric study.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "mathematical-art",
+    "source": "library/654.glsl",
+    "renderMode": "single-pass",
+    "requires": []
+  },
+  {
+    "id": 655,
+    "name": "Clavichord Tangent Ballet",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "kinetic-sculpture",
+      "harmonics",
+      "approximation"
+    ],
+    "description": "A stylized seven-note clavichord cutaway with ivory keys, moving brass tangents and paired vibrating strings driven by deterministic polyrhythms; no live audio or acoustic simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "bpm": 96,
+    "theme": "music-inspired",
+    "source": "library/655.glsl",
+    "renderMode": "single-pass",
+    "requires": []
+  },
+  {
+    "id": 656,
+    "name": "Cryogenic Spill",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "scattering-approximation",
+      "approximation"
+    ],
+    "description": "A cold fog bank drifts around a laboratory vessel and spills over a raised platform using bounded density integration and transmittance; a stylized rather than physical fluid simulation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "theme": "laboratory",
+    "source": "library/656.glsl",
+    "renderMode": "single-pass",
+    "requires": []
+  },
+  {
+    "id": 657,
+    "name": "Inkstone Ceremony",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "illustration",
+      "botanical",
+      "sdf",
+      "approximation"
+    ],
+    "description": "An inkstone, brush and paper form a quiet 24-second illustrated sequence in which tapered bamboo stems and leaves appear, a red seal finishes the composition, and the scene returns to its starting state.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "duration": 24,
+    "theme": "craft",
+    "source": "library/657.glsl",
+    "renderMode": "single-pass",
+    "requires": []
+  },
   {
     "id": 658,
     "name": "Ferroelastic Twin Crystal",
@@ -13494,22 +15577,383 @@
     ],
     "theme": "scientific"
   },
-  {"id":662,"name":"Bobbin Lace Medallion","source":"library/662.glsl","category":"materials","tags":["textile","lace","geometric","illustration"],"description":"A gold-toned openwork floral medallion with animated thread curvature, scalloped double edging and picot-inspired ornament on a dark ground.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
-  {"id":663,"name":"Scissor Linkage","source":"library/663.glsl","category":"geometry","tags":["kinematics","mechanical","analytic-geometry","illustration"],"description":"A framed repeating planar scissor lattice contracts and expands through a varying hinge angle while keeping each diagonal link length constant; an illustrated kinematic study.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
-  {"id":664,"name":"Chromatic Shadowgraph","source":"library/664.glsl","category":"optics","tags":["shadowgraph","finite-difference","scientific-visualization","approximation"],"description":"A false-color optical field visualizes the finite-difference Laplacian of an evolving thin-phase pattern, framed by a circular instrument reticle; a stylized shadowgraph approximation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":665,"name":"Hanging Terrarium","source":"library/665.glsl","category":"environments","tags":["illustration","botanical","glass","landscape"],"description":"A softly swaying illustrated glass globe contains layered animated foliage, leaf veins, soil, moss and pebbles, with analytic highlights and drifting light specks.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"botanical"},
-  {"id":666,"name":"Baobab Monsoon Horizon","source":"library/666.glsl","category":"environments","tags":["layered-landscape","silhouette","illustration","atmospheric"],"description":"Tapered branching baobabs, distant hills and drifting cloud textures stand against a copper sunset; a stylized procedural landscape.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"savanna"},
-  {"id":667,"name":"Temari Threadwork","source":"library/667.glsl","category":"materials","tags":["embroidery","textile","spherical-projection","approximation"],"description":"A rotating embroidered sphere with intersecting red, blue and gold threadwork, derivative-filtered fine fibers and analytic lighting.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
-  {"id":668,"name":"Pelagic Siphonophore","source":"library/668.glsl","category":"procedural","tags":["underwater","bioluminescence","organic","particles","illustration"],"description":"A sinuous colonial marine organism made of luminous bell membranes, trailing tentacles and drifting marine particles; stylized analytic illustration.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ocean"},
-  {"id":669,"name":"Coulomb Torsion Balance","source":"library/669.glsl","category":"geometry","tags":["kinematics","scientific-visualization","technical-illustration","approximation"],"description":"An engraved brass instrument depicts a variable charge separation and a stylized angular deflection. Illustrative response, not a calibrated electrostatic simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"scientific-instrument"},
-  {"id":670,"name":"Daguerreotype Boulevard","source":"library/670.glsl","category":"environments","tags":["daguerreotype","perspective","photographic-plate","architecture","approximation"],"description":"A sepia architectural boulevard using analytic plane intersections, distance haze, plate tarnish and a slowly shifting reflective sheen. A procedural photographic interpretation.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photography"},
-  {"id":671,"name":"Gorgonian Lace","source":"library/671.glsl","category":"procedural","tags":["gorgonian","branching","organic","underwater","illustration"],"description":"An illustrated orange sea fan with swaying hierarchical branches, delicate connecting filaments and drifting particulate against deep blue water.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"marine-biology"},
-  {"id":672,"name":"Kicked Rotor Atlas","source":"library/672.glsl","category":"procedural","tags":["standard-map","kicked-rotor","phase-space","finite-time-lyapunov","scientific-visualization"],"description":"A finite-time tangent-stretch visualization of the area-preserving standard map, with calm islands and chaotic transport colored in teal and amber under a moving scan. Not a converged Lyapunov exponent measurement.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"nonlinear-dynamics"},
-  {"id":673,"name":"Satin Torque","source":"library/673.glsl","category":"materials","tags":["satin","textile","anisotropic","analytic-normals","height-field","approximation"],"description":"Burgundy satin folds with analytic height derivatives, elongated directional highlights and frequency-limited warp and weft detail.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
-  {"id":674,"name":"Anorthoscope Carousel","source":"library/674.glsl","category":"optics","tags":["polar-coordinates","projection","optical-illusion","illustration","approximation"],"description":"A brass-framed rotating angularly encoded fish and slit overlay sit beside an inverse-mapped reconstruction; an illustrative anorthoscope-inspired optical study.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":675,"name":"Caddisfly Stone Case","source":"library/675.glsl","category":"materials","tags":["organic","relief","stone","procedural","approximation"],"description":"A gently rocking tapered larval shelter uses irregular procedural pebbles, cylindrical relief shading, sediment, silk-like seams and a dark open end.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"natural-history"},
-  {"id":676,"name":"Bioluminescent Surf","source":"library/676.glsl","category":"environments","tags":["water","bioluminescence","waves","illustration","approximation"],"description":"An overhead nocturnal beach shows luminous advancing wave fronts, lacy foam, wet sand and fading blue-green sparkles along the tidal edge.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"coastal"},
-  {"id":677,"name":"Peaucellier Straight-Line Linkage","source":"library/677.glsl","category":"geometry","tags":["kinematics","analytic-geometry","mechanical","illustration"],"description":"A steel and brass inversion linkage converts a circular input arc into an exact straight-line output, with fixed pivots, a circular guide and measured output path.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
+  {
+    "id": 662,
+    "name": "Bobbin Lace Medallion",
+    "source": "library/662.glsl",
+    "category": "materials",
+    "tags": [
+      "textile",
+      "lace",
+      "geometric",
+      "illustration"
+    ],
+    "description": "A gold-toned openwork floral medallion with animated thread curvature, scalloped double edging and picot-inspired ornament on a dark ground.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 663,
+    "name": "Scissor Linkage",
+    "source": "library/663.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "mechanical",
+      "analytic-geometry",
+      "illustration"
+    ],
+    "description": "A framed repeating planar scissor lattice contracts and expands through a varying hinge angle while keeping each diagonal link length constant; an illustrated kinematic study.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mechanical"
+  },
+  {
+    "id": 664,
+    "name": "Chromatic Shadowgraph",
+    "source": "library/664.glsl",
+    "category": "optics",
+    "tags": [
+      "shadowgraph",
+      "finite-difference",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A false-color optical field visualizes the finite-difference Laplacian of an evolving thin-phase pattern, framed by a circular instrument reticle; a stylized shadowgraph approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 665,
+    "name": "Hanging Terrarium",
+    "source": "library/665.glsl",
+    "category": "environments",
+    "tags": [
+      "illustration",
+      "botanical",
+      "glass",
+      "landscape"
+    ],
+    "description": "A softly swaying illustrated glass globe contains layered animated foliage, leaf veins, soil, moss and pebbles, with analytic highlights and drifting light specks.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 666,
+    "name": "Baobab Monsoon Horizon",
+    "source": "library/666.glsl",
+    "category": "environments",
+    "tags": [
+      "layered-landscape",
+      "silhouette",
+      "illustration",
+      "atmospheric"
+    ],
+    "description": "Tapered branching baobabs, distant hills and drifting cloud textures stand against a copper sunset; a stylized procedural landscape.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "savanna"
+  },
+  {
+    "id": 667,
+    "name": "Temari Threadwork",
+    "source": "library/667.glsl",
+    "category": "materials",
+    "tags": [
+      "embroidery",
+      "textile",
+      "spherical-projection",
+      "approximation"
+    ],
+    "description": "A rotating embroidered sphere with intersecting red, blue and gold threadwork, derivative-filtered fine fibers and analytic lighting.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 668,
+    "name": "Pelagic Siphonophore",
+    "source": "library/668.glsl",
+    "category": "procedural",
+    "tags": [
+      "underwater",
+      "bioluminescence",
+      "organic",
+      "particles",
+      "illustration"
+    ],
+    "description": "A sinuous colonial marine organism made of luminous bell membranes, trailing tentacles and drifting marine particles; stylized analytic illustration.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ocean"
+  },
+  {
+    "id": 669,
+    "name": "Coulomb Torsion Balance",
+    "source": "library/669.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "scientific-visualization",
+      "technical-illustration",
+      "approximation"
+    ],
+    "description": "An engraved brass instrument depicts a variable charge separation and a stylized angular deflection. Illustrative response, not a calibrated electrostatic simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-instrument"
+  },
+  {
+    "id": 670,
+    "name": "Daguerreotype Boulevard",
+    "source": "library/670.glsl",
+    "category": "environments",
+    "tags": [
+      "daguerreotype",
+      "perspective",
+      "photographic-plate",
+      "architecture",
+      "approximation"
+    ],
+    "description": "A sepia architectural boulevard using analytic plane intersections, distance haze, plate tarnish and a slowly shifting reflective sheen. A procedural photographic interpretation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "photography"
+  },
+  {
+    "id": 671,
+    "name": "Gorgonian Lace",
+    "source": "library/671.glsl",
+    "category": "procedural",
+    "tags": [
+      "gorgonian",
+      "branching",
+      "organic",
+      "underwater",
+      "illustration"
+    ],
+    "description": "An illustrated orange sea fan with swaying hierarchical branches, delicate connecting filaments and drifting particulate against deep blue water.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "marine-biology"
+  },
+  {
+    "id": 672,
+    "name": "Kicked Rotor Atlas",
+    "source": "library/672.glsl",
+    "category": "procedural",
+    "tags": [
+      "standard-map",
+      "kicked-rotor",
+      "phase-space",
+      "finite-time-lyapunov",
+      "scientific-visualization"
+    ],
+    "description": "A finite-time tangent-stretch visualization of the area-preserving standard map, with calm islands and chaotic transport colored in teal and amber under a moving scan. Not a converged Lyapunov exponent measurement.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "nonlinear-dynamics"
+  },
+  {
+    "id": 673,
+    "name": "Satin Torque",
+    "source": "library/673.glsl",
+    "category": "materials",
+    "tags": [
+      "satin",
+      "textile",
+      "anisotropic",
+      "analytic-normals",
+      "height-field",
+      "approximation"
+    ],
+    "description": "Burgundy satin folds with analytic height derivatives, elongated directional highlights and frequency-limited warp and weft detail.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 674,
+    "name": "Anorthoscope Carousel",
+    "source": "library/674.glsl",
+    "category": "optics",
+    "tags": [
+      "polar-coordinates",
+      "projection",
+      "optical-illusion",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A brass-framed rotating angularly encoded fish and slit overlay sit beside an inverse-mapped reconstruction; an illustrative anorthoscope-inspired optical study.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 675,
+    "name": "Caddisfly Stone Case",
+    "source": "library/675.glsl",
+    "category": "materials",
+    "tags": [
+      "organic",
+      "relief",
+      "stone",
+      "procedural",
+      "approximation"
+    ],
+    "description": "A gently rocking tapered larval shelter uses irregular procedural pebbles, cylindrical relief shading, sediment, silk-like seams and a dark open end.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-history"
+  },
+  {
+    "id": 676,
+    "name": "Bioluminescent Surf",
+    "source": "library/676.glsl",
+    "category": "environments",
+    "tags": [
+      "water",
+      "bioluminescence",
+      "waves",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An overhead nocturnal beach shows luminous advancing wave fronts, lacy foam, wet sand and fading blue-green sparkles along the tidal edge.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "coastal"
+  },
+  {
+    "id": 677,
+    "name": "Peaucellier Straight-Line Linkage",
+    "source": "library/677.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "analytic-geometry",
+      "mechanical",
+      "illustration"
+    ],
+    "description": "A steel and brass inversion linkage converts a circular input arc into an exact straight-line output, with fixed pivots, a circular guide and measured output path.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mechanical"
+  },
   {
     "id": 678,
     "name": "Axicon Nocturne",
@@ -13599,38 +16043,760 @@
     ],
     "theme": "underwater"
   },
-  {"id":682,"name":"Ternary Rosette Lace","source":"library/682.glsl","category":"fractals","tags":["fractal","rosette","lattice","ornament"],"description":"A gold and teal ornamental sampler composed of rosettes at four successive powers-of-three lattice scales, with animated phase, rotation and resolution-aware line coverage.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ornament"},
-  {"id":683,"name":"Sodium Vapor Column","source":"library/683.glsl","category":"volumetric","tags":["volume","emission","turbulence","approximation"],"description":"An illustrative amber vapor plume with animated procedural density, bounded front-to-back emission and absorption, and quality-dependent integration. Not a calibrated sodium spectrum.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"plasma"},
-  {"id":684,"name":"Kinetic Contact Print","source":"library/684.glsl","category":"rhythmic","tags":["polyrhythm","waveform","film","animation"],"description":"Three perforated film strips carry oscillating wave traces and traveling accents at distinct deterministic beat rates. No audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"film","bpm":120},
-  {"id":685,"name":"Dewpoint on a Cold Lens","source":"library/685.glsl","category":"storytelling","tags":["condensation","refraction","bokeh","approximation"],"description":"Over 32 seconds, stylized droplets grow, distort a dusk scene and recede to their initial size, with analytic lens highlights and a continuous cycle. Not a fluid simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"weather","duration":32},
-  {"id":686,"name":"Walnut Burl Veneer","source":"library/686.glsl","category":"materials","tags":["wood-grain","domain-warping","surface-detail","approximation"],"description":"Dense warped growth rings around multiple knots, fine longitudinal fibers and a moving varnish-like highlight.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"wood"},
-  {"id":687,"name":"Cissoid Drafting Plate","source":"library/687.glsl","category":"geometry","tags":["analytic-geometry","scientific-visualization","illustration"],"description":"A family of implicit cissoid curves, construction circle and asymptote on gridded paper, with a moving point on the central curve.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":688,"name":"Slotted Rosette Wheel","source":"library/688.glsl","category":"optics","tags":["aperture","angular-sampling","kinetic-sculpture","approximation"],"description":"A rotating twelve-slot mask samples two luminous rosette motifs against a calibrated brass and dark-blue dial. An illustrative optical masking study.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":689,"name":"Solar Updraft Tower","source":"library/689.glsl","category":"environments","tags":["layered-landscape","industrial","perspective","illustration","approximation"],"description":"A solar chimney and supported collector canopy against layered desert ridges, warm sunset, drifting clouds and a filtered perspective ground grid.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"desert"},
-  {"id":690,"name":"Rational Map Archipelago","source":"library/690.glsl","category":"fractals","tags":["rational-map","escape-time","complex-plane","fractal"],"description":"A rotating complex parameter animates a McMullen-type cubic rational map with an inverse-square pole. Bounded escape iterations and orbit traps color its nested jade and gold islands.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
-  {"id":691,"name":"Suspended Meniscus","source":"library/691.glsl","category":"optics","tags":["refraction","specular-reflection","capillary-action","approximation"],"description":"An illustrative hanging droplet sways beneath a grooved brass nozzle; an analytic profile, approximate normals, displaced background stripes and Fresnel-inspired highlights suggest liquid optics. Not a fluid solver.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":692,"name":"Snowmaking at Midnight","source":"library/692.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","snow","approximation"],"description":"An illuminated snow cannon projects a turbulent conical plume across a dark winter slope. Bounded front-to-back density integration models transmittance; stylized equipment and drifting ice flecks frame the effect.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter"},
-  {"id":693,"name":"Rotary Commutator Canon","source":"library/693.glsl","category":"rhythmic","tags":["bpm","kinematics","mechanical","kinetic-sculpture","approximation"],"description":"A copper twelve-segment rotor revolves past four staggered brush contacts, whose brightness follows deterministic angular phase at 96 BPM. Engraved rings and radial highlights create a mechanical instrument study. No audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"industrial","bpm":96},
-  {"id":694,"name":"Kelvin–Helmholtz Billows","source":"library/694.glsl","category":"volumetric","tags":["ray-integration","cloud","density","shear","approximation"],"description":"Warm curling shear-cloud billows travel across a blue sky using bounded front-to-back density and transmittance integration. An illustrative approximation, not a fluid simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"atmospheric"},
-  {"id":695,"name":"Flagellar Bundle","source":"library/695.glsl","category":"procedural","tags":["biological-illustration","analytic-geometry","microscopy","approximation"],"description":"A luminous bacterial capsule trails three animated projected helical filaments in a stylized microscopy field; not a physical motility simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"biological"},
-  {"id":696,"name":"Electrophoretic Ink Mosaic","source":"library/696.glsl","category":"materials","tags":["electrophoresis","microstructure","display","illustration","approximation"],"description":"A framed microcapsule display reveals a rotating ink rosette with staged local pigment transitions, granular shading and warm flecks. A stateless illustration rather than a physical electrophoretic simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"display"},
-  {"id":697,"name":"Flamenco Rosette Compás","source":"library/697.glsl","category":"rhythmic","tags":["bpm","rhythm","folded-paper","illustration"],"description":"Two crimson and gold folding-fan illustrations alternate their sweep against a luminous twelve-beat compás dial, with accents on beats 12, 3, 6, 8 and 10. Deterministic visual score, not live audio.","dimension":"2d","complexity":"intermediate","motion":"rhythmic","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"performance","bpm":108},
-  {"id":698,"name":"Burgers Shock Atlas","source":"library/698.glsl","category":"procedural","tags":["burgers-equation","shock-profile","scientific-visualization","illustration"],"description":"Seven analytic viscous Burgers shock profiles of different widths drift across a framed amber-and-teal atlas. The animated translations illustrate shock structure, not a time-integrated fluid simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"scientific"},
-  {"id":699,"name":"Minkowski Question-Mark Atlas","source":"library/699.glsl","category":"fractals","tags":["stern-brocot","number-theory","dyadic-bisection","scientific-visualization","approximation"],"description":"A finite Stern-Brocot bisection approximates the Minkowski question-mark function, with hatched deviations from the identity line, a traveling cursor and luminous dyadic structure.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
-  {"id":700,"name":"Night Orchard Frost","source":"library/700.glsl","category":"environments","tags":["orchard","snowfall","layered-perspective","illustration","procedural-landscape"],"description":"A moonlit orchard of frost-edged bare branches, distant ridges and falling snow. Seven perspective layers use nearest-cell branch evaluation for a bounded illustration workload.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter-landscape"},
-  {"id":701,"name":"Prepared Piano Strings","source":"library/701.glsl","category":"rhythmic","tags":["bpm","modal-vibration","strings","mechanical","illustration","approximation"],"description":"A wooden instrument plate displays four animated strings with staggered BPM-driven hammer strokes, dampers and bounded modal superposition. A visual interpretation rather than audio synthesis or physical piano simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instrument","bpm":120},
-  {"id":702,"name":"Pysanka Lacquer","source":"library/702.glsl","category":"materials","tags":["wax-resist","geometric","studio-lighting","approximation"],"description":"A painted egg with rotating wax-resist-inspired diamonds and rosettes, warm pigment and an analytic lacquer-like highlight.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"craft"},
-  {"id":703,"name":"Pappus Chain Cabinet","source":"library/703.glsl","category":"geometry","tags":["circle-inversion","tangency","analytic-geometry","approximation"],"description":"A chain of tangent circles formed by inversion of equally spaced circles between parallel lines, with moving jade-like discs and brass outlines.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":704,"name":"Eisenstein Norm Atlas","source":"library/704.glsl","category":"procedural","tags":["number-theory","lattice","scientific-visualization","geometric"],"description":"An Eisenstein integer lattice with highlighted norm shells selected in sequence from representable integers, crossfading between rings.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":705,"name":"Turf House Moonrise","source":"library/705.glsl","category":"environments","tags":["layered-landscape","architecture","illustration","approximation"],"description":"Three grass-roofed houses with warm window panes, layered hills, a winding path and drifting twilight cloud texture.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"landscape"},
-  {"id":706,"name":"Aperture Synthesis","source":"library/706.glsl","category":"optics","tags":["interference","diffraction","scientific-visualization","approximation"],"description":"A rotating sparse-aperture array with two coherent array-factor intensity fields, cool interference lobes and warm highlights inside an instrument dial.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":707,"name":"Conchoid Silver Fan","source":"library/707.glsl","category":"geometry","tags":["analytic-geometry","conchoid","polar-coordinates","geometric"],"description":"Mirrored families of analytic conchoid curves breathe within a circular drafting instrument, with cyan inner lines and warm metallic outer traces.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":708,"name":"Electrophoretic Ink","source":"library/708.glsl","category":"materials","tags":["electrophoretic","illustration","electronics","approximation"],"description":"A macro-inspired array of shaded electronic-paper capsules with black and cream pigment transitions forming an animated spiral. Illustrative, not a physical feedback simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"electronics"},
-  {"id":709,"name":"Windcatcher Courtyard","source":"library/709.glsl","category":"environments","tags":["illustration","layered-landscape","architecture","desert"],"description":"A warm desert courtyard with windcatcher towers, layered mountain silhouettes, passing clouds, drifting dust and small animated birds.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"desert"},
-  {"id":710,"name":"Sine-Gordon Breather","category":"procedural","tags":["sine-gordon","soliton","scientific-visualization","illustration"],"description":"Twenty-five phase-offset traces of an analytic sine-Gordon breather form a luminous blue-to-copper ribbon instrument. The localized oscillation is the closed-form breather solution, not a numerical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical","source":"library/710.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":711,"name":"Diamond Dust Chamber","category":"volumetric","tags":["ray-integration","density","attenuation","ice","atmospheric","approximation"],"description":"A slanted warm light shaft reveals drifting, jittered ice-crystal density against deep blue darkness. Bounded front-to-back density integration approximates transmittance and crystal sparkle.","dimension":"3d","complexity":"advanced","motion":"continuous","theme":"winter","source":"library/711.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":712,"name":"Matchstick Afterglow","category":"storytelling","tags":["timeline","illustration","fire","smoke","approximation"],"description":"A twelve-second macro vignette progresses from an unlit wooden match through ignition, a flickering flame, charring, a cooling ember and a curling smoke plume before a dark reset.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":12,"theme":"fire","source":"library/712.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":713,"name":"De Rham Zipper","category":"fractals","tags":["de-rham-curve","recursive-geometry","complex-plane","fractal","approximation"],"description":"A changing complex contraction creates a luminous teal-and-gold de Rham curve with a subordinate comparison trace. Dual initial branches and bounded inverse-map distance estimates approximate the recursively folded curve.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical","source":"library/713.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  {
+    "id": 682,
+    "name": "Ternary Rosette Lace",
+    "source": "library/682.glsl",
+    "category": "fractals",
+    "tags": [
+      "fractal",
+      "rosette",
+      "lattice",
+      "ornament"
+    ],
+    "description": "A gold and teal ornamental sampler composed of rosettes at four successive powers-of-three lattice scales, with animated phase, rotation and resolution-aware line coverage.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ornament"
+  },
+  {
+    "id": 683,
+    "name": "Sodium Vapor Column",
+    "source": "library/683.glsl",
+    "category": "volumetric",
+    "tags": [
+      "volume",
+      "emission",
+      "turbulence",
+      "approximation"
+    ],
+    "description": "An illustrative amber vapor plume with animated procedural density, bounded front-to-back emission and absorption, and quality-dependent integration. Not a calibrated sodium spectrum.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "plasma"
+  },
+  {
+    "id": 684,
+    "name": "Kinetic Contact Print",
+    "source": "library/684.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "polyrhythm",
+      "waveform",
+      "film",
+      "animation"
+    ],
+    "description": "Three perforated film strips carry oscillating wave traces and traveling accents at distinct deterministic beat rates. No audio input.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "film",
+    "bpm": 120
+  },
+  {
+    "id": 685,
+    "name": "Dewpoint on a Cold Lens",
+    "source": "library/685.glsl",
+    "category": "storytelling",
+    "tags": [
+      "condensation",
+      "refraction",
+      "bokeh",
+      "approximation"
+    ],
+    "description": "Over 32 seconds, stylized droplets grow, distort a dusk scene and recede to their initial size, with analytic lens highlights and a continuous cycle. Not a fluid simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "weather",
+    "duration": 32
+  },
+  {
+    "id": 686,
+    "name": "Walnut Burl Veneer",
+    "source": "library/686.glsl",
+    "category": "materials",
+    "tags": [
+      "wood-grain",
+      "domain-warping",
+      "surface-detail",
+      "approximation"
+    ],
+    "description": "Dense warped growth rings around multiple knots, fine longitudinal fibers and a moving varnish-like highlight.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "wood"
+  },
+  {
+    "id": 687,
+    "name": "Cissoid Drafting Plate",
+    "source": "library/687.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-geometry",
+      "scientific-visualization",
+      "illustration"
+    ],
+    "description": "A family of implicit cissoid curves, construction circle and asymptote on gridded paper, with a moving point on the central curve.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 688,
+    "name": "Slotted Rosette Wheel",
+    "source": "library/688.glsl",
+    "category": "optics",
+    "tags": [
+      "aperture",
+      "angular-sampling",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A rotating twelve-slot mask samples two luminous rosette motifs against a calibrated brass and dark-blue dial. An illustrative optical masking study.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 689,
+    "name": "Solar Updraft Tower",
+    "source": "library/689.glsl",
+    "category": "environments",
+    "tags": [
+      "layered-landscape",
+      "industrial",
+      "perspective",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A solar chimney and supported collector canopy against layered desert ridges, warm sunset, drifting clouds and a filtered perspective ground grid.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "desert"
+  },
+  {
+    "id": 690,
+    "name": "Rational Map Archipelago",
+    "source": "library/690.glsl",
+    "category": "fractals",
+    "tags": [
+      "rational-map",
+      "escape-time",
+      "complex-plane",
+      "fractal"
+    ],
+    "description": "A rotating complex parameter animates a McMullen-type cubic rational map with an inverse-square pole. Bounded escape iterations and orbit traps color its nested jade and gold islands.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 691,
+    "name": "Suspended Meniscus",
+    "source": "library/691.glsl",
+    "category": "optics",
+    "tags": [
+      "refraction",
+      "specular-reflection",
+      "capillary-action",
+      "approximation"
+    ],
+    "description": "An illustrative hanging droplet sways beneath a grooved brass nozzle; an analytic profile, approximate normals, displaced background stripes and Fresnel-inspired highlights suggest liquid optics. Not a fluid solver.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 692,
+    "name": "Snowmaking at Midnight",
+    "source": "library/692.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "snow",
+      "approximation"
+    ],
+    "description": "An illuminated snow cannon projects a turbulent conical plume across a dark winter slope. Bounded front-to-back density integration models transmittance; stylized equipment and drifting ice flecks frame the effect.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter"
+  },
+  {
+    "id": 693,
+    "name": "Rotary Commutator Canon",
+    "source": "library/693.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "kinematics",
+      "mechanical",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A copper twelve-segment rotor revolves past four staggered brush contacts, whose brightness follows deterministic angular phase at 96 BPM. Engraved rings and radial highlights create a mechanical instrument study. No audio input.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial",
+    "bpm": 96
+  },
+  {
+    "id": 694,
+    "name": "Kelvin–Helmholtz Billows",
+    "source": "library/694.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "cloud",
+      "density",
+      "shear",
+      "approximation"
+    ],
+    "description": "Warm curling shear-cloud billows travel across a blue sky using bounded front-to-back density and transmittance integration. An illustrative approximation, not a fluid simulation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "atmospheric"
+  },
+  {
+    "id": 695,
+    "name": "Flagellar Bundle",
+    "source": "library/695.glsl",
+    "category": "procedural",
+    "tags": [
+      "biological-illustration",
+      "analytic-geometry",
+      "microscopy",
+      "approximation"
+    ],
+    "description": "A luminous bacterial capsule trails three animated projected helical filaments in a stylized microscopy field; not a physical motility simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "biological"
+  },
+  {
+    "id": 696,
+    "name": "Electrophoretic Ink Mosaic",
+    "source": "library/696.glsl",
+    "category": "materials",
+    "tags": [
+      "electrophoresis",
+      "microstructure",
+      "display",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A framed microcapsule display reveals a rotating ink rosette with staged local pigment transitions, granular shading and warm flecks. A stateless illustration rather than a physical electrophoretic simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "display"
+  },
+  {
+    "id": 697,
+    "name": "Flamenco Rosette Compás",
+    "source": "library/697.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "rhythm",
+      "folded-paper",
+      "illustration"
+    ],
+    "description": "Two crimson and gold folding-fan illustrations alternate their sweep against a luminous twelve-beat compás dial, with accents on beats 12, 3, 6, 8 and 10. Deterministic visual score, not live audio.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "performance",
+    "bpm": 108
+  },
+  {
+    "id": 698,
+    "name": "Burgers Shock Atlas",
+    "source": "library/698.glsl",
+    "category": "procedural",
+    "tags": [
+      "burgers-equation",
+      "shock-profile",
+      "scientific-visualization",
+      "illustration"
+    ],
+    "description": "Seven analytic viscous Burgers shock profiles of different widths drift across a framed amber-and-teal atlas. The animated translations illustrate shock structure, not a time-integrated fluid simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific"
+  },
+  {
+    "id": 699,
+    "name": "Minkowski Question-Mark Atlas",
+    "source": "library/699.glsl",
+    "category": "fractals",
+    "tags": [
+      "stern-brocot",
+      "number-theory",
+      "dyadic-bisection",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A finite Stern-Brocot bisection approximates the Minkowski question-mark function, with hatched deviations from the identity line, a traveling cursor and luminous dyadic structure.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 700,
+    "name": "Night Orchard Frost",
+    "source": "library/700.glsl",
+    "category": "environments",
+    "tags": [
+      "orchard",
+      "snowfall",
+      "layered-perspective",
+      "illustration",
+      "procedural-landscape"
+    ],
+    "description": "A moonlit orchard of frost-edged bare branches, distant ridges and falling snow. Seven perspective layers use nearest-cell branch evaluation for a bounded illustration workload.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter-landscape"
+  },
+  {
+    "id": 701,
+    "name": "Prepared Piano Strings",
+    "source": "library/701.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "modal-vibration",
+      "strings",
+      "mechanical",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A wooden instrument plate displays four animated strings with staggered BPM-driven hammer strokes, dampers and bounded modal superposition. A visual interpretation rather than audio synthesis or physical piano simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "musical-instrument",
+    "bpm": 120
+  },
+  {
+    "id": 702,
+    "name": "Pysanka Lacquer",
+    "source": "library/702.glsl",
+    "category": "materials",
+    "tags": [
+      "wax-resist",
+      "geometric",
+      "studio-lighting",
+      "approximation"
+    ],
+    "description": "A painted egg with rotating wax-resist-inspired diamonds and rosettes, warm pigment and an analytic lacquer-like highlight.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "craft"
+  },
+  {
+    "id": 703,
+    "name": "Pappus Chain Cabinet",
+    "source": "library/703.glsl",
+    "category": "geometry",
+    "tags": [
+      "circle-inversion",
+      "tangency",
+      "analytic-geometry",
+      "approximation"
+    ],
+    "description": "A chain of tangent circles formed by inversion of equally spaced circles between parallel lines, with moving jade-like discs and brass outlines.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 704,
+    "name": "Eisenstein Norm Atlas",
+    "source": "library/704.glsl",
+    "category": "procedural",
+    "tags": [
+      "number-theory",
+      "lattice",
+      "scientific-visualization",
+      "geometric"
+    ],
+    "description": "An Eisenstein integer lattice with highlighted norm shells selected in sequence from representable integers, crossfading between rings.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 705,
+    "name": "Turf House Moonrise",
+    "source": "library/705.glsl",
+    "category": "environments",
+    "tags": [
+      "layered-landscape",
+      "architecture",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Three grass-roofed houses with warm window panes, layered hills, a winding path and drifting twilight cloud texture.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 706,
+    "name": "Aperture Synthesis",
+    "source": "library/706.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "diffraction",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A rotating sparse-aperture array with two coherent array-factor intensity fields, cool interference lobes and warm highlights inside an instrument dial.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 707,
+    "name": "Conchoid Silver Fan",
+    "source": "library/707.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-geometry",
+      "conchoid",
+      "polar-coordinates",
+      "geometric"
+    ],
+    "description": "Mirrored families of analytic conchoid curves breathe within a circular drafting instrument, with cyan inner lines and warm metallic outer traces.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 708,
+    "name": "Electrophoretic Ink",
+    "source": "library/708.glsl",
+    "category": "materials",
+    "tags": [
+      "electrophoretic",
+      "illustration",
+      "electronics",
+      "approximation"
+    ],
+    "description": "A macro-inspired array of shaded electronic-paper capsules with black and cream pigment transitions forming an animated spiral. Illustrative, not a physical feedback simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "electronics"
+  },
+  {
+    "id": 709,
+    "name": "Windcatcher Courtyard",
+    "source": "library/709.glsl",
+    "category": "environments",
+    "tags": [
+      "illustration",
+      "layered-landscape",
+      "architecture",
+      "desert"
+    ],
+    "description": "A warm desert courtyard with windcatcher towers, layered mountain silhouettes, passing clouds, drifting dust and small animated birds.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "desert"
+  },
+  {
+    "id": 710,
+    "name": "Sine-Gordon Breather",
+    "category": "procedural",
+    "tags": [
+      "sine-gordon",
+      "soliton",
+      "scientific-visualization",
+      "illustration"
+    ],
+    "description": "Twenty-five phase-offset traces of an analytic sine-Gordon breather form a luminous blue-to-copper ribbon instrument. The localized oscillation is the closed-form breather solution, not a numerical simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "mathematical",
+    "source": "library/710.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 711,
+    "name": "Diamond Dust Chamber",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "ice",
+      "atmospheric",
+      "approximation"
+    ],
+    "description": "A slanted warm light shaft reveals drifting, jittered ice-crystal density against deep blue darkness. Bounded front-to-back density integration approximates transmittance and crystal sparkle.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "theme": "winter",
+    "source": "library/711.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 712,
+    "name": "Matchstick Afterglow",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "illustration",
+      "fire",
+      "smoke",
+      "approximation"
+    ],
+    "description": "A twelve-second macro vignette progresses from an unlit wooden match through ignition, a flickering flame, charring, a cooling ember and a curling smoke plume before a dark reset.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "duration": 12,
+    "theme": "fire",
+    "source": "library/712.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 713,
+    "name": "De Rham Zipper",
+    "category": "fractals",
+    "tags": [
+      "de-rham-curve",
+      "recursive-geometry",
+      "complex-plane",
+      "fractal",
+      "approximation"
+    ],
+    "description": "A changing complex contraction creates a luminous teal-and-gold de Rham curve with a subordinate comparison trace. Dual initial branches and bounded inverse-map distance estimates approximate the recursively folded curve.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "mathematical",
+    "source": "library/713.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
   {
     "id": 714,
     "name": "Gabriel's Horn",
@@ -13722,14 +16888,195 @@
     ],
     "theme": "geology"
   },
-  {"id":718,"name":"Halocline Curtain","source":"library/718.glsl","category":"volumetric","tags":["ray-integration","underwater","density-interface","scattering"],"description":"A rolling submerged density interface illustrated by integrated extinction, layered scattering and drifting light shafts.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ocean"},
-  {"id":719,"name":"Lamé Apertures","source":"library/719.glsl","category":"geometry","tags":["superellipse","analytic-geometry","kinetic-sculpture"],"description":"Twelve nested Lamé superellipses twist and vary their exponents, creating a beveled kinetic aperture instrument.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
-  {"id":720,"name":"Saltation Chronicle","source":"library/720.glsl","category":"storytelling","tags":["timeline","saltation","particles","illustration","approximation"],"description":"A 32-second illustrative cycle of calm dunes, rising wind, parabolic grain hops and settling; not a coupled sediment simulation.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"desert","duration":32},
-  {"id":721,"name":"Ikeda Return Map","source":"library/721.glsl","category":"simulations","tags":["ikeda-map","chaotic-attractor","phase-space","point-cloud"],"description":"A bounded numerical Ikeda-map recurrence rendered as a stable phase-space point cloud with traveling luminance accents; no persistent feedback.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":722,"name":"Sphericon Studio","source":"library/722.glsl","category":"geometry","tags":["sphericon","raymarching","kinetic-sculpture","ggx","approximation"],"description":"Two orthogonal half-bicones form a rotating teal-and-copper sphericon-inspired sculpture using a conservative distance bound and studio microfacet shading.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":723,"name":"Marbled Phenolic Specimen","source":"library/723.glsl","category":"materials","tags":["phenolic-resin","marbling","dielectric","ggx","domain-warping"],"description":"A polished rotating phenolic-resin-inspired sphere reveals flowing amber and brown marbling, fine grain and dielectric studio highlights.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"material-studies"},
-  {"id":724,"name":"Acousto-Optic Bragg Cell","source":"library/724.glsl","category":"optics","tags":["acousto-optics","diffraction","scientific-visualization","approximation"],"description":"An illustrative acousto-optic cell shows traveling acoustic grating fronts and a modulated exchange of optical intensity between undeviated and deflected red beams; angles are exaggerated.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":725,"name":"Carillon Resonance Sequence","source":"library/725.glsl","category":"rhythmic","tags":["bpm","bells","kinetic-sculpture","motion-graphics","approximation"],"description":"Five graduated bronze bells ring in a repeating BPM-driven sequence, with damped swing, warm highlights and stylized expanding resonance rings; no audio input.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instruments","bpm":120},
+  {
+    "id": 718,
+    "name": "Halocline Curtain",
+    "source": "library/718.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "underwater",
+      "density-interface",
+      "scattering"
+    ],
+    "description": "A rolling submerged density interface illustrated by integrated extinction, layered scattering and drifting light shafts.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ocean"
+  },
+  {
+    "id": 719,
+    "name": "Lamé Apertures",
+    "source": "library/719.glsl",
+    "category": "geometry",
+    "tags": [
+      "superellipse",
+      "analytic-geometry",
+      "kinetic-sculpture"
+    ],
+    "description": "Twelve nested Lamé superellipses twist and vary their exponents, creating a beveled kinetic aperture instrument.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mechanical"
+  },
+  {
+    "id": 720,
+    "name": "Saltation Chronicle",
+    "source": "library/720.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "saltation",
+      "particles",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A 32-second illustrative cycle of calm dunes, rising wind, parabolic grain hops and settling; not a coupled sediment simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "desert",
+    "duration": 32
+  },
+  {
+    "id": 721,
+    "name": "Ikeda Return Map",
+    "source": "library/721.glsl",
+    "category": "simulations",
+    "tags": [
+      "ikeda-map",
+      "chaotic-attractor",
+      "phase-space",
+      "point-cloud"
+    ],
+    "description": "A bounded numerical Ikeda-map recurrence rendered as a stable phase-space point cloud with traveling luminance accents; no persistent feedback.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 722,
+    "name": "Sphericon Studio",
+    "source": "library/722.glsl",
+    "category": "geometry",
+    "tags": [
+      "sphericon",
+      "raymarching",
+      "kinetic-sculpture",
+      "ggx",
+      "approximation"
+    ],
+    "description": "Two orthogonal half-bicones form a rotating teal-and-copper sphericon-inspired sculpture using a conservative distance bound and studio microfacet shading.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 723,
+    "name": "Marbled Phenolic Specimen",
+    "source": "library/723.glsl",
+    "category": "materials",
+    "tags": [
+      "phenolic-resin",
+      "marbling",
+      "dielectric",
+      "ggx",
+      "domain-warping"
+    ],
+    "description": "A polished rotating phenolic-resin-inspired sphere reveals flowing amber and brown marbling, fine grain and dielectric studio highlights.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-studies"
+  },
+  {
+    "id": 724,
+    "name": "Acousto-Optic Bragg Cell",
+    "source": "library/724.glsl",
+    "category": "optics",
+    "tags": [
+      "acousto-optics",
+      "diffraction",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "An illustrative acousto-optic cell shows traveling acoustic grating fronts and a modulated exchange of optical intensity between undeviated and deflected red beams; angles are exaggerated.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 725,
+    "name": "Carillon Resonance Sequence",
+    "source": "library/725.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "bells",
+      "kinetic-sculpture",
+      "motion-graphics",
+      "approximation"
+    ],
+    "description": "Five graduated bronze bells ring in a repeating BPM-driven sequence, with damped swing, warm highlights and stylized expanding resonance rings; no audio input.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "musical-instruments",
+    "bpm": 120
+  },
   {
     "id": 726,
     "name": "Sundew Macrograph",
@@ -13824,12 +17171,101 @@
       "high"
     ],
     "theme": "optical-instruments"
-  }
-,
-  {"id":730,"name":"Gaussian Reciprocal Mosaic","source":"library/730.glsl","category":"fractals","tags":["complex-plane","recursive-geometry","fractal","illustration"],"description":"Nearest Gaussian-integer complex reciprocal partitions form a teal-and-copper recursive mosaic with scale-aware detail and gently evolving framing.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":731,"name":"Taut Membrane Quartet","source":"library/731.glsl","category":"rhythmic","tags":["bpm","standing-waves","harmonics","motion-graphics"],"description":"Four framed rectangular membrane mode fields display signed displacement, nodal contours, and beat indicators from a deterministic 120 BPM clock; no audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instruments","bpm":120},
-  {"id":732,"name":"Anodic Color Chronicle","source":"library/732.glsl","category":"storytelling","tags":["timeline","thin-film","interference","approximation"],"description":"A brushed metal coupon develops a moving color front and returns to its initial state over a 32-second illustrative cycle, using a qualitative three-wavelength thin-film model rather than calibrated electrochemistry.","dimension":"2.5d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"material-studies","duration":32},
-  {"id":733,"name":"Regolith Fountain","source":"library/733.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","approximation"],"description":"Two animated ballistic dust envelopes and a central jet rise above a dark lunar-inspired surface; front-to-back emission and extinction with quality-dependent ray samples. Illustrative density field, not a particle simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"space"},
+  },
+  {
+    "id": 730,
+    "name": "Gaussian Reciprocal Mosaic",
+    "source": "library/730.glsl",
+    "category": "fractals",
+    "tags": [
+      "complex-plane",
+      "recursive-geometry",
+      "fractal",
+      "illustration"
+    ],
+    "description": "Nearest Gaussian-integer complex reciprocal partitions form a teal-and-copper recursive mosaic with scale-aware detail and gently evolving framing.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 731,
+    "name": "Taut Membrane Quartet",
+    "source": "library/731.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "standing-waves",
+      "harmonics",
+      "motion-graphics"
+    ],
+    "description": "Four framed rectangular membrane mode fields display signed displacement, nodal contours, and beat indicators from a deterministic 120 BPM clock; no audio input.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "musical-instruments",
+    "bpm": 120
+  },
+  {
+    "id": 732,
+    "name": "Anodic Color Chronicle",
+    "source": "library/732.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "thin-film",
+      "interference",
+      "approximation"
+    ],
+    "description": "A brushed metal coupon develops a moving color front and returns to its initial state over a 32-second illustrative cycle, using a qualitative three-wavelength thin-film model rather than calibrated electrochemistry.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-studies",
+    "duration": 32
+  },
+  {
+    "id": 733,
+    "name": "Regolith Fountain",
+    "source": "library/733.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "Two animated ballistic dust envelopes and a central jet rise above a dark lunar-inspired surface; front-to-back emission and extinction with quality-dependent ray samples. Illustrative density field, not a particle simulation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "space"
+  },
   {
     "id": 734,
     "name": "Circumpolar Exposure",
@@ -14016,14 +17452,200 @@
     ],
     "theme": "mathematical"
   },
-  {"id":742,"name":"Cesàro Crown","category":"fractals","tags":["recursive-geometry","cesaro-curve","fractal","approximation"],"description":"An animated threefold generalized Koch curve forms a gold and cyan instrument dial. Bounded nearest-branch recursive distance estimates vary the generator angle.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical","source":"library/742.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":743,"name":"Welsbach Mantle","category":"volumetric","tags":["ray-integration","emission","density","attenuation","approximation"],"description":"A woven incandescent gas mantle flickers over a stylized blue flame. Front-to-back integration of an analytic emissive shell and flame density, with a drawn glass chimney and brass base.","dimension":"3d","complexity":"advanced","motion":"continuous","theme":"industrial","source":"library/743.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":744,"name":"Photopolymer Relief","category":"storytelling","tags":["timeline","printmaking","relief","botanical","illustration","approximation"],"description":"A 24-second illustrated photopolymer plate cycle: exposure, washout, raised botanical relief, teal ink and a continuous reset to the blank plate.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":24,"theme":"printmaking","source":"library/744.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":745,"name":"Musical Saw Tremolo","category":"rhythmic","tags":["bpm","harmonics","kinetic-sculpture","illustration","approximation"],"description":"A curved polished musical saw flexes under a sweeping bow, with a carved grip, serrated edge and deterministic beat-driven vibration. A visual interpretation, not audio synthesis or physical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","bpm":120,"theme":"musical-instrument","source":"library/745.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":746,"name":"Multifractal Cascade","source":"library/746.glsl","category":"fractals","tags":["multifractal","recursive-geometry","geometric"],"description":"A framed indigo and amber multiplicative cascade recursively distributes mass over weighted dyadic cells; parent-specific permutations and smoothly evolving weights reveal nested structure.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical-art"},
-  {"id":747,"name":"Siren Disc Canon","source":"library/747.glsl","category":"rhythmic","tags":["bpm","polyrhythm","mechanical","illustration","approximation"],"description":"Five concentric perforation tracks rotate beneath a fixed sensor on a machined brass siren disc; deterministic beat-related aperture pulses and cyan wavefronts illustrate mechanical rhythm, not audio synthesis.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instrument","bpm":108},
-  {"id":748,"name":"Tardigrade Tun Cycle","source":"library/748.glsl","category":"storytelling","tags":["timeline","microscopy","organic","illustration","approximation"],"description":"A stylized microscopic water bear retracts its limbs and contracts into an amber tun, then re-expands in a 24-second dehydration and rehydration cycle. An illustrative interpretation rather than a biological simulation.","dimension":"2.5d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopy","duration":24},
-  {"id":749,"name":"Rayleigh-Taylor Inkfall","source":"library/749.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","fluid","approximation"],"description":"Amber density fingers descend from a rippled interface into dark teal fluid with mushroom-like caps and drifting striations. Bounded front-to-back density integration illustrates instability rather than solving fluid equations.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-instability"},
+  {
+    "id": 742,
+    "name": "Cesàro Crown",
+    "category": "fractals",
+    "tags": [
+      "recursive-geometry",
+      "cesaro-curve",
+      "fractal",
+      "approximation"
+    ],
+    "description": "An animated threefold generalized Koch curve forms a gold and cyan instrument dial. Bounded nearest-branch recursive distance estimates vary the generator angle.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "mathematical",
+    "source": "library/742.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 743,
+    "name": "Welsbach Mantle",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "emission",
+      "density",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "A woven incandescent gas mantle flickers over a stylized blue flame. Front-to-back integration of an analytic emissive shell and flame density, with a drawn glass chimney and brass base.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "theme": "industrial",
+    "source": "library/743.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 744,
+    "name": "Photopolymer Relief",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "printmaking",
+      "relief",
+      "botanical",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A 24-second illustrated photopolymer plate cycle: exposure, washout, raised botanical relief, teal ink and a continuous reset to the blank plate.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "duration": 24,
+    "theme": "printmaking",
+    "source": "library/744.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 745,
+    "name": "Musical Saw Tremolo",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "harmonics",
+      "kinetic-sculpture",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A curved polished musical saw flexes under a sweeping bow, with a carved grip, serrated edge and deterministic beat-driven vibration. A visual interpretation, not audio synthesis or physical simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "bpm": 120,
+    "theme": "musical-instrument",
+    "source": "library/745.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 746,
+    "name": "Multifractal Cascade",
+    "source": "library/746.glsl",
+    "category": "fractals",
+    "tags": [
+      "multifractal",
+      "recursive-geometry",
+      "geometric"
+    ],
+    "description": "A framed indigo and amber multiplicative cascade recursively distributes mass over weighted dyadic cells; parent-specific permutations and smoothly evolving weights reveal nested structure.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical-art"
+  },
+  {
+    "id": 747,
+    "name": "Siren Disc Canon",
+    "source": "library/747.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "mechanical",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Five concentric perforation tracks rotate beneath a fixed sensor on a machined brass siren disc; deterministic beat-related aperture pulses and cyan wavefronts illustrate mechanical rhythm, not audio synthesis.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "musical-instrument",
+    "bpm": 108
+  },
+  {
+    "id": 748,
+    "name": "Tardigrade Tun Cycle",
+    "source": "library/748.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "microscopy",
+      "organic",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized microscopic water bear retracts its limbs and contracts into an amber tun, then re-expands in a 24-second dehydration and rehydration cycle. An illustrative interpretation rather than a biological simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microscopy",
+    "duration": 24
+  },
+  {
+    "id": 749,
+    "name": "Rayleigh-Taylor Inkfall",
+    "source": "library/749.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "fluid",
+      "approximation"
+    ],
+    "description": "Amber density fingers descend from a rippled interface into dark teal fluid with mushroom-like caps and drifting striations. Bounded front-to-back density integration illustrates instability rather than solving fluid equations.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "fluid-instability"
+  },
   {
     "name": "Legendre Sunwheel",
     "category": "procedural",
@@ -14118,8 +17740,185 @@
       "high"
     ]
   },
-  {"id":754,"name":"Taylor–Couette Observatory","source":"library/754.glsl","category":"procedural","tags":["streamfunction","fluid","scientific-visualization","approximation"],"description":"Animated alternating roll contours and circulating tracer highlights in a framed concentric-cylinder cross-section. Analytic streamfunction illustration, not a numerical fluid simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-dynamics"},
-  {"id":755,"name":"Nomarski Microcosm","source":"library/755.glsl","category":"optics","tags":["differential-interference","microscopy","phase","approximation"],"description":"A circular microscope field reveals warped cellular membranes and nuclei through two laterally sheared samples of an analytic phase field. Stylized differential interference contrast, not calibrated optics.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopy"},
-  {"id":756,"name":"Tangram Dissection","source":"library/756.glsl","category":"geometry","tags":["tangram","polygon","kinematics","kinetic-sculpture"],"description":"Five triangles, one square and one parallelogram separate and rotate before returning to a complete square. Analytic polygon coverage, grain, bevel highlights and a circular registration dial.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
-  {"id":757,"name":"Desert Varnish","source":"library/757.glsl","category":"materials","tags":["weathering","petroglyph","rock","procedural-texture","approximation"],"description":"Two original bighorn-inspired engraved silhouettes expose lighter mineral beneath dark desert-varnish patches. Procedural rock texture and derivative-based normals respond to changing raking light.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"material-science"}
+  {
+    "id": 754,
+    "name": "Taylor–Couette Observatory",
+    "source": "library/754.glsl",
+    "category": "procedural",
+    "tags": [
+      "streamfunction",
+      "fluid",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Animated alternating roll contours and circulating tracer highlights in a framed concentric-cylinder cross-section. Analytic streamfunction illustration, not a numerical fluid simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "fluid-dynamics"
+  },
+  {
+    "id": 755,
+    "name": "Nomarski Microcosm",
+    "source": "library/755.glsl",
+    "category": "optics",
+    "tags": [
+      "differential-interference",
+      "microscopy",
+      "phase",
+      "approximation"
+    ],
+    "description": "A circular microscope field reveals warped cellular membranes and nuclei through two laterally sheared samples of an analytic phase field. Stylized differential interference contrast, not calibrated optics.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microscopy"
+  },
+  {
+    "id": 756,
+    "name": "Tangram Dissection",
+    "source": "library/756.glsl",
+    "category": "geometry",
+    "tags": [
+      "tangram",
+      "polygon",
+      "kinematics",
+      "kinetic-sculpture"
+    ],
+    "description": "Five triangles, one square and one parallelogram separate and rotate before returning to a complete square. Analytic polygon coverage, grain, bevel highlights and a circular registration dial.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 757,
+    "name": "Desert Varnish",
+    "source": "library/757.glsl",
+    "category": "materials",
+    "tags": [
+      "weathering",
+      "petroglyph",
+      "rock",
+      "procedural-texture",
+      "approximation"
+    ],
+    "description": "Two original bighorn-inspired engraved silhouettes expose lighter mineral beneath dark desert-varnish patches. Procedural rock texture and derivative-based normals respond to changing raking light.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 758,
+    "name": "Zeeman Triplet Observatory",
+    "source": "library/758.glsl",
+    "category": "optics",
+    "tags": [
+      "spectral-lines",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Five stylized spectral triplets separate and recombine with an oscillating field-strength indicator; qualitative Zeeman splitting illustration.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "science"
+  },
+  {
+    "id": 759,
+    "name": "Madder Ikat",
+    "source": "library/759.glsl",
+    "category": "materials",
+    "tags": [
+      "textile",
+      "weave",
+      "approximation"
+    ],
+    "description": "Staggered indigo, madder and cream resist-dyed diamond motifs with irregular warp edges, filtered thread grain and travelling fold illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 760,
+    "name": "Gielis Petal Reliquary",
+    "source": "library/760.glsl",
+    "category": "geometry",
+    "tags": [
+      "superformula",
+      "parametric",
+      "geometric"
+    ],
+    "description": "Seven nested Gielis superformula silhouettes rotate independently, with shaded relief, fine radial veining and luminous edges.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 761,
+    "name": "Exponential Orbit Atlas",
+    "source": "library/761.glsl",
+    "category": "fractals",
+    "tags": [
+      "escape-time",
+      "complex-plane",
+      "orbit-trap"
+    ],
+    "description": "Bounded iteration of a complex exponential map with orbit traps, copper escape bands and a slowly travelling teal viewport.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  }
 ]
