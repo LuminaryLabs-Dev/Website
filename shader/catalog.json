@@ -5849,5 +5849,103 @@
   {"id":330,"name":"Leaf Skeleton Archive","category":"storytelling","tags":["timeline","botanical","veins","illustration","approximation"],"description":"A serrated green leaf gradually becomes a golden branching vein skeleton, then returns in a seamless 24-second illustrated cycle; not a chemical simulation.","dimension":"2d","complexity":"intermediate","motion":"narrative","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"botanical","duration":24,"source":"library/330.glsl"},
   {"id":331,"name":"Railway Block Signals","category":"rhythmic","tags":["bpm","kinematics","railway","motion-graphics","approximation"],"description":"Three illustrated mechanical railway block signals with phase-offset arms, linkage rods, lamps, and beat-driven indicators. Not a rail interlocking solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"railway","bpm":96,"source":"library/331.glsl"},
   {"id":332,"name":"Sandfall","category":"volumetric","tags":["ray-integration","density","attenuation","sand","approximation"],"description":"A luminous granular curtain descends between layered sandstone walls, with a dust plume and bounded emission and transmittance integration.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"sandstone","source":"library/332.glsl"},
-  {"id":333,"name":"Rule 110 Tapestry","category":"simulations","tags":["cellular-automata","rule-110","feedback","textile"],"description":"An elementary Rule 110 cellular automaton evolves persistent rows from four periodic seed pairs, producing a golden textile-like space-time diagram.","dimension":"2d","complexity":"intermediate","motion":"simulation","renderMode":"multipass","requires":[],"quality":["standard","high"],"theme":"mathematical","requiresExtension":"EXT_color_buffer_float","source":"library/333.glsl"}
+  {"id":333,"name":"Rule 110 Tapestry","category":"simulations","tags":["cellular-automata","rule-110","feedback","textile"],"description":"An elementary Rule 110 cellular automaton evolves persistent rows from four periodic seed pairs, producing a golden textile-like space-time diagram.","dimension":"2d","complexity":"intermediate","motion":"simulation","renderMode":"multipass","requires":[],"quality":["standard","high"],"theme":"mathematical","requiresExtension":"EXT_color_buffer_float","source":"library/333.glsl"},
+  {
+    "id": 334,
+    "name": "Acoustic Antinode Chamber",
+    "source": "library/334.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "standing-waves",
+      "density",
+      "emission",
+      "approximation"
+    ],
+    "description": "Green and violet standing-wave antinodes glow within a rotating cubic chamber, using bounded front-to-back emission and extinction integration. A stylized pressure-field illustration, not an acoustic solver.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "acoustics"
+  },
+  {
+    "id": 335,
+    "name": "Membrane Polyrhythm",
+    "source": "library/335.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "standing-waves",
+      "polyrhythm",
+      "resonance",
+      "approximation"
+    ],
+    "description": "Three brass-rimmed percussion skins display stylized radial and angular standing modes with independent deterministic 96 BPM envelopes.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "percussion",
+    "bpm": 96
+  },
+  {
+    "id": 336,
+    "name": "Forge Quench",
+    "source": "library/336.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "industrial",
+      "illustration",
+      "water",
+      "approximation"
+    ],
+    "description": "A 24-second illustrated loop of a glowing steel billet descending into water, cooling amid steam and bubbles, then rising and resetting.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "forge",
+    "duration": 24
+  },
+  {
+    "id": 337,
+    "name": "Levy C-Curve Illuminator",
+    "source": "library/337.glsl",
+    "category": "fractals",
+    "tags": [
+      "levy-c-curve",
+      "recursive-geometry",
+      "self-similarity",
+      "fractal",
+      "illustration"
+    ],
+    "description": "A cyan-to-amber illuminated Levy C curve on a dark construction grid, recursively replacing each segment with two equal angled segments and tracing its path with a moving highlight.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  }
 ]
