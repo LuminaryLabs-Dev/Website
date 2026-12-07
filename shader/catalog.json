@@ -3062,5 +3062,10 @@
       "high"
     ],
     "theme": "radiography"
-  }
+  },
+  {"id":146,"name":"Lyapunov Atlas","source":"library/146.glsl","category":"fractals","tags":["lyapunov","logistic-map","fractal"],"description":"Animated finite-time Lyapunov exponent field of an alternating logistic map, with gold stability basins and dark chaotic regions.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
+  {"id":147,"name":"Crimson Velvet Nap","source":"library/147.glsl","category":"materials","tags":["velvet","textile","anisotropic","approximation"],"description":"Draped crimson fabric with directional fiber texture, approximate grazing sheen and slowly moving illumination.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
+  {"id":148,"name":"Heliostat Horizon","source":"library/148.glsl","category":"environments","tags":["heliostat","perspective","industrial","approximation"],"description":"A desert solar mirror field recedes toward a receiver tower with animated reflected highlights, atmospheric haze and distant ridges.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"worldbuilding"},
+  {"id":149,"name":"Lenticular Postcard","source":"library/149.glsl","category":"optics","tags":["lenticular","interlacing","optical-illusion","approximation"],"description":"A ridged postcard alternates between illustrated day and night mountain scenes through an animated viewing-angle approximation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-art"},
+  {"id":150,"name":"Tensegrity Specimen","source":"library/150.glsl","category":"geometry","tags":["tensegrity","projection","kinetic-sculpture","approximation"],"description":"A rotating projected triangular tensegrity prism with copper compression struts, cyan tension cables and shaded joints; not a physics simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"engineering"}
 ]
