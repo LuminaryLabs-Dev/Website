@@ -1,7 +1,125 @@
-// Orbital Almanac — an animated brass astronomical instrument (not a scale model).
-float oaRing(float r,float v,float w){return 1.-smoothstep(w,w+fwidth(r),abs(r-v));}
+// Orbital Almanac — a museum-grade brass ephemeris with eccentric Keplerian orbits.
+float oaLine(float d,float w){return 1.-smoothstep(w,w+fwidth(d),abs(d));}
+float oaA(int i){if(i==0)return .232;if(i==1)return .348;if(i==2)return .468;if(i==3)return .584;return .704;}
+float oaE(int i){if(i==0)return .055;if(i==1)return .115;if(i==2)return .075;if(i==3)return .145;return .09;}
+float oaP(int i){if(i==0)return .76;if(i==1)return 1.18;if(i==2)return 2.24;if(i==3)return .38;return 1.78;}
+float oaF(int i){if(i==0)return .91;if(i==1)return .78;if(i==2)return .88;if(i==3)return .72;return .84;}
+float oaRate(int i){if(i==0)return .34;if(i==1)return .22;if(i==2)return .155;if(i==3)return .112;return .082;}
+vec2 oaAxis(int i){if(i==0)return vec2(.7248360107,.6889214451);if(i==1)return vec2(.3809248244,.9246060124);if(i==2)return vec2(-.6203616120,.7843159251);if(i==3)return vec2(.9286646356,.3709204694);return vec2(-.2076810016,.9781966068);}
+float oaSize(int i){if(i==0)return .026;if(i==1)return .032;if(i==2)return .040;if(i==3)return .035;return .050;}
+vec3 oaBase(int i){if(i==0)return vec3(.63,.245,.082);if(i==1)return vec3(.94,.66,.32);if(i==2)return vec3(.10,.43,.64);if(i==3)return vec3(.78,.19,.095);return vec3(.76,.53,.25);}
+vec3 oaTint(int i){if(i==0)return vec3(.94,.53,.24);if(i==1)return vec3(1.05,.77,.43);if(i==2)return vec3(.32,.77,.91);if(i==3)return vec3(.95,.36,.20);return vec3(1.02,.73,.40);}
+vec2 oaPosition(int i,float t){
+ float a=oaA(i),e=oaE(i),m=mod(t*oaRate(i)+float(i)*1.31,2.*PI),E=m;
+ // Newton iteration solves E - e sin(E) = M for each body's eccentric anomaly.
+ for(int j=0;j<2;j++)E-=(E-e*sin(E)-m)/max(.08,1.-e*cos(E));
+ vec2 p=vec2(a*(cos(E)-e),a*sqrt(1.-e*e)*sin(E));vec2 axis=oaAxis(i);p=vec2(axis.x*p.x-axis.y*p.y,axis.y*p.x+axis.x*p.y);p.y*=oaF(i);return p;
+}
+float oaOrbitDistance(vec2 p,int i){float a=oaA(i),e=oaE(i);vec2 axis=oaAxis(i);vec2 q=vec2(axis.x*p.x+axis.y*p.y,-axis.y*p.x+axis.x*p.y);q.y/=oaF(i);return abs(length(vec2(q.x/a+e,q.y/(a*sqrt(1.-e*e))))-1.)*a;}
+vec4 oaPlanet(vec2 p,vec2 center,float radius,vec3 base,float seed,float t){
+ vec2 d=(p-center)/radius;float rr=dot(d,d);float mask=1.-smoothstep(.955,1.,rr);if(mask<=.001)return vec4(0.);
+ vec3 n=vec3(d,sqrt(max(0.,1.-rr)));vec3 l=normalize(vec3(-.52,.60,.76));vec3 v=vec3(0.,0.,1.);
+ float diffuse=max(0.,dot(n,l));float grain=uQuality>.5?fb(d*5.2+vec2(seed*8.,seed*3.)):noise2(d*5.2+vec2(seed*8.,seed*3.));
+ float bands=.5+.5*sin(d.y*(24.+seed*5.)+sin(d.x*10.+seed)*1.7+t*(.10+seed*.012));
+ float filaments=uQuality>.5?.5+.5*sin(d.x*34.+sin(d.y*17.+seed)*1.5+grain*4.):.5;
+ float pattern=mix(grain,bands,.35+.18*step(3.5,seed));pattern=mix(pattern,filaments,.13);
+ vec3 albedo=base*mix(.68,1.28,pattern);
+ float spec=pow(max(0.,dot(reflect(-l,n),v)),42.);
+ float fres=pow(1.-max(0.,n.z),2.15);
+ float day=smoothstep(-.18,.24,dot(n,l));
+ vec3 lit=albedo*(.12+.98*diffuse)+vec3(1.0,.82,.56)*spec*.82+base*fres*.52;
+ lit=mix(lit,base*.11,1.-day*.68);
+ lit+=vec3(.035,.075,.10)*pow(max(0.,1.-rr),3.);
+ return vec4(lit,mask);
+}
+float oaDiamond(vec2 p,vec2 at,float size,float angle){vec2 q=rot(-angle)*(p-at);return 1.-smoothstep(size,size+fwidth(q.x+q.y),abs(q.x)+abs(q.y));}
+float oaPanelBar(vec2 p,vec2 center,float lengthValue){vec2 d=p-center;float line=oaLine(d.y,.0015)*(1.-smoothstep(lengthValue,lengthValue+.003,abs(d.x)));float tip=oaLine(length(d-vec2(lengthValue*.5,0.))-.003,.001);return max(line*.7,tip*.65);}
 void mainImage(out vec4 color,in vec2 pixel){
- vec2 p=uvp(pixel),q=p*.98;float r=length(q),a=atan(q.y,q.x+.00001);vec3 c=vec3(.018,.055,.074)+vec3(.035,.055,.059)*exp(-r*r*.6);c+=vec3(.22,.27,.22)*star(p*32.)*.65;vec3 brass=vec3(.83,.59,.27);float plate=1.-smoothstep(.92,.94,r);c+=plate*vec3(.03,.05,.05);
- for(int i=0;i<5;i++){float k=float(i),rr=.23+.125*k;float angle=uTime*(.24-.03*k)+k*1.91;vec2 at=rr*vec2(cos(angle),sin(angle));c+=brass*oaRing(r,rr,.003)*.65;float d=length(q-at);float disk=1.-smoothstep(.031,.035,d);vec3 planet=mix(vec3(.19,.30,.37),brass,k/4.);vec2 dp=(q-at)/.035;float light=sat(.5+.7*dot(dp,normalize(vec2(-.7,.7))));c=mix(c,planet*(.4+.8*light),disk);c+=vec3(.12,.24,.24)*exp(-d*22.);}
- float phase=a/6.283185*72.;float ticks=1.-smoothstep(.045,.045+fwidth(phase),abs(fract(phase+.5)-.5));float major=1.-smoothstep(.035,.035+fwidth(phase/6.),abs(fract(phase/6.+.5)-.5));c+=brass*major*smoothstep(.79,.80,r)*(1.-smoothstep(.90,.91,r))*.62;c+=brass*ticks*smoothstep(.84,.85,r)*(1.-smoothstep(.90,.91,r));c+=brass*(oaRing(r,.93,.006)+oaRing(r,.81,.003));c+=brass*(oaRing(r,.13,.003)+oaRing(r,.97,.002))*.55;c+=brass*exp(-r*18.)*1.5;float grid=1.-smoothstep(.01,.04,abs(fract(a/6.283185*12.+.5)-.5));c+=brass*grid*plate*.09;float band=smoothstep(.62,.63,r)*(1.-smoothstep(.69,.70,r));float arc=pow(.5+.5*cos(a-uTime*.15),18.);c+=vec3(.16,.31,.32)*band*arc;float arm=seg(q,vec2(0.),.83*vec2(cos(uTime*.17),sin(uTime*.17)));c+=brass*(1.-smoothstep(.004,.004+fwidth(arm),arm));color=vec4(clamp(c,0.,1.),1.);
+ vec2 p=uvp(pixel);float r=length(p),a=atan(p.y,p.x+.000001);float aspect=uResolution.x/uResolution.y;
+ // Deep observatory field with a restrained, sparse star plate.
+ vec3 bg=vec3(.0018,.0055,.011)+vec3(.006,.019,.027)*exp(-r*r*1.8);
+ bg+=vec3(.08,.14,.18)*star(p*29.)*.30;if(uQuality>.5)bg+=vec3(.04,.09,.13)*star(p*63.)*.14;
+ float vignette=1.-smoothstep(.90,1.52,r);bg*=.72+.28*vignette;
+ vec3 brass=vec3(.67,.43,.18),gold=vec3(1.18,.79,.36),edge=vec3(.22,.135,.052),silver=vec3(.24,.49,.57);
+ float plate=1.-smoothstep(.944,.956,r);bg+=plate*vec3(.0045,.013,.019);
+ // Layered bezel and polished concentric channels.
+ bg+=edge*oaLine(r-.972,.0021)*.95+gold*oaLine(r-.954,.0022)*.9;
+ bg+=brass*oaLine(r-.936,.0011)*.55+gold*oaLine(r-.918,.0017)*.72;
+ bg+=edge*oaLine(r-.900,.0016)*.60+brass*oaLine(r-.812,.0014)*.48;
+ bg+=vec3(.16,.10,.045)*oaLine(r-.887,.00065)*.72;
+ // Guilloche engraving is intentionally low contrast so it reads as machined detail.
+ if(uQuality>.5){float rose=pow(.5+.5*cos(a*24.+r*31.),15.)*smoothstep(.27,.34,r)*(1.-smoothstep(.77,.82,r));bg+=vec3(.10,.14,.12)*rose*.065;}
+ // Five eccentric projected orbits, their perihelia, and moving ephemeris sweeps.
+ vec2 earthPosition=vec2(0.);
+ for(int i=0;i<5;i++){
+   float d=oaOrbitDistance(p,i),line=oaLine(d,.00135),halo=exp(-d*68.);
+   float m=mod(oaRate(i)*uTime+float(i)*1.31,2.*PI);
+   vec2 axis=oaAxis(i);vec2 local=vec2(axis.x*p.x+axis.y*p.y,-axis.y*p.x+axis.x*p.y);local.y/=oaF(i);
+   float E=atan(local.y/(oaA(i)*sqrt(1.-oaE(i)*oaE(i))),local.x/oaA(i)+oaE(i));
+   float sweep=pow(.5+.5*cos(E-m),30.);
+   vec3 tint=i==2?silver:brass;
+   bg+=tint*(line*.24+halo*.010+sweep*line*.72);
+   float peri=pow(.5+.5*cos(E),36.)*line;bg+=gold*peri*.34;
+   vec2 periLocal=vec2(oaA(i)*(1.-oaE(i)),0.);vec2 periAt=vec2(axis.x*periLocal.x-axis.y*periLocal.y,axis.y*periLocal.x+axis.x*periLocal.y);periAt.y*=oaF(i);
+   float mark=length(p-periAt);bg+=gold*oaLine(mark-.004,.0012)*.24;
+ }
+ // Precision outer scale: 120 divisions, twelve long indices, and an inner vernier.
+ float phase=a/6.28318530718*120.;
+ float minor=1.-smoothstep(.038,.038+fwidth(phase),abs(fract(phase+.5)-.5));
+ float major=1.-smoothstep(.030,.030+fwidth(phase/10.),abs(fract(phase/10.+.5)-.5));
+ float band=smoothstep(.842,.846,r)*(1.-smoothstep(.905,.909,r));
+ bg+=brass*minor*band*.43+gold*major*band*.76;
+ bg+=gold*oaLine(r-.925,.0013)*.76+edge*oaLine(r-.804,.0015)*.70;
+ float vernier=1.-smoothstep(.022,.022+fwidth(phase/6.),abs(fract(phase/6.+.5)-.5));
+ bg+=brass*vernier*smoothstep(.762,.767,r)*(1.-smoothstep(.789,.794,r))*.30;
+ // Cardinal studs are inset into the bezel, not floating over the face.
+ for(int k=0;k<4;k++){
+   float ang=float(k)*1.57079632679;vec2 at=.874*vec2(cos(ang),sin(ang));float d=length(p-at);
+   bg+=gold*oaLine(d-.009,.0016)*.60+vec3(1.0,.70,.32)*exp(-d*145.)*.045;
+ }
+ // Original rotating index arm, now with a counterpoise, fine spine and jeweled pointer.
+ float armAngle=uTime*.17+.18;vec2 armEnd=.822*vec2(cos(armAngle),sin(armAngle));
+ float arm=seg(p,vec2(0.),armEnd);bg+=gold*oaLine(arm,.0024)*.82+vec3(1.35,.94,.54)*oaLine(arm,.00065)*.58;
+ vec2 counterAt=-.108*vec2(cos(armAngle),sin(armAngle));float counter=length(p-counterAt);
+ bg+=brass*oaLine(counter-.012,.0018)*.55+edge*oaLine(counter-.016,.001)*.48;
+ bg+=gold*oaDiamond(p,armEnd,.012,armAngle)*.78;
+ // Central solar jewel with corona, radial rays, and a retaining collar.
+ float sun=length(p);bg+=vec3(1.55,.54,.12)*exp(-sun*48.)*.34;
+ float rays=pow(.5+.5*cos(a*32.+uTime*.025),18.)*exp(-sun*7.5);bg+=vec3(.40,.19,.055)*rays*.15;
+ bg+=vec3(1.25,.67,.23)*exp(-sun*22.)*.13;
+ bg+=gold*oaLine(sun-.108,.0014)*.82+edge*oaLine(sun-.120,.0018)*.48;
+ float core=1.-smoothstep(.014,.022,sun);bg=mix(bg,vec3(1.42,.91,.47),core);
+ // Planetary rings are layered behind the outer giant, then its opaque sphere, then the near ring.
+ for(int i=0;i<5;i++){
+   vec2 pos=oaPosition(i,uTime);if(i==2)earthPosition=pos;float size=oaSize(i);vec3 base=oaBase(i);float d=length(p-pos);
+   if(i==4){vec2 q=rot(-.42)*(p-pos);q.y*=3.5;float rd=length(q);float ring=oaLine(rd-.074,.0038)*(1.-smoothstep(.100,.108,rd));bg+=vec3(.86,.62,.34)*ring*.52;}
+   vec4 body=oaPlanet(p,pos,size,base,float(i),uTime);bg=mix(bg,body.rgb,body.a);
+   bg+=oaTint(i)*oaLine(d-size,.0012)*.46;
+   if(i==4){vec2 q=rot(-.42)*(p-pos);q.y*=3.5;float rd=length(q);float front=step((p-pos).y,0.);float ring=oaLine(rd-.074,.0038)*(1.-smoothstep(.100,.108,rd))*front;bg+=vec3(1.02,.78,.46)*ring*.72;}
+ }
+ // A small lunar companion tracks the blue planet on an inclined secondary orbit.
+ vec2 moon=earthPosition+.064*vec2(cos(-uTime*.31+1.2),.72*sin(-uTime*.31+1.2));
+ float moonD=length(p-moon);bg+=vec3(.28,.46,.57)*oaLine(moonD-.010,.0012)*.42;
+ vec4 lunar=oaPlanet(p,moon,.010,vec3(.53,.62,.66),7.,uTime*.28);bg=mix(bg,lunar.rgb,lunar.a);
+ // Responsive ephemeris rails use the extra viewport width or height without distorting the dial.
+ if(aspect>1.42){
+   for(int i=0;i<5;i++){
+     float y=(float(i)-2.)*.145;float len=.055+float(4-i)*.018;vec3 tint=i==2?silver:brass;
+     float l=oaPanelBar(p,vec2(-1.27,y),len);float rr=oaPanelBar(p,vec2(1.27,y),len);
+     bg+=tint*(l+rr)*.52;
+     bg+=tint*oaLine(length(p-vec2(-1.27-len*.55,y))-.004,.001)*.22;
+     bg+=tint*oaLine(length(p-vec2(1.27+len*.55,y))-.004,.001)*.22;
+   }
+   bg+=edge*oaLine(abs(p.x)-1.20,.001)*(1.-smoothstep(.38,.42,abs(p.y)))*.18;
+ }else if(aspect<.72){
+   for(int i=0;i<5;i++){
+     float x=(float(i)-2.)*.145;float len=.055+float(4-i)*.018;vec3 tint=i==2?silver:brass;
+     float top=oaPanelBar(p,vec2(x,1.27),len);float bottom=oaPanelBar(p,vec2(x,-1.27),len);
+     bg+=tint*(top+bottom)*.52;
+     bg+=tint*oaLine(length(p-vec2(x,1.27+len*.55))-.004,.001)*.22;
+     bg+=tint*oaLine(length(p-vec2(x,-1.27-len*.55))-.004,.001)*.22;
+   }
+   bg+=edge*oaLine(abs(p.y)-1.20,.001)*(1.-smoothstep(.38,.42,abs(p.x)))*.18;
+ }
+ color=vec4(tone(bg),1.);
 }
