@@ -10759,5 +10759,97 @@
       "standard",
       "high"
     ]
+  },
+  {
+    "id": 478,
+    "name": "Saltatory Signal",
+    "source": "library/478.glsl",
+    "category": "procedural",
+    "tags": [
+      "neuroscience",
+      "biological-illustration",
+      "signal-propagation",
+      "approximation"
+    ],
+    "description": "Three myelinated axons with traveling excitation envelopes and brighter nodes of Ranvier; a stylized illustration, not an electrophysiology simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "biological"
+  },
+  {
+    "id": 479,
+    "name": "Miura Paper Fold",
+    "source": "library/479.glsl",
+    "category": "geometry",
+    "tags": [
+      "folded-paper",
+      "origami",
+      "parametric-geometry",
+      "approximation"
+    ],
+    "description": "A golden, continuously deforming Miura-inspired pleated sheet with shared vertices, projected triangles, creases and paper grain; not a rigid-fold mechanics solver.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "paper"
+  },
+  {
+    "id": 480,
+    "name": "Sodium Snow",
+    "source": "library/480.glsl",
+    "category": "environments",
+    "tags": [
+      "snowfall",
+      "nightscape",
+      "perspective",
+      "illustration"
+    ],
+    "description": "A cold, deserted winter road recedes toward a vanishing point beneath amber streetlights, with drifting snow and stylized light scattering.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter"
+  },
+  {
+    "id": 481,
+    "name": "Solder Mask Macro",
+    "source": "library/481.glsl",
+    "category": "materials",
+    "tags": [
+      "electronics",
+      "macro",
+      "surface-detail",
+      "approximation"
+    ],
+    "description": "A macro illustration of a solder-mask circuit board with a chip package, plated contacts, sparse vias, passive components and moving highlights; stylized shading, not PBR.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "electronics"
   }
 ]
