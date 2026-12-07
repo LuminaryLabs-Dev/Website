@@ -9124,5 +9124,97 @@
     ],
     "theme": "mechanical",
     "bpm": 120
+  },
+  {
+    "id": 398,
+    "name": "Galton Cascade",
+    "source": "library/398.glsl",
+    "category": "procedural",
+    "tags": [
+      "probability",
+      "particle-tracks",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A brass-framed Galton board with seeded left-right marble trajectories and a schematic bell-shaped distribution; an analytic illustration rather than a physical simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-instrument"
+  },
+  {
+    "id": 399,
+    "name": "Schwarz Lantern Study",
+    "source": "library/399.glsl",
+    "category": "geometry",
+    "tags": [
+      "faceting",
+      "triangulation",
+      "geometric",
+      "approximation"
+    ],
+    "description": "A rotating cylindrical triangulation study with staggered vertex rings, cyan facets and fine gold seams, presented as an analytic projection.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 400,
+    "name": "Arctic Sun Pillar",
+    "source": "library/400.glsl",
+    "category": "optics",
+    "tags": [
+      "atmospheric",
+      "reflection",
+      "landscape",
+      "approximation"
+    ],
+    "description": "A slowly shifting golden sun pillar above snowy layered ridges, illustrating preferential reflection from oriented ice crystals.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "arctic"
+  },
+  {
+    "id": 401,
+    "name": "Wet-on-Wet Pigment",
+    "source": "library/401.glsl",
+    "category": "materials",
+    "tags": [
+      "watercolor",
+      "paper-fibers",
+      "domain-warping",
+      "approximation"
+    ],
+    "description": "Vermilion and indigo washes overlap on textured paper, with animated bleeding edges, pigment-density layering, granulation and drying rims.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "watercolor"
   }
 ]

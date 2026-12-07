@@ -1,0 +1,6 @@
+// Original wet-on-wet watercolor approximation. Optical pigment density, paper granulation and tide marks.
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel),q=p+vec2(.04*sin(uTime*.2),0.);q.x*=mix(1.50,1.,smoothstep(.7,1.15,uResolution.x/uResolution.y));float paper=.6*noise2(p*190.)+.4*noise2(p*vec2(110.,300.));vec3 c=vec3(.96,.925,.84)*( .97+.035*paper);
+ for(int j=0;j<7;j++){float k=float(j);vec2 o=vec2(-.88+k*.29,.22*sin(k*2.1)+.14*cos(k*3.));vec2 v=rot(k*.7)* (q-o);float r=length(v*vec2(.78,1.7));float n=fb(v*5.+k*13.);float d=r-(.34+.09*sin(k*1.4))+.20*(n-.5)+.032*sin(uTime*.3+k);float a=1.-smoothstep(-.08,.05,d);float rim=exp(-abs(d+.018)*60.);vec3 pigment=mix(vec3(.95,.30,.09),vec3(.08,.48,.69),smoothstep(1.2,4.8,k));float density=a*(.22+.54*n+.24*paper)+rim*.42; density*=.80+.40*noise2(v*70.);density+=a*.08*noise2(v*vec2(18.,100.));c*=exp(-density*(1.-pigment)*2.5);}
+ float wash=fb(p*2.4+vec2(uTime*.018,0.));float fine=fb(p*8.+vec2(2.,7.));float speck=step(.985,h2(floor(p*220.)))*smoothstep(.3,.65,fine);c*=1.-.13*speck;c*=1.-.10*smoothstep(.45,.7,wash);float deckle=abs(p.y)-.84+.025*(noise2(vec2(p.x*40.,3.))-.5);c=mix(c,vec3(.90,.87,.79),smoothstep(-.007,.008,deckle)*.8);color=vec4(c,1.);
+}
