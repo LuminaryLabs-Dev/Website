@@ -12888,5 +12888,101 @@
       "high"
     ],
     "theme": "light"
+  },
+  {
+    "id": 598,
+    "name": "Whitney Pinch",
+    "source": "library/598.glsl",
+    "category": "geometry",
+    "tags": [
+      "parametric",
+      "topology",
+      "raymarching",
+      "ggx",
+      "approximation"
+    ],
+    "description": "A rotating Whitney umbrella specimen, with intersecting clipped sheets, a singular pinch point, brass edging and a parametric grid.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 599,
+    "name": "Hailstone Laminae",
+    "source": "library/599.glsl",
+    "category": "materials",
+    "tags": [
+      "ice",
+      "laminar",
+      "inclusions",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized ice cross-section with alternating clear and cloudy accretion bands, fine bubble inclusions, an irregular rim and moving illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ice"
+  },
+  {
+    "id": 600,
+    "name": "Huygens Wavefront Array",
+    "source": "library/600.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "phase",
+      "wavefronts",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Seven coherent cylindrical wave sources with a varying phase gradient reveal evolving wavefronts, interference nodes and directional lobes in violet and amber.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 601,
+    "name": "Thermal Inversion Basin",
+    "source": "library/601.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "atmospheric",
+      "approximation"
+    ],
+    "description": "An art-directed sunset basin with layered mountain silhouettes and a drifting inversion fog bank integrated front to back with extinction and colored emission.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
   }
 ]
