@@ -6236,5 +6236,98 @@
       "high"
     ],
     "theme": "geology"
+  },
+  {
+    "id": 354,
+    "name": "Lantern Bokeh",
+    "source": "library/354.glsl",
+    "category": "optics",
+    "tags": [
+      "defocus",
+      "aperture",
+      "bokeh",
+      "approximation"
+    ],
+    "description": "A warm and cool field of hexagonal aperture images changes blur radius as a simulated focal plane travels through a depth-layered lantern field.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "photography"
+  },
+  {
+    "id": 355,
+    "name": "Braided Glacial River",
+    "source": "library/355.glsl",
+    "category": "environments",
+    "tags": [
+      "procedural-landscape",
+      "aerial",
+      "river",
+      "terrain"
+    ],
+    "description": "An aerial procedural study of turquoise channels that converge and split through a textured gravel floodplain and green terrain.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "river"
+  },
+  {
+    "id": 356,
+    "name": "Hinged Facet Ring",
+    "source": "library/356.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-intersection",
+      "faceting",
+      "kinetic-sculpture",
+      "tetrahedra"
+    ],
+    "description": "Six independently rotating tetrahedral forms are rendered through analytic ray-triangle intersections, with contrasting colored faces, edge accents and changing silhouettes.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "sculpture"
+  },
+  {
+    "id": 357,
+    "name": "Paper Quilling",
+    "source": "library/357.glsl",
+    "category": "materials",
+    "tags": [
+      "quilling",
+      "paper-fibers",
+      "relief",
+      "approximation",
+      "spiral"
+    ],
+    "description": "A decorative ninefold paper rosette combines subtly animated spiral ribbon strokes, simulated edge relief, a textured ground and gilded ornament.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "paper-craft"
   }
 ]
