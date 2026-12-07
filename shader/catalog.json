@@ -1637,13 +1637,14 @@
     "source": "library/070.glsl",
     "category": "geometry",
     "tags": [
-      "orbital",
-      "diagram",
-      "ellipses",
-      "mechanical"
+      "ray-intersection",
+      "pbr",
+      "ggx",
+      "mechanical",
+      "orbital-motion"
     ],
-    "description": "A stylized brass astronomical instrument with animated planets, elliptical paths and engraved dial markings.",
-    "dimension": "2d",
+    "description": "A perspective-rendered mechanical brass orrery with revolving planets, gold rings, a beveled-look instrument base and studio GGX lighting.",
+    "dimension": "3d",
     "complexity": "intermediate",
     "motion": "continuous",
     "renderMode": "single-pass",
