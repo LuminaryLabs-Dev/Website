@@ -6613,5 +6613,9 @@
       "high"
     ],
     "theme": "electromechanical"
-  }
+  },
+  {"id":370,"name":"Isobaric Ink Basin","source":"library/370.glsl","category":"procedural","tags":["contours","gaussian-field","printmaking","illustration"],"description":"Five evolving anisotropic Gaussian potentials form a relief-print-like basin with gold contour lines on textured paper.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"cartography"},
+  {"id":371,"name":"Polar Anamorphosis","source":"library/371.glsl","category":"optics","tags":["projection","polar-coordinates","scientific-visualization","approximation"],"description":"A periodic motif appears simultaneously on a moving annular dial and its rectified Cartesian strip.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optics"},
+  {"id":372,"name":"Cavalieri Lantern","source":"library/372.glsl","category":"geometry","tags":["analytic-geometry","cross-section","scientific-visualization","kinetic-sculpture"],"description":"Two stacks of equal-radius horizontal slices compare a sphere-like silhouette with an animated laterally displaced counterpart.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
+  {"id":373,"name":"Pneumatic Dispatch","source":"library/373.glsl","category":"storytelling","tags":["timeline","industrial","illustration","kinematics","approximation"],"description":"A brass capsule travels between illuminated stations along a sinusoidal pneumatic tube and returns in a seamless 24-second loop.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"industrial","duration":24}
 ]
