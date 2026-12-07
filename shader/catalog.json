@@ -11898,5 +11898,98 @@
     ],
     "theme": "electronics",
     "duration": 24
+  },
+  {
+    "id": 526,
+    "name": "Eclipse Pinhole Canopy",
+    "source": "library/526.glsl",
+    "category": "optics",
+    "tags": [
+      "pinhole",
+      "eclipse",
+      "projection",
+      "approximation"
+    ],
+    "description": "Changing solar crescents dapple shadowed stone paving through an imagined canopy of small apertures.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "eclipse"
+  },
+  {
+    "id": 527,
+    "name": "Nerikomi Clay Slice",
+    "source": "library/527.glsl",
+    "category": "materials",
+    "tags": [
+      "nerikomi",
+      "ceramic",
+      "geometric",
+      "approximation"
+    ],
+    "description": "A slowly turning ceramic disk reveals patterned colored-clay cane cross-sections, an inset mosaic rim and shaded relief.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ceramic"
+  },
+  {
+    "id": 528,
+    "name": "Yardang Sea",
+    "source": "library/528.glsl",
+    "category": "environments",
+    "tags": [
+      "height-field",
+      "terrain",
+      "desert",
+      "aerial",
+      "approximation"
+    ],
+    "description": "An aerial traverse of wind-shaped desert ridges with stratified slopes, directional shadows and rippled sand.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "desert"
+  },
+  {
+    "id": 529,
+    "name": "Minimum-Area Calipers",
+    "source": "library/529.glsl",
+    "category": "geometry",
+    "tags": [
+      "rotating-calipers",
+      "analytic-geometry",
+      "scientific-visualization",
+      "geometry"
+    ],
+    "description": "A rotating bounding rectangle tracks the supports of a convex heptagon against its minimum-area rectangle, with an area-ratio gauge.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "computational-geometry"
   }
 ]

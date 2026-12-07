@@ -1,0 +1,8 @@
+// Original colored clay cane cross-sections arranged in a hand-built ceramic disk.
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float r=length(p);vec2 q=rot(uTime*.075)*p*3.7;q+=.055*vec2(sin(q.y*3.),sin(q.x*3.7));vec2 a=vec2(q.x-q.y*.57735,q.y*1.1547),ij=floor(a),v=vec2(10.);vec2 chosen=ij;
+ for(int j=0;j<=1;j++)for(int i=0;i<=1;i++){vec2 k=ij+vec2(i,j),z=q-vec2(k.x+.5*k.y,.8660254*k.y);if(dot(z,z)<dot(v,v)){v=z;chosen=k;}}
+ float d=length(v),ang=d>.0001?atan(v.y,v.x):0.;float flower=.255+.12*cos(6.*ang+.55*h2(chosen));float aa=max(.008,3.7/min(uResolution.x,uResolution.y));
+ vec3 clay=vec3(.87,.81,.65);clay=mix(clay,vec3(.12,.24,.29),1.-smoothstep(.385-aa,.385+aa,d));clay=mix(clay,vec3(.72,.27,.15),1.-smoothstep(flower-aa,flower+aa,d));clay=mix(clay,vec3(.94,.79,.46),1.-smoothstep(.09-aa,.09+aa,d));clay*=.93+.10*noise2(q*30.);clay*=.87+.13*noise2(q*6.);
+ vec2 shadow=p-vec2(.075,-.09);vec3 bg=vec3(.16,.18,.19)+.025*noise2(p*70.);bg*=1.-.65*exp(-max(0.,length(shadow)-.73)*20.);float disc=1.-smoothstep(.813,.82,r);float bevel=smoothstep(.70,.815,r);vec3 n=normalize(vec3(p*bevel*2.,.85));float diffuse=.65+.45*sat(dot(n,normalize(vec3(-.6,.8,1.))));clay*=diffuse;float a2=atan(p.y,p.x+1.e-6);float band=smoothstep(.69,.70,r)*(1.-smoothstep(.754,.765,r));vec3 rim=mix(vec3(.10,.22,.26),vec3(.93,.70,.36),smoothstep(.30,.60,.5+.5*cos(a2*42.+uTime*.8)));clay=mix(clay,rim*diffuse,band);clay+=.14*exp(-dot(p-vec2(-.30,.34),p-vec2(-.30,.34))*10.)+.13*exp(-abs(r-.81)*160.)*sat(-p.x+p.y);vec3 c=mix(bg,clay,disc);c=mix(c,vec3(.38,.24,.14)*diffuse,smoothstep(.782,.791,r)*(1.-smoothstep(.799,.813,r)));color=vec4(clamp(c,0.,1.),1.);
+}
