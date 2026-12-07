@@ -4786,5 +4786,116 @@
       "standard",
       "high"
     ]
+  },
+  {
+    "name": "Soliton Collision",
+    "category": "procedural",
+    "tags": [
+      "soliton",
+      "scientific-visualization",
+      "waves"
+    ],
+    "description": "A two-soliton Korteweg–de Vries solution visualized as a luminous teal wave plot, with a moving observation window and an oscillating time coordinate.",
+    "theme": "mathematics",
+    "id": 206,
+    "source": "library/206.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Astigmatic Focus",
+    "category": "optics",
+    "tags": [
+      "astigmatism",
+      "point-spread-function",
+      "approximation"
+    ],
+    "description": "A twenty-star test field sweeps between elongated sagittal and tangential point-spread patterns; an illustrative optical aberration model, not a calibrated instrument.",
+    "theme": "astronomy",
+    "id": 207,
+    "source": "library/207.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Brachistochrone Race",
+    "category": "geometry",
+    "tags": [
+      "cycloid",
+      "kinematics",
+      "scientific-visualization"
+    ],
+    "description": "A cycloid and a straight track connect the same endpoints; gravity-driven markers race with analytic travel times, then pause and reset.",
+    "theme": "mathematics",
+    "id": 208,
+    "source": "library/208.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Tricorn Basin",
+    "category": "fractals",
+    "tags": [
+      "tricorn",
+      "escape-time",
+      "fractal"
+    ],
+    "description": "Conjugate-square complex iteration produces the tricorn fractal, with gold escape bands, blue highlights and slow animated reframing.",
+    "theme": "mathematics",
+    "id": 209,
+    "source": "library/209.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Freight Classification Yard",
+    "category": "environments",
+    "tags": [
+      "aerial",
+      "railway",
+      "industrial",
+      "illustration"
+    ],
+    "description": "An overhead night-time classification yard with moving and stationary freight wagons, ribbed roofs, diagonal tracks and striped service lanes.",
+    "theme": "industrial",
+    "id": 210,
+    "source": "library/210.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
   }
 ]
