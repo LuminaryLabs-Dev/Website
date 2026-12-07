@@ -11138,4 +11138,103 @@
     ],
     "theme": "architecture"
   }
+,
+  {
+    "id": 494,
+    "name": "Sand Mandala",
+    "source": "library/494.glsl",
+    "category": "storytelling",
+    "tags": [
+      "mandala",
+      "sand-art",
+      "timeline",
+      "radial",
+      "illustration"
+    ],
+    "description": "A granular colored sand mandala assembles, holds, and disperses over a 24-second ritual.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ritual",
+    "duration": 24
+  },
+  {
+    "id": 495,
+    "name": "Peristaltic Glass Canon",
+    "source": "library/495.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "peristalsis",
+      "wave",
+      "glass",
+      "phase",
+      "rhythm"
+    ],
+    "description": "Three curved illuminated glass channels carry phase-offset traveling compression waves in a 96 BPM visual canon.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic",
+    "bpm": 96
+  },
+  {
+    "id": 496,
+    "name": "Laser Sheet Tomography",
+    "source": "library/496.glsl",
+    "category": "volumetric",
+    "tags": [
+      "tomography",
+      "laser",
+      "raymarching",
+      "density",
+      "scientific-visualization"
+    ],
+    "description": "A cyan scanning sheet reveals cross-sections of a rotating violet lobed density volume.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific"
+  },
+  {
+    "id": 497,
+    "name": "Spinodal Copper and Jade",
+    "source": "library/497.glsl",
+    "category": "simulations",
+    "tags": [
+      "cahn-hilliard",
+      "spinodal",
+      "phase-separation",
+      "feedback"
+    ],
+    "description": "A persistent approximate Cahn–Hilliard concentration field separates into copper and jade domains with relief-like interfaces.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "materials",
+    "requiresExtension": "EXT_color_buffer_float"
+  }
 ]
