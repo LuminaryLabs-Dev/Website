@@ -1,0 +1,9 @@
+float koiEllipse(vec2 p,vec2 s){return (length(p/s)-1.)*min(s.x,s.y);}
+float koiMask(float d,float aa){return 1.-smoothstep(-aa,aa,d);}
+vec3 koiFish(vec3 col,vec2 p,float i,float time,float aa){
+ float a=time*.28+i*2.094;vec2 center=vec2(.56*cos(a),.55*sin(a));vec2 f=rot(-a-1.5708)*(p-center);f.y-=.028*sin(18.*f.x-time*3.+i);
+ float body=koiEllipse(f,vec2(.26,.105));float tail=min(koiEllipse(rot(.35)*(f+vec2(.29,.045)),vec2(.12,.039)),koiEllipse(rot(-.35)*(f+vec2(.29,-.045)),vec2(.12,.039)));float fin=min(koiEllipse(rot(.65)*(f+vec2(.025,.11)),vec2(.13,.038)),koiEllipse(rot(-.65)*(f+vec2(.025,-.11)),vec2(.13,.038)));float d=min(body,min(tail,fin));
+ col=mix(col,vec3(.055,.10,.10),.55*koiMask(d-.012,aa));
+ vec3 cream=vec3(.93,.86,.67),red=vec3(.76,.12,.075);float marking=sin(22.*f.x+3.*sin(33.*f.y)+i*5.)+.42*sin(46.*f.y+17.*f.x);vec3 fill=mix(cream,red,smoothstep(.05,.2,marking));float scales=pow(.5+.5*cos(65.*f.x+3.*cos(64.*f.y)),12.);fill*=.89+.11*scales;fill*=.8+.2*sat(1.-abs(f.y)/.11);col=mix(col,fill,koiMask(d,aa));float eye=min(length(f-vec2(.16,.063)),length(f-vec2(.16,-.063)));col=mix(col,vec3(.025,.035,.033),koiMask(eye-.012,aa));return col;
+}
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y);float t=uTime;float paper=fb(p*7.)+.08*h2(pixel);vec3 c=mix(vec3(.035,.19,.21),vec3(.28,.53,.48),paper);float ring=abs(sin(24.*length(p+vec2(.38,.22))-.8*t));c+=vec3(.08,.13,.11)*pow(1.-ring,14.)*(.3+.7*exp(-length(p+vec2(.38,.22))));for(int k=0;k<6;k++){float j=float(k),a=j*1.047;vec2 q=rot(a)*(p-vec2(.91*cos(a),.88*sin(a)));float leaf=koiEllipse(q,vec2(.13,.19));float slit=abs(atan(q.x,q.y+.02));float lm=koiMask(leaf,aa)*smoothstep(.09,.2,slit);float veins=pow(.5+.5*cos(7.*atan(q.x,q.y+.02)),18.)*sat(length(q)*8.);vec3 lc=mix(vec3(.12,.27,.13),vec3(.39,.48,.20),sat(.5+q.y*3.));lc+=.065*veins;c=mix(c,lc,lm); }for(int j=0;j<3;j++)c=koiFish(c,p,float(j),t,aa);color=vec4(c,1.);}

@@ -1425,11 +1425,120 @@
     ],
     "theme": "enamel"
   },
-  {"id":61,"name":"Phosphor Relay","source":"library/061.glsl","category":"procedural","tags":["oscilloscope","scanlines","waveforms","approximation"],"description":"Synthetic sine, softened square and triangular wave traces with a moving beam, phosphor-like glow and scanlines; no audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"analog-electronics"},
-  {"id":62,"name":"Copperplate Tide","source":"library/062.glsl","category":"environments","tags":["engraving","ocean","waves","illustration"],"description":"Animated ink-hatched ocean swells beneath a vermilion sun on warm textured paper.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ocean"},
-  {"id":63,"name":"Kinetic Bauhaus","source":"library/063.glsl","category":"geometry","tags":["geometric","cutout","motion-graphics","illustration"],"description":"An animated modernist print composition with independently moving cutout forms, stippled paper and rotating graphic accents.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"modernist"},
-  {"id":64,"name":"Orbital Almanac","source":"library/064.glsl","category":"procedural","tags":["orbital-motion","geometry","astronomical-instrument"],"description":"A stylized brass orrery with independently orbiting bodies, graduated rings and a rotating arm; not a physical scale model.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomy"},
-  {"id":65,"name":"Diatom Atlas","source":"library/065.glsl","category":"procedural","tags":["microscopy","organic","radial-pattern","approximation"],"description":"Drifting silica-inspired diatom silhouettes with ribbed pores and darkfield-style illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopic"},
+  {
+    "id": 61,
+    "name": "Phosphor Relay",
+    "source": "library/061.glsl",
+    "category": "procedural",
+    "tags": [
+      "oscilloscope",
+      "scanlines",
+      "waveforms",
+      "approximation"
+    ],
+    "description": "Synthetic sine, softened square and triangular wave traces with a moving beam, phosphor-like glow and scanlines; no audio input.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "analog-electronics"
+  },
+  {
+    "id": 62,
+    "name": "Copperplate Tide",
+    "source": "library/062.glsl",
+    "category": "environments",
+    "tags": [
+      "engraving",
+      "ocean",
+      "waves",
+      "illustration"
+    ],
+    "description": "Animated ink-hatched ocean swells beneath a vermilion sun on warm textured paper.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ocean"
+  },
+  {
+    "id": 63,
+    "name": "Kinetic Bauhaus",
+    "source": "library/063.glsl",
+    "category": "geometry",
+    "tags": [
+      "geometric",
+      "cutout",
+      "motion-graphics",
+      "illustration"
+    ],
+    "description": "An animated modernist print composition with independently moving cutout forms, stippled paper and rotating graphic accents.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "modernist"
+  },
+  {
+    "id": 64,
+    "name": "Orbital Almanac",
+    "source": "library/064.glsl",
+    "category": "procedural",
+    "tags": [
+      "orbital-motion",
+      "geometry",
+      "astronomical-instrument"
+    ],
+    "description": "A stylized brass orrery with independently orbiting bodies, graduated rings and a rotating arm; not a physical scale model.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  },
+  {
+    "id": 65,
+    "name": "Diatom Atlas",
+    "source": "library/065.glsl",
+    "category": "procedural",
+    "tags": [
+      "microscopy",
+      "organic",
+      "radial-pattern",
+      "approximation"
+    ],
+    "description": "Drifting silica-inspired diatom silhouettes with ribbed pores and darkfield-style illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microscopic"
+  },
   {
     "id": 66,
     "name": "Suminagashi Current",
@@ -1659,5 +1768,120 @@
       "high"
     ],
     "theme": "abstract"
+  },
+  {
+    "id": 76,
+    "name": "Koi Pond Engraving",
+    "source": "library/076.glsl",
+    "category": "procedural",
+    "tags": [
+      "illustration",
+      "sdf",
+      "organic",
+      "water"
+    ],
+    "description": "Three patterned koi circle a textured pond with animated ripples and veined lily pads.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 77,
+    "name": "Suspended Mobile",
+    "source": "library/077.glsl",
+    "category": "geometry",
+    "tags": [
+      "geometric",
+      "kinetic-sculpture",
+      "sdf",
+      "approximation"
+    ],
+    "description": "A hanging kinetic sculpture with rotating arms, foreshortened pendants and approximate wall shadows.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "sculpture"
+  },
+  {
+    "id": 78,
+    "name": "Lantern Estuary",
+    "source": "library/078.glsl",
+    "category": "environments",
+    "tags": [
+      "landscape",
+      "water",
+      "reflections",
+      "illustration"
+    ],
+    "description": "Lantern boats drift across a layered sunset estuary with animated approximate water reflections.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
+  },
+  {
+    "id": 79,
+    "name": "Bismuth Terraces",
+    "source": "library/079.glsl",
+    "category": "materials",
+    "tags": [
+      "faceting",
+      "geometric",
+      "iridescence",
+      "approximation"
+    ],
+    "description": "Mineral-inspired nested stepped facets with moving spectral colors and fine grain; stylized rather than physical thin-film shading.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 80,
+    "name": "Schlieren Convection",
+    "source": "library/080.glsl",
+    "category": "optics",
+    "tags": [
+      "schlieren",
+      "density-gradient",
+      "thermal",
+      "approximation"
+    ],
+    "description": "A stylized animated thermal plume visualized through signed density gradients and distorted background bands; not a physical fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-visualization"
   }
 ]
