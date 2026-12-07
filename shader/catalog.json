@@ -12691,5 +12691,101 @@
       "high"
     ],
     "theme": "mathematical"
+  },
+  {
+    "id": 586,
+    "name": "Kanoko Indigo",
+    "source": "library/586.glsl",
+    "category": "materials",
+    "tags": [
+      "shibori",
+      "textile",
+      "pigment",
+      "domain-warping",
+      "approximation"
+    ],
+    "description": "Kanoko tie-resist-inspired indigo cotton, with irregular concentric dye-resist motifs, feathered pigment edges and animated cloth drape.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 587,
+    "name": "Rudin–Shapiro Array",
+    "source": "library/587.glsl",
+    "category": "optics",
+    "tags": [
+      "diffraction",
+      "interference",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A separable binary-phase aperture uses the Rudin–Shapiro polynomial recursion to display wavelength-scaled far-field intensity within a rotating circular instrument view.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 588,
+    "name": "Wankel Rotor Cadence",
+    "source": "library/588.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "kinematics",
+      "mechanical",
+      "epitrochoid",
+      "approximation"
+    ],
+    "description": "A Wankel-style rotary cutaway traces three apexes along an epitrochoid, with beat-timed chamber colors and a moving eccentric hub; illustrative rather than a combustion simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mechanical",
+    "bpm": 96
+  },
+  {
+    "id": 589,
+    "name": "Karst Grotto",
+    "source": "library/589.glsl",
+    "category": "environments",
+    "tags": [
+      "raymarching",
+      "limestone",
+      "water",
+      "reflection",
+      "approximation"
+    ],
+    "description": "A moving viewpoint explores an analytic limestone cavern with stalactites, stratified rock, fog and a bounded reflected-ray approximation on rippling water.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "cave"
   }
 ]
