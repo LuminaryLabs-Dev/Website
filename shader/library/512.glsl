@@ -1,0 +1,3 @@
+// Repeating pressure-formed foil blister sheet, analytic height relief.
+vec2 foilGrad(vec2 p){vec2 q=fract(p)-.5;vec2 k=vec2(1.12*1.12,1.)/(.37*.37);float h=max(0.,1.-dot(q*q,k));return -.72*h*q*k+vec2(.016*cos(p.x*45.)*sin(p.y*49.),.018*sin(p.x*45.)*cos(p.y*49.));}
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=rot(.20)*uvp(pixel)*3.4;vec3 n=normalize(vec3(-foilGrad(p),1.));vec3 l=normalize(vec3(sin(uTime*.33),.65,.9));vec3 r=reflect(vec3(0,0,-1),n);float light=.12+.35*max(0.,dot(n,l));float band=(r.x-.45*sin(uTime*.2))*2.;float strips=pow(max(0.,1.-abs(r.y-.4)*2.),12.)+pow(max(0.,1.-abs(r.x+.35)*2.),18.);vec3 c=vec3(.42,.51,.60)*(light+strips*2.+.25*exp(-band*band))+vec3(1.,.62,.23)*pow(max(0.,dot(r,l)),30.)*2.;color=vec4(tone(c),1.);}

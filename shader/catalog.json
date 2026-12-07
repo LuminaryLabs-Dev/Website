@@ -11519,5 +11519,95 @@
     ],
     "theme": "terrain",
     "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 510,
+    "name": "Phased Array Lighthouse",
+    "source": "library/510.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "phase",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Twelve coherent emitters produce a steerable instantaneous wave field with secondary lobes and a moving steering-axis indicator; an illustrative scalar-wave approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 511,
+    "name": "Tautochrone Clock",
+    "source": "library/511.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-geometry",
+      "parametric",
+      "scientific-visualization"
+    ],
+    "description": "Three colored beads follow a cycloidal track from different starting arc lengths with a shared harmonic period and simultaneous bottom crossings.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 512,
+    "name": "Embossed Blister Foil",
+    "source": "library/512.glsl",
+    "category": "materials",
+    "tags": [
+      "relief",
+      "metallic",
+      "specular-reflection",
+      "approximation"
+    ],
+    "description": "An embossed foil sheet with repeated rounded blisters, analytic surface gradients and animated stylized strip-light reflections; not a physically based material model.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 513,
+    "name": "Windmill Polder",
+    "source": "library/513.glsl",
+    "category": "environments",
+    "tags": [
+      "landscape",
+      "illustration",
+      "water"
+    ],
+    "description": "An illustrated agricultural landscape with three rotating windmills, drifting clouds, a reflective winding canal and animated foreground reeds.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
   }
 ]
