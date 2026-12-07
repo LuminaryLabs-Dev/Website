@@ -9982,5 +9982,101 @@
   {"id":434,"name":"Bark Beetle Palimpsest","source":"library/434.glsl","category":"materials","tags":["relief","wood-grain","organic","approximation"],"description":"Irregular insect-carved galleries on a wood specimen, with directional grain, frass and rotating screen-space relief illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"wood"},
   {"id":435,"name":"Oxbow Floodplain","source":"library/435.glsl","category":"environments","tags":["aerial","landscape","water","illustration","approximation"],"description":"A stylized aerial river floodplain with a separated oxbow lake, variable-width meanders, cultivated parcels and animated water glints.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"landscape"},
   {"id":436,"name":"Poncelet Porism","source":"library/436.glsl","category":"geometry","tags":["analytic-geometry","parametric","scientific-visualization"],"description":"An affine family of inscribed triangles tangent to an inner ellipse, shown with moving contact markers, a drafting grid and fading previous constructions.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":437,"name":"Fresnel Zone Plate","source":"library/437.glsl","category":"optics","tags":["diffraction","scientific-visualization","approximation","optical-instruments"],"description":"An alternating annular aperture with coherent on-axis Fresnel integrals for three wavelength ratios, a stylized transverse intensity envelope and a moving focal scan cursor.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"}
+  {"id":437,"name":"Fresnel Zone Plate","source":"library/437.glsl","category":"optics","tags":["diffraction","scientific-visualization","approximation","optical-instruments"],"description":"An alternating annular aperture with coherent on-axis Fresnel integrals for three wavelength ratios, a stylized transverse intensity envelope and a moving focal scan cursor.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
+  {
+    "id": 438,
+    "name": "Ceramic Radome",
+    "source": "library/438.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "dielectric",
+      "paneling",
+      "industrial"
+    ],
+    "description": "A rotating host sphere clad in staggered ceramic panels with recessed seams, fasteners, a curved orange band and varied dielectric roughness under analytic studio lighting.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 439,
+    "name": "HPP Lattice Gas",
+    "source": "library/439.glsl",
+    "category": "simulations",
+    "tags": [
+      "lattice-gas",
+      "feedback",
+      "cellular-automata",
+      "scientific-visualization"
+    ],
+    "description": "Two opposing particle populations stream on a periodic four-velocity HPP lattice and scatter through orthogonal head-on collisions. Color depicts local directional occupancy; the model is not continuum fluid dynamics.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "statistical-mechanics",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 440,
+    "name": "Snowmelt Cycle",
+    "source": "library/440.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "ice",
+      "water",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A luminous sixfold ice specimen gradually melts into a rippling pool and reforms over a seamless 24-second illustrative loop, not a physical phase-transition simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "phase-transitions",
+    "duration": 24
+  },
+  {
+    "id": 441,
+    "name": "Elliptic Focus Bench",
+    "source": "library/441.glsl",
+    "category": "optics",
+    "tags": [
+      "specular-reflection",
+      "analytic-geometry",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Twelve animated rays follow the elliptical mirror's two-focus reflection property, with pulses traveling by path length along each instantaneous reflected route.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  }
 ]
