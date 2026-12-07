@@ -13097,5 +13097,98 @@
   {"id":622,"name":"Mollweide Graticule","source":"library/622.glsl","category":"procedural","tags":["mollweide-projection","cartography","scientific-visualization","approximation"],"description":"A rotating synthetic planet projected onto a framed equal-area Mollweide graticule, with bathymetric-style colors and relief shading; not an Earth map.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"cartography"},
   {"id":623,"name":"Larmor Spin Ensemble","source":"library/623.glsl","category":"geometry","tags":["precession","scientific-visualization","kinetic-geometry","approximation"],"description":"Nine luminous vector diagrams precess on projected cones, with stylized periodic phase dispersion and regrouping; an illustrative spin ensemble, not an NMR solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"magnetic-resonance"},
   {"id":624,"name":"Reticulated Silver","source":"library/624.glsl","category":"materials","tags":["pbr","ggx","voronoi","height-field","metallic","approximation"],"description":"An irregular raised silver relief with softly warped cellular boundaries, finely grained metal and rotating studio illumination using the shared GGX BRDF.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"metalwork"},
-  {"id":625,"name":"Evanescent Coupler","source":"library/625.glsl","category":"optics","tags":["evanescent-coupling","waveguide","scientific-visualization","approximation"],"description":"Two approaching waveguides show cyan-to-amber power transfer via a stylized sin-squared coupling envelope, exponential field tails and moving light packets; not a Maxwell solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photonics"}
+  {"id":625,"name":"Evanescent Coupler","source":"library/625.glsl","category":"optics","tags":["evanescent-coupling","waveguide","scientific-visualization","approximation"],"description":"Two approaching waveguides show cyan-to-amber power transfer via a stylized sin-squared coupling envelope, exponential field tails and moving light packets; not a Maxwell solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photonics"},
+  {
+    "id": 626,
+    "name": "Nematic Schlieren Field",
+    "source": "library/626.glsl",
+    "category": "optics",
+    "tags": [
+      "polarization",
+      "liquid-crystal",
+      "interference",
+      "approximation"
+    ],
+    "description": "Four moving nematic disclinations generate crossed-polarizer extinction brushes and wavelength-dependent interference colors using an illustrative director and retardance field.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "liquid-crystal"
+  },
+  {
+    "id": 627,
+    "name": "Hoarfrost Needle Grove",
+    "source": "library/627.glsl",
+    "category": "environments",
+    "tags": [
+      "dendrites",
+      "ice",
+      "layered-landscape",
+      "illustration"
+    ],
+    "description": "An illustrated macro landscape of asymmetric hoarfrost needles, drifting through three depth layers with fine side branches and a sparse crystalline glint field.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter"
+  },
+  {
+    "id": 628,
+    "name": "Spherical Voronoi Enamel",
+    "source": "library/628.glsl",
+    "category": "geometry",
+    "tags": [
+      "voronoi",
+      "spherical-geometry",
+      "enamel",
+      "approximation"
+    ],
+    "description": "A rotating shaded enamel sphere with 55 golden-angle seeds, spherical nearest-neighbor cells, narrow gold seams and teal-copper vitreous color.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "decorative-geometry"
+  },
+  {
+    "id": 629,
+    "name": "Waterphone Resonance Dial",
+    "source": "library/629.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "rhythm",
+      "harmonics",
+      "radial",
+      "approximation"
+    ],
+    "description": "A waterphone-inspired visual score cycles through 24 radial rods and seven animated harmonic traces at a deterministic BPM; no live audio or acoustic simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "musical-instruments",
+    "bpm": 120
+  }
 ]

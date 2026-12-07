@@ -1,0 +1,5 @@
+// Waterphone-inspired radial score; deterministic BPM, not audio input.
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel)*1.15;float r=length(p),a=r>1e-6?atan(p.y,p.x):0.,phase=uTime*uBpm/60.;vec3 col=vec3(.003,.007,.014)*(1.+.6*exp(-r*r));float ring=exp(-abs(r-.59)*170.);col+=ring*vec3(1.15,.61,.24);col+=exp(-abs(r-.577)*190.)*vec3(.2,.13,.07);col+=exp(-abs(r-.61)*90.)*vec3(.28,.14,.06);
+ float fi=floor(a/(2.*PI)*24.+.5);float ang=fi*2.*PI/24.;vec2 q=rot(-ang)*p;float len=.16+.22*h2(vec2(mod(fi,24.),4.));float amp=exp(-2.8*fract(phase*.25+mod(fi,24.)/24.));float line=seg(q,vec2(.61,0.),vec2(.61+len,0.));col+=exp(-line*110.)*mix(vec3(.37,.43,.49),vec3(1.7,.79,.25),amp);col+=exp(-line*35.)*amp*vec3(.24,.1,.04);
+ for(int j=0;j<7;j++){float fj=float(j);float w=.10+fj*.065+(.018+.013*sin(phase*.21))*sin(a*(fj+2.)+phase*(.7+.13*fj));float pulse=.18+.82*pow(.5+.5*sin(phase*1.1-fj),3.);col+=exp(-abs(r-w)*115.)*pulse*mix(vec3(.10,.65,.95),vec3(.28,.9,.73),fj/6.);}
+ col+=.055*vec3(.2,.6,1.)*exp(-r*r*12.);col+=exp(-abs(r-.86)*130.)*pow(.5+.5*cos(24.*a),10.)*vec3(.17,.27,.34);color=vec4(tone(col),1.);}
