@@ -5837,5 +5837,9 @@
     ],
     "theme": "maritime",
     "bpm": 96
-  }
+  },
+  {"id":322,"name":"Coinage: Strike and Patina","source":"library/322.glsl","category":"storytelling","tags":["timeline","relief","metal","patina","approximation"],"description":"A 32-second bronze coin study evolving from a blank disk through an embossed sun-and-hills motif and mottled green patina, then returning to its blank state.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"craft","duration":32},
+  {"id":323,"name":"Chromatic Cuvette","source":"library/323.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","scientific-visualization","approximation"],"description":"Two animated colored density plumes in a glass cuvette, using bounded front-to-back volume integration and procedural turbulence.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"laboratory"},
+  {"id":324,"name":"Recursive Truchet Enamel","source":"library/324.glsl","category":"fractals","tags":["truchet","recursive-geometry","geometric","illustration"],"description":"Four levels of recursive tile subdivision reveal curved gold inlays on teal enamel, with traveling glints and gentle rotational movement.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geometric"},
+  {"id":325,"name":"Punched Music Roll","source":"library/325.glsl","category":"rhythmic","tags":["bpm","sequencer","mechanical","motion-graphics","illustration"],"description":"A perforated paper roll scrolls through brass rollers at a deterministic tempo, with a read line and synchronized note indicators.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical","bpm":120}
 ]
