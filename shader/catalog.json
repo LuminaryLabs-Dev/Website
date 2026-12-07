@@ -17920,5 +17920,100 @@
       "high"
     ],
     "theme": "mathematics"
+  },
+  {
+    "id": 762,
+    "name": "Barkhausen Domain Plate",
+    "source": "library/762.glsl",
+    "category": "procedural",
+    "tags": [
+      "magnetic-domains",
+      "field-lines",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Copper and deep teal magnetic domains change in pinning-inspired increments under a cycling applied field. Gold boundaries and textured contrast evoke a microscopy plate; illustrative rather than a physical simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "magnetism"
+  },
+  {
+    "id": 763,
+    "name": "Alfvén Flux Tube",
+    "source": "library/763.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "magnetism",
+      "approximation"
+    ],
+    "description": "Helical luminous density filaments travel along a swaying blue flux tube, with front-to-back absorption and emission. A stylized Alfvén-wave-inspired volume, not a magnetohydrodynamic solver.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "plasma"
+  },
+  {
+    "id": 764,
+    "name": "Pewter Repoussé",
+    "source": "library/764.glsl",
+    "category": "materials",
+    "tags": [
+      "relief",
+      "pbr",
+      "ggx",
+      "metallic",
+      "approximation"
+    ],
+    "description": "An aged pewter medallion with raised floral chasing, beaded rim and recessed tarnish. Height-field normals and GGX studio lighting reveal the relief as the light moves.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "metalwork"
+  },
+  {
+    "id": 765,
+    "name": "Silted Stepwell",
+    "source": "library/765.glsl",
+    "category": "environments",
+    "tags": [
+      "architecture",
+      "illustration",
+      "water",
+      "perspective",
+      "approximation"
+    ],
+    "description": "A downward-looking sandstone stepwell with alternating masonry courses, moss-darkened depths and animated turquoise water. Layered projected geometry suggests depth without raymarched architecture.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "architecture"
   }
 ]
