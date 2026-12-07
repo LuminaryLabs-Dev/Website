@@ -8920,5 +8920,9 @@
       "high"
     ],
     "theme": "landscape"
-  }
+  },
+  {"id":382,"name":"Supercell Radar Sweep","source":"library/382.glsl","category":"procedural","tags":["scientific-visualization","radar","storm","approximation"],"description":"A stylized storm reflectivity display with a rotating sweep, hooked precipitation bands, and terrain-like contours. No live weather data.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"weather"},
+  {"id":383,"name":"Catenoid Film Bridge","source":"library/383.glsl","category":"geometry","tags":["raymarching","catenoid","thin-film","approximation"],"description":"An animated hourglass-shaped catenoid with a bounded distance field, metallic rim accents and stylized iridescent film bands.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"kinetic-sculpture"},
+  {"id":384,"name":"Dragonfly Wing Membrane","source":"library/384.glsl","category":"materials","tags":["voronoi","iridescence","microscopy","organic","approximation"],"description":"An illustrated macro specimen with cellular wing venation, longitudinal spars and a slowly drifting iridescent highlight.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"organic"},
+  {"id":385,"name":"Dufaycolor Mosaic","source":"library/385.glsl","category":"optics","tags":["color-screen","photography","magnification","illustration","approximation"],"description":"A stylized additive RGB color-screen photograph of a landscape, with a drifting magnifier revealing the coarse mosaic.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photography"}
 ]
