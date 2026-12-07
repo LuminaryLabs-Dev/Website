@@ -4,6 +4,19 @@ const prev = document.querySelector('#prev'), next = document.querySelector('#ne
 const gl = canvas.getContext('webgl2', {alpha:false, antialias:false, powerPreference:'low-power'});
 let catalog = [], selected = 0, current = null, request, generation = 0, frame = 0, start = 0, last = -Infinity;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const lastShaderCookie = 'luminary_shader_id';
+function rememberedShaderId() {
+  try {
+    return document.cookie.split(';').map(part=>part.trim())
+      .find(part=>part.startsWith(lastShaderCookie+'='))?.slice(lastShaderCookie.length+1) ?? null;
+  } catch { return null; }
+}
+function rememberShader(id) {
+  try {
+    const secure = location.protocol==='https:' ? '; Secure' : '';
+    document.cookie = lastShaderCookie+'='+id+'; Path=/shaders/; Max-Age=31536000; SameSite=Lax'+secure;
+  } catch { /* Persistence is optional. */ }
+}
 function compile(type, source) {
   const s = gl.createShader(type);
   gl.shaderSource(s, source); gl.compileShader(s);
@@ -32,10 +45,18 @@ function draw(now) {
   if(now-last<1000/30-1) return;
   last=now; resize(); gl.viewport(0,0,canvas.width,canvas.height); gl.useProgram(current.p);
   gl.uniform2f(current.resolution,canvas.width,canvas.height); gl.uniform1f(current.time,reduced.matches?0:(now-start)/1000); gl.drawArrays(gl.TRIANGLES,0,3);
+  if(!current.remembered&&!gl.isContextLost()&&gl.getError()===gl.NO_ERROR){
+    current.remembered=true; rememberShader(current.id);
+  }
 }
 function tick(now){frame=0;draw(now);if(!document.hidden&&!reduced.matches&&current&&!gl.isContextLost())frame=requestAnimationFrame(tick);}
 function wake(){if(frame)cancelAnimationFrame(frame);frame=0;last=-Infinity;if(!document.hidden)tick(performance.now());}
-function indexFromUrl(){const id=new URL(location.href).searchParams.get('shader-id');const i=catalog.findIndex(s=>String(s.id)===id);return i<0?0:i;}
+function indexFromUrl(){
+  const explicitId=new URL(location.href).searchParams.get('shader-id');
+  const id=explicitId ?? rememberedShaderId();
+  const i=catalog.findIndex(s=>String(s.id)===id);
+  return i<0?0:i;
+}
 function setUrl(id, mode){const url=new URL(location.href);url.searchParams.set('shader-id',String(id));history[mode+'State'](null,'',url);}
 async function select(index,mode='push'){
   selected=(index+catalog.length)%catalog.length; const item=catalog[selected]; const token=++generation;
@@ -46,7 +67,7 @@ async function select(index,mode='push'){
     const response=await fetch(new URL(item.source,import.meta.url),{signal:request.signal});
     if(!response.ok)throw Error('HTTP '+response.status);const source=await response.text();
     if(token!==generation||gl.isContextLost())return;
-    const candidate=program(source);if(current)gl.deleteProgram(current.p);current=candidate;start=performance.now();document.title=item.name+' — Luminary Labs';canvas.setAttribute('aria-label',item.name);wake();
+    const candidate=program(source);if(current)gl.deleteProgram(current.p);current={...candidate,id:item.id,remembered:false};start=performance.now();document.title=item.name+' — Luminary Labs';canvas.setAttribute('aria-label',item.name);wake();
   }catch(e){if(token!==generation||e.name==='AbortError')return;console.error(e);status.textContent='Shader unavailable. Use an arrow to continue.';}
 }
 async function copy(){if(!current)return;try{await navigator.clipboard.writeText(current.source);status.textContent='Shader copied';setTimeout(()=>{if(status.textContent==='Shader copied')status.textContent='';},1400);}catch{status.textContent='Copy unavailable in this browser.';}}

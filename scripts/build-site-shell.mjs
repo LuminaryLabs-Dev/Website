@@ -20,6 +20,7 @@ const links = [
   { label:'Contact', href:'/contact.html', placement:'top' },
   { label:'Nexus Engine Studio', href:'/nexus-engine-studio/', placement:'extras', icon:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7m-3.5-3.5v7"/>' },
   { label:'Assets', href:'/assets/', placement:'extras', icon:'<path d="m12 2 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V7M12 12v10"/>' },
+  { label:'Shaders', href:'/shaders/', placement:'extras', icon:'<path d="M12 4 4 20h16L12 4Z"/><path d="m1 11 8 3 4 1 9-5M13 15l10 2M13 15l8 7"/>' },
   { label:'Articles', href:'/articles/', placement:'extras', icon:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7m-7 4h7"/>' },
   { label:'Nexus Arcade', href:'/nexus-arcade/', placement:'extras', icon:'<rect x="3" y="8" width="18" height="11" rx="5"/><path d="M8 11v5m-2.5-2.5h5M15.5 12.5h.01M18 15h.01"/>' },
   { label:'APEX Benchworks', href:'/apex', placement:'extras', icon:'<path d="m3 18 9-13 9 13M8 15h8"/>' },
