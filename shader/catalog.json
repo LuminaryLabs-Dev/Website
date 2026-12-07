@@ -3067,5 +3067,121 @@
   {"id":147,"name":"Crimson Velvet Nap","source":"library/147.glsl","category":"materials","tags":["velvet","textile","anisotropic","approximation"],"description":"Draped crimson fabric with directional fiber texture, approximate grazing sheen and slowly moving illumination.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
   {"id":148,"name":"Heliostat Horizon","source":"library/148.glsl","category":"environments","tags":["heliostat","perspective","industrial","approximation"],"description":"A desert solar mirror field recedes toward a receiver tower with animated reflected highlights, atmospheric haze and distant ridges.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"worldbuilding"},
   {"id":149,"name":"Lenticular Postcard","source":"library/149.glsl","category":"optics","tags":["lenticular","interlacing","optical-illusion","approximation"],"description":"A ridged postcard alternates between illustrated day and night mountain scenes through an animated viewing-angle approximation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-art"},
-  {"id":150,"name":"Tensegrity Specimen","source":"library/150.glsl","category":"geometry","tags":["tensegrity","projection","kinetic-sculpture","approximation"],"description":"A rotating projected triangular tensegrity prism with copper compression struts, cyan tension cables and shaded joints; not a physics simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"engineering"}
+  {"id":150,"name":"Tensegrity Specimen","source":"library/150.glsl","category":"geometry","tags":["tensegrity","projection","kinetic-sculpture","approximation"],"description":"A rotating projected triangular tensegrity prism with copper compression struts, cyan tension cables and shaded joints; not a physics simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"engineering"},
+  {
+    "id": 151,
+    "name": "Thermal Diffusion Plate",
+    "source": "library/151.glsl",
+    "category": "procedural",
+    "tags": [
+      "heat-diffusion",
+      "scientific-visualization",
+      "contours",
+      "approximation"
+    ],
+    "description": "Pulsed Gaussian heat fields spread and overlap around six marked sources, with animated isotherms and a measurement grid; an analytic illustration, not a boundary-condition heat solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-visualization"
+  },
+  {
+    "id": 152,
+    "name": "Drowned Colonnade",
+    "source": "library/152.glsl",
+    "category": "environments",
+    "tags": [
+      "analytic-intersection",
+      "architecture",
+      "underwater",
+      "caustics",
+      "approximation"
+    ],
+    "description": "An underwater corridor of analytically intersected pillars and a tiled floor, with fluting, drifting camera motion, stylized caustics and depth attenuation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "underwater"
+  },
+  {
+    "id": 153,
+    "name": "Kiln Glaze",
+    "source": "library/153.glsl",
+    "category": "materials",
+    "tags": [
+      "voronoi",
+      "ceramic",
+      "crazing",
+      "approximation"
+    ],
+    "description": "Celadon-colored ceramic glaze with irregular crack networks, subtle grain and moving highlights; a stylized surface study rather than measured PBR.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ceramics"
+  },
+  {
+    "id": 154,
+    "name": "Diffraction Orders",
+    "source": "library/154.glsl",
+    "category": "optics",
+    "tags": [
+      "diffraction",
+      "interference",
+      "spectrum",
+      "approximation"
+    ],
+    "description": "A wavelength-sampled seven-slit grating pattern with a single-slit envelope, rotating spectral orders and an illustrative measurement scale.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 155,
+    "name": "Cantor Mosaic",
+    "source": "library/155.glsl",
+    "category": "fractals",
+    "tags": [
+      "cantor-set",
+      "ternary",
+      "geometric",
+      "fractal"
+    ],
+    "description": "A finite Cartesian Cantor set rendered as a framed bronze and blue mosaic, with recursive ternary deletion, beveled subdivisions and traveling level illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  }
 ]
