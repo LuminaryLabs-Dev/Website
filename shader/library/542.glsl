@@ -1,0 +1,7 @@
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y);vec3 c=mix(vec3(.018,.037,.057),vec3(.08,.15,.18),exp(-dot(p,p)*.8));
+ float grid=max(1.-smoothstep(.004,.009,abs(fract(p.x*8.)-.5)),1.-smoothstep(.004,.009,abs(fract(p.y*8.)-.5)));c+=.011*grid;
+ float tank=max(abs(p.x)-.83,abs(p.y+.48)-.19);c=mix(c,vec3(.025,.16,.22)+.025*sin(30.*p.y+uTime),1.-smoothstep(-aa,aa,tank));c+=vec3(.15,.37,.42)*(1.-smoothstep(aa,3.*aa,abs(tank)));c+=vec3(.13,.52,.49)*exp(-pow(abs((p.y+.31)/(.006+aa)),2.))*(1.-smoothstep(.80,.83,abs(p.x)));
+ for(int j=0;j<5;j++){float i=float(j),x=(i-2.)*.29,r=.047+i*.014;vec2 q=p-vec2(x,0);float h=-.31+.86*.047/r*(.84+.12*sin(uTime*.55));float d=max(abs(q.x)-r,abs(q.y-.03)-.68);float glass=1.-smoothstep(-aa,aa,d);float arc=r*.65*(1.-pow(abs(clamp(abs(q.x)/r,0.,1.)),2.));float m=h-arc;float liquid=glass*(1.-smoothstep(m-aa,m+aa,q.y));float cyl=sqrt(max(0.,1.-q.x*q.x/(r*r)));vec3 tint=mix(vec3(.02,.28,.33),vec3(.12,.68,.66),cyl);c=mix(c,tint,liquid*.9);c+=glass*vec3(.19,.32,.39)*pow(abs(1.-cyl),3.);c+=glass*vec3(.5,.85,.89)*exp(-pow(abs((q.x+r*.58)/(.006+aa)),2.))*.50; c+=glass*vec3(.09,.22,.25)*exp(-pow(abs((q.x-r*.72)/(.004+aa)),2.));c+=liquid*vec3(.3,.8,.74)*exp(-pow(abs((q.y-m)/(.008+aa)),2.));float tick=1.-smoothstep(.003,.007,abs(fract((q.y+.65)*12.)-.5)/12.);c+=vec3(.18,.25,.26)*tick*step(r+.009,abs(q.x))*step(abs(q.x),r+.028)*step(abs(q.y-.03),.65);}
+ c*=.85+.15*exp(-dot(p,p));color=vec4(clamp(c,0.,1.),1.);
+}
