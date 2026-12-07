@@ -4553,5 +4553,121 @@
       "standard",
       "high"
     ]
+  },
+  {
+    "id": 196,
+    "name": "Fluted Alabaster",
+    "source": "library/196.glsl",
+    "category": "materials",
+    "tags": [
+      "raymarching",
+      "alabaster",
+      "fluting",
+      "approximation"
+    ],
+    "description": "A carved stone vessel with procedural laminar coloration, fluted relief and a moving studio light; an opaque material study rather than subsurface scattering.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "stone"
+  },
+  {
+    "id": 197,
+    "name": "Kelvin Wake",
+    "source": "library/197.glsl",
+    "category": "environments",
+    "tags": [
+      "kelvin-wake",
+      "water",
+      "waves",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An overhead view of a small boat with an animated wedge of chevron-like wake crests and surface ripples; an illustrative approximation, not a fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ocean"
+  },
+  {
+    "id": 198,
+    "name": "Loxodrome Instrument",
+    "source": "library/198.glsl",
+    "category": "geometry",
+    "tags": [
+      "loxodrome",
+      "spherical-geometry",
+      "parametric",
+      "scientific-visualization"
+    ],
+    "description": "Opposing constant-bearing spiral families and latitude rings rotate on an analytically projected sphere with shaded depth.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "navigation"
+  },
+  {
+    "id": 199,
+    "name": "Photoelastic Load",
+    "source": "library/199.glsl",
+    "category": "optics",
+    "tags": [
+      "photoelasticity",
+      "interference",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "An illuminated plate displays changing spectral fringe patterns under an illustrative two-point stress field; not a quantitative stress analysis.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "laboratory"
+  },
+  {
+    "id": 200,
+    "name": "Takagi Spectrum",
+    "source": "library/200.glsl",
+    "category": "fractals",
+    "tags": [
+      "takagi-curve",
+      "dyadic-series",
+      "fractal",
+      "illustration"
+    ],
+    "description": "Nine layered profiles derived from a finite dyadic triangular-wave series, with animated lateral phase and luminous relief.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
   }
 ]
