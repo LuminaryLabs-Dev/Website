@@ -13923,5 +13923,97 @@
       "standard",
       "high"
     ]
+  },
+  {
+    "id": 738,
+    "name": "Arnold Tongue Atlas",
+    "source": "library/738.glsl",
+    "category": "procedural",
+    "tags": [
+      "circle-map",
+      "frequency-locking",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A finite-iteration driven circle map estimates rotation number and proximity to low-denominator rational rates across two parameter axes, with a scanning light and contrasting mode-locking regions. An illustrative numerical estimate, not an exact phase boundary.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific"
+  },
+  {
+    "id": 739,
+    "name": "Orbital Lantern",
+    "source": "library/739.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "molecular-orbital",
+      "approximation"
+    ],
+    "description": "Four rotating signed orbital-inspired lobes, with contrasting phase colors and soft isodensity shells integrated using front-to-back emission and extinction. An artistic field, not a normalized quantum-mechanical orbital.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific"
+  },
+  {
+    "id": 740,
+    "name": "Snow Bamboo",
+    "source": "library/740.glsl",
+    "category": "environments",
+    "tags": [
+      "illustration",
+      "botanical",
+      "wind",
+      "snow"
+    ],
+    "description": "Layered ink-green bamboo stems and varied leaf clusters sway against pale textured paper as snow drifts through a winter grove. A procedural two-dimensional illustration.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter"
+  },
+  {
+    "id": 741,
+    "name": "Viviani Window",
+    "source": "library/741.glsl",
+    "category": "geometry",
+    "tags": [
+      "parametric",
+      "analytic-intersection",
+      "scientific-visualization",
+      "geometry"
+    ],
+    "description": "A luminous sampled curve traces the exact sphere-cylinder intersection known as Viviani's curve, viewed through a rotating translucent graticule with depth-tinted highlights.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
   }
 ]
