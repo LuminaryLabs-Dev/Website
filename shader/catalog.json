@@ -2822,7 +2822,7 @@
       "lucas-theorem",
       "fractal"
     ],
-    "description": "Twenty-seven rows of Pascal's triangle colored by binomial residues modulo three, with animated row illumination.",
+    "description": "Eighty-one rows of Pascal's triangle colored by binomial residues modulo three using Lucas's theorem, presented on a slowly rotating spectral glass prism with animated row illumination.",
     "dimension": "2d",
     "complexity": "intermediate",
     "motion": "continuous",
