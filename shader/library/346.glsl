@@ -1,0 +1,6 @@
+float batikLine(float d,float w){return 1.-smoothstep(w,w+4.1/min(uResolution.x,uResolution.y),abs(d));}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);vec2 q=rot(.12)*p*2.05+vec2(.045*sin(uTime*.25),.035*cos(uTime*.25));q.x+=.5*mod(floor(q.y+.5),2.);vec2 id=floor(q+.5),f=fract(q+.5)-.5;f+=.011*vec2(noise2(q*20.),noise2(q*20.+15.));
+ float r=length(f),a=r>1e-6?atan(f.y,f.x):0.;float petal=r-.25-.115*cos(6.*a);float wax=max(batikLine(petal,.011),batikLine(r-.397,.007));wax=max(wax,batikLine(r-.075,.012));float ve=abs(sin(6.*a))*r;wax=max(wax,batikLine(ve,.005)*(1.-smoothstep(.19,.30,r)));float dotM=1.-smoothstep(.014,.023,length(abs(f)-vec2(.43,.30)));wax=max(wax,dotM);
+ float diamond=abs(abs(f.x)+abs(f.y)-.75);wax=max(wax,batikLine(diamond,.006)*smoothstep(.40,.48,max(abs(f.x),abs(f.y))));float dye=fb(p*5.);vec3 c=mix(vec3(.025,.07,.13),vec3(.075,.28,.36),dye);float fill=(1.-smoothstep(-.025,.02,petal))*(1.-wax);c=mix(c,mix(vec3(.44,.13,.065),vec3(.83,.40,.13),dye),fill);c=mix(c,vec3(.91,.77,.50),wax);float thread=.5+.25*sin(q.x*115.)+.25*sin(q.y*115.);float crack=abs(noise2(q*27.)-.5);c*=.84+.16*thread;c=mix(c,vec3(.09,.13,.16),.38*(1.-smoothstep(.008,.028,crack))*wax);color=vec4(clamp(c,0.,1.),1.);
+}
