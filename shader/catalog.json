@@ -6142,5 +6142,99 @@
     ],
     "theme": "botanical",
     "duration": 32
+  },
+  {
+    "id": 350,
+    "name": "Dew Web",
+    "source": "library/350.glsl",
+    "category": "geometry",
+    "tags": [
+      "radial-geometry",
+      "botanical",
+      "droplets",
+      "specular"
+    ],
+    "description": "A dew-laden orb web sways against soft woodland bokeh as directional highlights travel along its silk.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "nature"
+  },
+  {
+    "id": 351,
+    "name": "Sastrugi Traverse",
+    "source": "library/351.glsl",
+    "category": "environments",
+    "tags": [
+      "terrain",
+      "snow",
+      "perspective",
+      "atmospheric"
+    ],
+    "description": "A moving view across wind-sculpted snow ridges with low sunlight, distant mountains and drifting cirrus.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "polar"
+  },
+  {
+    "id": 352,
+    "name": "Scratch Hologram",
+    "source": "library/352.glsl",
+    "category": "optics",
+    "tags": [
+      "reflection",
+      "scratch-holography",
+      "specular",
+      "engraving",
+      "approximation"
+    ],
+    "description": "Engraved arcs form a kinetic rosette as moving directional highlights sweep across brushed metal.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 353,
+    "name": "Silicate Thin Section",
+    "source": "library/353.glsl",
+    "category": "materials",
+    "tags": [
+      "birefringence",
+      "microscopy",
+      "voronoi",
+      "mineral",
+      "approximation"
+    ],
+    "description": "A stylized petrographic thin section reveals rotating extinction, interference colors and fractured mineral grains.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
   }
 ]
