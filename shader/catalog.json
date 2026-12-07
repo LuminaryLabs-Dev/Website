@@ -12592,5 +12592,104 @@
 {"id":578,"name":"Riemann Branch Loom","source":"library/578.glsl","category":"procedural","tags":["complex-plane","scientific-visualization","branch-cut","domain-coloring"],"description":"Paired phase-colored square-root branches with concentric magnitude contours, rotating branch cuts and a responsive two-panel composition.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"complex-analysis"},
 {"id":579,"name":"Twist-Fold Lantern","source":"library/579.glsl","category":"geometry","tags":["folded-paper","projection","kinetic-sculpture","approximation"],"description":"A rotating six-sided folded lantern expands and twists through depth-sorted perspective triangles, with contrasting teal and copper facets. Stylized rather than a rigid origami simulation.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"origami"},
 {"id":580,"name":"Rime Telegraph","source":"library/580.glsl","category":"environments","tags":["layered-landscape","snow","illustration","particles"],"description":"Rime-coated poles and sagging telegraph lines cross a textured snowy hillside beneath layered blue mountains and drifting snow.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter"},
-{"id":581,"name":"Thermochromic Foil","source":"library/581.glsl","category":"materials","tags":["thermochromic","heat-diffusion","surface-detail","approximation"],"description":"A framed brushed foil specimen changes from cool teal to amber and red under animated analytic heat spots, with concentric thermal bands and directional sheen; not a physical heat solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"thermal-materials"}
+{"id":581,"name":"Thermochromic Foil","source":"library/581.glsl","category":"materials","tags":["thermochromic","heat-diffusion","surface-detail","approximation"],"description":"A framed brushed foil specimen changes from cool teal to amber and red under animated analytic heat spots, with concentric thermal bands and directional sheen; not a physical heat solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"thermal-materials"},
+  {
+    "id": 582,
+    "name": "Riveted Duralumin",
+    "source": "library/582.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "metallic",
+      "riveted-panels",
+      "relief"
+    ],
+    "description": "Rotating aircraft-metal specimen with staggered plates, brass rivets, antialiased brushing and studio reflections.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 583,
+    "name": "Predator-Prey Reef",
+    "source": "library/583.glsl",
+    "category": "simulations",
+    "tags": [
+      "cellular-automata",
+      "predator-prey",
+      "feedback",
+      "ecology",
+      "scientific-visualization"
+    ],
+    "description": "Local stochastic predator-prey transitions spread teal prey and amber predators across a persistent 128 by 128 periodic lattice.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "emergent",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 584,
+    "name": "Balloon Passage",
+    "source": "library/584.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "narrative",
+      "landscape",
+      "illustration",
+      "flight"
+    ],
+    "description": "A 32-second illustrated balloon ascent, crossing and return above layered mountains and forests.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "cinematic",
+    "duration": 32,
+    "bpm": 120
+  },
+  {
+    "id": 585,
+    "name": "Modular Chordwheel",
+    "source": "library/585.glsl",
+    "category": "geometry",
+    "tags": [
+      "modular-arithmetic",
+      "chord-diagram",
+      "geometric",
+      "number-theory",
+      "scientific-visualization"
+    ],
+    "description": "Forty-eight circular endpoints form a glowing chord diagram as the angular multiplication factor moves continuously between two and five.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  }
 ]
