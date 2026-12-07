@@ -2332,16 +2332,16 @@
   },
   {
     "id": 105,
-    "name": "Quasicrystal Pavilion",
+    "name": "Bubble Chamber",
     "source": "library/105.glsl",
     "category": "procedural",
     "tags": [
-      "quasiperiodic",
-      "interference",
-      "geometric",
+      "particle-tracks",
+      "scientific-visualization",
+      "curves",
       "approximation"
     ],
-    "description": "Five noncommensurate plane-wave families form a shifting bronze-and-teal interference mosaic with simulated beveled seams.",
+    "description": "An illustrative vapor chamber with opposing curved trajectories, evolving luminous bubble tracks and bounded quality-dependent detail; not a physical particle simulation.",
     "dimension": "2d",
     "complexity": "intermediate",
     "motion": "continuous",
@@ -2351,7 +2351,7 @@
       "standard",
       "high"
     ],
-    "theme": "architectural"
+    "theme": "scientific-visualization"
   },
   {"id":106,"name":"Harmonograph Etude","source":"library/106.glsl","category":"procedural","tags":["harmonics","parametric","illustration"],"description":"A luminous damped harmonic curve traces an evolving figure on a dark instrument dial.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
   {"id":107,"name":"Fresnel Beacon","source":"library/107.glsl","category":"optics","tags":["fresnel-lens","faceting","approximation"],"description":"An illustrative segmented lighthouse lens with sweeping illumination, concentric glass facets and a bolted brass rim; not optical ray tracing.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},

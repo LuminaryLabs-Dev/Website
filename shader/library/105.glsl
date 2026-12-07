@@ -1,6 +1,3 @@
-// Quasicrystal Pavilion — five-fold nonperiodic interference mosaic.
-void mainImage(out vec4 color,in vec2 pixel){
- vec2 p=uvp(pixel);float t=uTime*.18;vec2 q=rot(.07*sin(t))*p*11.;float field=0.,edges=0.,bevel=0.;
- for(int i=0;i<5;i++){float a=float(i)*PI*.4;vec2 d=vec2(cos(a),sin(a));float wave=dot(q,d)+.5*sin(t+float(i)*1.2);field+=cos(wave);edges=max(edges,exp(-abs(sin(wave*.5))*22.));bevel=max(bevel,exp(-abs(sin(wave*.5+.045))*28.));}
- float facet=floor((field+5.)*1.5)/15.;vec3 c=mix(vec3(.035,.13,.22),vec3(.78,.45,.14),facet);c+=vec3(.24,.50,.66)*pow(sat(field*.2+.5),3.); float shine=pow(.5+.5*cos(field*1.7+q.x*.2-t),8.); c+=vec3(.23,.16,.07)*shine;c*=.87+.13*noise2(p*150.);c=mix(c,vec3(.025,.045,.07),edges*.85);c+=vec3(.36,.25,.12)*bevel*(1.-edges);c*=.80+.20*exp(-dot(p,p)*.18);color=vec4(clamp(c,0.,1.),1.);
-}
+// Bubble Chamber — illustrative curved trajectories with discrete vapor bubbles.
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);float t=uTime*.35;vec3 c=vec3(.024,.043,.052)+vec3(.055,.075,.07)*exp(-dot(p,p)*1.1);c+=.015*(noise2(pixel*.45)-.5);for(int i=0;i<16;i++){if(i>=12&&uQuality<.5)break;float j=float(i);float a=j*2.399;vec2 center=vec2(cos(a),sin(a))*(.17+.043*j);float radius=length(center)+.04*sin(j*2.);vec2 q=p-center;float r=length(q);float ang=r<.000001?0.:atan(q.y,q.x);float signDir=mod(j,3.)<.5?-1.:1.;float phase=mod((ang-a-PI)*signDir,2.*PI);float extent=(1.6+.05*j)*(.70+.30*sin(t+j*.16));float reveal=smoothstep(0.,.08,phase)*(1.-smoothstep(extent,extent+.24,phase));float track=exp(-abs(r-radius)*min(260.,uResolution.y*.75))*reveal;float halo=exp(-abs(r-radius)*65.)*reveal;float dots=pow(.5+.5*cos(ang*(55.+j*3.)-t*3.),4.);vec3 ink=mix(vec3(.36,.67,.70),vec3(.91,.83,.56),step(.7,h2(vec2(j,2.))));c+=ink*(track*(.25+.75*dots)+halo*.17);}
+ c+=vec3(.25,.31,.26)*exp(-length(p)*23.)*(.75+.25*sin(t*5.));c*=.82+.18*exp(-dot(p,p)*.5);color=vec4(clamp(c,0.,1.),1.);}
