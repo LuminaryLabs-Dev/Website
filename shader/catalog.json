@@ -12588,5 +12588,9 @@
       "high"
     ],
     "theme": "mycology"
-  }
+  },
+{"id":578,"name":"Riemann Branch Loom","source":"library/578.glsl","category":"procedural","tags":["complex-plane","scientific-visualization","branch-cut","domain-coloring"],"description":"Paired phase-colored square-root branches with concentric magnitude contours, rotating branch cuts and a responsive two-panel composition.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"complex-analysis"},
+{"id":579,"name":"Twist-Fold Lantern","source":"library/579.glsl","category":"geometry","tags":["folded-paper","projection","kinetic-sculpture","approximation"],"description":"A rotating six-sided folded lantern expands and twists through depth-sorted perspective triangles, with contrasting teal and copper facets. Stylized rather than a rigid origami simulation.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"origami"},
+{"id":580,"name":"Rime Telegraph","source":"library/580.glsl","category":"environments","tags":["layered-landscape","snow","illustration","particles"],"description":"Rime-coated poles and sagging telegraph lines cross a textured snowy hillside beneath layered blue mountains and drifting snow.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter"},
+{"id":581,"name":"Thermochromic Foil","source":"library/581.glsl","category":"materials","tags":["thermochromic","heat-diffusion","surface-detail","approximation"],"description":"A framed brushed foil specimen changes from cool teal to amber and red under animated analytic heat spots, with concentric thermal bands and directional sheen; not a physical heat solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"thermal-materials"}
 ]
