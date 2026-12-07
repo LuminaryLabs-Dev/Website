@@ -1801,10 +1801,14 @@
     "tags": [
       "geometric",
       "kinetic-sculpture",
+      "hierarchical-motion",
+      "pendulum",
+      "brass",
+      "enamel",
       "sdf",
       "approximation"
     ],
-    "description": "A hanging kinetic sculpture with rotating arms, foreshortened pendants and approximate wall shadows.",
+    "description": "A five-tier brass mobile with coupled oscillation, swinging enamel pendants, faceted forms and soft studio shadows.",
     "dimension": "2.5d",
     "complexity": "intermediate",
     "motion": "continuous",
