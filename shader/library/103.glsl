@@ -30,8 +30,8 @@ void mainImage(out vec4 color,in vec2 pixel){
  water+=vec3(.085,.27,.25)*core*(.22+.78*(1.-depth));
  water+=vec3(.035,.125,.12)*ripple*broad*(.3+.7*(1.-depth));
  vec3 snow=vec3(0.);float trans=1.;
- for(int i=0;i<11;i++){
-  if(i>=7&&uQuality<.5)break;
+ for(int i=0;i<12;i++){
+  if(i>=8&&uQuality<.5)break;
   float layer=float(i);float z=.18+layer*.225;float scale=5.8+z*2.2;
   vec2 drift=current*(.42+z*.06)+vec2(.10*sin(t*.13+z*1.9),t*(.085+z*.016)+z*4.31);
   vec2 grid=(q+drift)*scale;
@@ -42,7 +42,7 @@ void mainImage(out vec4 color,in vec2 pixel){
   f-=center*.82;
   float angle=(randomPair.x-randomPair.y)*1.35+atan(current.y,current.x)*.16;
   vec2 local=rot(angle)*f;
-  float radius=mix(.032,.178,pow(rnd,1.28))*(1.16-.10*z);
+  float radius=mix(.032,.185,pow(rnd,1.28))*(1.16-.10*z);
   float radial=length(local*vec2(.92,1.08));
   float soft=exp(-pow(radial/max(.012,radius),2.)*1.48);
   float shard=exp(-pow(local.x/(radius*.78),2.)-pow(local.y/(radius*1.42),2.));
@@ -51,9 +51,9 @@ void mainImage(out vec4 color,in vec2 pixel){
   float beam=sat(b0*.96+b1*.69+b2*.38);
   float attenuation=exp(-z*.48);
   float light=.16+beam*1.42;
-  vec3 particle=mix(vec3(.045,.15,.20),vec3(.72,.93,.87),sat(light*.62));
-  snow+=trans*particle*flake*(.10+.59*beam)*attenuation*(.56+.72*rnd);
-  snow+=trans*vec3(.42,.82,.77)*glint*.25*attenuation;
+  vec3 particle=mix(vec3(.055,.17,.22),vec3(.80,.96,.91),sat(light*.62));
+  snow+=trans*particle*flake*(.11+.64*beam)*attenuation*(.58+.72*rnd);
+  snow+=trans*vec3(.46,.86,.81)*glint*.29*attenuation;
   trans*=exp(-.0045-.0065*rnd);
  }
  float dust=pow(sat((flowNoise-.78)*4.2),3.)*(.22+.78*sat(broad));
