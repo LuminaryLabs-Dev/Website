@@ -2121,4 +2121,120 @@
   {"id":93,"name":"Phonograph Groove","source":"library/093.glsl","category":"materials","tags":["vinyl","grooves","anisotropy","approximation"],"description":"A revolving vinyl record with fine radial groove reflections, a rotating printed label and an illustrative tonearm; no audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"analog-audio"},
   {"id":94,"name":"Seismic Section","source":"library/094.glsl","category":"procedural","tags":["seismic-waves","geology","scientific-visualization","approximation"],"description":"Two animated illustrative seismic wavefronts propagate across folded and faulted strata; not a physical wave solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
   {"id":95,"name":"Sundial Courtyard","source":"library/095.glsl","category":"environments","tags":["analytic-intersection","architecture","perspective","shadows"],"description":"A sunlit colonnade of analytic cylinders, tiled pavement and crossbeams with slowly changing approximate cast shadows.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"}
+,
+  {
+    "id": 96,
+    "name": "Estuary Veins",
+    "source": "library/096.glsl",
+    "category": "environments",
+    "tags": [
+      "tidal-channels",
+      "aerial",
+      "terrain",
+      "approximation"
+    ],
+    "description": "An aerial view of branching tidal channels with moving waterlines, sediment and shoreline detail.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "estuary"
+  },
+  {
+    "id": 97,
+    "name": "Lacquer Inlay",
+    "source": "library/097.glsl",
+    "category": "materials",
+    "tags": [
+      "lacquer",
+      "metallic-foil",
+      "fan-pattern",
+      "approximation"
+    ],
+    "description": "Repeating lacquer and gold foil fan motifs with an animated directional glint; stylized material approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "decorative-arts"
+  },
+  {
+    "id": 98,
+    "name": "Quasicrystal Lantern",
+    "source": "library/098.glsl",
+    "category": "geometry",
+    "tags": [
+      "quasicrystal",
+      "five-direction-lattice",
+      "interference",
+      "faceting"
+    ],
+    "description": "Five superposed directional lattices with colored facets, moving phase and gold intersections.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geometric-art"
+  },
+  {
+    "id": 99,
+    "name": "Kinetic Ribbon Sculpture",
+    "source": "library/099.glsl",
+    "category": "geometry",
+    "tags": [
+      "lissajous",
+      "parametric",
+      "depth-shading",
+      "kinetic-sculpture"
+    ],
+    "description": "A rotating projected three-dimensional Lissajous curve with depth-ranked segments and a rounded illuminated profile.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-art"
+  },
+  {
+    "id": 100,
+    "name": "Catoptric Pavilion",
+    "source": "library/100.glsl",
+    "category": "optics",
+    "tags": [
+      "analytic-intersection",
+      "reflection",
+      "cylindrical-mirror",
+      "approximation"
+    ],
+    "description": "An analytic cylindrical mirror reflecting an animated patterned floor in a stylized atmospheric pavilion.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-art"
+  }
 ]
