@@ -1,2 +1,62 @@
-// Cantor Mosaic: ternary digit masks reveal a finite Cartesian Cantor set.
-void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel),q=p*.60+.5;vec3 c=vec3(.020,.027,.045);if(all(greaterThanEqual(q,vec2(0)))&&all(lessThanEqual(q,vec2(1)))){float level=0.,line=0.,scale=1.;vec2 local=q;for(int i=0;i<5;i++){vec2 d=floor(q*3.);vec2 f=fract(q*3.);local=f;float edge=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float aa=max(.008,scale*1.2/min(uResolution.x,uResolution.y));line=max(line,(1.-smoothstep(aa,2.*aa,edge))*.75);if(d.x==1.||d.y==1.)break;q=f;level+=1.;scale*=3.;}float pulse=.5+.5*sin(level*1.55-uTime*.9);c=mix(vec3(.026,.12,.18),vec3(.92,.48,.14),sqrt(level/5.));c*=.72+.28*pulse;float bevel=min(min(local.x,1.-local.x),min(local.y,1.-local.y));c*=.75+.25*smoothstep(0.,.14,bevel);c=mix(c,vec3(.80,.70,.44),line*.42);}float edge=abs(max(abs(p.x),abs(p.y))-.84);c+=vec3(.36,.22,.09)*exp(-edge*180.);float halo=exp(-abs(max(abs(p.x),abs(p.y))-.90)*60.);c+=vec3(.06,.10,.14)*halo;color=vec4(clamp(c,0.,1.),1.);}
+// Cantor Mosaic: a traveling glint crosses recursive bronze and lapis tesserae.
+void mainImage(out vec4 color,in vec2 pixel){
+    vec2 p=uvp(pixel);
+    float minRes=min(uResolution.x,uResolution.y);
+    vec2 q=p*.56+.5;
+    float radius=max(abs(p.x),abs(p.y));
+    vec3 c=vec3(.007,.012,.024)*(0.78+0.22*exp(-dot(p,p)*.15));
+
+    if(all(greaterThanEqual(q,vec2(0.)))&&all(lessThanEqual(q,vec2(1.)))){
+        vec2 cell=q,local=q,path=vec2(0.);
+        float level=5.,invScale=1.;
+        for(int i=0;i<5;i++){
+            vec2 digit=floor(cell*3.);
+            vec2 f=fract(cell*3.);
+            path=path*3.+digit;
+            local=f;
+            invScale/=3.;
+            if((digit.x>.5&&digit.x<1.5)||(digit.y>.5&&digit.y<1.5)){
+                level=float(i);break;
+            }
+            cell=f;
+        }
+        vec2 cellPosition=(path+local)*invScale;
+        float edge=min(min(local.x,1.-local.x),min(local.y,1.-local.y));
+        float aa=max(1.12/(invScale*minRes),.0008);
+        float rim=1.-smoothstep(0.,aa*.55,edge);
+        float bevel=smoothstep(.012,.17,edge);
+        float levelT=pow(clamp(level/5.,0.,1.),.79248125);
+        float seed=h2(path+vec2(17.3,9.1));
+        vec3 lapis=mix(vec3(.025,.105,.17),vec3(.08,.28,.36),seed*.30);
+        vec3 bronze=mix(vec3(.44,.20,.08),vec3(.98,.62,.26),seed*.38);
+        vec3 base=mix(lapis,bronze,sqrt(levelT));
+        float accent=smoothstep(.72,.98,seed)*(.12+.20*levelT);
+        base=mix(base,vec3(.07,.31,.39),accent);
+        float faceLight=.84+.16*(.55*(1.-local.y)+.45*local.x);
+        float faceShade=.76+.24*bevel;
+        float top=1.-smoothstep(0.,aa*1.35,local.y);
+        float left=1.-smoothstep(0.,aa*1.35,local.x);
+        float bottom=1.-smoothstep(0.,aa*1.35,1.-local.y);
+        float right=1.-smoothstep(0.,aa*1.35,1.-local.x);
+        float insetLine=1.-smoothstep(aa*.55,aa*1.35,abs(edge-.17));
+        float insetEnable=1.-smoothstep(1.5,2.5,level);
+        float wavePhase=fract(uTime*.055+dot(cellPosition,vec2(.72,.48))-level*.16);
+        float waveD=(wavePhase-.5)*7.;
+        float wave=exp(-waveD*waveD);
+        c=base*faceLight*faceShade;
+        c=mix(c,base*.46,rim*.28);
+        c+=vec3(.15,.082,.030)*(top+left)*.12;
+        c-=base*(bottom+right)*.055;
+        c+=base*insetLine*insetEnable*.085;
+        c+=vec3(.36,.205,.082)*wave*.56;
+        c+=vec3(.04,.16,.21)*wave*.19;
+    }
+
+    float frameA=1.-smoothstep(.0016,.0042,abs(radius-.914));
+    float frameB=1.-smoothstep(.0014,.0037,abs(radius-.936));
+    float frameShade=exp(-abs(radius-.925)*78.);
+    c+=vec3(.70,.43,.20)*frameA*.72;
+    c+=vec3(.075,.24,.30)*frameB*.62;
+    c+=vec3(.04,.09,.13)*frameShade*.28;
+    color=vec4(clamp(c,0.,1.),1.);
+}
