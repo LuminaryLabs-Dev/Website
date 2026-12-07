@@ -11424,5 +11424,100 @@
       "high"
     ],
     "theme": "optical-instruments"
+  },
+  {
+    "id": 506,
+    "name": "Fiber Bundle Endoscope",
+    "source": "library/506.glsl",
+    "category": "optics",
+    "tags": [
+      "fiber-optics",
+      "microscopy",
+      "hexagonal-sampling",
+      "approximation"
+    ],
+    "description": "A rotating fluorescent specimen is sampled into individual hexagonally packed optical fiber cores inside an instrument rim; an illustrative image-transfer approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microscopy"
+  },
+  {
+    "id": 507,
+    "name": "Minkowski Coastline",
+    "source": "library/507.glsl",
+    "category": "fractals",
+    "tags": [
+      "minkowski-curve",
+      "recursive-geometry",
+      "contours",
+      "approximation"
+    ],
+    "description": "An eight-segment orthogonal Minkowski generator recurses at multiple scales, with approximate nearest-child contours, a drafting grid and slowly traveling contour illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geometry"
+  },
+  {
+    "id": 508,
+    "name": "Moon Rabbit Shadow Theatre",
+    "source": "library/508.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "silhouette",
+      "kinetic-sculpture",
+      "illustration"
+    ],
+    "description": "A rabbit shadow puppet hops across a layered moonlit stage, turns and returns beneath a moving moon and velvet curtains over a 24-second loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "theatre",
+    "duration": 24
+  },
+  {
+    "id": 509,
+    "name": "Talus Basin",
+    "source": "library/509.glsl",
+    "category": "simulations",
+    "tags": [
+      "thermal-erosion",
+      "height-field",
+      "feedback",
+      "terrain",
+      "approximation"
+    ],
+    "description": "Persistent four-neighbor thresholded downhill height transfer smooths a terrain field; hill shading, initial elevation and erosion/deposition maps expose the evolving state.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "terrain",
+    "requiresExtension": "EXT_color_buffer_float"
   }
 ]
