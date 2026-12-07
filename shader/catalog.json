@@ -18595,5 +18595,108 @@
       "high"
     ],
     "theme": "mechanical"
-  }
+  },
+    {
+      "id": 806,
+      "name": "Hyperbolic Loom",
+      "source": "library/806.glsl",
+      "category": "geometry",
+      "tags": [
+        "hyperbolic-geometry",
+        "poincare-disk",
+        "geodesic",
+        "non-euclidean",
+        "curved-lines",
+        "mathematical-visualization"
+      ],
+      "description": "An analytic geodesic weave in the Poincare disk, with hyperbolic radial spacing, orthogonal boundary arcs and animated luminous intersections; a mathematical visualization rather than a discrete polygon tiling.",
+      "dimension": "2d",
+      "complexity": "advanced",
+      "motion": "continuous",
+      "renderMode": "single-pass",
+      "requires": [],
+      "quality": [
+        "standard",
+        "high"
+      ],
+      "theme": "hyperbolic-geometry"
+    },
+    {
+      "id": 807,
+      "name": "Bragg Hologram",
+      "source": "library/807.glsl",
+      "category": "optics",
+      "tags": [
+        "holography",
+        "bragg-grating",
+        "interference",
+        "diffraction",
+        "spectral",
+        "optical-volume",
+        "approximation"
+      ],
+      "description": "A stylized volume hologram records coherent reference and object-wave interference in a glass plate, with angle-selective Bragg bands and spectral reconstruction; illustrative, not a calibrated optical simulation.",
+      "dimension": "2.5d",
+      "complexity": "advanced",
+      "motion": "continuous",
+      "renderMode": "single-pass",
+      "requires": [],
+      "quality": [
+        "standard",
+        "high"
+      ],
+      "theme": "holography"
+    },
+    {
+      "id": 808,
+      "name": "Skyrmion Atlas",
+      "source": "library/808.glsl",
+      "category": "procedural",
+      "tags": [
+        "skyrmion",
+        "spin-texture",
+        "topological-charge",
+        "magnetism",
+        "vector-field",
+        "scientific-visualization",
+        "approximation"
+      ],
+      "description": "An analytic Bloch-type skyrmion lattice maps in-plane spin direction and out-of-plane polarity to a chromatic field plate with moving excitation accents; a field visualization, not a micromagnetic simulation.",
+      "dimension": "2d",
+      "complexity": "advanced",
+      "motion": "continuous",
+      "renderMode": "single-pass",
+      "requires": [],
+      "quality": [
+        "standard",
+        "high"
+      ],
+      "theme": "magnetism"
+    },
+    {
+      "id": 809,
+      "name": "Poincaré Sphere Atlas",
+      "source": "library/809.glsl",
+      "category": "optics",
+      "tags": [
+        "poincare-sphere",
+        "stokes-parameters",
+        "polarization",
+        "great-circle",
+        "state-space",
+        "mesh",
+        "scientific-visualization"
+      ],
+      "description": "A rotating Poincare sphere maps Stokes polarization states with latitude and longitude coordinates, great-circle trajectories and a moving state marker; a mesh-based optical instrument visualization.",
+      "dimension": "3d",
+      "complexity": "advanced",
+      "motion": "continuous",
+      "renderMode": "mesh",
+      "requires": [],
+      "quality": [
+        "standard",
+        "high"
+      ],
+      "theme": "polarization-state"
+    }
 ]
