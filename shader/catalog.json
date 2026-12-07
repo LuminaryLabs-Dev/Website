@@ -12290,5 +12290,9 @@
     ],
     "theme": "optical-phenomena",
     "duration": 16
-  }
+  },
+{"id":554,"name":"Joukowski Wind Tunnel","source":"library/554.glsl","category":"procedural","tags":["complex-plane","potential-flow","streamlines","scientific-visualization","approximation"],"description":"A gold airfoil in an animated teal streamline field derived from inverse Joukowski mapping and idealized circulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"aerodynamics"},
+{"id":555,"name":"Millefiori Cane","source":"library/555.glsl","category":"materials","tags":["glass","floral","voronoi","surface-detail","approximation"],"description":"A rotating polished glass cane cross-section with multicolored floral inclusions and stationary studio highlights; stylized material lighting.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"glasswork"},
+{"id":556,"name":"Calcite Grotto","source":"library/556.glsl","category":"environments","tags":["layered-landscape","cave","water","reflections","illustration"],"description":"Layered calcite stalactites and stalagmites frame a turquoise grotto, reflected in animated rippling water.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"cave"},
+{"id":557,"name":"Cepheid Breath","source":"library/557.glsl","category":"procedural","tags":["stellar-pulsation","granulation","cosmic","scientific-visualization","approximation"],"description":"A variable star breathes through changing radius, temperature-inspired color and luminous granulation; stylized rather than physical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomy"}
 ]

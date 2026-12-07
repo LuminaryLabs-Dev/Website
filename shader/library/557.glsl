@@ -1,0 +1,5 @@
+// Cepheid Breath — original stylized stellar pulsation, not astrophysical simulation.
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=(2.*pixel-uResolution)/min(uResolution.x,uResolution.y);float phase=uTime*.75;float pulse=.5+.5*sin(phase);float radius=.40+.18*pulse;float r=length(p),a=atan(p.y,p.x);vec3 c=vec3(.009,.012,.035);c+=vec3(.011,.008,.027)*exp(-r*r*1.7);c+=star(p*45.)*vec3(.65,.70,.90)*.65;
+ float limb=max(0.,1.-r*r/(radius*radius));float z=sqrt(limb);vec3 n=vec3(p/radius,z);float gran=fb3(n*13.+vec3(0.,0.,phase*.15));float cells=pow(sat(gran*1.7),2.5);float mottling=noise3(n*27.+vec3(phase*.1,0.,0.));vec3 cold=vec3(1.5,.15,.025),hot=vec3(2.7,1.40,.43);vec3 surface=mix(cold,hot,pulse)*(.38+.62*z)*(0.58+cells*.86+.22*mottling);float aa=2./min(uResolution.x,uResolution.y);float body=1.-smoothstep(radius-aa,radius+aa,r);float d=max(0.,r-radius);float rays=.30+.70*pow(.5+.5*sin(a*29.+3.*sin(a*11.+phase*.2)+2.*sin(a*17.)),5.);c+=mix(cold,hot,pulse)*exp(-d*(7.+3.*pulse))*.10*rays;c+=mix(cold,hot,pulse)*.11*exp(-d*28.);c=mix(c,surface,body);color=vec4(tone(c),1.);
+}
