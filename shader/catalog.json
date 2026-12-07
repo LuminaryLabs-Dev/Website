@@ -6329,5 +6329,97 @@
       "high"
     ],
     "theme": "paper-craft"
+  },
+  {
+    "id": 358,
+    "name": "Siliceous Sponge Lattice",
+    "source": "library/358.glsl",
+    "category": "geometry",
+    "tags": [
+      "raymarching",
+      "biomimetic",
+      "lattice",
+      "approximation"
+    ],
+    "description": "A rotating glass-sponge-inspired siliceous lattice with intersecting helical ribs, circumferential braces and studio-like lighting.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "biology"
+  },
+  {
+    "id": 359,
+    "name": "Harvest Wind",
+    "source": "library/359.glsl",
+    "category": "environments",
+    "tags": [
+      "landscape",
+      "agriculture",
+      "wind",
+      "illustration"
+    ],
+    "description": "A layered graphic wheat field at sunset with wind-bent stalks, individual spikelets, atmospheric clouds and warm grain.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "agriculture"
+  },
+  {
+    "id": 360,
+    "name": "Lotka–Volterra Phase Portrait",
+    "source": "library/360.glsl",
+    "category": "procedural",
+    "tags": [
+      "phase-space",
+      "population-dynamics",
+      "vector-field",
+      "scientific-visualization"
+    ],
+    "description": "Log-population phase portrait of the dimensionless Lotka–Volterra equations, showing conserved-energy contours, directional arrows and animated contour illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 361,
+    "name": "Chromatic Shadow Bench",
+    "source": "library/361.glsl",
+    "category": "optics",
+    "tags": [
+      "soft-shadows",
+      "additive-color",
+      "occlusion",
+      "approximation"
+    ],
+    "description": "Three rotating colored light sources produce overlapping complementary shadows around a moving disc on a framed screen.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optics"
   }
 ]
