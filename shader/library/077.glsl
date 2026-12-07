@@ -43,7 +43,7 @@ void mainImage(out vec4 color,in vec2 pixel){
     // Warm atelier paper, with low-cost grain and a soft gallery spotlight.
     vec3 paper=mix(vec3(.77,.69,.54),vec3(.97,.91,.78),sat(.55+p.y*.30));
     paper*=.965+.065*noise2(p*7.5);
-    
+
     float vignette=smoothstep(.35,2.0,length(p*vec2(.78,.64)));
     paper*=.985-.055*vignette;
     paper+=vec3(.018,.014,.010)*exp(-dot(p*vec2(.68,.92),p*vec2(.68,.92))*1.25);
