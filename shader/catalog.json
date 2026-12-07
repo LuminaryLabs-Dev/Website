@@ -3302,5 +3302,122 @@
       "high"
     ],
     "theme": "polar"
+  },
+  {
+    "name": "Glass Bell Resonance",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "harmonics",
+      "resonance",
+      "approximation"
+    ],
+    "description": "A luminous circular modal study with overlapping angular and radial standing-wave patterns, deterministic beat envelopes and alternating copper-blue light; not live audio or a physical bell simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "music",
+    "bpm": 120,
+    "id": 161,
+    "source": "library/161.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Burning Ship Coast",
+    "category": "fractals",
+    "tags": [
+      "burning-ship",
+      "escape-time",
+      "fractal"
+    ],
+    "description": "A slow zoom through the Burning Ship fractal boundary, with smooth escape counts and layered gold, slate and teal colors.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "theme": "mathematics",
+    "id": 162,
+    "source": "library/162.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Stereographic Hopf Fibers",
+    "category": "geometry",
+    "tags": [
+      "stereographic-projection",
+      "topology",
+      "parametric",
+      "approximation"
+    ],
+    "description": "Eight projected Hopf circles rotate as a linked copper-and-teal sculpture, with analytic circle reconstruction and approximate screen-space tube shading and occlusion.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "mathematics",
+    "id": 163,
+    "source": "library/163.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Dandelion Dispersal",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "botanical",
+      "wind",
+      "illustration"
+    ],
+    "description": "A dandelion head releases thirty stylized seeds into a gentle breeze over a looping 32-second illustration, with staggered trajectories and a soft reset.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "theme": "botanical",
+    "duration": 32,
+    "id": 164,
+    "source": "library/164.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Polar Sea Smoke",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "water",
+      "atmospheric",
+      "approximation"
+    ],
+    "description": "Pale drifting fog over a cold procedural ocean, integrating height-dependent density, transmittance and approximate in-scattering along bounded view rays.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "theme": "ocean",
+    "id": 165,
+    "source": "library/165.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
   }
 ]

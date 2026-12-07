@@ -1,0 +1,3 @@
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float r=length(p),a=atan(p.y,p.x);float b=uTime*uBpm/60.;float v=sin(a*3.)*sin(r*11.)*cos(b*2.)+.6*cos(a*5.)*sin(r*19.)*sin(b*1.5);float strike=exp(-2.2*fract(b));float ring=exp(-abs(r-.78)*90.);float field=exp(-abs(v)*9.)*(1.-smoothstep(.78,.8,r));vec3 c=vec3(.025,.025,.06)+field*mix(vec3(.16,.40,.75),vec3(.76,.31,.16),.5+.5*sin(v*2.+b))*(0.65+strike)+ring*vec3(.8,.46,.15)+.16*exp(-abs(r-.72)*100.)*vec3(.3,.6,.8);c+=.18*vec3(.8,.3,.12)*exp(-abs(r-fract(b*.5)*.8)*26.)*strike*(1.-smoothstep(.77,.80,r)); c+=.12*vec3(.25,.48,.75)*exp(-abs(r-.68)*55.)*pow(.5+.5*cos(a*24.),3.);color=vec4(clamp(c,0.,1.),1.);
+}
