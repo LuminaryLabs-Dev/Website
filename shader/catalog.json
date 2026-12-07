@@ -14015,5 +14015,9 @@
       "high"
     ],
     "theme": "mathematical"
-  }
+  },
+  {"id":742,"name":"Cesàro Crown","category":"fractals","tags":["recursive-geometry","cesaro-curve","fractal","approximation"],"description":"An animated threefold generalized Koch curve forms a gold and cyan instrument dial. Bounded nearest-branch recursive distance estimates vary the generator angle.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical","source":"library/742.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  {"id":743,"name":"Welsbach Mantle","category":"volumetric","tags":["ray-integration","emission","density","attenuation","approximation"],"description":"A woven incandescent gas mantle flickers over a stylized blue flame. Front-to-back integration of an analytic emissive shell and flame density, with a drawn glass chimney and brass base.","dimension":"3d","complexity":"advanced","motion":"continuous","theme":"industrial","source":"library/743.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  {"id":744,"name":"Photopolymer Relief","category":"storytelling","tags":["timeline","printmaking","relief","botanical","illustration","approximation"],"description":"A 24-second illustrated photopolymer plate cycle: exposure, washout, raised botanical relief, teal ink and a continuous reset to the blank plate.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":24,"theme":"printmaking","source":"library/744.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  {"id":745,"name":"Musical Saw Tremolo","category":"rhythmic","tags":["bpm","harmonics","kinetic-sculpture","illustration","approximation"],"description":"A curved polished musical saw flexes under a sweeping bow, with a carved grip, serrated edge and deterministic beat-driven vibration. A visual interpretation, not audio synthesis or physical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","bpm":120,"theme":"musical-instrument","source":"library/745.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]}
 ]
