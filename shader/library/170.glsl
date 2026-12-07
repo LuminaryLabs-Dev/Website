@@ -32,7 +32,7 @@ vec3 cityLayer(vec3 col,vec2 uv,float count,float layer,float baseY,float rise,f
  vec2 w=fract(cell);
  float pane=smoothstep(.19,.25,w.x)*(1.-smoothstep(.72,.78,w.x))*smoothstep(.17,.23,w.y)*(1.-smoothstep(.68,.75,w.y));
  float paneSeed=h2(floor(cell)+vec2(id*7.1,layer*31.));
- float lit=step(mix(.73,.60,layer*.22),paneSeed);
+ float lit=step(mix(.67,.57,layer*.22),paneSeed);
  float flicker=.93+.07*sin(uTime*.52+id*1.71+layer*2.3);
  wall-=pane*vec3(.008,.017,.024)*.65;
  wall+=pane*lit*vec3(1.0,.49,.22)*flicker*(.52+.48*(1.-haze));
@@ -74,7 +74,7 @@ void mainImage(out vec4 color,in vec2 pixel){
  float lightning=1.-smoothstep(.0,.06,abs(fract(t/22.)-.77));
  sky+=vec3(.12,.17,.20)*lightning*smoothstep(.34,.70,scene.y)*.28;
  vec3 c=sky;
- float cityDensity=mix(8.,18.,smoothstep(.62,1.45,aspect));
+ float cityDensity=mix(8.,22.,smoothstep(.62,1.45,aspect));
  c=cityLayer(c,scene,cityDensity*1.25,0.,mix(.31,.345,portrait),.20,.18,vec3(.047,.092,.13),.78);
  c=cityLayer(c,scene,cityDensity,1.,mix(.255,.29,portrait),.18,.21,vec3(.024,.064,.087),.42);
  c=cityLayer(c,scene,cityDensity*.75,2.,mix(.195,.23,portrait),.16,.23,vec3(.010,.031,.047),.13);
