@@ -13729,5 +13729,100 @@
   {"id":722,"name":"Sphericon Studio","source":"library/722.glsl","category":"geometry","tags":["sphericon","raymarching","kinetic-sculpture","ggx","approximation"],"description":"Two orthogonal half-bicones form a rotating teal-and-copper sphericon-inspired sculpture using a conservative distance bound and studio microfacet shading.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
   {"id":723,"name":"Marbled Phenolic Specimen","source":"library/723.glsl","category":"materials","tags":["phenolic-resin","marbling","dielectric","ggx","domain-warping"],"description":"A polished rotating phenolic-resin-inspired sphere reveals flowing amber and brown marbling, fine grain and dielectric studio highlights.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"material-studies"},
   {"id":724,"name":"Acousto-Optic Bragg Cell","source":"library/724.glsl","category":"optics","tags":["acousto-optics","diffraction","scientific-visualization","approximation"],"description":"An illustrative acousto-optic cell shows traveling acoustic grating fronts and a modulated exchange of optical intensity between undeviated and deflected red beams; angles are exaggerated.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":725,"name":"Carillon Resonance Sequence","source":"library/725.glsl","category":"rhythmic","tags":["bpm","bells","kinetic-sculpture","motion-graphics","approximation"],"description":"Five graduated bronze bells ring in a repeating BPM-driven sequence, with damped swing, warm highlights and stylized expanding resonance rings; no audio input.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instruments","bpm":120}
+  {"id":725,"name":"Carillon Resonance Sequence","source":"library/725.glsl","category":"rhythmic","tags":["bpm","bells","kinetic-sculpture","motion-graphics","approximation"],"description":"Five graduated bronze bells ring in a repeating BPM-driven sequence, with damped swing, warm highlights and stylized expanding resonance rings; no audio input.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instruments","bpm":120},
+  {
+    "id": 726,
+    "name": "Sundew Macrograph",
+    "source": "library/726.glsl",
+    "category": "environments",
+    "tags": [
+      "botanical",
+      "illustration",
+      "organic",
+      "approximation"
+    ],
+    "description": "A stylized carnivorous sundew macro study with swaying tapered scarlet tentacles, illuminated mucilage droplets, leaf venation and soft out-of-focus foliage.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 727,
+    "name": "Sintered Cobalt Specimen",
+    "source": "library/727.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "metallic",
+      "height-field",
+      "mesh",
+      "approximation"
+    ],
+    "description": "A rotating host sphere with procedurally pitted cobalt-alloy relief, polished bands, finite-difference surface normals and GGX studio reflections; a visual material approximation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 728,
+    "name": "Torsion Chime",
+    "source": "library/728.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "standing-waves",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A projected brass rod array driven by superposed fixed-end torsional standing-wave modes at BPM-relative rates, with cyan endpoint traces and shaded caps.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific",
+    "bpm": 96
+  },
+  {
+    "id": 729,
+    "name": "Babinet Complement Bench",
+    "source": "library/729.glsl",
+    "category": "optics",
+    "tags": [
+      "diffraction",
+      "scientific-visualization",
+      "spectral",
+      "approximation"
+    ],
+    "description": "A stylized finite-aperture Fraunhofer comparison of a rectangular double slit and its complement, with three wavelength-scaled fields and slowly varying diffraction scale.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  }
 ]
