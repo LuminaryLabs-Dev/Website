@@ -1,0 +1,6 @@
+// Original rectangular elemental-image array; rays originate at distinct lenslet centers.
+vec3 lfScene(vec3 ro,vec3 rd){vec3 c=vec3(.025,.045,.08)+.18*max(rd.y,0.);float best=1e5;
+ float back=(-4.4-ro.z)/rd.z;vec2 plane=(ro+rd*back).xy;float lattice=min(abs(fract(plane.x*2.)-.5),abs(fract(plane.y*2.)-.5));c+=.055*(1.-smoothstep(.025,.08,lattice));
+ for(int i=0;i<3;i++){float k=float(i),a=k*2.1+uTime*.34;vec3 pos=vec3(.63*sin(a),.43*cos(a),-1.75-.68*k);float h=sphereHit(ro-pos,rd,.46);if(h>0.&&h<best){best=h;vec3 n=normalize(ro+rd*h-pos);vec3 base=i==0?vec3(.96,.42,.16):(i==1?vec3(.10,.73,.74):vec3(.62,.38,.96));c=tone(studio(base,.34,.26,n,-rd));float ring=abs(n.y+.35*n.x);c=mix(c,base*.55,1.-smoothstep(.04,.09,ring));}}
+ return c;}
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel),g=p*1.70,ij=floor(g+.5),f=fract(g+.5)-.5;vec3 ro=vec3(ij*.48,0.);vec3 rd=normalize(vec3(f*1.75,-1.));vec3 c=lfScene(ro,rd);float border=max(abs(f.x),abs(f.y));float r=length(f);c*=.7+.3*exp(-r*r*3.);c=mix(c,vec3(.014,.022,.035),smoothstep(.445,.48,border));c+=vec3(.20,.31,.39)*exp(-pow(abs(border-.461)*95.,2.));c+=vec3(.11,.17,.20)*exp(-pow(abs(border-.419)*80.,2.))*(.45+.55*sat(f.y+.5));color=vec4(c,1.);}

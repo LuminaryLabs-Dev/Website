@@ -1,0 +1,7 @@
+// Original hardstone floral inlay, individually cut petal and leaf silhouettes.
+float pdEllipse(vec2 p,vec2 s){return (length(p/s)-1.)*min(s.x,s.y);}
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y),r=length(p);vec3 c=vec3(.045,.059,.056)+.023*fb(p*12.);float d=100.;vec3 mat=vec3(0.);
+ for(int j=0;j<8;j++){float a=float(j)*PI/4.;vec2 q=rot(a+.5*PI/4.)*p;float leaf=pdEllipse(q-vec2(.0,.48),vec2(.103,.28));if(leaf<d){d=leaf;float grain=.5+.5*sin(q.x*68.+4.*sin(q.y*15.)+6.*fb(q*9.));mat=mix(vec3(.035,.14,.095),vec3(.22,.62,.40),grain);}
+ q=rot(a)*p;float petal=pdEllipse(q-vec2(.0,.32),vec2(.096,.205));if(petal<d){d=petal;float v=.5+.5*sin(q.y*24.+4.*fb(q*9.+float(j)));mat=mix(vec3(.32,.10,.22),vec3(.90,.64,.66),v);mat+=vec3(.09,.07,.06)*exp(-abs(sin(q.x*40.+q.y*30.+5.*fb(q*8.)))*14.);}}
+ float disk=r-.115;if(disk<d){d=disk;mat=mix(vec3(.53,.26,.05),vec3(.96,.75,.27),noise2(p*70.));}c=mix(c,vec3(.011,.014,.013),1.-smoothstep(-aa,aa,d-.009));c=mix(c,mat,1.-smoothstep(-aa,aa,d+.005));c+=vec3(.19,.15,.09)*exp(-abs(d+.009)*180.)*.4;
+ float rim=min(abs(r-.83),abs(r-.865));float a=r>1e-5?atan(p.y,p.x):0.;float bead=length(vec2((r-.848)*1.6,sin(a*32.)*.024));c=mix(c,vec3(.51,.38,.18),1.-smoothstep(.007,.013,bead));c=mix(c,vec3(.72,.52,.24),1.-smoothstep(.003,.009,rim));float shine=exp(-pow(abs(p.x+.5*p.y-.7*sin(uTime*.3))*3.2,2.));c+=.11*shine*exp(-r*r*.4);c*=.86+.14*exp(-r*r*.55);color=vec4(clamp(c,0.,1.),1.);}
