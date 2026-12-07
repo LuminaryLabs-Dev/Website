@@ -18015,5 +18015,100 @@
       "high"
     ],
     "theme": "architecture"
+  },
+  {
+    "id": 766,
+    "name": "Fizeau Wedge Fringes",
+    "source": "library/766.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "thin-film",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A tilted air-wedge plate displays animated, wavelength-dependent reflected interference bands, with an exaggerated gap, graduated scale and glass-edge highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "interferometry"
+  },
+  {
+    "id": 767,
+    "name": "Niello Silver Medallion",
+    "source": "library/767.glsl",
+    "category": "materials",
+    "tags": [
+      "engraving",
+      "metal",
+      "ornament",
+      "approximation"
+    ],
+    "description": "Rotating silver medallion with black niello-inspired floral inlay, concentric borders, fine brushed grain and animated grazing highlights; a stylized material study.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "metalwork"
+  },
+  {
+    "id": 768,
+    "name": "Trombone Slide Canon",
+    "source": "library/768.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "kinetic-sculpture",
+      "music",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Three illustrated brass trombones extend their slides in offset beat-driven cycles, accompanied by position tracks and bell highlights. Uses a deterministic tempo, not audio input.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "music",
+    "bpm": 108
+  },
+  {
+    "id": 769,
+    "name": "Night Runway Approach",
+    "source": "library/769.glsl",
+    "category": "environments",
+    "tags": [
+      "perspective",
+      "lighting",
+      "landscape",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A wet airfield at twilight with receding blue and amber lights, sequenced centerline flashes, distant hills, city glints and subtle runway reflections. Artistic illustration, not navigational guidance.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "aviation"
   }
 ]
