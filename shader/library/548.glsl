@@ -1,0 +1,11 @@
+// Original stylized capillary demonstration. Deterministic timeline, not a solver.
+float cpBox(vec2 p,vec2 b){return max(abs(p.x)-b.x,abs(p.y)-b.y);}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y);float t=fract(uTime/max(uDuration,1.));float rise=(1.-exp(-5.*smoothstep(0.,.64,t)))*(1.-smoothstep(.78,1.,t));
+ vec3 paper=vec3(.93,.88,.75)+.035*(noise2(p*160.)-.5)-.075*sat(dot(p,p)*.32);vec3 c=paper;vec3 ink=vec3(.19,.25,.25),dye=vec3(.045,.36,.38);
+ float frame=abs(cpBox(p,vec2(.86,.88)));float inner=abs(cpBox(p,vec2(.835,.855)));c=mix(c,ink,(1.-smoothstep(.001,.004,inner))*.35);c=mix(c,ink,(1.-smoothstep(.006,.011,frame))*.75);
+ float tray=cpBox(p-vec2(0,-.59),vec2(.70,.13));c=mix(c,ink*.6,1.-smoothstep(-aa,aa,tray));float water=cpBox(p-vec2(0,-.575),vec2(.684,.105));c=mix(c,mix(dye,vec3(.24,.68,.63),.3+.15*sin(p.x*19.+p.y*28.)),1.-smoothstep(-aa,aa,water));
+ for(int j=0;j<4;j++){float k=float(j);float x=(k-1.5)*.32;float r=.033+.019*k;vec2 q=p-vec2(x,0.);float top=.72,bot=-.65;float tube=max(abs(q.x)-r,max(q.y-top,bot-q.y));float wall=abs(tube)-.007;float inside=1.-smoothstep(-aa,aa,tube);c=mix(c,vec3(.68,.81,.77),inside*.22);float riseLocal=rise*(.97+.03*cos(k*.6+uTime*.3));float h=-.49+riseLocal*(1.12/(1.+.48*k));float men=h+.027*pow(abs(clamp(q.x/r,-1.,1.)),2.);float fill=max(abs(q.x)-r+.007,max(q.y-men,bot-q.y));vec3 liquid=mix(dye,vec3(.30,.72,.64),.12+.35*exp(-pow(abs(q.x/(r*.65)+.4),2.)));c=mix(c,liquid,1.-smoothstep(-aa,aa,fill));float high=1.-smoothstep(.005,.009,abs(q.y-men));c=mix(c,vec3(.81,.96,.83),high*inside*.9);c=mix(c,ink,(1.-smoothstep(-aa,aa,wall))*.8);float glare=1.-smoothstep(.004,.009,abs(q.x+r*.62));c=mix(c,vec3(1.,.98,.86),glare*inside*.63);
+ float ticks=max(abs(q.x-r-.046)-.019,abs(fract((q.y+.6)*10.)-.5)-.028);c=mix(c,ink,(1.-smoothstep(-aa,aa,ticks))*step(-.45,q.y)*step(q.y,top));}
+ float ruler=cpBox(p-vec2(-.77,.08),vec2(.022,.62));c=mix(c,ink,(1.-smoothstep(-aa,aa,ruler))*.48);float marks=step(.52,fract((p.y+.54)*12.));float rulerTicks=cpBox(p-vec2(-.748,.08),vec2(.02,.62));c=mix(c,ink,(1.-smoothstep(-aa,aa,rulerTicks))*marks*.7);float topbar=cpBox(p-vec2(0,.80),vec2(.70,.026));c=mix(c,ink,1.-smoothstep(-aa,aa,topbar));float basebar=cpBox(p-vec2(0,-.77),vec2(.72,.026));c=mix(c,ink,1.-smoothstep(-aa,aa,basebar));color=vec4(c,1.);
+}

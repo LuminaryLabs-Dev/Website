@@ -1,0 +1,7 @@
+// Original Thue-Morse parity substitution textile; recursive binary pattern.
+int parity(int x){int v=0;for(int k=0;k<8;k++){v^=(x&1);x>>=1;}return v;}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y);vec3 c=vec3(.09,.13,.14)+.03*exp(-dot(p,p));vec2 q=p/.90;float edge=max(abs(q.x),abs(q.y));if(edge<1.0){
+ vec2 inner=q/.895;vec2 g=(inner*.5+.5)*16.;ivec2 id=ivec2(floor(g));vec2 f=fract(g)-.5;int a=parity(id.x)^parity(id.y);float d=(a==0?f.x+f.y:f.x-f.y);vec3 ink=mix(vec3(.045,.24,.31),vec3(.76,.24,.09),float(a));vec3 cream=vec3(.92,.78,.53);float split=smoothstep(-aa*8.,aa*8.,d);vec3 tile=mix(ink,cream,split);float seam=smoothstep(.43,.50,max(abs(f.x),abs(f.y)));tile*=1.-.35*seam;float diagonal=exp(-abs(d)*90.);tile*=1.-.12*diagonal;float weave=sin(g.x*PI*13.)*sin(g.y*PI*13.);tile*=.94+.06*weave;tile+=.028*(noise2(g*48.)-.5);float fold=.5+.5*sin(5.*q.x+2.2*q.y+uTime*.6);float wave=.82+.18*fold;tile*=wave;float stitch=smoothstep(.45,.48,max(abs(f.x),abs(f.y)))*smoothstep(.40,.52,fract((abs(f.x)>abs(f.y)?g.y:g.x)*4.));tile=mix(tile,vec3(.91,.74,.50),stitch*.67);vec3 binding=mix(vec3(.12,.22,.23),vec3(.84,.59,.31),step(.955,edge));float margin=smoothstep(.890,.900,edge);c=mix(tile,binding*(.89+.11*fold),margin);float piping=1.-smoothstep(.003,.010,abs(edge-.925));c=mix(c,vec3(.77,.53,.26),piping*.85);
+ }color=vec4(c,1.);
+}
