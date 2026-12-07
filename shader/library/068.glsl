@@ -1,3 +1,72 @@
-// Original analytic magnetic-fluid-inspired radial relief, not a fluid simulation.
-float mcHeight(vec2 p){float r=length(p),a=atan(p.y,p.x+1e-6);float lobes=pow(.5+.5*cos(12.*a+uTime*.5),5.);float dr=(r-.53)*7.;return .55*exp(-r*r*4.)+.85*lobes*exp(-dr*dr)*smoothstep(.08,.25,r);}
-void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);float r=length(p);float e=.003;vec3 n=normalize(vec3(mcHeight(p-vec2(e,0))-mcHeight(p+vec2(e,0)),mcHeight(p-vec2(0,e))-mcHeight(p+vec2(0,e)),2.*e));vec3 c=studio(vec3(.30,.19,.10),.97,.19,n,vec3(0,0,1));float mask=1.-smoothstep(.77,.82,r);vec3 bg=vec3(.026,.035,.047)+.055*exp(-r*r*1.4);c+=vec3(.10,.12,.16)*pow(1.-max(0.,n.z),2.);c*=.72+.28*exp(-pow(abs(r-.53)*2.,2.));c+=vec3(.38,.21,.075)*exp(-abs(r-.765)*100.);color=vec4(mix(bg,tone(c),mask),1.);}
+// Twelve fluid-metal peaks breathe above a softly rippling magnetic pool.
+float ferroHeight(vec2 p,float t,out float spikeMask,out float flow,out float grain){
+    float r=length(p),a=atan(p.y,p.x+1e-6);
+    float broad=noise2(p*2.65+vec2(t*.018,-t*.014));
+    float fine=noise2(p*8.1+vec2(-t*.032,t*.027));
+    float stepAngle=2.*PI/12.;
+    float rotation=t*.115;
+    float aRot=a-rotation;
+    float sector=floor((aRot+.5*stepAngle)/stepAngle);
+    float seed=h2(vec2(sector,4.73));
+    float centerAngle=sector*stepAngle+rotation+.072*(seed-.5)+.018*sin(t*.13+seed*6.28318);
+    float local=atan(sin(a-centerAngle),cos(a-centerAngle));
+    float amplitude=.78+.48*seed;
+    float peakRadius=.485+.08*(seed-.5)+.022*sin(t*.23+seed*6.28318)+.012*(broad-.5);
+    float radial=(r-peakRadius)/(.071+.012*seed);
+    float tangential=(r*sin(local))/.046;
+    float d2=radial*radial+tangential*tangential;
+    float spike=amplitude*exp(-2.5*sqrt(d2+.0004));
+    float ringBase=.095*exp(-pow((r-.415)/.16,2.));
+    float core=.31*exp(-r*r*18.);
+    float basin=-.092*exp(-pow((r-.286)/.069,2.))*(.9+.1*cos(6.*a-t*.11));
+    float collar=.048*exp(-pow((r-.655-.01*sin(4.*a+t*.12))/.05,2.));
+    float ripplePhase=36.*r-1.68*t+2.4*(broad-.5)+.55*sin(6.*a-t*.19)*smoothstep(.05,.22,r);
+    flow=.5+.5*sin(ripplePhase);
+    float ripples=.021*sin(ripplePhase)*exp(-r*1.72)*smoothstep(.1,.27,r);
+    float spikeRings=.018*sin(21.*sqrt(d2+.001)-1.22*t+2.5*(fine-.5))*exp(-sqrt(d2)*3.4);
+    float micro=mix(.0035,.006,uQuality)*sin(82.*r-2.4*t+4.5*(fine-.5))*exp(-pow((r-.5)/.25,2.));
+    spikeMask=spike;
+    grain=fine;
+    return core+basin+ringBase+spike*.82+collar+ripples+spikeRings+micro;
+}
+void mainImage(out vec4 color,in vec2 pixel){
+    vec2 p=uvp(pixel);
+    float r=length(p),t=uTime;
+    float spike,flow,grain;
+    float h=ferroHeight(p,t,spike,flow,grain);
+    float pixelStep=2./max(1.,min(uResolution.x,uResolution.y));
+    vec2 slope=vec2(dFdx(h),dFdy(h))/pixelStep;
+    slope*=smoothstep(.025,.14,r);
+    vec3 n=normalize(vec3(-.23*slope,1.));
+    vec3 view=vec3(0.,0.,1.);
+    float peak=sat(spike);
+    float pool=sat(.32+.34*flow+.2*grain);
+    vec3 graphite=vec3(.018,.027,.038);
+    vec3 silver=vec3(.105,.145,.165);
+    vec3 copper=vec3(.245,.112,.052);
+    vec3 base=mix(graphite,silver,smoothstep(.12,.82,pool));
+    base=mix(base,copper,smoothstep(.25,.88,peak)*.52);
+    float rough=mix(.18,.085,smoothstep(.08,.86,peak));
+    vec3 c=studio(base,.965,rough,n,view);
+    vec3 reflected=reflect(-view,n);
+    float warmStrip=pow(max(dot(reflected,normalize(vec3(-.72,.46,.52))),0.),15.);
+    float coolStrip=pow(max(dot(reflected,normalize(vec3(.64,.16,.75))),0.),22.);
+    c+=vec3(.72,.39,.2)*warmStrip+vec3(.15,.36,.52)*coolStrip;
+    c+=base*(.09+.08*max(n.z,0.));
+    c+=vec3(1.05,.68,.42)*pow(peak,7.)*.22;
+    c+=vec3(.12,.16,.19)*pow(1.-max(0.,n.z),2.8);
+    c+=vec3(.52,.3,.16)*pow(peak,5.)*.17;
+    c+=vec3(.02,.03,.04)*(grain-.5);
+    float rim=exp(-pow((r-.754)/.009,2.));
+    float innerRim=exp(-pow((r-.724)/.015,2.));
+    float edgeAA=max(fwidth(r),.001);
+    float mask=1.-smoothstep(.765,.765+edgeAA*1.6,r);
+    c+=vec3(1.35,.74,.34)*rim+vec3(.18,.28,.34)*innerRim;
+    float a=atan(p.y,p.x+1e-6);
+    float fieldWave=sin(25.*r+.48*sin(6.*a-t*.04)+.1*sin(13.*a));
+    float fieldLines=exp(-abs(fieldWave)*19.)*smoothstep(.81,.94,r)*(1.-smoothstep(1.12,1.34,r));
+    float halo=exp(-pow((r-.79)/.035,2.));
+    vec3 bg=vec3(.006,.012,.021)+.024*exp(-r*r*1.15);
+    bg+=vec3(.022,.047,.064)*fieldLines+vec3(.1,.058,.03)*halo;
+    color=vec4(mix(bg,tone(c),mask),1.);
+}
