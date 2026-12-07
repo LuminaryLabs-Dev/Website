@@ -10470,5 +10470,99 @@
     ],
     "theme": "music-inspired",
     "bpm": 104
+  },
+  {
+    "id": 466,
+    "name": "Helical Tangent Developable",
+    "source": "library/466.glsl",
+    "category": "geometry",
+    "tags": [
+      "tangent-developable",
+      "parametric",
+      "projection",
+      "kinetic-sculpture"
+    ],
+    "description": "A rotating helix rendered through its projected tangent rulings and illuminated points along the generating curve, with bounded quality-dependent sampling.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-sculpture"
+  },
+  {
+    "id": 467,
+    "name": "Kites Above the Meadow",
+    "source": "library/467.glsl",
+    "category": "environments",
+    "tags": [
+      "illustration",
+      "landscape",
+      "kites",
+      "wind"
+    ],
+    "description": "Six paper kites sway over a layered sunset meadow, with attached wind-driven ribbon tails, cloud texture and grass silhouettes.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 468,
+    "name": "Morse Signal Lantern",
+    "source": "library/468.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "morse-code",
+      "signal-lamp",
+      "motion-graphics"
+    ],
+    "description": "A lens and engraved signal panel transmit an SOS sequence with one-unit dots, three-unit dashes, letter spacing and a synchronized progress strip.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "communication",
+    "bpm": 120
+  },
+  {
+    "id": 469,
+    "name": "Arashi Indigo Cloth",
+    "source": "library/469.glsl",
+    "category": "materials",
+    "tags": [
+      "shibori",
+      "textile",
+      "pigment",
+      "domain-warping",
+      "approximation"
+    ],
+    "description": "An arashi-shibori-inspired indigo textile with irregular resist-dye bands, animated fold shading and resolution-aware woven fibers.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
   }
 ]
