@@ -11609,5 +11609,98 @@
       "high"
     ],
     "theme": "landscape"
+  },
+  {
+    "id": 514,
+    "name": "Hanoi Chronicle",
+    "source": "library/514.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "kinematics",
+      "geometric",
+      "illustration"
+    ],
+    "description": "Four colored disks travel through all fifteen legal Tower of Hanoi moves, then reverse the sequence. Brass posts, a wood plinth and a progress rail frame the deterministic animation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical-puzzles",
+    "duration": 30
+  },
+  {
+    "id": 515,
+    "name": "Encaustic Stratigraphy",
+    "source": "library/515.glsl",
+    "category": "materials",
+    "tags": [
+      "encaustic",
+      "pigment",
+      "relief",
+      "approximation"
+    ],
+    "description": "A framed wax-pigment panel with translucent warm and cool strata, shallow relief, fine grain and slowly moving studio illumination; a stylized material approximation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "encaustic-art"
+  },
+  {
+    "id": 516,
+    "name": "Pursuit Polygon Observatory",
+    "source": "library/516.glsl",
+    "category": "geometry",
+    "tags": [
+      "polygon-pursuit",
+      "geometric",
+      "kinetic-geometry",
+      "scientific-visualization"
+    ],
+    "description": "Twenty-four recursively nested pentagons evolve by simultaneous vertex pursuit, with circulating points and a graduated instrument dial.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical-instruments"
+  },
+  {
+    "id": 517,
+    "name": "Luminous Echogram",
+    "source": "library/517.glsl",
+    "category": "procedural",
+    "tags": [
+      "ultrasound-inspired",
+      "scientific-visualization",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "An ultrasound-inspired abstract cross-sectional display with moving echo contours, speckle, a scanning sector and depth-dependent attenuation. Not medical imagery or an acoustic solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-imaging"
   }
 ]
