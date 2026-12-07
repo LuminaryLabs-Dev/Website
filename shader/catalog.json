@@ -10280,5 +10280,97 @@
     ],
     "theme": "engineering",
     "duration": 24
+  },
+  {
+    "id": 458,
+    "name": "Etched Iron Lamellae",
+    "source": "library/458.glsl",
+    "category": "materials",
+    "tags": [
+      "metal",
+      "lamellae",
+      "crystalline",
+      "approximation"
+    ],
+    "description": "A stylized etched iron specimen with intersecting lamellar bands, directional highlights, grain and an irregular cut perimeter.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 459,
+    "name": "Talbot Grating Atlas",
+    "source": "library/459.glsl",
+    "category": "optics",
+    "tags": [
+      "diffraction",
+      "talbot-effect",
+      "fourier-series",
+      "scientific-visualization"
+    ],
+    "description": "Animated paraxial propagation of a periodic amplitude grating using a bounded Fourier series, with marked fractional and full self-image planes.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 460,
+    "name": "Pacific Woodcut",
+    "source": "library/460.glsl",
+    "category": "procedural",
+    "tags": [
+      "illustration",
+      "printmaking",
+      "ocean",
+      "woodcut"
+    ],
+    "description": "A stylized animated whale, engraved wave lines, textured paper, vermilion sun and moving spray in a framed print composition.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking"
+  },
+  {
+    "id": 461,
+    "name": "Lobed Brass Mobile",
+    "source": "library/461.glsl",
+    "category": "geometry",
+    "tags": [
+      "parametric",
+      "kinetic-sculpture",
+      "polar-curves",
+      "approximation"
+    ],
+    "description": "A suspended seven-curve brass mobile with rotating lobed wire silhouettes, traveling highlights and an oscillating projected profile.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-sculpture"
   }
 ]
