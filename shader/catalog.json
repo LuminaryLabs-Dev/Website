@@ -1310,5 +1310,119 @@
       "high"
     ],
     "theme": "acoustic"
+  },
+  {
+    "id": 56,
+    "name": "Cyanotype Herbarium",
+    "source": "library/056.glsl",
+    "category": "procedural",
+    "tags": [
+      "botanical",
+      "sdf",
+      "illustration",
+      "organic"
+    ],
+    "description": "Layered animated fern silhouettes printed on textured cyanotype paper.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 57,
+    "name": "Magnetic Meridian",
+    "source": "library/057.glsl",
+    "category": "procedural",
+    "tags": [
+      "field-lines",
+      "dipole",
+      "approximation"
+    ],
+    "description": "A rotating two-dimensional source-sink field-line study with traveling pulses and color-coded poles.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "magnetic"
+  },
+  {
+    "id": 58,
+    "name": "Rainlit Window",
+    "source": "library/058.glsl",
+    "category": "optics",
+    "tags": [
+      "refraction",
+      "water",
+      "bokeh",
+      "approximation"
+    ],
+    "description": "Animated rain droplets and streaks distort defocused colored lights through an approximate wet-glass field.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "rain"
+  },
+  {
+    "id": 59,
+    "name": "Salt Pan Mosaic",
+    "source": "library/059.glsl",
+    "category": "environments",
+    "tags": [
+      "voronoi",
+      "terrain",
+      "salt",
+      "aerial"
+    ],
+    "description": "A stylized aerial study of evaporation pools with warped mineral boundaries, brine and salt crusts.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "salt-pan"
+  },
+  {
+    "id": 60,
+    "name": "Enamel Cloisonné",
+    "source": "library/060.glsl",
+    "category": "materials",
+    "tags": [
+      "enamel",
+      "geometric",
+      "floral",
+      "approximation"
+    ],
+    "description": "Decorative floral enamel in gold-lined cells with continuous moving surface highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "enamel"
   }
 ]
