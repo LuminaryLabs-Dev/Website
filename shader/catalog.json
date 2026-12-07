@@ -5153,5 +5153,117 @@
   {"id":242,"name":"Mica Cleavage","source":"library/242.glsl","category":"materials","tags":["laminar","mineral","relief","ggx","approximation"],"description":"Layered mica-inspired mineral relief with fractured edges, glints and moving studio lighting.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mineral"},
   {"id":243,"name":"Midnight Concourse","source":"library/243.glsl","category":"environments","tags":["analytic-intersection","perspective","architecture","industrial"],"description":"An advancing camera through a tiled subterranean concourse with warm ceiling lights and cyan signage.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban"},
   {"id":244,"name":"Acoustic Doppler Wake","source":"library/244.glsl","category":"procedural","tags":["doppler-effect","wavefronts","scientific-visualization","approximation"],"description":"Expanding wavefronts from an oscillating moving source, illustrating compressed fronts and supersonic envelopes without audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"scientific"},
-  {"id":245,"name":"Stomatal Gate","source":"library/245.glsl","category":"procedural","tags":["botanical","microscopy","voronoi","illustration","approximation"],"description":"An illustrated leaf stoma with paired guard cells, a changing pore aperture and a mosaic of surrounding epidermal cells.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"botanical"}
+  {"id":245,"name":"Stomatal Gate","source":"library/245.glsl","category":"procedural","tags":["botanical","microscopy","voronoi","illustration","approximation"],"description":"An illustrated leaf stoma with paired guard cells, a changing pore aperture and a mosaic of surrounding epidermal cells.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"botanical"},
+  {
+    "id": 246,
+    "name": "Gel Electrophoresis",
+    "category": "procedural",
+    "tags": [
+      "electrophoresis",
+      "scientific-visualization",
+      "laboratory"
+    ],
+    "description": "Stylized fluorescent molecular-weight bands separate at different rates in nine gel lanes over a 24-second cycle.",
+    "theme": "science",
+    "dimension": "2d",
+    "motion": "continuous",
+    "source": "library/246.glsl",
+    "complexity": "intermediate",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 247,
+    "name": "Pantograph Drafting",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "parallelogram",
+      "mechanical"
+    ],
+    "description": "An illustrated equal-length pantograph linkage traces an ellipse at twice the input scale on drafting paper.",
+    "theme": "mechanical",
+    "dimension": "2d",
+    "motion": "continuous",
+    "source": "library/247.glsl",
+    "complexity": "intermediate",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 248,
+    "name": "Cylindrical Mirror Print",
+    "category": "optics",
+    "tags": [
+      "reflection",
+      "analytic-intersection",
+      "cylinder"
+    ],
+    "description": "A polished cylinder reflects a rotating vermilion and teal floor print using analytic cylinder and plane intersections.",
+    "theme": "optical",
+    "dimension": "3d",
+    "motion": "continuous",
+    "source": "library/248.glsl",
+    "complexity": "intermediate",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 249,
+    "name": "Parchment Palimpsest",
+    "category": "materials",
+    "tags": [
+      "illustration",
+      "paper",
+      "layered-ink"
+    ],
+    "description": "An aged manuscript with two layers of invented glyphs, grain, worn edges and a moving light that reveals the earlier writing.",
+    "theme": "historical",
+    "dimension": "2d",
+    "motion": "continuous",
+    "source": "library/249.glsl",
+    "complexity": "intermediate",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 250,
+    "name": "Glassblowing",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "glass",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized 24-second glassworking sequence from hot gather through inflation and cooling to a faded reset.",
+    "theme": "craft",
+    "dimension": "2d",
+    "motion": "timeline",
+    "duration": 24,
+    "source": "library/250.glsl",
+    "complexity": "intermediate",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  }
 ]
