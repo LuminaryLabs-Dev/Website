@@ -12791,5 +12791,102 @@
   {"id":590,"name":"Microfluidic Junction","source":"library/590.glsl","category":"procedural","tags":["microfluidics","scientific-visualization","droplets","approximation"],"description":"A stylized microfluidic T-junction with alternating orange and cyan droplets, an animated inlet, glass-like channel boundaries and a calibrated plate. Illustrative transport, not a fluid solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-mechanics"},
   {"id":591,"name":"Elytron Jewel","source":"library/591.glsl","category":"materials","tags":["pbr","ggx","iridescence","insect","approximation"],"description":"A jewel-like beetle specimen with paired iridescent wing cases, ribbed and pitted surface detail, analytic normals and animated thin-film-inspired color under studio lighting.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"entomology"},
   {"id":592,"name":"Oldham Coupling","source":"library/592.glsl","category":"geometry","tags":["kinematics","mechanical","technical-illustration","analytic-geometry"],"description":"An overhead technical illustration of offset rotating flanges and the sliding intermediate disk of an Oldham coupling, with orthogonal slots and an orbital center trace.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"engineering"},
-  {"id":593,"name":"Night Market Umbrellas","source":"library/593.glsl","category":"environments","tags":["illustration","urban","rain","reflections","approximation"],"description":"A rainy night market with rows of warm segmented umbrellas, illuminated stalls, city windows and moving stylized reflections in wet pavement.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban"}
+  {"id":593,"name":"Night Market Umbrellas","source":"library/593.glsl","category":"environments","tags":["illustration","urban","rain","reflections","approximation"],"description":"A rainy night market with rows of warm segmented umbrellas, illuminated stalls, city windows and moving stylized reflections in wet pavement.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban"},
+  {
+    "id": 594,
+    "name": "Cobalt Smalt",
+    "source": "library/594.glsl",
+    "category": "materials",
+    "tags": [
+      "voronoi",
+      "glass",
+      "pigment",
+      "faceting",
+      "approximation"
+    ],
+    "description": "A macro study of crushed cobalt glass pigment, with cellular facets, cleavage bands, fine grain and moving simulated studio illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "materials"
+  },
+  {
+    "id": 595,
+    "name": "Tufa Towers at Blue Hour",
+    "source": "library/595.glsl",
+    "category": "environments",
+    "tags": [
+      "tufa",
+      "mineral-formations",
+      "landscape",
+      "water",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An illustrated saline lake at blue hour with layered mineral spires, granular relief, moonlight and animated distorted reflections.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  },
+  {
+    "id": 596,
+    "name": "Trochoid Engine",
+    "source": "library/596.glsl",
+    "category": "geometry",
+    "tags": [
+      "hypotrochoid",
+      "rolling-circle",
+      "kinematics",
+      "parametric",
+      "scientific-visualization"
+    ],
+    "description": "An animated internal rolling circle carries a drafting pin along a stable hypotrochoid trace, presented as a technical instrument.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 597,
+    "name": "Zernike Wavefront",
+    "source": "library/597.glsl",
+    "category": "optics",
+    "tags": [
+      "zernike-polynomials",
+      "wavefront",
+      "optical-aberrations",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Animated low-order Zernike pupil phase terms form teal and amber contour bands inside a circular instrument. Illustrative, not measured optical data.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  }
 ]
