@@ -2362,5 +2362,122 @@
   {"id":112,"name":"Knotwork Ledger","source":"library/112.glsl","category":"materials","tags":["knotted-cord","fiber","textile","procedural"],"description":"Suspended, gently swaying multicolor cords with raised knots, twisted fibers and soft cast-shadow approximations.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"craft"},
   {"id":113,"name":"Amber Inclusion","source":"library/113.glsl","category":"materials","tags":["refraction","absorption","fossil","studio-lighting","approximation"],"description":"An analytically ray-intersected amber sphere with a rotating shell-like inclusion, refracted interior sampling, color absorption and studio highlights.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mineral"},
   {"id":114,"name":"Tectonic Cutaway","source":"library/114.glsl","category":"environments","tags":["geology","subduction","stratigraphy","volcano","illustration"],"description":"A stylized geological cross-section with oceanic slab descent, layered rock, pulsing magma, water and a drifting ash plume; illustrative rather than a physical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
-  {"id":115,"name":"Newton Garden","source":"library/115.glsl","category":"fractals","tags":["newton-fractal","complex-plane","root-basins","animation"],"description":"A changing complex-plane Newton fractal with colored root basins and iteration-dependent shading.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"}
+  {"id":115,"name":"Newton Garden","source":"library/115.glsl","category":"fractals","tags":["newton-fractal","complex-plane","root-basins","animation"],"description":"A changing complex-plane Newton fractal with colored root basins and iteration-dependent shading.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
+  {
+    "id": 116,
+    "name": "Tidal Reedbed",
+    "source": "library/116.glsl",
+    "category": "environments",
+    "tags": [
+      "landscape",
+      "wind",
+      "water",
+      "silhouette",
+      "approximation"
+    ],
+    "description": "A ground-level coastal sunset with wind-bent reed silhouettes, layered hills and animated reflected water.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "coastal"
+  },
+  {
+    "id": 117,
+    "name": "Catenary Vault",
+    "source": "library/117.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-intersection",
+      "architecture",
+      "perspective",
+      "catenary",
+      "approximation"
+    ],
+    "description": "A forward-moving view of repeated catenary-profile stone ribs, atmospheric depth and tiled flooring; illustrative planar ribs.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "architecture"
+  },
+  {
+    "id": 118,
+    "name": "Frost Etching",
+    "source": "library/118.glsl",
+    "category": "procedural",
+    "tags": [
+      "branching",
+      "dendritic",
+      "ice",
+      "illustration"
+    ],
+    "description": "Three sixfold analytic ice crystals with layered branches and animated highlights; not a growth simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter"
+  },
+  {
+    "id": 119,
+    "name": "Nacre Cross-Section",
+    "source": "library/119.glsl",
+    "category": "materials",
+    "tags": [
+      "laminar",
+      "iridescence",
+      "grain",
+      "approximation"
+    ],
+    "description": "A polished illustrative shell section with densely layered curved laminae, antialiasing and shifting nacre-like highlights; not measured PBR.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "shell"
+  },
+  {
+    "id": 120,
+    "name": "Anaglyph Observatory",
+    "source": "library/120.glsl",
+    "category": "optics",
+    "tags": [
+      "anaglyph",
+      "parallax",
+      "orbital-motion",
+      "approximation"
+    ],
+    "description": "An animated orbital illustration composed from two horizontal depth-offset views encoded as red and cyan; stylized stereo approximation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  }
 ]
