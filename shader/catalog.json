@@ -5542,5 +5542,101 @@
   {"id":302,"name":"Paperfolding Dragon","source":"library/302.glsl","category":"fractals","tags":["paperfolding","dragon-curve","recursive-geometry","illustration"],"description":"The 128-segment integer paperfolding turn sequence drawn in two-tone ink, with a traveling gold pulse and subtle rotation.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
   {"id":303,"name":"Rain-Black Asphalt","source":"library/303.glsl","category":"materials","tags":["voronoi","wet-surface","reflection","approximation"],"description":"Wet aggregate and road paint with animated ripple rings and approximated colored streetlight reflections.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban"},
   {"id":304,"name":"Scissor Lattice Bloom","source":"library/304.glsl","category":"geometry","tags":["kinematics","parametric","wireframe","approximation"],"description":"A rotating projected ring of articulated crossed bars that expands and contracts; a visual linkage approximation rather than a mechanical solver.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
-  {"id":305,"name":"Focal-Plane Shutter","source":"library/305.glsl","category":"optics","tags":["rolling-shutter","motion-blur","scientific-visualization","approximation"],"description":"A rotating luminous rotor sampled at row-dependent exposure times to illustrate focal-plane shutter distortion.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photography"}
+  {"id":305,"name":"Focal-Plane Shutter","source":"library/305.glsl","category":"optics","tags":["rolling-shutter","motion-blur","scientific-visualization","approximation"],"description":"A rotating luminous rotor sampled at row-dependent exposure times to illustrate focal-plane shutter distortion.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photography"},
+  {
+    "id": 306,
+    "name": "Meteor Ablation",
+    "source": "library/306.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "emission",
+      "attenuation",
+      "cosmic",
+      "approximation"
+    ],
+    "description": "A glowing meteor head and turbulent reddish wake with bounded emission and extinction integration; a stylized illustration, not an ablation solver.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "cosmic"
+  },
+  {
+    "id": 307,
+    "name": "Phoenix Orbit Trap",
+    "source": "library/307.glsl",
+    "category": "fractals",
+    "tags": [
+      "phoenix-fractal",
+      "orbit-trap",
+      "parameter-evolution",
+      "fractal"
+    ],
+    "description": "A slowly evolving complex quadratic recurrence with a previous-iterate term, circular orbit traps, and delicate colored filaments.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 308,
+    "name": "Cicada Ecdysis",
+    "source": "library/308.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "organic",
+      "illustration",
+      "growth",
+      "approximation"
+    ],
+    "description": "A stylized 32-second cycle of emergence from a shell, opening translucent veined wings, departure, and return to the initial scene.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 32,
+    "theme": "nature"
+  },
+  {
+    "id": 309,
+    "name": "Terrazzo Specimen",
+    "source": "library/309.glsl",
+    "category": "materials",
+    "tags": [
+      "voronoi",
+      "mineral",
+      "ggx",
+      "grain",
+      "approximation"
+    ],
+    "description": "A polished terrazzo-inspired surface with irregular colored mineral chips, stone veins, fine aggregate, and animated roughness-dependent direct highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "stone"
+  }
 ]
