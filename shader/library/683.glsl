@@ -1,0 +1,6 @@
+// Sodium Vapor Column — front-to-back emission and absorption in a swirling plume.
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float t=uTime*.55,aa=2./min(uResolution.x,uResolution.y);vec3 c=vec3(.012,.011,.025)+vec3(.026,.014,.023)*exp(-dot(p,p)*1.5);float trans=1.;vec3 emission=vec3(0.);int n=uQuality>.5?28:18;float ds=1.5/float(n);
+ if(abs(p.x)<.75&&abs(p.y)<.98){for(int i=0;i<28;i++){if(i>=n)break;float z=-.75+(float(i)+.5)*ds;float y=p.y;float center=.09*sin(y*5.-t+z*2.)+.055*sin(y*14.-t*1.5);float radius=.055+.29*smoothstep(-.9,.8,y);vec3 v=vec3(p.x-center,y,z);float r=length(v.xz);float turbulent=noise3(v*vec3(14.,7.,14.)+vec3(0.,-t*2.,0.));float d=exp(-r*r/max(.002,radius*radius))*smoothstep(-.89,-.70,y)*(1.-smoothstep(.48,.94,y));d*=pow(.15+1.45*turbulent,2.4);float a=1.-exp(-d*ds*4.);vec3 e=mix(vec3(1.7,.12,.025),vec3(4.5,2.5,.22),sat(1.-r/max(radius,.01))*.9);emission+=trans*a*e;trans*=1.-a;}}
+ float lip=1.-smoothstep(.014,.014+aa,abs(p.y+.88));float base=1.-smoothstep(.14,.145,abs(p.x));c+=vec3(.55,.28,.045)*lip*base;float rail=abs(abs(p.x)-.75);c+=vec3(.03,.035,.065)*exp(-rail*85.)*(1.-smoothstep(.9,.95,abs(p.y)));c=c*trans+emission;color=vec4(tone(c),1.);
+}
