@@ -13190,5 +13190,97 @@
     ],
     "theme": "musical-instruments",
     "bpm": 120
+  },
+  {
+    "id": 630,
+    "name": "Kumiko Lantern",
+    "source": "library/630.glsl",
+    "category": "materials",
+    "tags": [
+      "geometric",
+      "wood-grain",
+      "lattice",
+      "papercut"
+    ],
+    "description": "Asanoha-inspired triangular timber lattice with beveled strips, grain and a moving warm paper backlight; stylized material illustration.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "woodwork"
+  },
+  {
+    "id": 631,
+    "name": "Radon Orchard",
+    "source": "library/631.glsl",
+    "category": "procedural",
+    "tags": [
+      "radon-transform",
+      "scientific-visualization",
+      "tomography",
+      "analytic-geometry"
+    ],
+    "description": "Four weighted elliptical inclusions and their analytic Radon sinogram, with synchronized moving projection angle and detector position.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 632,
+    "name": "Slit-scan Estuary",
+    "source": "library/632.glsl",
+    "category": "optics",
+    "tags": [
+      "slit-scan",
+      "illustration",
+      "temporal-sampling",
+      "approximation"
+    ],
+    "description": "Stylized coastal sunset assembled from 240 time-offset vertical samples, with moving layered ridges and water bands.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "coastal"
+  },
+  {
+    "id": 633,
+    "name": "Cayley Nodal Cubic",
+    "source": "library/633.glsl",
+    "category": "geometry",
+    "tags": [
+      "algebraic-surface",
+      "analytic-intersection",
+      "scientific-visualization",
+      "pbr"
+    ],
+    "description": "Orbiting blue-and-gold view of a bounded affine Cayley nodal cubic, with derivative-partitioned ray roots and analytic normals.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
   }
 ]
