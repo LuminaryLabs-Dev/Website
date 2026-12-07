@@ -10372,5 +10372,103 @@
       "high"
     ],
     "theme": "kinetic-sculpture"
+  },
+  {
+    "id": 462,
+    "source": "library/462.glsl",
+    "name": "Traffic Shockwave Recorder",
+    "category": "simulations",
+    "tags": [
+      "cellular-automata",
+      "rule-184",
+      "feedback",
+      "traffic-flow",
+      "scientific-visualization"
+    ],
+    "description": "A periodic one-lane traffic automaton records moving and stopped vehicles across a scrolling spacetime raster; a timed signal creates recurring congestion fronts.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "traffic-flow",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 463,
+    "source": "library/463.glsl",
+    "name": "Supersonic Bow Shock",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "shockwave",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A stylized aircraft trails an animated amber conical shock shell, integrated front to back through bounded density samples; an illustration rather than computational fluid dynamics.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "aerodynamics"
+  },
+  {
+    "id": 464,
+    "source": "library/464.glsl",
+    "name": "Drawbridge at Dawn",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "kinematics",
+      "landscape",
+      "illustration"
+    ],
+    "description": "A two-leaf bascule bridge opens at dawn, signals a passing sailboat through the channel and closes again in a 24-second illustrated cycle.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "transport",
+    "duration": 24
+  },
+  {
+    "id": 465,
+    "source": "library/465.glsl",
+    "name": "Hocket Dial Quartet",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "rhythm",
+      "motion-graphics",
+      "sequencer",
+      "hocket"
+    ],
+    "description": "Four colored instrument dials trade evenly offset pulses over a deterministic two-beat cycle, with phase ticks, progress bars and expanding accents; no live audio.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "music-inspired",
+    "bpm": 104
   }
 ]
