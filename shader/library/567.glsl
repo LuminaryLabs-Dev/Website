@@ -1,0 +1,6 @@
+// Four overhead ceramic resonators with deterministic rhythmic wavefronts.
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y);vec3 col=vec3(.055,.043,.036)+.026*noise2(vec2(p.x*9.,p.y*65.));
+ for(int i=0;i<4;i++){float k=float(i);vec2 center=vec2(mod(k,2.)-.5,floor(k*.5)-.5)*.92;vec2 q=p-center;float r=length(q);float phase=fract(uTime*uBpm/60.*(.25+.125*k)+k*.24);vec3 base=mix(vec3(.18,.54,.55),vec3(.82,.39,.15),k/3.);col*=1.-.32*exp(-pow(length(q-vec2(.045,-.055))/.39,8.));float disk=1.-smoothstep(.37,.37+aa,r);float rim=exp(-pow(abs((r-.34)/.018),2.));float wave=exp(-pow(abs((r-phase*.33)/.012),2.))*sin(PI*phase);float echo=.36*exp(-pow(abs((r-max(0.,phase-.17)*.33)/.013),2.))*sin(PI*phase)*smoothstep(.17,.28,phase);float shade=.42+.52*sqrt(max(0.,1.-pow(r/.37,2.)))+.2*dot(q,vec2(-1.,1.));float angle=atan(q.y,q.x+.00001);float engraving=exp(-pow(abs((r-.31)/.015),2.))*pow(.5+.5*cos(angle*32.),5.);float line=exp(-pow(abs((r-.292)/.005),2.))+.7*exp(-pow(abs((r-.255)/.003),2.));float grain=noise2(q*150.);base*=.96+.08*grain;col=mix(col,base*shade+rim*(.25+.45*sat(.5+q.y-q.x))+line*.16+engraving*.13+(wave+echo)*.82,disk);}
+ color=vec4(clamp(col,0.,1.),1.);
+}

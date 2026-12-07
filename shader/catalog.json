@@ -12392,5 +12392,103 @@
       "high"
     ],
     "theme": "microstructure"
+  },
+  {
+    "id": 566,
+    "name": "Nocturnal Ash Column",
+    "source": "library/566.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "volcano",
+      "density",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "A dusk volcanic vent feeds an illuminated, turbulent ash column above layered mountain silhouettes, using bounded emission-absorption integration with an adaptive sample count.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "volcanic"
+  },
+  {
+    "id": 567,
+    "name": "Ceramic Resonance Quartet",
+    "source": "library/567.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "ceramic",
+      "wavefronts",
+      "illustration"
+    ],
+    "description": "Four glazed ceramic resonators viewed from overhead, with etched rims and overlapping deterministic BPM-timed radial pulses and echoes; no audio input or physical acoustic simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "resonance",
+    "bpm": 120
+  },
+  {
+    "id": 568,
+    "name": "Chrysalis Unfolding",
+    "source": "library/568.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "metamorphosis",
+      "butterfly",
+      "illustration",
+      "organic"
+    ],
+    "description": "A stylized hanging chrysalis gradually reveals symmetrical golden wings with veins, spots and gentle flutter, then closes in a 32-second cyclic visual metaphor.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "metamorphosis",
+    "duration": 32
+  },
+  {
+    "id": 569,
+    "name": "Mandelbrot Lacquer",
+    "source": "library/569.glsl",
+    "category": "fractals",
+    "tags": [
+      "mandelbrot",
+      "distance-estimator",
+      "complex-plane",
+      "escape-time",
+      "fractal"
+    ],
+    "description": "The classic Mandelbrot set outlined in gold and teal through a bounded derivative-based distance estimate, smooth escape-time bands and a slow breathing zoom.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
   }
 ]
