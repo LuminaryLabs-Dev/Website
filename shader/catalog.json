@@ -1,0 +1,7 @@
+[
+  {"id":1,"name":"Ion Vortex","source":"library/001.glsl"},
+  {"id":2,"name":"Silk Aurora","source":"library/002.glsl"},
+  {"id":3,"name":"Obsidian Circuit","source":"library/003.glsl"},
+  {"id":4,"name":"Liquid Chrome","source":"library/004.glsl"},
+  {"id":5,"name":"Prismatic Caustics","source":"library/005.glsl"}
+]
