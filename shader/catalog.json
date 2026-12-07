@@ -4090,18 +4090,18 @@
     "duration": 32
   },
   {
-    "name": "Kármán Vortex Street",
-    "category": "procedural",
+    "name": "Geneva Indexer",
+    "category": "geometry",
     "tags": [
-      "vortex-wake",
-      "fluid",
-      "scientific-visualization",
-      "approximation"
+      "kinematics",
+      "geneva-drive",
+      "geometric",
+      "illustration"
     ],
-    "description": "Alternating analytic vortex disturbances deflect two dye fields downstream of a circular obstacle; not a fluid solver.",
+    "description": "A schematic four-slot Geneva mechanism with an animated drive pin, intermittent 90-degree indexing and dwell intervals.",
     "dimension": "2d",
     "complexity": "intermediate",
-    "theme": "fluid-dynamics",
+    "theme": "mechanical",
     "id": 176,
     "source": "library/176.glsl",
     "motion": "continuous",
