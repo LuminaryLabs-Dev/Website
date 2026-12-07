@@ -4670,4 +4670,121 @@
     ],
     "theme": "mathematics"
   }
+,
+  {
+    "name": "Soap Film Drainage",
+    "category": "optics",
+    "tags": [
+      "thin-film",
+      "interference",
+      "soap-film",
+      "approximation"
+    ],
+    "description": "A suspended circular soap film develops a dark upper cap and moving wavelength-dependent interference bands as its stylized thickness field drains.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "optics",
+    "id": 201,
+    "source": "library/201.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Foucault Floor",
+    "category": "geometry",
+    "tags": [
+      "pendulum",
+      "precession",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "An idealized precessing pendulum sweeps a brass-rimmed sand dial, showing fading trajectories and a shaded brass bob.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "theme": "scientific-instrument",
+    "id": 202,
+    "source": "library/202.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Laguerre Tessellation",
+    "category": "geometry",
+    "tags": [
+      "power-diagram",
+      "weighted-voronoi",
+      "tessellation",
+      "bevel"
+    ],
+    "description": "Animated weighted Voronoi sites form shifting teal and copper power-diagram cells with approximate beveled inlay shading.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "mathematics",
+    "id": 203,
+    "source": "library/203.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Arctic Fata Morgana",
+    "category": "environments",
+    "tags": [
+      "mirage",
+      "atmospheric-refraction",
+      "seascape",
+      "approximation"
+    ],
+    "description": "A cold sea at low sun exhibits vertically distorted and elevated silhouettes, with animated perspective ripples and an illustrative superior mirage.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "theme": "landscape",
+    "id": 204,
+    "source": "library/204.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Pearlescent Bead Abacus",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "analytic-normals",
+      "abacus",
+      "kinetic-sculpture"
+    ],
+    "description": "Five rows of pearlescent beads slide in nonoverlapping groups on brass rails inside a wooden frame, using analytic sphere normals and shared GGX studio lighting.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "theme": "instrument",
+    "id": 205,
+    "source": "library/205.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  }
 ]
