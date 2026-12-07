@@ -3183,5 +3183,124 @@
       "high"
     ],
     "theme": "mathematical"
+  },
+  {
+    "id": 156,
+    "name": "Roche Lobes",
+    "source": "library/156.glsl",
+    "category": "procedural",
+    "tags": [
+      "equipotential",
+      "gravity",
+      "binary-star",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Animated rotating-frame gravitational equipotential contours of a binary system, with an estimated inner saddle and critical lobe boundary.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  },
+  {
+    "id": 157,
+    "name": "Hilbert Current",
+    "source": "library/157.glsl",
+    "category": "fractals",
+    "tags": [
+      "hilbert-curve",
+      "space-filling-curve",
+      "recursive-geometry",
+      "fractal"
+    ],
+    "description": "Luminous pulses travel along a fifth-order Hilbert curve, preserving the connected traversal and its two endpoints.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 158,
+    "name": "Cuttlefish Chromatophores",
+    "source": "library/158.glsl",
+    "category": "procedural",
+    "tags": [
+      "chromatophores",
+      "organic",
+      "domain-warping",
+      "pigment",
+      "approximation"
+    ],
+    "description": "Animated waves of expanding pigment cells and subtle iridescent highlights evoke cuttlefish skin.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "marine-biology"
+  },
+  {
+    "id": 159,
+    "name": "Spherical Harmonic Bloom",
+    "source": "library/159.glsl",
+    "category": "geometry",
+    "tags": [
+      "spherical-harmonics",
+      "ray-intersection",
+      "ggx",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A rotating six-lobed surface derived from a real spherical harmonic, sign-colored and lit using the shared studio BRDF.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 160,
+    "name": "Antarctic Ice Shelf",
+    "source": "library/160.glsl",
+    "category": "environments",
+    "tags": [
+      "voronoi",
+      "ice",
+      "aerial",
+      "terrain",
+      "approximation"
+    ],
+    "description": "A slowly drifting aerial view of a stylized ice shelf with warped fractures, striations, and detached floes in dark water.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "polar"
   }
 ]
