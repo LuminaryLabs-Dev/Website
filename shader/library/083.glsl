@@ -1,0 +1,4 @@
+// Folded Lightbox: animated pleated paper relief using analytic facet normals.
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel),q=rot(.18)*p*3.;float t=uTime*.45;vec2 tile=floor(q),f=fract(q);float parity=mod(tile.x+tile.y,2.);float diagonal=mix(f.x-f.y,f.x+f.y-1.,parity);float side=smoothstep(-max(.001,fwidth(diagonal)),max(.001,fwidth(diagonal)),diagonal)*2.-1.;float fold=.55+.25*sin(t*.5+tile.x*.35+tile.y*.21);vec3 n=normalize(vec3(side*fold,(2.*parity-1.)*.45,1.));vec3 l=normalize(vec3(sin(t),.7*cos(t),1.8));float lit=.28+.72*max(0.,dot(n,l));vec3 base=mix(vec3(.12,.36,.43),vec3(.80,.69,.50),parity);base=mix(base,vec3(.64,.26,.17),.35*exp(-dot(p,p)*1.3));float crease=exp(-abs(diagonal)*36.);float seam=1.-smoothstep(.008,.008+max(fwidth(q.x),fwidth(q.y)),min(min(f.x,1.-f.x),min(f.y,1.-f.y)));vec3 c=base*lit*(1.-.35*crease);c*=.82+.18*exp(-dot(p,p)*.3);c*=1.-.17*seam;c+=.015*(noise2(pixel*.8)-.5);color=vec4(clamp(c,0.,1.),1.);
+}

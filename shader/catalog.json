@@ -1884,5 +1884,120 @@
       "high"
     ],
     "theme": "scientific-visualization"
+  },
+  {
+    "id": 81,
+    "name": "Ammonite Cross Section",
+    "source": "library/081.glsl",
+    "category": "procedural",
+    "tags": [
+      "logarithmic-spiral",
+      "fossil",
+      "mineral",
+      "illustration"
+    ],
+    "description": "An illustrated mineral-filled ammonite cross section with spiral chambers and slowly moving illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "paleontology"
+  },
+  {
+    "id": 82,
+    "name": "Mokume Gane",
+    "source": "library/082.glsl",
+    "category": "materials",
+    "tags": [
+      "layered-metal",
+      "pbr",
+      "ggx",
+      "grain"
+    ],
+    "description": "Layered copper and silver grain with procedural normal detail, studio BRDF lighting and a moving highlight.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "metalwork"
+  },
+  {
+    "id": 83,
+    "name": "Folded Lightbox",
+    "source": "library/083.glsl",
+    "category": "geometry",
+    "tags": [
+      "faceting",
+      "origami",
+      "analytic-normals",
+      "approximation"
+    ],
+    "description": "Animated pleated paper relief with triangular facets, fold normals and moving directional light.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "paper"
+  },
+  {
+    "id": 84,
+    "name": "Pendulum Canon",
+    "source": "library/084.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "pendulums",
+      "harmonics",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "Fifteen analytic pendulums with differing frequencies and lengths form evolving waves and rhythmic patterns.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-art"
+  },
+  {
+    "id": 85,
+    "name": "Pollen Drift",
+    "source": "library/085.glsl",
+    "category": "procedural",
+    "tags": [
+      "particles",
+      "depth-of-field",
+      "wind",
+      "approximation"
+    ],
+    "description": "Windborne golden grains with analytic motion, depth-layered focus and quality-dependent detail.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
   }
 ]
