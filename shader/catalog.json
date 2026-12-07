@@ -13829,5 +13829,99 @@
   {"id":730,"name":"Gaussian Reciprocal Mosaic","source":"library/730.glsl","category":"fractals","tags":["complex-plane","recursive-geometry","fractal","illustration"],"description":"Nearest Gaussian-integer complex reciprocal partitions form a teal-and-copper recursive mosaic with scale-aware detail and gently evolving framing.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
   {"id":731,"name":"Taut Membrane Quartet","source":"library/731.glsl","category":"rhythmic","tags":["bpm","standing-waves","harmonics","motion-graphics"],"description":"Four framed rectangular membrane mode fields display signed displacement, nodal contours, and beat indicators from a deterministic 120 BPM clock; no audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instruments","bpm":120},
   {"id":732,"name":"Anodic Color Chronicle","source":"library/732.glsl","category":"storytelling","tags":["timeline","thin-film","interference","approximation"],"description":"A brushed metal coupon develops a moving color front and returns to its initial state over a 32-second illustrative cycle, using a qualitative three-wavelength thin-film model rather than calibrated electrochemistry.","dimension":"2.5d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"material-studies","duration":32},
-  {"id":733,"name":"Regolith Fountain","source":"library/733.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","approximation"],"description":"Two animated ballistic dust envelopes and a central jet rise above a dark lunar-inspired surface; front-to-back emission and extinction with quality-dependent ray samples. Illustrative density field, not a particle simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"space"}
+  {"id":733,"name":"Regolith Fountain","source":"library/733.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","approximation"],"description":"Two animated ballistic dust envelopes and a central jet rise above a dark lunar-inspired surface; front-to-back emission and extinction with quality-dependent ray samples. Illustrative density field, not a particle simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"space"},
+  {
+    "id": 734,
+    "name": "Circumpolar Exposure",
+    "category": "environments",
+    "tags": [
+      "star-trails",
+      "layered-landscape",
+      "astronomy",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized long-exposure night sky with analytic circumpolar arcs, varied stellar color and tapered trails above layered mountain and conifer silhouettes. Not a calibrated star map.",
+    "complexity": "intermediate",
+    "theme": "astronomy",
+    "source": "library/734.glsl",
+    "dimension": "2d",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 735,
+    "name": "Fluorescence Lifetime Atlas",
+    "category": "optics",
+    "tags": [
+      "fluorescence-lifetime",
+      "microscopy",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Irregular overlapping microscopic cell-inspired membranes, nuclei and granules are weighted by an animated detection delay and spatially varied exponential fluorescence decay. Illustrative, not calibrated microscopy.",
+    "complexity": "intermediate",
+    "theme": "microscopy",
+    "source": "library/735.glsl",
+    "dimension": "2d",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 736,
+    "name": "Gilded Flock",
+    "category": "materials",
+    "tags": [
+      "flocking",
+      "textile",
+      "anisotropic",
+      "surface-detail",
+      "approximation"
+    ],
+    "description": "An emerald, ink-blue and gold textile-inspired surface with jittered oriented short fibers and a slowly changing directional highlight. A stylized flocked finish rather than a physical fiber simulation or PBR model.",
+    "complexity": "basic",
+    "theme": "textile",
+    "source": "library/736.glsl",
+    "dimension": "2d",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "id": 737,
+    "name": "Thomae Cathedral",
+    "category": "procedural",
+    "tags": [
+      "thomae-function",
+      "number-theory",
+      "scientific-visualization",
+      "illustration"
+    ],
+    "description": "An illuminated finite atlas of reduced rational fractions with denominators up to 32. Tower heights use the readability transform (1/q)^0.38 of Thomae's function, with denominator-colored traces and slow illumination pulses.",
+    "complexity": "advanced",
+    "theme": "mathematics",
+    "source": "library/737.glsl",
+    "dimension": "2d",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  }
 ]
