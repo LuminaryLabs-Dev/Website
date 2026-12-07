@@ -18497,5 +18497,99 @@
       "high"
     ],
     "theme": "water"
+  },
+  {
+    "id": 802,
+    "name": "Accelerating Airy Wavepacket",
+    "source": "library/802.glsl",
+    "category": "optics",
+    "tags": [
+      "diffraction",
+      "airy-beam",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A finite, apodized Airy intensity field with curving main lobes, colored sidebands and gentle temporal modulation; an illustrative scalar-optics approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-art"
+  },
+  {
+    "id": 803,
+    "name": "Ostracod Lantern Drift",
+    "source": "library/803.glsl",
+    "category": "environments",
+    "tags": [
+      "underwater",
+      "bioluminescence",
+      "particles",
+      "illustration"
+    ],
+    "description": "Depth-layered blue swimmers and four foreground trails of curved, pulsing secretion beads drifting through dark water; an art-directed procedural approximation.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "underwater"
+  },
+  {
+    "id": 804,
+    "name": "Coptic Spine Stitch",
+    "source": "library/804.glsl",
+    "category": "materials",
+    "tags": [
+      "bookbinding",
+      "stitching",
+      "paper",
+      "leather",
+      "approximation"
+    ],
+    "description": "An illustrated exposed book spine with folded paper signatures, leather covers, raised linen thread, stitch shadows and slowly changing illumination.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "craft"
+  },
+  {
+    "id": 805,
+    "name": "Gimbal Observatory",
+    "source": "library/805.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "sdf",
+      "raymarching",
+      "ggx",
+      "mechanical"
+    ],
+    "description": "Nested brass and steel gimbal rings with supported axes, a blue rotor, dial markings and GGX studio lighting; bounded quality-dependent sphere tracing.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mechanical"
   }
 ]
