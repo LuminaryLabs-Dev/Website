@@ -4902,5 +4902,116 @@
   {"id":212,"name":"Cork Microstructure","source":"library/212.glsl","category":"materials","tags":["voronoi","cellular","cork","relief","approximation"],"description":"A drifting macro view of cork-inspired cellular walls, pores, grain and shaded bevels; stylized material illustration.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"organic"},
   {"id":213,"name":"Ballistic Fountain","source":"library/213.glsl","category":"geometry","tags":["ballistic-trajectories","particles","water","approximation"],"description":"A nocturnal fountain with deterministic projected parabolic droplets, velocity trails and animated basin ripples.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"water"},
   {"id":214,"name":"Brewster Polarimeter","source":"library/214.glsl","category":"optics","tags":["brewster-angle","fresnel","polarization","refraction","scientific-visualization"],"description":"An animated optical bench illustrating Snell refraction and separate s/p Fresnel reflectance for an air-to-glass interface.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optics"},
-  {"id":215,"name":"Solargraph Exposure","source":"library/215.glsl","category":"storytelling","tags":["timeline","solargraph","long-exposure","illustration","approximation"],"description":"A 32-second illustrative exposure cycle: luminous solar arcs accumulate across a twilight skyline, then fade before resetting.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomy","duration":32}
+  {"id":215,"name":"Solargraph Exposure","source":"library/215.glsl","category":"storytelling","tags":["timeline","solargraph","long-exposure","illustration","approximation"],"description":"A 32-second illustrative exposure cycle: luminous solar arcs accumulate across a twilight skyline, then fade before resetting.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomy","duration":32},
+  {
+    "name": "Meromorphic Atlas",
+    "category": "procedural",
+    "tags": [
+      "domain-coloring",
+      "complex-analysis",
+      "contours"
+    ],
+    "description": "Moving zeros and poles bend a color-coded complex rational map with anti-aliased argument and magnitude contours.",
+    "theme": "mathematics",
+    "id": 216,
+    "source": "library/216.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Peacock Barbules",
+    "category": "materials",
+    "tags": [
+      "iridescence",
+      "feather",
+      "procedural"
+    ],
+    "description": "A stylized peacock feather with curved barbules, a colored eyespot and animated directional sheen; a visual material approximation.",
+    "theme": "botanical",
+    "id": 217,
+    "source": "library/217.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Kirigami Observatory",
+    "category": "geometry",
+    "tags": [
+      "papercut",
+      "layered",
+      "geometric"
+    ],
+    "description": "Seven softly shadowed cut-paper apertures drift around a golden sun, with scalloped rims and layered parallax.",
+    "theme": "craft",
+    "id": 218,
+    "source": "library/218.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Caldera Afterglow",
+    "category": "environments",
+    "tags": [
+      "perspective",
+      "volcanic",
+      "landscape"
+    ],
+    "description": "A projected lava river winds across basalt ground toward a smoking volcanic silhouette beneath a twilight sky.",
+    "theme": "volcanic",
+    "id": 219,
+    "source": "library/219.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Chronophotographic Swallow",
+    "category": "procedural",
+    "tags": [
+      "chronophotography",
+      "illustration",
+      "wingbeat"
+    ],
+    "description": "Seven successive stylized swallow wingbeat exposures trace a sinusoidal flight path in a looping motion study.",
+    "theme": "natural-history",
+    "id": 220,
+    "source": "library/220.glsl",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 32
+  }
 ]
