@@ -10086,5 +10086,102 @@
   {"id":446,"name":"Perforated Bronze Torus","source":"library/446.glsl","category":"geometry","tags":["raymarching","toroidal","perforation","ggx","sculpture"],"description":"A rotating bronze toroidal shell with staggered perforations, visible interior walls and studio-lit metallic highlights.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"sculpture"},
   {"id":447,"name":"Asterism Corundum","source":"library/447.glsl","category":"optics","tags":["asterism","gemstone","anisotropy","approximation"],"description":"A blue cabochon with a moving six-ray asterism highlight and softly banded mineral inclusions; an artistic approximation of star sapphire optics.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"gemstone"},
   {"id":448,"name":"Domino Cascade","source":"library/448.glsl","category":"storytelling","tags":["timeline","kinematics","analytic-intersection","approximation"],"description":"Ivory and vermilion dominoes tilt in a timed cascade on a shadowed tabletop before returning upright. A stylized kinematic sequence, not a physics simulation.","dimension":"3d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"kinetic-sculpture","duration":32},
-  {"id":449,"name":"Vellum Labyrinth","source":"library/449.glsl","category":"procedural","tags":["binary-tree","maze","illustration","procedural"],"description":"A framed, inked binary-tree maze on aged vellum, with a vermilion trace following a connected route between opposite corners.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"printmaking"}
+  {"id":449,"name":"Vellum Labyrinth","source":"library/449.glsl","category":"procedural","tags":["binary-tree","maze","illustration","procedural"],"description":"A framed, inked binary-tree maze on aged vellum, with a vermilion trace following a connected route between opposite corners.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"printmaking"},
+  {
+    "id": 450,
+    "name": "Resonant Tuning Forks",
+    "source": "library/450.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "Three illuminated tuning forks bend in deterministic overlapping rhythms and emit color-coded circular wavefronts; a stylized motion study, not audio analysis.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "acoustics",
+    "bpm": 120
+  },
+  {
+    "id": 451,
+    "name": "The Peeling Poster",
+    "source": "library/451.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "illustration",
+      "printmaking",
+      "paper",
+      "approximation"
+    ],
+    "description": "A torn graphic poster reveals an older landscape print on a masonry wall, then reverses through the torn-edge reveal in a repeating sixteen-second phase.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "urban-printmaking",
+    "duration": 32
+  },
+  {
+    "id": 452,
+    "name": "Steamworks at Dawn",
+    "source": "library/452.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "industrial",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Three industrial cooling towers emit drifting noise-modulated steam, integrated front-to-back through a ten-sample volume above reflective water at dawn.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 453,
+    "name": "Fresnel Zone Plate Bench",
+    "source": "library/453.glsl",
+    "category": "optics",
+    "tags": [
+      "diffraction",
+      "fresnel-lens",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "An alternating radial zone mask and wavelength-dependent diffraction illustration share a responsive optical bench, with bounded radial quadrature and animated defocus; not a calibrated wave solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  }
 ]
