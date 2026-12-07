@@ -1,0 +1,1 @@
+void mainImage(out vec4 color,in vec2 px){vec2 p=uvp(px);float phase=fract(uTime*uBpm/60.),k=beat(uBpm,1.),h=beat(uBpm,2.);vec3 c=vec3(.004,.018,.04);for(int i=0;i<9;i++){float f=float(i)+1.;float y=sin(p.x*f*.8-uTime*.8+f)*(.07+.11*k)/sqrt(f)+.045*f-.25;c+=exp(-abs(p.y-y)*65.)*pal(f*.087+.2*h)*(.15+.22*beat(uBpm,f*.5));}color=vec4(tone(c),1.);}

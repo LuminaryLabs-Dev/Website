@@ -1,0 +1,2 @@
+vec3 material(vec3 p,vec3 n,vec3 v){vec3 base=vec3(.5),emit=vec3(0);float metal=0.,rough=.4;float groove=sin(140.*p.y+8.*sin(p.x*7.));vec3 tangent=normalize(cross(vec3(0,1,0),n)+vec3(.0001));n=normalize(n+tangent*groove*.06);base=mix(vec3(.38,.45,.53),vec3(.83,.88,.94),.5+.5*groove);metal=.98;rough=.22+.12*fb(p.xy*13.);return studio(base,metal,rough,n,v)+emit;}
+void mainImage(out vec4 color,in vec2 px){vec3 n=normalize(vNormal),v=normalize(vec3(0,0,3.5)-vPosition);color=vec4(tone(material(vObject,n,v)),1.);}

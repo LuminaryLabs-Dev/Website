@@ -1,0 +1,1 @@
+void mainImage(out vec4 color,in vec2 px){vec2 p=uvp(px);float phase=fract(uTime*uBpm/60.),k=beat(uBpm,1.),h=beat(uBpm,2.);vec2 q=p/(max(.28,1.2+p.y));vec2 g=fract(q*6.)-.5;float boxD=max(abs(g.x),abs(g.y))-(.12+.14*k);float edge=exp(-abs(boxD)*65.);vec3 c=vec3(.015,.024,.04)+edge*pal(h2(floor(q*6.)))*(.4+k)*exp(-abs(p.y)*.35);color=vec4(tone(c),1.);}

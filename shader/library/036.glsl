@@ -1,0 +1,1 @@
+void mainImage(out vec4 color,in vec2 px){vec2 p=uvp(px);float phase=fract(uTime*uBpm/60.),k=beat(uBpm,1.),h=beat(uBpm,2.);float r=length(p),a=atan(p.y,p.x);float ring=exp(-abs(r-(.35+.4*phase))*60.);float spokes=pow(.5+.5*cos(a*16.+uTime*.6),12.)*exp(-abs(r-.68)*20.);vec3 c=ring*vec3(.45,.18,1.)*(.5+k)+spokes*vec3(.09,.7,1.)*(.4+h);color=vec4(tone(c),1.);}

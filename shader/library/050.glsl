@@ -1,0 +1,4 @@
+vec4 stateAt(vec2 uv){return texture(uState,fract(uv));}
+vec4 neighbor4(vec2 uv){vec2 e=1./uStateResolution;return stateAt(uv+vec2(e.x,0))+stateAt(uv-vec2(e.x,0))+stateAt(uv+vec2(0,e.y))+stateAt(uv-vec2(0,e.y));}
+vec4 stepState(vec2 uv){vec2 p=uv-.5;float cycle=fract(uTime/12.);float order=1.-smoothstep(.25,.55,cycle);vec2 grid=(floor(uv*12.)+.5)/12.;vec2 v=(grid-uv)*order*.12+vec2(sin(p.y*24.+uTime),cos(p.x*19.-uTime))*(1.-order)*.004;float old=stateAt(uv-v).r;float avg=neighbor4(uv).r*.25;float inject=exp(-dot(uv-grid,uv-grid)*2600.)*order*.12;return vec4(sat(mix(old,avg,.04)*(1.-.013*(1.-order))+inject),order,0.,1.);}
+void mainImage(out vec4 color,in vec2 px){vec2 uv=px/uResolution;vec4 s=stateAt(uv);vec3 c=vec3(.014,.012,.04)+s.r*mix(vec3(.8,.20,.4),vec3(.21,.77,.95),s.g);color=vec4(tone(c),1.);}

@@ -1,14 +1,1 @@
-float hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-void mainImage(out vec4 color,in vec2 pixel){
-    vec2 p=(2.0*pixel-uResolution)/uResolution.y;
-    vec2 q=p*9.0+vec2(uTime*0.23,0.0), cell=floor(q), f=fract(q)-0.5;
-    float h=hash21(cell), edge=min(abs(f.x),abs(f.y));
-    float trace=exp(-edge*65.0)*0.45;
-    float via=exp(-abs(length(f)-0.10)*90.0);
-    float pulse=pow(0.5+0.5*sin(cell.x*0.8+cell.y*1.3-uTime*1.8),9.0);
-    float bevel=smoothstep(0.01,0.045,0.5-max(abs(f.x),abs(f.y)));
-    vec3 c=vec3(0.012,0.019,0.027)+bevel*(0.015+0.045*h);
-    c+=trace*vec3(0.03,0.25,0.31)+pulse*(trace+via)*vec3(0.06,0.85,1.0);
-    c+=via*vec3(0.35,0.13,0.03)*h;
-    color=vec4(1.0-exp(-c*2.0),1.0);
-}
+void mainImage(out vec4 color,in vec2 px){vec2 p=uvp(px);float y=max(.16,p.y+1.18);vec2 q=vec2(p.x/y,1.8/y+uTime*.18)*8.;vec2 cell=floor(q),f=fract(q)-.5;float h=h2(cell);float trace=exp(-min(abs(f.x),abs(f.y))*70.);float via=exp(-abs(length(f)-.11)*85.);float pulse=pow(.5+.5*sin(cell.x*.8+cell.y*1.3-uTime*1.8),9.);float chip=smoothstep(.03,.065,.43-max(abs(f.x),abs(f.y)))*step(.73,h);vec3 base=mix(vec3(.018,.026,.035),vec3(.045,.07,.09),h);vec3 c=base*(1.+chip*2.)+trace*vec3(.04,.16,.21)+pulse*(trace+via)*vec3(.05,.7,.95)+via*vec3(.42,.15,.035)*h;c+=chip*vec3(.2,.43,.55)*exp(-abs(abs(f.x)-.37)*50.);c=mix(c,vec3(.006,.015,.035),exp(-y*2.5));color=vec4(tone(c),1.);}

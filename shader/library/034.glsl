@@ -1,0 +1,1 @@
+void mainImage(out vec4 color,in vec2 px){vec2 p=uvp(px);float t=uTime*.32;float path=length(p-vec2(.48,.0))-length(p+vec2(.48,0.))+.17*sin(p.y*5.+t)+.14*fb(p*5.);vec3 wavelengths=vec3(.65,.53,.43);vec3 c=.08+.6*pow(.5+.5*cos(42.*path/wavelengths+t),vec3(3.));c*=.38+.62*exp(-dot(p,p)*.4);color=vec4(tone(c),1.);}

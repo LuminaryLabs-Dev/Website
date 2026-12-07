@@ -1,0 +1,3 @@
+float scene(vec3 p){float power=5.+2.*sin(uTime*.21);vec3 z=p;float r=0.,dr=1.;for(int i=0;i<9;i++){r=length(z);if(r>2.5)break;r=max(r,.00001);float th=acos(clamp(z.z/r,-1.,1.))*power,ph=atan(z.y,z.x)*power;dr=pow(r,power-1.)*power*dr+1.;z=pow(r,power)*vec3(sin(th)*cos(ph),sin(th)*sin(ph),cos(th))+p;}return max(.0004,.5*log(max(r,.00001))*r/dr);}
+vec3 surfaceColor(vec3 p,vec3 n,vec3 v){return studio(.15+.52*pal(length(p)*.8+p.y*.15+0.6),.35,.36,n,v);}
+void mainImage(out vec4 color,in vec2 px){vec3 ro=vec3(3.1*cos(uTime*.09),1.25,3.1*sin(uTime*.09)),rd=camera(ro,vec3(0),uvp(px),2.1);color=vec4(tone(traceScene(ro,rd,vec3(.008,.014,.035))),1.);}

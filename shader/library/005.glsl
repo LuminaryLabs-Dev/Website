@@ -1,13 +1,3 @@
-float lightweb(vec2 p,float t){
-    vec2 q=p+0.24*vec2(sin(p.y*2.3+t),cos(p.x*2.1-t));
-    float v=sin(q.x*5.4+sin(q.y*3.1+t))+cos(q.y*5.2+sin(q.x*2.9-t));
-    return exp(-abs(v)*10.0);
-}
-void mainImage(out vec4 color,in vec2 pixel){
-    vec2 p=(2.0*pixel-uResolution)/uResolution.y;float t=uTime*0.28;
-    vec3 c=vec3(0.015,0.05,0.075);
-    c+=vec3(lightweb(p+vec2(0.016,0),t),lightweb(p,t),lightweb(p-vec2(0.016,0),t))*vec3(0.28,0.85,1.0);
-    c+=0.35*lightweb(p*1.6+vec2(2.3,0.7),-t)*vec3(0.15,0.55,0.85);
-    c*=0.7+0.3*exp(-dot(p,p)*0.5);
-    color=vec4(1.0-exp(-c*1.8),1.0);
-}
+float wave(vec2 p,float t){return .12*sin(p.x*5.+p.y*2.+t)+.1*cos(p.y*6.-t*1.3)+.055*sin(dot(p,vec2(7,-3))+t*.7);}
+float focus(vec2 p,float t,float k){float e=.012;float h=wave(p,t);vec2 g=vec2(wave(p+vec2(e,0),t)-h,wave(p+vec2(0,e),t)-h)/e;vec2 q=p+g*k;float v=sin(q.x*5.4+sin(q.y*3.1+t))+cos(q.y*5.2+sin(q.x*2.9-t));return exp(-abs(v)*11.);}
+void mainImage(out vec4 color,in vec2 px){vec2 p=uvp(px);float t=uTime*.28;vec3 c=vec3(.007,.035,.07)*(1.+fb(p*6.));c+=vec3(focus(p,t,.19),focus(p,t,.205),focus(p,t,.22))*vec3(.24,.75,1.);c+=focus(p*1.6+vec2(2.3,.7),-t,.13)*vec3(.07,.25,.36);c*=exp(-length(p)*.26);color=vec4(tone(c),1.);}

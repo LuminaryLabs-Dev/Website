@@ -1,7 +1,1199 @@
 [
-  {"id":1,"name":"Ion Vortex","source":"library/001.glsl"},
-  {"id":2,"name":"Silk Aurora","source":"library/002.glsl"},
-  {"id":3,"name":"Obsidian Circuit","source":"library/003.glsl"},
-  {"id":4,"name":"Liquid Chrome","source":"library/004.glsl"},
-  {"id":5,"name":"Prismatic Caustics","source":"library/005.glsl"}
+  {
+    "id": 1,
+    "name": "Ion Vortex",
+    "source": "library/001.glsl",
+    "category": "procedural",
+    "tags": [
+      "turbulence",
+      "particles",
+      "cosmic",
+      "volume-inspired"
+    ],
+    "description": "Turbulent luminous spiral and depth-layered stars.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "abstract"
+  },
+  {
+    "id": 2,
+    "name": "Silk Aurora",
+    "source": "library/002.glsl",
+    "category": "volumetric",
+    "tags": [
+      "atmospheric",
+      "curtains",
+      "fbm",
+      "organic"
+    ],
+    "description": "Layered auroral curtains with drifting vertical filaments.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 3,
+    "name": "Obsidian Circuit",
+    "source": "library/003.glsl",
+    "category": "procedural",
+    "tags": [
+      "industrial",
+      "perspective",
+      "electronics"
+    ],
+    "description": "Electronic landscape with chips, routed light and distance fog.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "abstract"
+  },
+  {
+    "id": 4,
+    "name": "Liquid Chrome",
+    "source": "library/004.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "fresnel",
+      "metallic"
+    ],
+    "description": "Metallic wave normals and physically based direct lighting.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 5,
+    "name": "Prismatic Caustics",
+    "source": "library/005.glsl",
+    "category": "optics",
+    "tags": [
+      "refraction",
+      "water",
+      "spectral",
+      "approximation"
+    ],
+    "description": "Wave-gradient spectral interference and underwater attenuation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 6,
+    "name": "Titanium Foundry",
+    "source": "library/006.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "metallic",
+      "directional-normal-detail",
+      "industrial"
+    ],
+    "description": "Machined metal specimen under analytic studio lighting.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 7,
+    "name": "Living Obsidian",
+    "source": "library/007.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "glass",
+      "emissive",
+      "fissures"
+    ],
+    "description": "Volcanic glass with emissive mineral fractures.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 8,
+    "name": "Opaline Spectrum",
+    "source": "library/008.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "thin-film",
+      "gemstone",
+      "iridescence"
+    ],
+    "description": "View-dependent interference on a mineral specimen.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 9,
+    "name": "Weathered Bronze",
+    "source": "library/009.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "oxidation",
+      "patina"
+    ],
+    "description": "Patinated bronze with polished exposed ridges.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 10,
+    "name": "Porcelain Bloom",
+    "source": "library/010.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "dielectric",
+      "glaze",
+      "crazing",
+      "scattering-approximation"
+    ],
+    "description": "Fine crazing and cobalt floral glaze with rim translucency approximation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 11,
+    "name": "Gyroid Cathedral",
+    "source": "library/011.glsl",
+    "category": "geometry",
+    "tags": [
+      "sdf",
+      "raymarching",
+      "gyroid",
+      "architectural"
+    ],
+    "description": "Gyroid lattice carved into a monumental vault.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 12,
+    "name": "Recursive Machinery",
+    "source": "library/012.glsl",
+    "category": "geometry",
+    "tags": [
+      "sdf",
+      "gears",
+      "raymarching",
+      "mechanical"
+    ],
+    "description": "Rotating concentric toothed assemblies.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 13,
+    "name": "Impossible Architecture",
+    "source": "library/013.glsl",
+    "category": "geometry",
+    "tags": [
+      "sdf",
+      "stairs",
+      "repetition",
+      "perspective"
+    ],
+    "description": "A folded Escher-like corridor of alternating stair flights.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 14,
+    "name": "Cellular Monolith",
+    "source": "library/014.glsl",
+    "category": "geometry",
+    "tags": [
+      "sdf",
+      "voronoi",
+      "erosion",
+      "raymarching"
+    ],
+    "description": "Perforated mineral cube exposing cellular voids.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 15,
+    "name": "Morphogenesis",
+    "source": "library/015.glsl",
+    "category": "geometry",
+    "tags": [
+      "sdf",
+      "smooth-union",
+      "morph",
+      "raymarching"
+    ],
+    "description": "A continuous sculptural transformation of torus and lobes.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 16,
+    "name": "The Endless Dunes",
+    "source": "library/016.glsl",
+    "category": "environments",
+    "tags": [
+      "terrain",
+      "fbm",
+      "desert",
+      "atmosphere"
+    ],
+    "description": "Wind-sculpted dunes and warm distant sunlight.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
+  },
+  {
+    "id": 17,
+    "name": "Neon Megacity",
+    "source": "library/017.glsl",
+    "category": "environments",
+    "tags": [
+      "urban",
+      "sdf",
+      "raymarching",
+      "reflections"
+    ],
+    "description": "Street-level flight through towers and neon windows.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
+  },
+  {
+    "id": 18,
+    "name": "Islands Above",
+    "source": "library/018.glsl",
+    "category": "environments",
+    "tags": [
+      "sdf",
+      "floating",
+      "terrain",
+      "clouds",
+      "waterfalls"
+    ],
+    "description": "Floating rocky islands, waterfalls and layered sky.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
+  },
+  {
+    "id": 19,
+    "name": "Frozen Horizon",
+    "source": "library/019.glsl",
+    "category": "environments",
+    "tags": [
+      "terrain",
+      "ice",
+      "snow",
+      "ggx"
+    ],
+    "description": "Frozen ridges with ice glints and snow particles.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
+  },
+  {
+    "id": 20,
+    "name": "The Forgotten Temple",
+    "source": "library/020.glsl",
+    "category": "environments",
+    "tags": [
+      "sdf",
+      "ruins",
+      "erosion",
+      "volumetric-light-approximation"
+    ],
+    "description": "Weathered temple pillars and layered shafts of light.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
+  },
+  {
+    "id": 21,
+    "name": "Stellar Nursery",
+    "source": "library/021.glsl",
+    "category": "volumetric",
+    "tags": [
+      "nebula",
+      "fbm",
+      "ray-integration",
+      "emission"
+    ],
+    "description": "Star-lit knots of dusty emission and extinction.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "volume"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 22,
+    "name": "Thunderhead",
+    "source": "library/022.glsl",
+    "category": "volumetric",
+    "tags": [
+      "storm",
+      "cloud",
+      "scattering",
+      "ray-integration"
+    ],
+    "description": "Dense moving cloud banks with restrained lightning.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "volume"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 23,
+    "name": "Solar Prominence",
+    "source": "library/023.glsl",
+    "category": "volumetric",
+    "tags": [
+      "plasma",
+      "arcs",
+      "emission",
+      "ray-integration"
+    ],
+    "description": "Curved glowing loops above a stellar limb.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "volume"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 24,
+    "name": "Phantom Flame",
+    "source": "library/024.glsl",
+    "category": "volumetric",
+    "tags": [
+      "fire",
+      "turbulence",
+      "density",
+      "ray-integration"
+    ],
+    "description": "Blue-to-amber flame with a moving temperature gradient.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "volume"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 25,
+    "name": "Abyssal Bloom",
+    "source": "library/025.glsl",
+    "category": "volumetric",
+    "tags": [
+      "underwater",
+      "bioluminescence",
+      "ray-integration"
+    ],
+    "description": "Glowing suspended organic structures in deep water.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "volume"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 26,
+    "name": "Mandelbulb Citadel",
+    "source": "library/026.glsl",
+    "category": "fractals",
+    "tags": [
+      "mandelbulb",
+      "distance-estimator",
+      "fractal"
+    ],
+    "description": "Eight-power Mandelbulb with illuminated surface detail.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 27,
+    "name": "Julia Continuum",
+    "source": "library/027.glsl",
+    "category": "fractals",
+    "tags": [
+      "quaternion-julia",
+      "distance-estimator",
+      "fractal"
+    ],
+    "description": "Evolving quaternion Julia cross-section.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 28,
+    "name": "Infinite Fold",
+    "source": "library/028.glsl",
+    "category": "fractals",
+    "tags": [
+      "space-folding",
+      "kaleidoscope",
+      "fractal"
+    ],
+    "description": "Recursive folded facets and faceted corridors.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 29,
+    "name": "Apollonian Universe",
+    "source": "library/029.glsl",
+    "category": "fractals",
+    "tags": [
+      "sphere-packing",
+      "inversion",
+      "fractal"
+    ],
+    "description": "Nested inversion spheres with warm mineral shading.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 30,
+    "name": "Fractal Metamorphosis",
+    "source": "library/030.glsl",
+    "category": "fractals",
+    "tags": [
+      "parameter-evolution",
+      "distance-estimator",
+      "fractal"
+    ],
+    "description": "A variable-power bulb evolving between related forms.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [
+      "ray"
+    ],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 31,
+    "name": "Spectral Prism",
+    "source": "library/031.glsl",
+    "category": "optics",
+    "tags": [
+      "dispersion",
+      "refraction",
+      "internal-reflection",
+      "approximation"
+    ],
+    "description": "Animated triangular spectral study using three refractive indices and stylized internal reflections.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 32,
+    "name": "Gravity Lens",
+    "source": "library/032.glsl",
+    "category": "optics",
+    "tags": [
+      "gravitational-lensing",
+      "approximation",
+      "curved-rays"
+    ],
+    "description": "Bent star rays and a luminous accretion disk around a dark mass.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 33,
+    "name": "Crystal Chamber",
+    "source": "library/033.glsl",
+    "category": "optics",
+    "tags": [
+      "reflection",
+      "refraction",
+      "faceting",
+      "approximation"
+    ],
+    "description": "Rotating faceted crystal with RGB refraction and bounded reflected rays into an analytic environment.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 34,
+    "name": "Interference Laboratory",
+    "source": "library/034.glsl",
+    "category": "optics",
+    "tags": [
+      "thin-film",
+      "diffraction",
+      "phase"
+    ],
+    "description": "Animated optical path differences create wavelength-dependent interference.",
+    "dimension": "2.5d",
+    "complexity": "basic",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 35,
+    "name": "Beneath the Surface",
+    "source": "library/035.glsl",
+    "category": "optics",
+    "tags": [
+      "water",
+      "refraction",
+      "caustics",
+      "absorption"
+    ],
+    "description": "Wave-warped light with wavelength-dependent water absorption.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 36,
+    "name": "Pulse Engine",
+    "source": "library/036.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "rhythm",
+      "impulse",
+      "rings"
+    ],
+    "description": "Concentric geometry following percussion-style envelopes.",
+    "dimension": "2d",
+    "complexity": "basic",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 108,
+    "theme": "music-inspired"
+  },
+  {
+    "id": 37,
+    "name": "Harmonic Ocean",
+    "source": "library/037.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "harmonics",
+      "waves"
+    ],
+    "description": "Nested harmonic waves shaped by rhythmic divisions.",
+    "dimension": "2d",
+    "complexity": "basic",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 114,
+    "theme": "music-inspired"
+  },
+  {
+    "id": 38,
+    "name": "Bass Architecture",
+    "source": "library/038.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "perspective",
+      "geometric",
+      "pulses"
+    ],
+    "description": "Modular luminous structures expanding with bass impulses.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 120,
+    "theme": "music-inspired"
+  },
+  {
+    "id": 39,
+    "name": "Chromatic Orchestra",
+    "source": "library/039.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "color",
+      "geometry"
+    ],
+    "description": "Three independent rhythmic divisions weave a color composition.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 126,
+    "theme": "music-inspired"
+  },
+  {
+    "id": 40,
+    "name": "Rhythm of Matter",
+    "source": "library/040.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "timeline",
+      "morph",
+      "field"
+    ],
+    "description": "Crystalline, fluid and plasma-like patterns crossfade at phrase boundaries.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 132,
+    "theme": "music-inspired"
+  },
+  {
+    "id": 41,
+    "name": "Genesis",
+    "source": "library/041.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "narrative",
+      "cosmic",
+      "formation"
+    ],
+    "description": "Darkness, energy, stellar formation and planetary emergence.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 32,
+    "bpm": 120,
+    "theme": "cinematic"
+  },
+  {
+    "id": 42,
+    "name": "The Last Seed",
+    "source": "library/042.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "growth",
+      "roots",
+      "organic"
+    ],
+    "description": "Barren ground, germination, root growth and flourishing tree.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 40,
+    "bpm": 96,
+    "theme": "cinematic"
+  },
+  {
+    "id": 43,
+    "name": "Rise and Ruin",
+    "source": "library/043.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "architecture",
+      "reclamation"
+    ],
+    "description": "Buildings emerge, expand, decay and are reclaimed by vegetation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 40,
+    "bpm": 96,
+    "theme": "cinematic"
+  },
+  {
+    "id": 44,
+    "name": "Journey Through Scale",
+    "source": "library/044.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "microscopy",
+      "planet",
+      "cosmic",
+      "zoom"
+    ],
+    "description": "Microscopic cells, organism-like networks, terrain and planet.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 40,
+    "bpm": 96,
+    "theme": "cinematic"
+  },
+  {
+    "id": 45,
+    "name": "The Four Seasons",
+    "source": "library/045.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "landscape",
+      "seasonal-loop"
+    ],
+    "description": "A continuously changing winter, spring, summer and autumn landscape.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 40,
+    "bpm": 96,
+    "theme": "cinematic"
+  },
+  {
+    "id": 46,
+    "name": "Living Patterns",
+    "source": "library/046.glsl",
+    "category": "simulations",
+    "tags": [
+      "gray-scott",
+      "reaction-diffusion",
+      "feedback"
+    ],
+    "description": "Two-species reaction diffusion in a persistent field.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "emergent",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 47,
+    "name": "Turbulent Ink",
+    "source": "library/047.glsl",
+    "category": "simulations",
+    "tags": [
+      "advection",
+      "diffusion",
+      "feedback",
+      "pigment"
+    ],
+    "description": "Persistent pigment advected by a procedural incompressible-like field.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "emergent",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 48,
+    "name": "Mycelial Network",
+    "source": "library/048.glsl",
+    "category": "simulations",
+    "tags": [
+      "growth",
+      "diffusion",
+      "nutrient",
+      "feedback"
+    ],
+    "description": "Persistent diffusion-limited branching growth approximation with nutrient depletion.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "emergent",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 49,
+    "name": "Cellular Civilization",
+    "source": "library/049.glsl",
+    "category": "simulations",
+    "tags": [
+      "cellular-automata",
+      "feedback",
+      "life"
+    ],
+    "description": "Conway life with persistent age-dependent coloration.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "emergent",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 50,
+    "name": "Entropy",
+    "source": "library/050.glsl",
+    "category": "simulations",
+    "tags": [
+      "feedback",
+      "advection",
+      "organization",
+      "decay"
+    ],
+    "description": "Periodic ordering, disturbance and decay of a persistent density field.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "emergent",
+    "requiresExtension": "EXT_color_buffer_float"
+  }
 ]
