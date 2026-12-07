@@ -11702,5 +11702,102 @@
       "high"
     ],
     "theme": "scientific-imaging"
+  },
+  {
+    "id": 518,
+    "name": "Capillary Glass Quartet",
+    "source": "library/518.glsl",
+    "category": "storytelling",
+    "tags": [
+      "capillary-action",
+      "timeline",
+      "scientific-visualization",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Four glass tubes of different radii draw teal liquid from a shared reservoir, reach unequal equilibrium heights, and drain in a seamless 24-second illustrative cycle; not a calibrated fluid model.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-instrument",
+    "duration": 24
+  },
+  {
+    "id": 519,
+    "name": "Cantilever Resonance",
+    "source": "library/519.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "kinetic-sculpture",
+      "elasticity",
+      "approximation"
+    ],
+    "description": "Seven tapered brass cantilevers flex with cubic beam-shaped deflection and independent damped 96 BPM-derived oscillations, their cyan tips tracking displacement; no audio input or elastic solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-sculpture",
+    "bpm": 96
+  },
+  {
+    "id": 520,
+    "name": "Minkowski Filament",
+    "source": "library/520.glsl",
+    "category": "fractals",
+    "tags": [
+      "minkowski-curve",
+      "recursive-geometry",
+      "fractal",
+      "scientific-visualization"
+    ],
+    "description": "A recursively substituted eight-segment orthogonal Minkowski curve forms a rotating cyan-to-gold luminous filament with moving path accents; 64 or 512 segments depending on quality.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 521,
+    "name": "Aerogel Beam Block",
+    "source": "library/521.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "attenuation",
+      "scattering-approximation",
+      "optical-instruments"
+    ],
+    "description": "A translucent blue aerogel-inspired block contains a sweeping amber beam, with bounded front-to-back emission and attenuation, grain and perspective edge highlights; stylized optical approximation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
   }
 ]
