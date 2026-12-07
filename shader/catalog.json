@@ -10183,5 +10183,102 @@
       "high"
     ],
     "theme": "optical-instruments"
+  },
+  {
+    "id": 454,
+    "name": "Citrus Rind Specimen",
+    "source": "library/454.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "organic",
+      "height-field",
+      "approximation"
+    ],
+    "description": "A rotating host sphere with orange peel pores, derivative-based surface microrelief, variable roughness and studio GGX lighting.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 455,
+    "name": "Ripple Memory Basin",
+    "source": "library/455.glsl",
+    "category": "simulations",
+    "tags": [
+      "feedback",
+      "wave-equation",
+      "water",
+      "attenuation"
+    ],
+    "description": "A damped finite-difference wave equation evolves a circular water basin from previous-state samples with moving impulses and a brass rim.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "water",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 456,
+    "name": "Taxiway After Midnight",
+    "source": "library/456.glsl",
+    "category": "environments",
+    "tags": [
+      "perspective",
+      "rain",
+      "reflections",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized nighttime airport taxiway with blue edge lights, a yellow center marking, green lights, moving wet reflections and rain.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "aviation"
+  },
+  {
+    "id": 457,
+    "name": "Siphon Cycle Cutaway",
+    "source": "library/457.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "scientific-visualization",
+      "illustration",
+      "water",
+      "approximation"
+    ],
+    "description": "A diagrammatic 24-second cycle shows a vessel filling, an inverted siphon priming, amber liquid draining and the system resetting.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "engineering",
+    "duration": 24
   }
 ]
