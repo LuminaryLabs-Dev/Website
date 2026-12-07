@@ -1,0 +1,5 @@
+// Chromatic Shadow Atelier — analytic RGB point-light occlusion on a matte wall.
+float csDisk(vec2 p,vec2 center,float r){return length(p-center)-r;}
+float csObject(vec2 p,float t){p=rot(.25*sin(t*.3))*p;float d=length(p-vec2(-.18,.13))-.27;d=min(d,max(abs(p.x-.22)-.19,abs(p.y+.04)-.32));d=max(d,-length(p-vec2(-.18,.13))+.11);return d;}
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);p*=.85;float t=uTime;vec3 c=vec3(.035);float k=.66;for(int i=0;i<3;i++){float a=2.*PI*float(i)/3.+t*.12;vec2 L=.72*vec2(cos(a),sin(a));vec2 obj=(p+k*L)/(1.+k);float d=csObject(obj,t);float softness=mix(.035,.018,uQuality);float visibility=smoothstep(-softness,softness,d);float fall=exp(-.40*dot(p-L,p-L));vec3 channel=vec3(float(i==0),float(i==1),float(i==2));c+=channel*.92*visibility*fall;}
+ float obj=csObject(p,t);float textureNoise=noise2(p*110.);c*=.96+.04*textureNoise;vec3 dark=vec3(.040,.052,.072)+.19*exp(-abs(obj)*45.)*(.65+.35*sin(p.y*10.+1.));c=mix(c,dark,1.-smoothstep(-.003,.003,obj));c*=1.-.28*smoothstep(.52,1.45,length(p));float grain=h2(floor(pixel));c+=vec3((grain-.5)*.014);color=vec4(pow(clamp(c,0.,1.),vec3(.85)),1.);}

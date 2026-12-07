@@ -6519,5 +6519,99 @@
     "theme": "music",
     "bpm": 96,
     "source": "library/365.glsl"
+  },
+  {
+    "id": 366,
+    "name": "Midnight Pixel Harbor",
+    "source": "library/366.glsl",
+    "category": "environments",
+    "tags": [
+      "pixel-art",
+      "landscape",
+      "water",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A discrete raster-style harbor with layered hills, lit waterfront buildings, a moving boat, a moonlit reflection and foreground pier.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "harbor"
+  },
+  {
+    "id": 367,
+    "name": "Chromatic Shadow Atelier",
+    "source": "library/367.glsl",
+    "category": "optics",
+    "tags": [
+      "soft-shadows",
+      "occlusion",
+      "color",
+      "approximation"
+    ],
+    "description": "Three moving additive RGB lights project colored silhouettes of a ring and block onto a textured matte wall using analytic planar projection and softened shadow edges.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 368,
+    "name": "Steinmetz Atelier",
+    "source": "library/368.glsl",
+    "category": "geometry",
+    "tags": [
+      "sdf",
+      "raymarching",
+      "ggx",
+      "analytic-geometry",
+      "sculpture"
+    ],
+    "description": "The intersection of two perpendicular circular cylinders is rendered as an orbiting two-tone metal specimen with etched surface lines, a highlighted intersection seam and studio lighting.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "sculpture"
+  },
+  {
+    "id": 369,
+    "name": "Flip-Dot Tide",
+    "source": "library/369.glsl",
+    "category": "procedural",
+    "tags": [
+      "flip-dot",
+      "mechanical",
+      "motion-graphics",
+      "approximation"
+    ],
+    "description": "A gold and charcoal flip-disc matrix displays a traveling radial wave, with projected disc rotation, staggered timing, panel seams and axle details.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "electromechanical"
   }
 ]
