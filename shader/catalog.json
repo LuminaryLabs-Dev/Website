@@ -13509,5 +13509,94 @@
   {"id":674,"name":"Anorthoscope Carousel","source":"library/674.glsl","category":"optics","tags":["polar-coordinates","projection","optical-illusion","illustration","approximation"],"description":"A brass-framed rotating angularly encoded fish and slit overlay sit beside an inverse-mapped reconstruction; an illustrative anorthoscope-inspired optical study.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
   {"id":675,"name":"Caddisfly Stone Case","source":"library/675.glsl","category":"materials","tags":["organic","relief","stone","procedural","approximation"],"description":"A gently rocking tapered larval shelter uses irregular procedural pebbles, cylindrical relief shading, sediment, silk-like seams and a dark open end.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"natural-history"},
   {"id":676,"name":"Bioluminescent Surf","source":"library/676.glsl","category":"environments","tags":["water","bioluminescence","waves","illustration","approximation"],"description":"An overhead nocturnal beach shows luminous advancing wave fronts, lacy foam, wet sand and fading blue-green sparkles along the tidal edge.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"coastal"},
-  {"id":677,"name":"Peaucellier Straight-Line Linkage","source":"library/677.glsl","category":"geometry","tags":["kinematics","analytic-geometry","mechanical","illustration"],"description":"A steel and brass inversion linkage converts a circular input arc into an exact straight-line output, with fixed pivots, a circular guide and measured output path.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"}
+  {"id":677,"name":"Peaucellier Straight-Line Linkage","source":"library/677.glsl","category":"geometry","tags":["kinematics","analytic-geometry","mechanical","illustration"],"description":"A steel and brass inversion linkage converts a circular input arc into an exact straight-line output, with fixed pivots, a circular guide and measured output path.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
+  {
+    "id": 678,
+    "name": "Axicon Nocturne",
+    "source": "library/678.glsl",
+    "category": "optics",
+    "tags": [
+      "bessel-beam",
+      "interference",
+      "diffraction",
+      "approximation"
+    ],
+    "description": "An illustrative conical lens and pulsing axial beam, with a Bessel-like radial intensity profile computed by angular quadrature and a separate focal cross-section. The composition reorients on portrait displays.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instrument"
+  },
+  {
+    "id": 679,
+    "name": "Cayley Coral",
+    "source": "library/679.glsl",
+    "category": "fractals",
+    "tags": [
+      "recursive-geometry",
+      "branching",
+      "illustration"
+    ],
+    "description": "An eight-level, approximate three-way recursive branching field, slowly changing branch angles and rendered as a gilded botanical print with fine roots and concentric borders.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 680,
+    "name": "Rössler Orbit Loom",
+    "source": "library/680.glsl",
+    "category": "procedural",
+    "tags": [
+      "rossler-attractor",
+      "phase-space",
+      "scientific-visualization"
+    ],
+    "description": "A rotating, depth-colored polyline of 210 precomputed fourth-order Runge–Kutta samples from the Rössler system, with a traveling highlight and conservative bounding-sphere segment culling. Not a live numerical simulation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific"
+  },
+  {
+    "id": 681,
+    "name": "Abyssal Helix",
+    "source": "library/681.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "helical-geometry",
+      "bioluminescence"
+    ],
+    "description": "Two counter-positioned rotating helical light filaments and translucent bell-like shells in a marine-dark volume, integrated front to back with emission, extinction and drifting particles. An abstract volumetric sculpture, not an organism simulation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "underwater"
+  }
 ]
