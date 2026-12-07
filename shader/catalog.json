@@ -5736,5 +5736,9 @@
       "high"
     ],
     "theme": "botanical"
-  }
+  },
+  {"id":314,"name":"Incense Vortex Ring","source":"library/314.glsl","category":"volumetric","tags":["ray-integration","smoke","vortex-ring","attenuation","approximation"],"description":"Three tilted expanding smoke rings rise above an ember in a shallow bowl, with bounded emission and extinction integration, rather than a fluid simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"incense"},
+  {"id":315,"name":"Semaphore Cadence","source":"library/315.glsl","category":"rhythmic","tags":["bpm","motion-graphics","illustration","semaphore"],"description":"A nautical signalman performs stylized flag poses in time to a 96 BPM clock, framed by a brass timing dial and flowing waves. Not an alphabet or live audio visualizer.","dimension":"2d","complexity":"intermediate","motion":"rhythmic","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"maritime","bpm":96},
+  {"id":316,"name":"Wax Seal Ceremony","source":"library/316.glsl","category":"storytelling","tags":["timeline","illustration","wax","embossing","approximation"],"description":"A 24-second envelope-sealing loop: red wax spreads, a floral brass stamp approaches and withdraws, and the embossed seal is revealed before fading back to parchment.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"craft","duration":24},
+  {"id":317,"name":"T-Square Illuminarium","source":"library/317.glsl","category":"fractals","tags":["t-square","recursive-geometry","fractal","illustration"],"description":"Five levels of corner-square recursion form a gold and teal illuminated print, with slowly shifting depth emphasis and gentle rotation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geometric"}
 ]
