@@ -18,7 +18,8 @@ void mainImage(out vec4 color,in vec2 pixel){
  float ridge=.43+.12*sin(p.x*3.4)+.045*sin(p.x*11.);
  c=mix(c,vec3(.36,.46,.47),.32*(1.-smoothstep(ridge-aa,ridge+aa,p.y))*smoothstep(-.22,.65,p.y));
  // Stratigraphic coordinates: bend near the trench and thrust zone.
- float fold=exp(-pow((p.x+.16)*1.5,2.));
+ float foldX=(p.x+.16)*1.5;
+ float fold=exp(-foldX*foldX);
  
  float faultX=-.18+.30*(p.y+.20)+.065*sin(5.*p.y);
  float offset=.046*smoothstep(-aa,aa,p.x-faultX)*exp(-max(dep,0.)*1.25);
