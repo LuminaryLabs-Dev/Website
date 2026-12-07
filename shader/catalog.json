@@ -13721,5 +13721,9 @@
       "high"
     ],
     "theme": "geology"
-  }
+  },
+  {"id":718,"name":"Halocline Curtain","source":"library/718.glsl","category":"volumetric","tags":["ray-integration","underwater","density-interface","scattering"],"description":"A rolling submerged density interface illustrated by integrated extinction, layered scattering and drifting light shafts.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ocean"},
+  {"id":719,"name":"Lamé Apertures","source":"library/719.glsl","category":"geometry","tags":["superellipse","analytic-geometry","kinetic-sculpture"],"description":"Twelve nested Lamé superellipses twist and vary their exponents, creating a beveled kinetic aperture instrument.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
+  {"id":720,"name":"Saltation Chronicle","source":"library/720.glsl","category":"storytelling","tags":["timeline","saltation","particles","illustration","approximation"],"description":"A 32-second illustrative cycle of calm dunes, rising wind, parabolic grain hops and settling; not a coupled sediment simulation.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"desert","duration":32},
+  {"id":721,"name":"Ikeda Return Map","source":"library/721.glsl","category":"simulations","tags":["ikeda-map","chaotic-attractor","phase-space","point-cloud"],"description":"A bounded numerical Ikeda-map recurrence rendered as a stable phase-space point cloud with traveling luminance accents; no persistent feedback.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"}
 ]
