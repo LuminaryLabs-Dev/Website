@@ -2712,5 +2712,120 @@
       "high"
     ],
     "theme": "railway"
+  },
+  {
+    "id": 131,
+    "name": "Velvet Theatre",
+    "source": "library/131.glsl",
+    "category": "environments",
+    "tags": [
+      "fabric-folds",
+      "velvet",
+      "stage-lighting",
+      "approximation"
+    ],
+    "description": "Animated crimson velvet curtains part around an amber spotlight, with analytic cloth-fold shading, embroidered trim, stage planks and drifting dust; illustrative rather than cloth simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "theatre"
+  },
+  {
+    "id": 132,
+    "name": "Raku Vessel",
+    "source": "library/132.glsl",
+    "category": "materials",
+    "tags": [
+      "ceramic",
+      "pbr",
+      "glaze",
+      "analytic-projection"
+    ],
+    "description": "A projected ceramic vessel with an analytic lathe profile, rotating copper-teal fired glaze, grain and roughness variation, and shared studio BRDF lighting.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ceramics"
+  },
+  {
+    "id": 133,
+    "name": "Vermilion Slot Canyon",
+    "source": "library/133.glsl",
+    "category": "environments",
+    "tags": [
+      "raymarching",
+      "sandstone",
+      "terrain",
+      "approximation"
+    ],
+    "description": "A slowly advancing camera explores a bounded implicit sandstone corridor with irregular strata, directional lighting, warm atmospheric depth and quality-dependent marching steps.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "desert"
+  },
+  {
+    "id": 134,
+    "name": "Lenticular Eclipse",
+    "source": "library/134.glsl",
+    "category": "optics",
+    "tags": [
+      "lenticular",
+      "interlacing",
+      "eclipse",
+      "approximation"
+    ],
+    "description": "An animated simulated viewing angle changes the mixture of two interlaced eclipse illustrations behind subtle lens ribs; an illustrative optical approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  },
+  {
+    "id": 135,
+    "name": "Turbine Cutaway",
+    "source": "library/135.glsl",
+    "category": "geometry",
+    "tags": [
+      "geometric",
+      "impeller",
+      "technical-illustration",
+      "approximation"
+    ],
+    "description": "An animated analytic impeller turns inside a technical cutaway plate with a hatched housing, blade-edge highlights, concentric rings, grid and measurement ticks.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "engineering"
   }
 ]
