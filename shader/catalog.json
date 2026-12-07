@@ -9596,5 +9596,98 @@
       "high"
     ],
     "theme": "optical-instruments"
+  },
+  {
+    "id": 418,
+    "name": "Elliptic Billiard",
+    "source": "library/418.glsl",
+    "category": "optics",
+    "tags": [
+      "specular-reflection",
+      "analytic-geometry",
+      "billiard",
+      "caustics"
+    ],
+    "description": "Moving families of light chords reflect from an ellipse using analytic boundary intersections and normal-dependent reflections, with focal markers and traveling pulses.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 419,
+    "name": "Firebreak Forest",
+    "source": "library/419.glsl",
+    "category": "simulations",
+    "tags": [
+      "cellular-automata",
+      "forest-fire",
+      "feedback",
+      "ecology"
+    ],
+    "description": "A previous-state cellular ecosystem models fuel consumption, local ignition, ash and regrowth around a non-burning meandering river; a stylized model, not a predictive wildfire simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ecology",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 420,
+    "name": "LiDAR Canopy",
+    "source": "library/420.glsl",
+    "category": "procedural",
+    "tags": [
+      "point-cloud",
+      "height-field",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A synthetic oblique point-cloud landscape scans a procedural forest canopy and winding river with height-coded colors and a moving illumination band.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 421,
+    "name": "Pin Relief Handprint",
+    "source": "library/421.glsl",
+    "category": "materials",
+    "tags": [
+      "relief",
+      "analytic-geometry",
+      "metal",
+      "approximation"
+    ],
+    "description": "An animated hand-shaped impression displaces a matrix of shaded metal pin heads and shafts within a dark beveled display frame.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic-sculpture"
   }
 ]
