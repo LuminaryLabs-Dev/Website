@@ -3859,20 +3859,20 @@
       "high"
     ]
   },
-  {
+    {
     "id": 166,
     "name": "Sierpinski Atrium",
     "source": "library/166.glsl",
     "category": "fractals",
     "tags": [
       "sierpinski-carpet",
-      "analytic-intersection",
-      "fractal",
-      "sculpture"
+      "signed-distance-field",
+      "raymarching",
+      "fractal-architecture"
     ],
-    "description": "Three icy-blue perforated fractal panels with parallax from a slowly orbiting viewpoint.",
+    "description": "Three offset Sierpinski screens form a vaulted, ice-lit atrium with a synchronized 32-second orbital cycle.",
     "dimension": "3d",
-    "complexity": "intermediate",
+    "complexity": "advanced",
     "motion": "continuous",
     "renderMode": "single-pass",
     "requires": [],
