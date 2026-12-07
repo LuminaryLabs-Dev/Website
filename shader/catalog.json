@@ -2114,14 +2114,121 @@
       "high"
     ],
     "theme": "printmaking"
-  }
-,
-  {"id":91,"name":"Gothic Rose","source":"library/091.glsl","category":"geometry","tags":["tracery","stained-glass","radial-pattern","approximation"],"description":"A twelvefold rose window with curved lead tracery, textured colored panes and animated transmitted light.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"},
-  {"id":92,"name":"Möbius Ribbon","source":"library/092.glsl","category":"geometry","tags":["parametric","topology","kinetic-sculpture"],"description":"A rotating single-twist parametric strip with depth-tested projected triangles, smooth lighting and gilded edges.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
-  {"id":93,"name":"Phonograph Groove","source":"library/093.glsl","category":"materials","tags":["vinyl","grooves","anisotropy","approximation"],"description":"A revolving vinyl record with fine radial groove reflections, a rotating printed label and an illustrative tonearm; no audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"analog-audio"},
-  {"id":94,"name":"Seismic Section","source":"library/094.glsl","category":"procedural","tags":["seismic-waves","geology","scientific-visualization","approximation"],"description":"Two animated illustrative seismic wavefronts propagate across folded and faulted strata; not a physical wave solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
-  {"id":95,"name":"Sundial Courtyard","source":"library/095.glsl","category":"environments","tags":["analytic-intersection","architecture","perspective","shadows"],"description":"A sunlit colonnade of analytic cylinders, tiled pavement and crossbeams with slowly changing approximate cast shadows.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"}
-,
+  },
+  {
+    "id": 91,
+    "name": "Gothic Rose",
+    "source": "library/091.glsl",
+    "category": "geometry",
+    "tags": [
+      "tracery",
+      "stained-glass",
+      "radial-pattern",
+      "approximation"
+    ],
+    "description": "A twelvefold rose window with curved lead tracery, textured colored panes and animated transmitted light.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "architecture"
+  },
+  {
+    "id": 92,
+    "name": "Möbius Ribbon",
+    "source": "library/092.glsl",
+    "category": "geometry",
+    "tags": [
+      "parametric",
+      "topology",
+      "kinetic-sculpture"
+    ],
+    "description": "A rotating single-twist parametric strip with depth-tested projected triangles, smooth lighting and gilded edges.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 93,
+    "name": "Phonograph Groove",
+    "source": "library/093.glsl",
+    "category": "materials",
+    "tags": [
+      "vinyl",
+      "grooves",
+      "anisotropy",
+      "approximation"
+    ],
+    "description": "A revolving vinyl record with fine radial groove reflections, a rotating printed label and an illustrative tonearm; no audio input.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "analog-audio"
+  },
+  {
+    "id": 94,
+    "name": "Seismic Section",
+    "source": "library/094.glsl",
+    "category": "procedural",
+    "tags": [
+      "seismic-waves",
+      "geology",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Two animated illustrative seismic wavefronts propagate across folded and faulted strata; not a physical wave solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  },
+  {
+    "id": 95,
+    "name": "Sundial Courtyard",
+    "source": "library/095.glsl",
+    "category": "environments",
+    "tags": [
+      "analytic-intersection",
+      "architecture",
+      "perspective",
+      "shadows"
+    ],
+    "description": "A sunlit colonnade of analytic cylinders, tiled pavement and crossbeams with slowly changing approximate cast shadows.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "architecture"
+  },
   {
     "id": 96,
     "name": "Estuary Veins",
@@ -2353,16 +2460,236 @@
     ],
     "theme": "scientific-visualization"
   },
-  {"id":106,"name":"Harmonograph Etude","source":"library/106.glsl","category":"procedural","tags":["harmonics","parametric","illustration"],"description":"A luminous damped harmonic curve traces an evolving figure on a dark instrument dial.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
-  {"id":107,"name":"Fresnel Beacon","source":"library/107.glsl","category":"optics","tags":["fresnel-lens","faceting","approximation"],"description":"An illustrative segmented lighthouse lens with sweeping illumination, concentric glass facets and a bolted brass rim; not optical ray tracing.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
-  {"id":108,"name":"Basalt Organ","source":"library/108.glsl","category":"geometry","tags":["geometric","faceting","kinetic-sculpture","approximation"],"description":"Rows of illustrated hexagonal basalt columns rise and settle in a staggered wave, with layered stone shading and grain.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
-  {"id":109,"name":"Winter Glass","source":"library/109.glsl","category":"environments","tags":["landscape","snow","illustration","particles"],"description":"A miniature snow-globe landscape with pine silhouettes, layered mountains, falling snow, glass highlights and a carved wooden base.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter"},
-  {"id":110,"name":"Sgraffito Terracotta","source":"library/110.glsl","category":"materials","tags":["sgraffito","ceramic","geometric","approximation"],"description":"Incised floral terracotta tiles with exposed clay, imperfect cream slip, relief-inspired shading and slowly moving illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ceramics"},
-  {"id":111,"name":"Split-Flap Relay","source":"library/111.glsl","category":"procedural","tags":["split-flap","seven-segment","mechanical","animation"],"description":"A staggered matrix of mechanical digit panels with hinged flip transitions and warm amber numerals.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
-  {"id":112,"name":"Knotwork Ledger","source":"library/112.glsl","category":"materials","tags":["knotted-cord","fiber","textile","procedural"],"description":"Suspended, gently swaying multicolor cords with raised knots, twisted fibers and soft cast-shadow approximations.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"craft"},
-  {"id":113,"name":"Amber Inclusion","source":"library/113.glsl","category":"materials","tags":["refraction","absorption","fossil","studio-lighting","approximation"],"description":"An analytically ray-intersected amber sphere with a rotating shell-like inclusion, refracted interior sampling, color absorption and studio highlights.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mineral"},
-  {"id":114,"name":"Tectonic Cutaway","source":"library/114.glsl","category":"environments","tags":["geology","subduction","stratigraphy","volcano","illustration"],"description":"A stylized geological cross-section with oceanic slab descent, layered rock, pulsing magma, water and a drifting ash plume; illustrative rather than a physical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
-  {"id":115,"name":"Newton Garden","source":"library/115.glsl","category":"fractals","tags":["newton-fractal","complex-plane","root-basins","animation"],"description":"A changing complex-plane Newton fractal with colored root basins and iteration-dependent shading.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
+  {
+    "id": 106,
+    "name": "Harmonograph Etude",
+    "source": "library/106.glsl",
+    "category": "procedural",
+    "tags": [
+      "harmonics",
+      "parametric",
+      "illustration"
+    ],
+    "description": "A luminous damped harmonic curve traces an evolving figure on a dark instrument dial.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 107,
+    "name": "Fresnel Beacon",
+    "source": "library/107.glsl",
+    "category": "optics",
+    "tags": [
+      "fresnel-lens",
+      "faceting",
+      "approximation"
+    ],
+    "description": "An illustrative segmented lighthouse lens with sweeping illumination, concentric glass facets and a bolted brass rim; not optical ray tracing.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 108,
+    "name": "Basalt Organ",
+    "source": "library/108.glsl",
+    "category": "geometry",
+    "tags": [
+      "geometric",
+      "faceting",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "Rows of illustrated hexagonal basalt columns rise and settle in a staggered wave, with layered stone shading and grain.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  },
+  {
+    "id": 109,
+    "name": "Winter Glass",
+    "source": "library/109.glsl",
+    "category": "environments",
+    "tags": [
+      "landscape",
+      "snow",
+      "illustration",
+      "particles"
+    ],
+    "description": "A miniature snow-globe landscape with pine silhouettes, layered mountains, falling snow, glass highlights and a carved wooden base.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter"
+  },
+  {
+    "id": 110,
+    "name": "Sgraffito Terracotta",
+    "source": "library/110.glsl",
+    "category": "materials",
+    "tags": [
+      "sgraffito",
+      "ceramic",
+      "geometric",
+      "approximation"
+    ],
+    "description": "Incised floral terracotta tiles with exposed clay, imperfect cream slip, relief-inspired shading and slowly moving illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ceramics"
+  },
+  {
+    "id": 111,
+    "name": "Split-Flap Relay",
+    "source": "library/111.glsl",
+    "category": "procedural",
+    "tags": [
+      "split-flap",
+      "seven-segment",
+      "mechanical",
+      "animation"
+    ],
+    "description": "A staggered matrix of mechanical digit panels with hinged flip transitions and warm amber numerals.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mechanical"
+  },
+  {
+    "id": 112,
+    "name": "Knotwork Ledger",
+    "source": "library/112.glsl",
+    "category": "materials",
+    "tags": [
+      "knotted-cord",
+      "fiber",
+      "textile",
+      "procedural"
+    ],
+    "description": "Suspended, gently swaying multicolor cords with raised knots, twisted fibers and soft cast-shadow approximations.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "craft"
+  },
+  {
+    "id": 113,
+    "name": "Amber Inclusion",
+    "source": "library/113.glsl",
+    "category": "materials",
+    "tags": [
+      "refraction",
+      "absorption",
+      "fossil",
+      "studio-lighting",
+      "approximation"
+    ],
+    "description": "An analytically ray-intersected amber sphere with a rotating shell-like inclusion, refracted interior sampling, color absorption and studio highlights.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mineral"
+  },
+  {
+    "id": 114,
+    "name": "Tectonic Cutaway",
+    "source": "library/114.glsl",
+    "category": "environments",
+    "tags": [
+      "geology",
+      "subduction",
+      "stratigraphy",
+      "volcano",
+      "illustration"
+    ],
+    "description": "A stylized geological cross-section with oceanic slab descent, layered rock, pulsing magma, water and a drifting ash plume; illustrative rather than a physical simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  },
+  {
+    "id": 115,
+    "name": "Newton Garden",
+    "source": "library/115.glsl",
+    "category": "fractals",
+    "tags": [
+      "newton-fractal",
+      "complex-plane",
+      "root-basins",
+      "animation"
+    ],
+    "description": "A changing complex-plane Newton fractal with colored root basins and iteration-dependent shading.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
   {
     "id": 116,
     "name": "Tidal Reedbed",
@@ -2827,8 +3154,7 @@
       "high"
     ],
     "theme": "engineering"
-  }
-,
+  },
   {
     "name": "Dustlight Gallery",
     "category": "volumetric",
@@ -3063,11 +3389,120 @@
     ],
     "theme": "radiography"
   },
-  {"id":146,"name":"Lyapunov Atlas","source":"library/146.glsl","category":"fractals","tags":["lyapunov","logistic-map","fractal"],"description":"Animated finite-time Lyapunov exponent field of an alternating logistic map, with gold stability basins and dark chaotic regions.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical"},
-  {"id":147,"name":"Crimson Velvet Nap","source":"library/147.glsl","category":"materials","tags":["velvet","textile","anisotropic","approximation"],"description":"Draped crimson fabric with directional fiber texture, approximate grazing sheen and slowly moving illumination.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
-  {"id":148,"name":"Heliostat Horizon","source":"library/148.glsl","category":"environments","tags":["heliostat","perspective","industrial","approximation"],"description":"A desert solar mirror field recedes toward a receiver tower with animated reflected highlights, atmospheric haze and distant ridges.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"worldbuilding"},
-  {"id":149,"name":"Lenticular Postcard","source":"library/149.glsl","category":"optics","tags":["lenticular","interlacing","optical-illusion","approximation"],"description":"A ridged postcard alternates between illustrated day and night mountain scenes through an animated viewing-angle approximation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-art"},
-  {"id":150,"name":"Tensegrity Specimen","source":"library/150.glsl","category":"geometry","tags":["tensegrity","projection","kinetic-sculpture","approximation"],"description":"A rotating projected triangular tensegrity prism with copper compression struts, cyan tension cables and shaded joints; not a physics simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"engineering"},
+  {
+    "id": 146,
+    "name": "Lyapunov Atlas",
+    "source": "library/146.glsl",
+    "category": "fractals",
+    "tags": [
+      "lyapunov",
+      "logistic-map",
+      "fractal"
+    ],
+    "description": "Animated finite-time Lyapunov exponent field of an alternating logistic map, with gold stability basins and dark chaotic regions.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 147,
+    "name": "Crimson Velvet Nap",
+    "source": "library/147.glsl",
+    "category": "materials",
+    "tags": [
+      "velvet",
+      "textile",
+      "anisotropic",
+      "approximation"
+    ],
+    "description": "Draped crimson fabric with directional fiber texture, approximate grazing sheen and slowly moving illumination.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 148,
+    "name": "Heliostat Horizon",
+    "source": "library/148.glsl",
+    "category": "environments",
+    "tags": [
+      "heliostat",
+      "perspective",
+      "industrial",
+      "approximation"
+    ],
+    "description": "A desert solar mirror field recedes toward a receiver tower with animated reflected highlights, atmospheric haze and distant ridges.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
+  },
+  {
+    "id": 149,
+    "name": "Lenticular Postcard",
+    "source": "library/149.glsl",
+    "category": "optics",
+    "tags": [
+      "lenticular",
+      "interlacing",
+      "optical-illusion",
+      "approximation"
+    ],
+    "description": "A ridged postcard alternates between illustrated day and night mountain scenes through an animated viewing-angle approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-art"
+  },
+  {
+    "id": 150,
+    "name": "Tensegrity Specimen",
+    "source": "library/150.glsl",
+    "category": "geometry",
+    "tags": [
+      "tensegrity",
+      "projection",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A rotating projected triangular tensegrity prism with copper compression struts, cyan tension cables and shaded joints; not a physics simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "engineering"
+  },
   {
     "id": 151,
     "name": "Thermal Diffusion Plate",
@@ -3419,17 +3854,354 @@
       "standard",
       "high"
     ]
+  },
+  {
+    "id": 166,
+    "name": "Sierpinski Atrium",
+    "source": "library/166.glsl",
+    "category": "fractals",
+    "tags": [
+      "sierpinski-carpet",
+      "analytic-intersection",
+      "fractal",
+      "sculpture"
+    ],
+    "description": "Three icy-blue perforated fractal panels with parallax from a slowly orbiting viewpoint.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "fractal-architecture"
+  },
+  {
+    "id": 167,
+    "name": "Kármán Street",
+    "source": "library/167.glsl",
+    "category": "procedural",
+    "tags": [
+      "streamlines",
+      "vortices",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Alternating traveling vortex streamlines behind a cylinder; analytic visualization, not fluid simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "fluid-flow"
+  },
+  {
+    "id": 168,
+    "name": "Guilloché Silver",
+    "source": "library/168.glsl",
+    "category": "materials",
+    "tags": [
+      "guilloche",
+      "pbr",
+      "ggx",
+      "engraving",
+      "approximation"
+    ],
+    "description": "Rotating engine-turned silver relief with a gold rim, height-field normals and shared studio BRDF.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "metalwork"
+  },
+  {
+    "id": 169,
+    "name": "Wax Convection",
+    "source": "library/169.glsl",
+    "category": "procedural",
+    "tags": [
+      "metaballs",
+      "glass",
+      "convection",
+      "approximation"
+    ],
+    "description": "Amber wax forms rise, merge and fade within a stylized illuminated lamp; animated field, not physical simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "retro-design"
+  },
+  {
+    "id": 170,
+    "name": "Monsoon Rooftops",
+    "source": "library/170.glsl",
+    "category": "environments",
+    "tags": [
+      "urban",
+      "rain",
+      "silhouette",
+      "illustration"
+    ],
+    "description": "Layered dusk rooftops, warm windows and moving diagonal rain with a foreground water tank.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "urban-weather"
+  },
+  {
+    "id": 171,
+    "name": "Desert Dust Devil",
+    "source": "library/171.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "dust",
+      "desert",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "A sunlit desert dust vortex with bounded density integration, transmittance and animated sand ribbons.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "desert"
+  },
+  {
+    "id": 172,
+    "name": "Sierpinski Tideglass",
+    "source": "library/172.glsl",
+    "category": "fractals",
+    "tags": [
+      "sierpinski",
+      "barycentric",
+      "recursive",
+      "illustration"
+    ],
+    "description": "Six levels of recursive triangular cavities with animated glass-like edge lighting and a concentric backdrop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 173,
+    "name": "Camera Obscura",
+    "source": "library/173.glsl",
+    "category": "optics",
+    "tags": [
+      "pinhole",
+      "projection",
+      "cityscape",
+      "approximation"
+    ],
+    "description": "A moving inverted city image with simulated pinhole projection, horizontal blur and screen falloff in a wooden chamber.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optics"
+  },
+  {
+    "id": 174,
+    "name": "Counterpoint Loom",
+    "source": "library/174.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "harmonics",
+      "polyrhythm",
+      "ribbons",
+      "motion-graphics"
+    ],
+    "description": "Three colored ribbons and traveling shuttles follow a deterministic 3:4:5 visual counterpoint at 120 BPM; no audio input.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "music",
+    "bpm": 120
+  },
+  {
+    "id": 175,
+    "name": "Paper Boat Passage",
+    "source": "library/175.glsl",
+    "category": "storytelling",
+    "tags": [
+      "illustration",
+      "day-night",
+      "water",
+      "timeline"
+    ],
+    "description": "A folded paper boat crosses reflective water as clouds, hills, daylight and moonlight evolve through a 32-second looping passage.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ocean",
+    "duration": 32
+  },
+  {
+    "name": "Kármán Vortex Street",
+    "category": "procedural",
+    "tags": [
+      "vortex-wake",
+      "fluid",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Alternating analytic vortex disturbances deflect two dye fields downstream of a circular obstacle; not a fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "fluid-dynamics",
+    "id": 176,
+    "source": "library/176.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Powder Coat Specimen",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "powder-coat",
+      "microfacet",
+      "industrial"
+    ],
+    "description": "A rounded steel capsule with granular emerald coating, varying roughness and procedural microfacet normals under studio lighting.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "theme": "industrial",
+    "id": 177,
+    "source": "library/177.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Ruled Saddle Triptych",
+    "category": "geometry",
+    "tags": [
+      "parametric",
+      "ruled-surface",
+      "projection",
+      "geometric"
+    ],
+    "description": "Three rotating wireframe hyperbolic paraboloids, each constructed from two exact straight-line ruling families.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "theme": "mathematics",
+    "id": 178,
+    "source": "library/178.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Hydrothermal Vent",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "underwater",
+      "approximation"
+    ],
+    "description": "An animated deep-sea vent plume with bounded front-to-back density and emission integration, a rocky chimney and suspended particles.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "theme": "deep-sea",
+    "id": 179,
+    "source": "library/179.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Monsoon Rail Signal",
+    "category": "environments",
+    "tags": [
+      "perspective",
+      "rain",
+      "landscape",
+      "illustration"
+    ],
+    "description": "A rain-swept railway at twilight, with projected tracks, wet ballast, receding amber lamps and a red signal.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "railway",
+    "id": 180,
+    "source": "library/180.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
   }
-,
-  {"id":166,"name":"Sierpinski Atrium","source":"library/166.glsl","category":"fractals","tags":["sierpinski-carpet","analytic-intersection","fractal","sculpture"],"description":"Three icy-blue perforated fractal panels with parallax from a slowly orbiting viewpoint.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fractal-architecture"},
-  {"id":167,"name":"Kármán Street","source":"library/167.glsl","category":"procedural","tags":["streamlines","vortices","scientific-visualization","approximation"],"description":"Alternating traveling vortex streamlines behind a cylinder; analytic visualization, not fluid simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-flow"},
-  {"id":168,"name":"Guilloché Silver","source":"library/168.glsl","category":"materials","tags":["guilloche","pbr","ggx","engraving","approximation"],"description":"Rotating engine-turned silver relief with a gold rim, height-field normals and shared studio BRDF.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"metalwork"},
-  {"id":169,"name":"Wax Convection","source":"library/169.glsl","category":"procedural","tags":["metaballs","glass","convection","approximation"],"description":"Amber wax forms rise, merge and fade within a stylized illuminated lamp; animated field, not physical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"retro-design"},
-  {"id":170,"name":"Monsoon Rooftops","source":"library/170.glsl","category":"environments","tags":["urban","rain","silhouette","illustration"],"description":"Layered dusk rooftops, warm windows and moving diagonal rain with a foreground water tank.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban-weather"}
-,
-{"id":171,"name":"Desert Dust Devil","source":"library/171.glsl","category":"volumetric","tags":["ray-integration","dust","desert","attenuation","approximation"],"description":"A sunlit desert dust vortex with bounded density integration, transmittance and animated sand ribbons.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"desert"},
-{"id":172,"name":"Sierpinski Tideglass","source":"library/172.glsl","category":"fractals","tags":["sierpinski","barycentric","recursive","illustration"],"description":"Six levels of recursive triangular cavities with animated glass-like edge lighting and a concentric backdrop.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-{"id":173,"name":"Camera Obscura","source":"library/173.glsl","category":"optics","tags":["pinhole","projection","cityscape","approximation"],"description":"A moving inverted city image with simulated pinhole projection, horizontal blur and screen falloff in a wooden chamber.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optics"},
-{"id":174,"name":"Counterpoint Loom","source":"library/174.glsl","category":"rhythmic","tags":["harmonics","polyrhythm","ribbons","motion-graphics"],"description":"Three colored ribbons and traveling shuttles follow a deterministic 3:4:5 visual counterpoint at 120 BPM; no audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"music","bpm":120},
-{"id":175,"name":"Paper Boat Passage","source":"library/175.glsl","category":"storytelling","tags":["illustration","day-night","water","timeline"],"description":"A folded paper boat crosses reflective water as clouds, hills, daylight and moonlight evolve through a 32-second looping passage.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ocean","duration":32}
 ]
