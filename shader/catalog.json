@@ -5741,4 +5741,101 @@
   {"id":315,"name":"Semaphore Cadence","source":"library/315.glsl","category":"rhythmic","tags":["bpm","motion-graphics","illustration","semaphore"],"description":"A nautical signalman performs stylized flag poses in time to a 96 BPM clock, framed by a brass timing dial and flowing waves. Not an alphabet or live audio visualizer.","dimension":"2d","complexity":"intermediate","motion":"rhythmic","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"maritime","bpm":96},
   {"id":316,"name":"Wax Seal Ceremony","source":"library/316.glsl","category":"storytelling","tags":["timeline","illustration","wax","embossing","approximation"],"description":"A 24-second envelope-sealing loop: red wax spreads, a floral brass stamp approaches and withdraws, and the embossed seal is revealed before fading back to parchment.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"craft","duration":24},
   {"id":317,"name":"T-Square Illuminarium","source":"library/317.glsl","category":"fractals","tags":["t-square","recursive-geometry","fractal","illustration"],"description":"Five levels of corner-square recursion form a gold and teal illuminated print, with slowly shifting depth emphasis and gentle rotation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geometric"}
+,
+  {
+    "id": 318,
+    "name": "Darkroom Development",
+    "source": "library/318.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "photography",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A sepia landscape develops unevenly on photographic paper in a red-lit chemical tray, then fades through a seamless illustrative loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "photography",
+    "duration": 32
+  },
+  {
+    "id": 319,
+    "name": "Excitable Spiral Field",
+    "source": "library/319.glsl",
+    "category": "simulations",
+    "tags": [
+      "cellular-automata",
+      "feedback",
+      "cyclic-automaton",
+      "spiral"
+    ],
+    "description": "A persistent twelve-state cyclic cellular automaton propagates angular cyan and amber wavefronts from asymmetric spiral seeds.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "emergent",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 320,
+    "name": "Incense in Still Air",
+    "source": "library/320.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "smoke",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "An ember above a shallow brass dish releases a slowly curling translucent plume with a hollow filament structure and contrasting warm and cool illumination.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "smoke"
+  },
+  {
+    "id": 321,
+    "name": "Semaphore Quartet",
+    "source": "library/321.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "kinetic-sculpture",
+      "motion-graphics"
+    ],
+    "description": "Four maritime-inspired semaphore instruments articulate red and yellow flags at two beat ratios, rearranging for landscape, square and portrait viewports; not a literal semaphore alphabet.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "maritime",
+    "bpm": 96
+  }
 ]
