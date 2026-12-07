@@ -9404,5 +9404,104 @@
       "high"
     ],
     "theme": "physics"
+  },
+  {
+    "id": 410,
+    "name": "Bellows Fugue",
+    "source": "library/410.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "kinetic-sculpture",
+      "bellows",
+      "illustration"
+    ],
+    "description": "Three brass-ended concertina bellows expand and contract in 2:3:4 ratios over a dark wooden instrument panel.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 90,
+    "theme": "music-inspired"
+  },
+  {
+    "id": 411,
+    "name": "Dewfall Leaf",
+    "source": "library/411.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "botanical",
+      "droplets",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Dew on an illuminated leaf shrinks toward midday and reforms over a seamless 24-second illustrated condensation cycle.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 24,
+    "theme": "botanical"
+  },
+  {
+    "id": 412,
+    "name": "Pentagonal Reliquary",
+    "source": "library/412.glsl",
+    "category": "fractals",
+    "tags": [
+      "recursive-geometry",
+      "pentagonal",
+      "fractal",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Four scales of nearest-center pentagonal recursion form a gently rotating teal and bronze geometric instrument.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geometry"
+  },
+  {
+    "id": 413,
+    "name": "Solstice Snow Globe",
+    "source": "library/413.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "snow",
+      "density",
+      "attenuation",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Jittered three-dimensional snowfall is integrated through a glass-globe-shaped volume over an illustrated cabin and fir grove.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "winter"
   }
 ]
