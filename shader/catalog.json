@@ -13001,5 +13001,97 @@
   {"id":614,"name":"After-Hours Laundromat","category":"environments","tags":["illustration","architecture","rain","animation","approximation"],"description":"A retro laundromat at night with rotating fabric in five washer drums, rain streaking the window and warm light over a checkerboard floor.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"urban","source":"library/614.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
   {"id":615,"name":"Triple-Channel Dispatch Panel","category":"procedural","tags":["illustration","kinematics","glass","brass","approximation"],"description":"Three brass capsules move through parallel glass tubes on a retro dispatch control panel, with animated pilot lights and stylized airflow.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"industrial","source":"library/615.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
   {"id":616,"name":"Sarrus Lift","category":"geometry","tags":["kinematics","raymarching","ggx","kinetic-sculpture","approximation"],"description":"Two orthogonal equal-length folding link chains lift a rigid platform vertically; raymarched metal and studio lighting illustrate the Sarrus mechanism.","dimension":"3d","complexity":"advanced","motion":"continuous","theme":"mechanical","source":"library/616.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":617,"name":"Sandcastle Tide Cycle","category":"storytelling","tags":["timeline","illustration","water","erosion","approximation"],"description":"A sandcastle rises from a beach, holds, and crumbles as the tide advances, then the shoreline resets in a 24-second illustrative loop.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":24,"theme":"coastal","source":"library/617.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]}
+  {"id":617,"name":"Sandcastle Tide Cycle","category":"storytelling","tags":["timeline","illustration","water","erosion","approximation"],"description":"A sandcastle rises from a beach, holds, and crumbles as the tide advances, then the shoreline resets in a 24-second illustrative loop.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":24,"theme":"coastal","source":"library/617.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  {
+    "id": 618,
+    "name": "Crown Glass Bullseye",
+    "source": "library/618.glsl",
+    "category": "optics",
+    "tags": [
+      "refraction",
+      "glass",
+      "distortion",
+      "approximation"
+    ],
+    "description": "A spun glass disk with concentric striations, moving distorted lattice and directional highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "glass"
+  },
+  {
+    "id": 619,
+    "name": "Hinged Tetrahedral Rosette",
+    "source": "library/619.glsl",
+    "category": "geometry",
+    "tags": [
+      "projection",
+      "kinetic-sculpture",
+      "faceting",
+      "approximation"
+    ],
+    "description": "Eight projected faceted forms fold around shared ring joints in alternating copper and teal; a stylized kinematic illustration.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geometric"
+  },
+  {
+    "id": 620,
+    "name": "Funicular Through Fog",
+    "source": "library/620.glsl",
+    "category": "environments",
+    "tags": [
+      "illustration",
+      "landscape",
+      "railway",
+      "architecture"
+    ],
+    "description": "An animated red alpine railway cabin crosses a braced viaduct above layered mountains and pines.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mountains"
+  },
+  {
+    "id": 621,
+    "name": "Boustrophedon Ink Register",
+    "source": "library/621.glsl",
+    "category": "procedural",
+    "tags": [
+      "illustration",
+      "ink",
+      "paper-fibers",
+      "parametric"
+    ],
+    "description": "Seventeen connected serpentine ink paths carry a moving pigment accent across a textured paper register.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking"
+  }
 ]
