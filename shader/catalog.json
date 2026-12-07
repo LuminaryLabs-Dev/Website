@@ -11799,5 +11799,104 @@
       "high"
     ],
     "theme": "optical-instruments"
+  },
+  {
+    "id": 522,
+    "source": "library/522.glsl",
+    "name": "Labradorite Globe",
+    "category": "materials",
+    "tags": [
+      "mineral",
+      "labradorescence",
+      "ggx",
+      "mesh",
+      "approximation"
+    ],
+    "description": "A rotating mineral globe with fractured lamellae and view-dependent cyan, blue and amber flashes; stylized labradorescence with shared studio lighting, not a spectral mineral simulation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 523,
+    "source": "library/523.glsl",
+    "name": "Nagel-Schreckenberg Ringway",
+    "category": "simulations",
+    "tags": [
+      "cellular-automata",
+      "nagel-schreckenberg",
+      "traffic-flow",
+      "feedback",
+      "scientific-visualization"
+    ],
+    "description": "Eight independent periodic traffic lanes with increasing vehicle density, acceleration, gap-limited braking and stochastic slowing; speed-colored cars expose emergent congestion.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "traffic-flow",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 524,
+    "source": "library/524.glsl",
+    "name": "Knudsen Effusion Plumes",
+    "category": "volumetric",
+    "tags": [
+      "volume-rendering",
+      "raymarching",
+      "effusion",
+      "gas-jets",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Three oscillating luminous plumes expand from apertures in a dark instrument chamber; emission-absorption rendering of stylized density, not a molecular gas solver.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific-visualization"
+  },
+  {
+    "id": 525,
+    "source": "library/525.glsl",
+    "name": "Solder Reflow",
+    "category": "storytelling",
+    "tags": [
+      "electronics",
+      "thermal-profile",
+      "cross-section",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A repeating illustrated 24-second thermal profile transforms granular solder paste into smooth fillets around a surface-mount component; a schematic process narrative, not a thermal or fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "electronics",
+    "duration": 24
   }
 ]
