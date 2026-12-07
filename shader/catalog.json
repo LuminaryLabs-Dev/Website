@@ -11236,5 +11236,100 @@
     ],
     "theme": "materials",
     "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 498,
+    "name": "Coulomb Diamond Spectroscopy",
+    "source": "library/498.glsl",
+    "category": "procedural",
+    "tags": [
+      "quantum-dot",
+      "coulomb-blockade",
+      "conductance",
+      "scientific-visualization"
+    ],
+    "description": "Illustrative animated charge-stability map with varying Coulomb blockade diamonds, excited-state ridges and a sweeping gate probe.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "physics"
+  },
+  {
+    "id": 499,
+    "name": "Tromino Tapestry",
+    "source": "library/499.glsl",
+    "category": "geometry",
+    "tags": [
+      "tromino",
+      "recursive-tiling",
+      "mathematics",
+      "mosaic"
+    ],
+    "description": "A deficient 16 by 16 square tiled by 85 exact recursive L trominoes, with a phased glow revealing the subdivision hierarchy.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 500,
+    "name": "Ochre Stencil",
+    "source": "library/500.glsl",
+    "category": "storytelling",
+    "tags": [
+      "prehistoric-art",
+      "hand-stencil",
+      "pigment",
+      "rock",
+      "timeline"
+    ],
+    "description": "A torchlit negative hand stencil develops in red ochre as a hand withdraws from textured stone, then resets on a 24-second cycle.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "prehistoric-art",
+    "duration": 24
+  },
+  {
+    "id": 501,
+    "name": "Cross-Traffic Phase Transition",
+    "source": "library/501.glsl",
+    "category": "simulations",
+    "tags": [
+      "biham-middleton-levine",
+      "cellular-automata",
+      "traffic",
+      "emergence"
+    ],
+    "description": "Two independent periodic 64 by 64 traffic grids compare sparse flow with dense congestion using alternating eastbound and northbound updates.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "traffic",
+    "requiresExtension": "EXT_color_buffer_float"
   }
 ]
