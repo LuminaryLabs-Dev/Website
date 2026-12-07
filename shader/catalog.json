@@ -14023,5 +14023,99 @@
   {"id":746,"name":"Multifractal Cascade","source":"library/746.glsl","category":"fractals","tags":["multifractal","recursive-geometry","geometric"],"description":"A framed indigo and amber multiplicative cascade recursively distributes mass over weighted dyadic cells; parent-specific permutations and smoothly evolving weights reveal nested structure.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematical-art"},
   {"id":747,"name":"Siren Disc Canon","source":"library/747.glsl","category":"rhythmic","tags":["bpm","polyrhythm","mechanical","illustration","approximation"],"description":"Five concentric perforation tracks rotate beneath a fixed sensor on a machined brass siren disc; deterministic beat-related aperture pulses and cyan wavefronts illustrate mechanical rhythm, not audio synthesis.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"musical-instrument","bpm":108},
   {"id":748,"name":"Tardigrade Tun Cycle","source":"library/748.glsl","category":"storytelling","tags":["timeline","microscopy","organic","illustration","approximation"],"description":"A stylized microscopic water bear retracts its limbs and contracts into an amber tun, then re-expands in a 24-second dehydration and rehydration cycle. An illustrative interpretation rather than a biological simulation.","dimension":"2.5d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopy","duration":24},
-  {"id":749,"name":"Rayleigh-Taylor Inkfall","source":"library/749.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","fluid","approximation"],"description":"Amber density fingers descend from a rippled interface into dark teal fluid with mushroom-like caps and drifting striations. Bounded front-to-back density integration illustrates instability rather than solving fluid equations.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-instability"}
+  {"id":749,"name":"Rayleigh-Taylor Inkfall","source":"library/749.glsl","category":"volumetric","tags":["ray-integration","density","attenuation","fluid","approximation"],"description":"Amber density fingers descend from a rippled interface into dark teal fluid with mushroom-like caps and drifting striations. Bounded front-to-back density integration illustrates instability rather than solving fluid equations.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-instability"},
+  {
+    "name": "Legendre Sunwheel",
+    "category": "procedural",
+    "tags": [
+      "quadratic-residues",
+      "number-theory",
+      "scientific-visualization",
+      "polar-coordinates"
+    ],
+    "description": "Seven counter-rotating jeweled rings encode quadratic residues modulo seven primes, with gold zero sectors, teal residues and violet non-residues.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "mathematics",
+    "id": 750,
+    "source": "library/750.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Delft Cobalt Vessel",
+    "category": "materials",
+    "tags": [
+      "ceramic",
+      "pbr",
+      "glaze",
+      "botanical",
+      "analytic-projection"
+    ],
+    "description": "A projected lathe-profile porcelain vessel with scrolling cobalt underglaze botanicals, brush modulation and shared GGX studio lighting.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "theme": "ceramics",
+    "id": 751,
+    "source": "library/751.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Fibonacci Word Labyrinth",
+    "category": "fractals",
+    "tags": [
+      "fibonacci-word",
+      "recursive-geometry",
+      "number-theory",
+      "illustration"
+    ],
+    "description": "A 233-step Fibonacci word curve built from an irrational mechanical word and parity-dependent right-angle turns, engraved into a parchment grid with a traveling amber highlight.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "theme": "mathematical",
+    "id": 752,
+    "source": "library/752.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Saharan Dust Wall",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "dust",
+      "desert",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "A rolling haboob-like dust front with bounded front-to-back density integration, animated turbulence, warm illumination and a stylized ripple foreground.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "theme": "desert",
+    "id": 753,
+    "source": "library/753.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  }
 ]
