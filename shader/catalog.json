@@ -9503,5 +9503,98 @@
       "high"
     ],
     "theme": "winter"
+  },
+  {
+    "id": 414,
+    "name": "Odonata Wing Membrane",
+    "source": "library/414.glsl",
+    "category": "materials",
+    "tags": [
+      "voronoi",
+      "organic",
+      "iridescence",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Four stylized dragonfly wings with cellular membrane venation, drifting cyan and amber reflections, and responsive portrait framing.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 415,
+    "name": "Glacial Moulin",
+    "source": "library/415.glsl",
+    "category": "environments",
+    "tags": [
+      "ice",
+      "fbm",
+      "water",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An illustrated overhead ice shaft with irregular concentric glacial layers, dark central aperture, fissures and moving meltwater accents.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "glacier"
+  },
+  {
+    "id": 416,
+    "name": "Nodal Surface Atelier",
+    "source": "library/416.glsl",
+    "category": "geometry",
+    "tags": [
+      "raymarching",
+      "implicit-surface",
+      "ggx",
+      "approximation"
+    ],
+    "description": "A bounded periodic trigonometric nodal sheet, with analytic gradient normals, brass and teal studio shading, and an oscillating view.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 417,
+    "name": "Faraday Rotation Bench",
+    "source": "library/417.glsl",
+    "category": "optics",
+    "tags": [
+      "polarization",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A schematic magneto-optic rotation study with wavelength-dependent projected waves, an animated analyzer and Malus-law transmission indicators; not a wave solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
   }
 ]
