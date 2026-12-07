@@ -1,2 +1,90 @@
-float sgPattern(vec2 q){float a=atan(q.y,q.x+0.000001),r=length(q);float petal=.24+.10*cos(a*8.);float corner=length(abs(q)-vec2(.44))-.055;return min(abs(corner),min(abs(r-petal),min(abs(r-.39),abs(r-.09))));}
-void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);vec2 z=rot(.12)*p*2.7;vec2 id=floor(z);vec2 q=fract(z)-.5;float cut=sgPattern(q+vec2(.006*noise2(z*42.),.006*noise2(z*45.+3.)));float grout=.5-max(abs(q.x),abs(q.y));float line=1.-smoothstep(.012,.026,cut);float tile=1.-smoothstep(.006,.026,grout);vec3 clay=mix(vec3(.43,.16,.08),vec3(.67,.31,.13),h2(id));vec3 slip=mix(vec3(.84,.67,.44),vec3(.92,.82,.61),h2(id+21.));vec3 c=mix(slip,clay,line);float shadow=1.-smoothstep(.013,.034,sgPattern(q+vec2(.009,-.009)));c*=1.-.28*shadow*(1.-line);c*=.89+.17*noise2(z*75.);c*=.94+.06*fb(z*11.);float lit=.86+.14*cos(p.x*1.7+p.y*.8-uTime*.6)+.06*cos(q.x*4.+q.y*3.);c*=lit;c=mix(c,vec3(.16,.10,.07),tile);color=vec4(c,1.);}
+// Sgraffito Terracotta — P03: finished artisan mural with sculpted arabesque engraving and moving glaze light.
+float sgRosette(vec2 q,float phase,float petalCount){
+    q=rot(phase)*q;
+    float a=atan(q.y,q.x),r=length(q);
+    float eightPetal=abs(r-(.202+.083*cos(petalCount*a+.12*sin(4.*a))));
+    float arabesque=abs(r-(.305+.027*cos(4.*a+.32*sin(2.*a))));
+    float innerBead=abs(r-.075);
+    float centerBead=abs(r-.038);
+    float outerScallop=abs(r-(.397+.012*cos(8.*a)));
+    float innerSpoke=abs(sin(4.*a))*r;
+    float spokeGate=smoothstep(.112,.132,r)*(1.-smoothstep(.166,.188,r));
+    float spokes=mix(1.,innerSpoke,spokeGate);
+    vec2 corner=abs(q)-vec2(.337);
+    float cornerBead=abs(length(corner)-.021);
+    return min(min(eightPetal,arabesque),min(min(innerBead,centerBead),min(min(outerScallop,spokes),cornerBead)));
+}
+float sgTileEdge(vec2 q){
+    vec2 d=abs(q)-vec2(.455);
+    return length(max(d,0.))+min(max(d.x,d.y),0.)-.018;
+}
+void mainImage(out vec4 color,in vec2 pixel){
+    vec2 p=uvp(pixel);
+    float t=uTime;
+    vec2 z=rot(.078)*p*2.02;
+    vec2 cell=floor(z+.5);
+    vec2 q=fract(z+.5)-.5;
+    float seed=h2(cell+vec2(13.7,4.1));
+    float phase=floor(seed*4.)*.5*PI+.012*(seed-.5);
+    float focal=exp(-dot(cell,cell)*.82);
+    float edge=sgTileEdge(q);
+    float aa=max(fwidth(edge),.001);
+    float tileMask=1.-smoothstep(-aa,aa,edge);
+    float r=max(abs(q.x),abs(q.y));
+    float edgeRim=exp(-pow((r-.435)/.018,2.));
+    vec2 warp=vec2(noise2(z*35.+vec2(7.1,2.4))-.5,noise2(z*37.+vec2(1.8,9.2))-.5)*.0038;
+    vec2 engraved=q+warp;
+    vec2 motif=engraved*mix(1.,.90,focal);
+    float d=sgRosette(motif,phase,mix(8.,12.,focal));
+    float stroke=.0074+fwidth(d)*.9;
+    float cut=1.-smoothstep(stroke,stroke+aa*1.7,d);
+    float grooveShadow=1.-smoothstep(stroke*.75,stroke+aa*4.,d);
+    float tileDome=.034*(1.-smoothstep(.24,.455,r));
+    float bevel=.009*exp(-pow((r-.428)/.018,2.));
+    float tileLip=.007*exp(-pow((edge+.008)/.014,2.));
+    float h=tileDome+bevel+tileLip-.034*cut;
+    float grain=fb(z*9.2);
+    float fine=noise2(z*67.+vec2(3.1,8.7));
+    float pits=smoothstep(.84,.97,noise2(z*103.+vec2(11.,5.)));
+    float detail=mix(.55,1.,uQuality);
+    h+=detail*(.0012*(grain-.5)+.0007*(fine-.5)-.001*pits);
+    vec2 slope=vec2(dFdx(h),dFdy(h))*(.5*min(uResolution.x,uResolution.y));
+    vec3 n=normalize(vec3(-slope*.92,1.));
+    vec3 view=vec3(0.,0.,1.);
+    float palette=h2(cell+vec2(7.2,19.1));
+    vec3 clay=mix(vec3(.245,.046,.022),vec3(.405,.082,.031),palette);
+    vec3 slip=mix(vec3(.43,.235,.125),vec3(.66,.435,.245),h2(cell+vec2(23.4,2.8)));
+    slip=mix(slip,vec3(.70,.49,.285),focal*.24);
+    float mottling=.91+.14*grain+.045*(fine-.5)-.045*pits;
+    slip*=mottling;
+    clay*=.90+.18*grain;
+    vec3 base=mix(slip,clay,cut);
+    float rough=mix(.49,.34,cut);
+    vec3 lightDir=normalize(vec3(-.62+.48*sin(t*.16),.50+.22*cos(t*.13),.92));
+    float ndl=max(dot(n,lightDir),0.);
+    float diffuse=.38+.62*ndl;
+    vec3 ceramic=base*diffuse;
+    float spec=pow(max(dot(reflect(-lightDir,n),view),0.),mix(24.,38.,1.-rough));
+    ceramic+=vec3(1.0,.64,.38)*spec*.24;
+    vec2 dg=vec2(dFdx(d),dFdy(d));
+    vec2 grooveNormal=dg/max(length(dg),.00001);
+    float bevelLight=max(dot(grooveNormal,normalize(vec2(-.7,.8))),0.);
+    ceramic+=slip*bevelLight*(1.-cut)*.12;
+    ceramic*=1.-.31*grooveShadow*(1.-cut);
+    ceramic+=vec3(.10,.035,.012)*edgeRim;
+    ceramic*=1.-detail*.045*pits*(1.-cut);
+    ceramic+=vec3(.022,.008,.003)*(grain-.5);
+    float sweepCoord=dot(p,normalize(vec2(1.,.27)))-.95*sin(t*.17);
+    float sweep=exp(-pow(sweepCoord/.42,2.));
+    ceramic+=vec3(.19,.105,.047)*sweep*(.11+.06*(1.-rough));
+    ceramic=pow(max(ceramic,0.),vec3(1./2.2));
+    vec3 grout=vec3(.17,.066,.031)*( .90+.16*noise2(z*29.));
+    float joint=exp(-pow(max(0.,edge+.005)/.024,2.));
+    grout*=1.-.22*joint;
+    float tileShadow=exp(-pow(max(0.,edge-.002)/.035,2.));
+    vec3 result=mix(grout,ceramic,tileMask);
+    result*=1.-tileShadow*.16*(1.-tileMask);
+    float vignette=1.-.10*smoothstep(.72,1.72,length(p));
+    result*=vignette;
+    color=vec4(result,1.);
+}
