@@ -12090,5 +12090,99 @@
   {"id":534,"name":"Snowbound Trackway","source":"library/534.glsl","category":"storytelling","tags":["timeline","snow","illustration","relief","approximation"],"description":"Overhead snow impressions appear along a winding trail, then fade into fresh snow.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"winter","duration":10},
   {"id":535,"name":"Celadon Dimple Sphere","source":"library/535.glsl","category":"materials","tags":["pbr","ggx","dielectric","height-field","mesh","approximation"],"description":"A rotating jade ceramic sphere with recessed dimples, metallic bands and procedural normal relief.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"mesh","requires":[],"quality":["standard","high"],"theme":"ceramic"},
   {"id":536,"name":"Bezier Curvature Comb","source":"library/536.glsl","category":"geometry","tags":["bezier-curve","curvature","scientific-visualization","approximation"],"description":"A deforming cubic Bezier curve with signed curvature normals, connected comb tips, control handles and a traveling sample marker.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":537,"name":"Supersonic Shock Cells","source":"library/537.glsl","category":"volumetric","tags":["ray-integration","density","emission","shockwave","approximation"],"description":"A stylized exhaust plume with a train of shock diamonds, animated emission and integrated density; not a CFD simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"propulsion"}
+  {"id":537,"name":"Supersonic Shock Cells","source":"library/537.glsl","category":"volumetric","tags":["ray-integration","density","emission","shockwave","approximation"],"description":"A stylized exhaust plume with a train of shock diamonds, animated emission and integrated density; not a CFD simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"propulsion"},
+  {
+    "id": 538,
+    "name": "Lloyd Mirror Fringe Bench",
+    "source": "library/538.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "reflection",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A point source and its opposite-phase virtual image produce shifting interference fringes above a mirror, illustrated with a detector edge and two wavelength samples.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 539,
+    "name": "Graphite Relief Rubbing",
+    "source": "library/539.glsl",
+    "category": "materials",
+    "tags": [
+      "graphite",
+      "relief",
+      "paper-fibers",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Graphite pressure transfer progressively reveals an ornamental relief on a tilted fibrous paper sheet, with directional strokes, smudging and a soft desk shadow.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking"
+  },
+  {
+    "id": 540,
+    "name": "Archimedean Screw Lift",
+    "source": "library/540.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "mechanical",
+      "technical-illustration",
+      "water",
+      "approximation"
+    ],
+    "description": "An inclined cutaway depicts rotating helical flights and moving water pockets, with brass hardware, directional indicator and a technical grid; illustrative rather than fluid simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "engineering"
+  },
+  {
+    "id": 541,
+    "name": "Stern-Brocot Arbor",
+    "source": "library/541.glsl",
+    "category": "procedural",
+    "tags": [
+      "recursive-geometry",
+      "mediants",
+      "scientific-visualization",
+      "illustration"
+    ],
+    "description": "A luminous binary tree branches through five levels of exact rational mediants between zero and one, with depth-dependent colors and traveling light pulses.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  }
 ]
