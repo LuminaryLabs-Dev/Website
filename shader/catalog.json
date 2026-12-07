@@ -9978,5 +9978,9 @@
       "high"
     ],
     "theme": "abstract"
-  }
+  },
+  {"id":434,"name":"Bark Beetle Palimpsest","source":"library/434.glsl","category":"materials","tags":["relief","wood-grain","organic","approximation"],"description":"Irregular insect-carved galleries on a wood specimen, with directional grain, frass and rotating screen-space relief illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"wood"},
+  {"id":435,"name":"Oxbow Floodplain","source":"library/435.glsl","category":"environments","tags":["aerial","landscape","water","illustration","approximation"],"description":"A stylized aerial river floodplain with a separated oxbow lake, variable-width meanders, cultivated parcels and animated water glints.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"landscape"},
+  {"id":436,"name":"Poncelet Porism","source":"library/436.glsl","category":"geometry","tags":["analytic-geometry","parametric","scientific-visualization"],"description":"An affine family of inscribed triangles tangent to an inner ellipse, shown with moving contact markers, a drafting grid and fading previous constructions.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
+  {"id":437,"name":"Fresnel Zone Plate","source":"library/437.glsl","category":"optics","tags":["diffraction","scientific-visualization","approximation","optical-instruments"],"description":"An alternating annular aperture with coherent on-axis Fresnel integrals for three wavelength ratios, a stylized transverse intensity envelope and a moving focal scan cursor.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"}
 ]
