@@ -1,0 +1,8 @@
+// A single twisted ribbon rotates in a softly lit gallery.
+vec3 mrRotate(vec3 p){p.yz=rot(.45+.20*sin(uTime*.32))*p.yz;p.xz=rot(.60+uTime*.25)*p.xz;return p;}
+vec3 mrPoint(float a,float w){return mrRotate(vec3((.57+w*cos(a*.5))*cos(a),(.57+w*cos(a*.5))*sin(a),w*sin(a*.5)));}
+void mrTri(vec2 p,vec3 a,vec3 b,vec3 c,vec3 angles,vec3 widths,inout float depth,inout vec3 col){vec2 v=b.xy-a.xy,w=c.xy-a.xy,q=p-a.xy;float det=v.x*w.y-v.y*w.x;if(abs(det)<.000001)return;float u=(q.x*w.y-q.y*w.x)/det,k=(v.x*q.y-v.y*q.x)/det;if(u<0.||k<0.||u+k>1.)return;vec3 bary=vec3(1.-u-k,u,k);float z=dot(bary,vec3(a.z,b.z,c.z));if(z<depth)return;depth=z;float t=dot(bary,angles),s=dot(bary,widths);vec3 n=normalize(cross(mrPoint(t+.003,s)-mrPoint(t-.003,s),mrPoint(t,s+.003)-mrPoint(t,s-.003)));n*=n.z<0.?-1.:1.;float l=.35+.65*max(0.,dot(n,normalize(vec3(-.5,.8,1.))));col=mix(vec3(.08,.35,.42),vec3(.25,.83,.75),l);col+=.35*pow(max(0.,dot(n,normalize(vec3(-.25,.4,1.)))),18.);
+ float rim=smoothstep(.145,.172,abs(s));col=mix(col,vec3(.91,.68,.30)*(.50+.50*l),rim);
+ col*=.95+.05*cos(s*64.);}
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);vec3 c=vec3(.04,.06,.09)+vec3(.12,.15,.17)*exp(-dot(p,p)*1.6);
+ c*=1.-.42*exp(-dot((p-vec2(0.,-.68))*vec2(1.7,8.),(p-vec2(0.,-.68))*vec2(1.7,8.)));float depth=-10.;int steps=uQuality>.5?40:28;if(length(p)<.79){for(int i=0;i<40;i++){if(i>=steps)break;float a=float(i)*2.*PI/float(steps),b=a+2.*PI/float(steps);vec3 q=mrPoint(a,-.18),r=mrPoint(a,.18),s=mrPoint(b,-.18),t=mrPoint(b,.18);mrTri(p,q,r,s,vec3(a,a,b),vec3(-.18,.18,-.18),depth,c);mrTri(p,r,t,s,vec3(a,b,b),vec3(.18,.18,-.18),depth,c);}}color=vec4(clamp(c,0.,1.),1.);}
