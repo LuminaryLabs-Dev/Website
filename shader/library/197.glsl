@@ -1,2 +1,63 @@
-// A boat divides a calm sea into a spreading Kelvin-like wake.
-void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);float t=uTime;float y=-p.y+.40,x=p.x-.08*sin(t*.35);float r=length(vec2(x,y));float a=atan(abs(x),max(y,.001));float wedge=(1.-smoothstep(.30,.38,a))*smoothstep(.02,.12,y);float wave=sin(36.*(y*.58+abs(x)*.92)-4.5*t+10.*a*a);float f=wedge*exp(-.9*r)*wave;float rip=(noise2(p*vec2(21.,32.)+vec2(0.,t*.3))-.5)*.11;vec3 c=mix(vec3(.012,.085,.13),vec3(.10,.40,.43),.5+f*.42+rip);c+=vec3(.40,.65,.62)*pow(max(f,0.),3.);c+=vec3(.45,.68,.66)*wedge*exp(-abs(x)*38.)*exp(-y*3.)*(.4+.6*noise2(p*65.+t));vec2 q=vec2(x,(p.y-.40)*.65);float hull=length(q/vec2(.083,.13));c=mix(c,vec3(.02,.035,.045),1.-smoothstep(1.05,1.12,hull));c=mix(c,vec3(.93,.78,.45),1.-smoothstep(.92,1.04,hull));float deck=length((q-vec2(0.,.01))/vec2(.049,.070));c=mix(c,vec3(.17,.24,.23),1.-smoothstep(.9,1.05,deck));float cabin=max(abs(q.x)-.029,abs(q.y-.025)-.025);c=mix(c,vec3(.83,.91,.84),1.-smoothstep(0.,.005,cabin));c*=.85+.15*exp(-dot(p,p)*.4);color=vec4(clamp(c,0.,1.),1.);}
+// A launch draws a coherent nineteen-degree wake across dark, glassy water.
+void mainImage(out vec4 color,in vec2 pixel){
+    vec2 p=uvp(pixel);float t=uTime;
+    vec2 boat=vec2(p.x-.026*sin(t*.18),p.y-.405);
+    float s=.405-p.y,ax=abs(boat.x),ss=max(s,.026);
+    const float kelvinAngle=.33983691;
+    float halfWidth=tan(kelvinAngle)*max(s,0.);
+    float front=smoothstep(-.014,.022,halfWidth-ax);
+    float wakeAge=smoothstep(-.018,.072,s);
+    float inside=front*wakeAge;
+    float range=exp(-.205*max(s,0.))*(1.-smoothstep(.42,2.72,max(s,0.)));
+    float phaseT=23.5*ss+12.4*boat.x*boat.x/(ss+.115)-2.45*t;
+    float phaseD=19.2*(.755*ss+.656*ax)+4.2*atan(ax,ss)-1.18*t;
+    float wt=sin(phaseT),wd=sin(phaseD);
+    float wave=.59*wt+.41*wd;
+    float broadCrest=pow(sat(.5+.5*wave),4.2);
+    float sharpCrest=pow(sat(.5+.5*(.72*wt+.28*wd)),12.);
+    float trough=pow(sat(.5-.5*wave),2.0);
+    float cusp=exp(-pow((ax-halfWidth)*52.,2.))*smoothstep(.10,.24,s);
+    vec2 waterUV=p*vec2(5.2,8.0)+vec2(t*.018,-t*.026);
+    float swell=fb(waterUV);
+    float detail=noise2(p*vec2(27.,39.)+vec2(t*.035,-t*.055));
+    float micro=noise2(p*vec2(83.,117.)+vec2(-t*.09,t*.12));
+    float longRipple=sin(34.*p.y+5.2*(swell-.5)+t*.19);
+    vec3 abyss=vec3(.030,.120,.150);
+    vec3 ocean=vec3(.060,.260,.290);
+    vec3 litWater=vec3(.090,.340,.350);
+    float oceanValue=sat(.40+.34*swell+.14*(detail-.5));
+    vec3 c=mix(abyss,ocean,oceanValue);
+    c+=vec3(.004,.018,.024)*longRipple*(.45+.55*detail);
+    c+=vec3(.004,.012,.015)*(micro-.5);
+    float body=inside*range;
+    c=mix(c,litWater,body*(.19+.25*broadCrest));
+    c-=vec3(.008,.018,.020)*body*trough*.55;
+    float foam=(.46*broadCrest+.23*sharpCrest)*body*smoothstep(.018,.13,s);
+    foam+=.21*cusp*range;
+    c+=vec3(.34,.76,.71)*foam;
+    float sprayNoise=noise2(vec2(ax*31.+s*7.,s*22.-t*.12));
+    float brokenSpray=pow(sat(.5+.5*sin(phaseD*1.35+sprayNoise*2.4)),8.)*body;
+    c+=vec3(.14,.38,.36)*brokenSpray*.18;
+    // A narrow dark gunwale frames a warm, pointed launch and pale cabin.
+    float longitudinal=boat.y/.141;
+    float taper=mix(.69,1.0,smoothstep(-.94,.38,longitudinal));
+    float hullR=length(vec2(boat.x/(.075*taper),longitudinal));
+    float hull=1.-smoothstep(.965,1.035,hullR);
+    float rim=1.-smoothstep(1.012,1.078,hullR);
+    c=mix(c,vec3(.005,.016,.024),rim);
+    c=mix(c,vec3(.79,.61,.34),hull);
+    float deckR=length(vec2(boat.x/.052,(boat.y-.002)/.098));
+    c=mix(c,vec3(.105,.18,.18),1.-smoothstep(.90,1.04,deckR));
+    float cabin=max(abs(boat.x)-.028,abs(boat.y-.031)-.034);
+    c=mix(c,vec3(.86,.90,.82),1.-smoothstep(-.002,.004,cabin));
+    float glass=max(abs(boat.x)-.019,abs(boat.y-.035)-.016);
+    c=mix(c,vec3(.022,.095,.12),1.-smoothstep(-.001,.003,glass));
+    float bowLine=abs(boat.y-.105)-.0022;
+    float bowMask=(1.-smoothstep(0.,.003,bowLine))*(1.-smoothstep(.018,.036,abs(boat.x)));
+    c=mix(c,vec3(.97,.81,.52),bowMask*.82);
+    float sternMask=(1.-smoothstep(.002,.008,abs(boat.y+.116)))*(1.-smoothstep(.023,.035,abs(boat.x)));
+    c=mix(c,vec3(.91,.75,.48),sternMask*.48);
+    float vignette=1.-.105*smoothstep(.28,2.25,length(p*vec2(.72,1.)));
+    c*=vignette;
+    color=vec4(clamp(c,0.,1.),1.);
+}
