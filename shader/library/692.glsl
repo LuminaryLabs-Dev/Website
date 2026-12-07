@@ -1,0 +1,10 @@
+// Snowmaking at Midnight: analytic cone density, front-to-back transmittance.
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);vec3 ro=vec3(0.,1.5,-4.),rd=normalize(vec3(p.x,p.y*.84-.08,1.7));float t=uTime*.4;
+ vec3 bg=mix(vec3(.016,.028,.065),vec3(.055,.11,.19),sat(rd.y*2.+.35));
+ float ground=(-ro.y)/min(rd.y,-.0001);if(rd.y<0.){vec3 q=ro+rd*ground;float pool=exp(-dot(q.xz-vec2(-.7,2.),q.xz-vec2(-.7,2.))*.11);vec3 snow=mix(vec3(.045,.072,.12),vec3(.44,.53,.63),pool);snow+=vec3(.045,.05,.055)*noise2(q.xz*8.)*pool;bg=mix(bg,snow,smoothstep(0.,.11,-rd.y));}
+ float ridge=-.06+.10*sin(p.x*2.5)+.04*sin(p.x*7.); float hills=(1.-smoothstep(ridge,ridge+.025,p.y))*smoothstep(-.25,-.06,p.y); bg=mix(bg,vec3(.028,.045,.075),hills*.9); vec3 acc=vec3(0.);float tr=1.;vec3 origin=vec3(-1.25,.78,1.),axis=normalize(vec3(1.,.37,.18));int steps=uQuality>.5?32:22;
+ for(int i=0;i<44;i++){if(i>=steps)break;float z=1.+(float(i)+.5)*9./float(steps);if(rd.y<0.&&z>ground)break;vec3 q=ro+rd*z-origin;float l=dot(q,axis);float rad=length(q-l*axis);float spread=.10+.30*max(l,0.);float den=exp(-rad*rad/max(spread*spread,.01))*smoothstep(0.,.35,l)*(1.-smoothstep(2.6,4.2,l));if(den<.003)continue; den*=.35+.9*noise3(q*5.-axis*t);float a=1.-exp(-den*9./float(steps)*1.5);vec3 lit=mix(vec3(.22,.39,.65),vec3(1.,.81,.49),exp(-l*.45));acc+=tr*a*lit;tr*=1.-a;if(tr<.01)break;}
+ vec3 c=bg*tr+acc; vec2 fl=p*vec2(46.,38.)+vec2(-t*3.,t*1.5);vec2 cell=floor(fl),ff=fract(fl)-.5;float spark=step(.965,h2(cell))*exp(-dot(ff,ff)*190.)*smoothstep(.08,.5,1.-tr);c+=vec3(.35,.48,.58)*spark;vec2 m=p-vec2(-.46,-.29); float leg=min(seg(m,vec2(-.06,-.09),vec2(-.15,-.25)),seg(m,vec2(.04,-.09),vec2(.14,-.25)))-.012; c=mix(c,vec3(.07,.10,.14),1.-smoothstep(-.004,.004,leg)); vec2 barrel=rot(-.34)*m; float body=max(abs(barrel.x)-.15,abs(barrel.y)-.085); float trim=1.-smoothstep(-.004,.004,body); c=mix(c,vec3(.13,.17,.23)*(1.+.45*cos(barrel.y*22.)),trim); float nozzle=max(abs(barrel.x-.13)-.025,abs(barrel.y)-.071);c=mix(c,vec3(.83,.65,.32),1.-smoothstep(-.004,.004,nozzle));c+=vec3(1.,.69,.27)*exp(-dot(barrel-vec2(.14,0.),barrel-vec2(.14,0.))*420.);
+ color=vec4(c,1.);
+}
