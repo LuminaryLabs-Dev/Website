@@ -9026,5 +9026,103 @@
   {"id":390,"name":"Coupled Phase Mosaic","source":"library/390.glsl","category":"simulations","tags":["kuramoto","coupled-oscillators","feedback","phase-field"],"description":"A locally coupled phase-oscillator lattice synchronizes and develops colored phase contours in a framed mosaic.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"multipass","requires":[],"quality":["standard","high"],"theme":"mathematics","requiresExtension":"EXT_color_buffer_float"},
   {"id":391,"name":"Peristaltic Pump","source":"library/391.glsl","category":"geometry","tags":["kinematics","mechanical","technical-illustration","approximation"],"description":"Three rotating rollers compress a colored flexible tube in an illustrated pump cutaway with inlet and outlet leads.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"industrial"},
   {"id":392,"name":"Glacial Calving","source":"library/392.glsl","category":"storytelling","tags":["timeline","glacier","landscape","illustration","approximation"],"description":"An illustrated ice front fractures and sheds a block into dark water, then restores the scene in a 32-second cycle.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"arctic","duration":32},
-  {"id":393,"name":"Reciprocal Timber Study","source":"library/393.glsl","category":"geometry","tags":["projection","kinetic-sculpture","wood","approximation"],"description":"A rotating projected study of a reciprocal-frame-inspired ring of timber members, shaded with wood grain and joinery details.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"}
+  {"id":393,"name":"Reciprocal Timber Study","source":"library/393.glsl","category":"geometry","tags":["projection","kinetic-sculpture","wood","approximation"],"description":"A rotating projected study of a reciprocal-frame-inspired ring of timber members, shaded with wood grain and joinery details.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"},
+  {
+    "id": 394,
+    "name": "Cavitation Cascade",
+    "source": "library/394.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "water",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "A blue underwater plume of pulsing bubble shells with directional shading and front-to-back attenuation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "underwater"
+  },
+  {
+    "id": 395,
+    "name": "Crystallization Front",
+    "source": "library/395.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "branching",
+      "dendritic",
+      "ice",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A luminous sixfold ice crystal grows from a nucleus, develops secondary branches and recedes through a seamless 32-second illustrated loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena",
+    "duration": 32
+  },
+  {
+    "id": 396,
+    "name": "Kakeya Needle Study",
+    "source": "library/396.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-geometry",
+      "deltoid",
+      "geometric",
+      "illustration"
+    ],
+    "description": "A rotating family of equal-length line segments forms a deltoid envelope on a calibrated paper instrument.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 397,
+    "name": "Marble Run Canon",
+    "source": "library/397.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "kinematics",
+      "motion-graphics",
+      "approximation"
+    ],
+    "description": "Five glossy marbles shuttle along brass tracks at distinct beat divisions, with illuminated endpoint accents.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mechanical",
+    "bpm": 120
+  }
 ]
