@@ -2236,5 +2236,121 @@
       "high"
     ],
     "theme": "optical-art"
+  },
+  {
+    "id": 101,
+    "name": "Cuneiform Seal",
+    "source": "library/101.glsl",
+    "category": "materials",
+    "tags": [
+      "relief",
+      "clay",
+      "engraving",
+      "approximation"
+    ],
+    "description": "Fictional wedge impressions in weathered clay, revealed by moving raking light; an illustrative relief rather than a historical inscription.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "archaeology"
+  },
+  {
+    "id": 102,
+    "name": "Kinetic Zoetrope",
+    "source": "library/102.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinetic-sculpture",
+      "geometric",
+      "motion-graphics",
+      "illustration"
+    ],
+    "description": "A rotating brass-toned optical toy carrying a twelve-phase articulated silhouette sequence.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mechanical"
+  },
+  {
+    "id": 103,
+    "name": "Benthic Snow",
+    "source": "library/103.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "underwater",
+      "particles",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "Depth-ordered drifting marine particles accumulate through attenuated blue-green light shafts, with a bounded quality-dependent layer budget.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "underwater"
+  },
+  {
+    "id": 104,
+    "name": "Blackwater Sonar",
+    "source": "library/104.glsl",
+    "category": "procedural",
+    "tags": [
+      "sonar",
+      "scientific-visualization",
+      "scanlines",
+      "approximation"
+    ],
+    "description": "An illustrative acoustic-return instrument with a rotating sweep, contour echoes and fading contact blips; not a physical sonar solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "underwater"
+  },
+  {
+    "id": 105,
+    "name": "Quasicrystal Pavilion",
+    "source": "library/105.glsl",
+    "category": "procedural",
+    "tags": [
+      "quasiperiodic",
+      "interference",
+      "geometric",
+      "approximation"
+    ],
+    "description": "Five noncommensurate plane-wave families form a shifting bronze-and-teal interference mosaic with simulated beveled seams.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "architectural"
   }
 ]
