@@ -1,0 +1,4 @@
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);vec2 g=p*15.;vec2 id=floor(g+.5),q=fract(g+.5)-.5;float aa=15.*2./min(uResolution.x,uResolution.y);float r=length(q);float t=uTime*.35;
+ float wave=sin(length(id*vec2(.84,1.1))* .52-t+1.5*atan(id.y,id.x+.001))+.35*cos(id.y*.36-id.x*.17+t*.4);float flip=smoothstep(-.19,.19,wave);vec3 paper=vec3(.74,.72,.64),black=vec3(.075,.10,.12);vec3 c=paper*.48;float shell=1.-smoothstep(.43,.43+aa,r);vec3 cap=mix(black,paper,flip);cap*=.75+.24*sqrt(max(0.,1.-r*r/.19));cap+=.12*exp(-dot(q+vec2(.15,-.16),q+vec2(.15,-.16))*40.);c=mix(c,cap,shell);float grains=noise2(q*47.+id*19.);float moving=4.*flip*(1.-flip);cap=mix(cap,mix(black,paper,smoothstep(.05,.95,noise2(q*20.+id*7.)+flip-.5)),moving*.72);c=mix(c,cap,shell);c*=.94+.12*grains;float rim=exp(-abs(r-.40)*30.);c+=.10*rim*shell*max(0.,.5-q.y); color=vec4(c,1.);
+}
