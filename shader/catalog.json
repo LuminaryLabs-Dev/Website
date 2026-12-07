@@ -13493,5 +13493,9 @@
       "high"
     ],
     "theme": "scientific"
-  }
+  },
+  {"id":662,"name":"Bobbin Lace Medallion","source":"library/662.glsl","category":"materials","tags":["textile","lace","geometric","illustration"],"description":"A gold-toned openwork floral medallion with animated thread curvature, scalloped double edging and picot-inspired ornament on a dark ground.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
+  {"id":663,"name":"Scissor Linkage","source":"library/663.glsl","category":"geometry","tags":["kinematics","mechanical","analytic-geometry","illustration"],"description":"A framed repeating planar scissor lattice contracts and expands through a varying hinge angle while keeping each diagonal link length constant; an illustrated kinematic study.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
+  {"id":664,"name":"Chromatic Shadowgraph","source":"library/664.glsl","category":"optics","tags":["shadowgraph","finite-difference","scientific-visualization","approximation"],"description":"A false-color optical field visualizes the finite-difference Laplacian of an evolving thin-phase pattern, framed by a circular instrument reticle; a stylized shadowgraph approximation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
+  {"id":665,"name":"Hanging Terrarium","source":"library/665.glsl","category":"environments","tags":["illustration","botanical","glass","landscape"],"description":"A softly swaying illustrated glass globe contains layered animated foliage, leaf veins, soil, moss and pebbles, with analytic highlights and drifting light specks.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"botanical"}
 ]

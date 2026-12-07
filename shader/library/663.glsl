@@ -1,0 +1,7 @@
+// Repeating hinged scissor linkages: a kinematic planar display.
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y);float a=.68+.30*sin(uTime*.65),w=.43*cos(a),h=.43*sin(a);
+ vec2 q=p+vec2(.02*sin(uTime*.3),0);vec2 g=q/vec2(2.*w,2.*h);vec2 f=fract(g)-.5;vec2 z=f*vec2(2.*w,2.*h);
+ float d1=seg(z,vec2(-w,-h),vec2(w,h)),d2=seg(z,vec2(-w,h),vec2(w,-h));float d=min(d1,d2);float pin=min(length(z),length(abs(z)-vec2(w,h)));
+ vec3 c=vec3(.025,.044,.068)+.075*exp(-dot(p,p)*.8);float grid=1.-smoothstep(.002,.007,min(abs(fract(p.x*8.)-.5),abs(fract(p.y*8.)-.5)));c+=grid*.026;c=mix(c,mix(vec3(.05,.23,.3),vec3(.30,.75,.78),1.-d1/.045),1.-smoothstep(.04,.04+aa,d1));c=mix(c,mix(vec3(.48,.22,.07),vec3(.97,.68,.31),1.-d2/.045),1.-smoothstep(.035,.035+aa,d2));c*=1.-.35*(1.-smoothstep(.045,.065,pin));c=mix(c,vec3(.9,.86,.72),1.-smoothstep(.055,.055+aa,pin));c=mix(c,vec3(.11,.13,.16),1.-smoothstep(.018,.018+aa,pin));float screw=abs(abs(z.x)-w);float shine=exp(-abs(pin-.041)*170.);c+=shine*vec3(.17,.13,.07);float border=length(p/vec2(1.,.82));c*=.55+.45*exp(-border*border*.28);float box=max(abs(p.x)-.93,abs(p.y)-.76);vec3 plate=vec3(.023,.035,.049)+.04*exp(-dot(p,p));float guide=1.-smoothstep(.006,.006+aa,abs(box-.035));float housing=1.-smoothstep(0.,aa,box);vec3 outc=mix(plate,c,housing);outc+=guide*vec3(.28,.35,.36);color=vec4(clamp(outc,0.,1.),1.);
+}
