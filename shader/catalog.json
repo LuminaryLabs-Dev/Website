@@ -2946,5 +2946,121 @@
       "standard",
       "high"
     ]
+  },
+  {
+    "id": 141,
+    "name": "Hyperbolic Mosaic",
+    "source": "library/141.glsl",
+    "category": "geometry",
+    "tags": [
+      "hyperbolic-geometry",
+      "circle-inversion",
+      "geometric",
+      "illustration"
+    ],
+    "description": "An animated gold-edged mosaic built from bounded circular inversion and angular reflections inside a disk, with a receding border of smaller tiles.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 142,
+    "name": "Clepsydra Canon",
+    "source": "library/142.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "water",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "Five graduated glass water clocks fill and drain in phase-shifted 84 BPM cycles, with falling droplets and brass frames. Analytic animation, not fluid simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "horology",
+    "bpm": 84
+  },
+  {
+    "id": 143,
+    "name": "Terraced Rice Fields",
+    "source": "library/143.glsl",
+    "category": "environments",
+    "tags": [
+      "terrain",
+      "aerial",
+      "water",
+      "illustration"
+    ],
+    "description": "An aerial illustration of curving rice terraces, sunlit ripples, planted rows, small groves and a winding footpath.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "agriculture"
+  },
+  {
+    "id": 144,
+    "name": "Glacial Core",
+    "source": "library/144.glsl",
+    "category": "materials",
+    "tags": [
+      "ice",
+      "laminar",
+      "inclusions",
+      "approximation"
+    ],
+    "description": "An illustrative illuminated ice-core specimen with curved deposition layers, trapped bubbles, a moving light sweep and a measurement scale; not measured PBR.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "glacier"
+  },
+  {
+    "id": 145,
+    "name": "Radiograph Study",
+    "source": "library/145.glsl",
+    "category": "optics",
+    "tags": [
+      "attenuation",
+      "scientific-visualization",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A stylized non-diagnostic hand radiograph with additive bone-density shapes, separated joints and an animated scanning band.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "radiography"
   }
 ]
