@@ -9689,5 +9689,102 @@
       "high"
     ],
     "theme": "kinetic-sculpture"
+  },
+  {
+    "id": 422,
+    "name": "Chrysocolla Specimen",
+    "source": "library/422.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "mineral",
+      "grain",
+      "mesh"
+    ],
+    "description": "A rotating sphere of polished copper mineral with turquoise, blue and dark matrix bands, directional studio highlights and fine surface variation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "mesh",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mineral"
+  },
+  {
+    "id": 423,
+    "name": "Wireworld Circuit",
+    "source": "library/423.glsl",
+    "category": "simulations",
+    "tags": [
+      "cellular-automata",
+      "feedback",
+      "wireworld",
+      "electronics"
+    ],
+    "description": "A real four-state Wireworld automaton circulates staggered electron heads and tails along chamfered conductor loops on a dark circuit-board display.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "electronics",
+    "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 424,
+    "name": "Hydrofoil Vapor Wake",
+    "source": "library/424.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "water",
+      "cavitation",
+      "approximation"
+    ],
+    "description": "A side-on hydrofoil sheds a meandering underwater vapor wake, with bounded front-to-back density integration and an illustrated foil silhouette.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "underwater"
+  },
+  {
+    "id": 425,
+    "name": "Platen Impression",
+    "source": "library/425.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "printmaking",
+      "illustration",
+      "paper",
+      "approximation"
+    ],
+    "description": "An overhead mechanical platen slides into position, transfers a botanical rosette from a brass die onto textured paper, retracts, and resets over a sixteen-second loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking",
+    "duration": 16
   }
 ]
