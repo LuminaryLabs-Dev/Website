@@ -11331,5 +11331,98 @@
     ],
     "theme": "traffic",
     "requiresExtension": "EXT_color_buffer_float"
+  },
+  {
+    "id": 502,
+    "name": "Quipu Archive",
+    "source": "library/502.glsl",
+    "category": "materials",
+    "tags": [
+      "knotted-cord",
+      "textile",
+      "fiber",
+      "approximation"
+    ],
+    "description": "Stylized suspended knotted cords with twisted fiber shading, subsidiary strands, cast shadows and gentle independent sway; not a historical decoding or cloth simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "textile"
+  },
+  {
+    "id": 503,
+    "name": "Theodorus Spiral",
+    "source": "library/503.glsl",
+    "category": "geometry",
+    "tags": [
+      "geometric",
+      "scientific-visualization",
+      "right-triangles",
+      "spiral"
+    ],
+    "description": "Rotating construction of 43 successive right triangles using equal perpendicular legs, with a traveling highlight and right-angle markers.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 504,
+    "name": "Mangrove Tidal Roots",
+    "source": "library/504.glsl",
+    "category": "environments",
+    "tags": [
+      "landscape",
+      "water",
+      "silhouette",
+      "illustration",
+      "approximation"
+    ],
+    "description": "Illustrated tidal forest with layered silhouettes, irregular foliage, branching prop roots, sunset atmosphere and animated distorted reflections.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "coastal"
+  },
+  {
+    "id": 505,
+    "name": "Fabry–Pérot Etalon",
+    "source": "library/505.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "scientific-visualization",
+      "airy-function",
+      "approximation"
+    ],
+    "description": "Ideal equal-mirror etalon using the lossless Airy transmission function, with RGB angular fringes and a linked wavelength scan at a moving incidence radius.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
   }
 ]
