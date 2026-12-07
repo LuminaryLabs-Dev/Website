@@ -1,0 +1,5 @@
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);vec3 c=mix(vec3(.91,.48,.29),vec3(.16,.23,.48),sat(p.y*.65+.38));float sun=length(p-vec2(.28,.62));c+=vec3(.95,.64,.3)*(1.-smoothstep(.12,.15,sun));
+ for(int i=0;i<5;i++){float k=float(i),x=p.x*(1.1+.27*k)+k*8.;float valley=1.-exp(-pow(abs((p.x-.12)*1.25),2.));float ridge=.12-k*.24+.26*fb(vec2(x*2.2,2.+k))+.36*valley+.12*abs(sin(x*3.));float cover=1.-smoothstep(ridge-.006,ridge+.006,p.y);vec3 rock=mix(vec3(.42,.27,.42),vec3(.035,.09,.14),k/4.);float snow=smoothstep(ridge-.16,ridge-.025,p.y)*(.65+.35*noise2(p*30.));rock=mix(rock,vec3(.94,.68,.54),snow*(1.-.15*k));c=mix(c,rock,cover);}
+ float lake=-.70+.16*exp(-pow(abs((p.x-.12)*2.1),2.));float water=1.-smoothstep(lake-.005,lake+.005,p.y);float ripple=pow(.5+.5*sin(150.*p.y+5.*noise2(vec2(p.x*8.,p.y*14.))+uTime*.7),12.);vec3 lakeColor=mix(vec3(.035,.11,.17),vec3(.34,.27,.34),exp(-pow(abs((p.x-.28)*2.),2.)));lakeColor+=vec3(.44,.29,.15)*ripple*.22*exp(-pow(abs((p.x-.28)*2.9),2.));c=mix(c,lakeColor,water);float mist=exp(-pow(abs((p.y+.46+.05*sin(p.x*4.+uTime*.24))*9.),2.));c=mix(c,vec3(.63,.50,.57),mist*.16);color=vec4(c,1.);
+}
