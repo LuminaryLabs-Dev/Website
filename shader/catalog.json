@@ -12192,5 +12192,103 @@
   {"id":546,"name":"Banded Iron Specimen","source":"library/546.glsl","category":"materials","tags":["pbr","ggx","mineral","stratigraphy","approximation"],"description":"A polished ironstone ellipsoid reveals folded hematite-colored and metallic-dark strata, fine mineral laminae and slowly shifting studio reflections.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
   {"id":547,"name":"Stroboscopic Droplet Train","source":"library/547.glsl","category":"rhythmic","tags":["bpm","polyrhythm","kinematics","droplets","approximation"],"description":"Three instrument-mounted droplet trains descend along accelerating paths, lit in cyan, silver and amber by gentle deterministic overlapping beat envelopes; not audio analysis or a fluid simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-instruments","bpm":120},
   {"id":548,"name":"Capillary Meniscus Observatory","source":"library/548.glsl","category":"storytelling","tags":["capillary-action","timeline","scientific-visualization","illustration","approximation"],"description":"An illustrated laboratory plate follows teal liquid rising to different heights in four glass tubes of increasing radius, with curved menisci, a hold and a smooth return to the reservoir. A stylized 32-second cycle, not a calibrated fluid solver.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"laboratory","duration":32},
-  {"id":549,"name":"Thue–Morse Patchwork","source":"library/549.glsl","category":"fractals","tags":["thue-morse","substitution","textile","recursive-geometry","illustration"],"description":"A framed 16-by-16 patchwork uses binary-digit parity to arrange triangular blocks in a finite two-dimensional Thue–Morse substitution pattern, with stitched seams, warm binding and slowly traveling cloth-like illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"}
+  {"id":549,"name":"Thue–Morse Patchwork","source":"library/549.glsl","category":"fractals","tags":["thue-morse","substitution","textile","recursive-geometry","illustration"],"description":"A framed 16-by-16 patchwork uses binary-digit parity to arrange triangular blocks in a finite two-dimensional Thue–Morse substitution pattern, with stitched seams, warm binding and slowly traveling cloth-like illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"textile"},
+  {
+    "id": 550,
+    "name": "Thue–Morse Tesserae",
+    "source": "library/550.glsl",
+    "category": "fractals",
+    "tags": [
+      "thue-morse",
+      "recursive-geometry",
+      "fractal",
+      "geometric",
+      "relief"
+    ],
+    "description": "Binary digit parity generates a two-dimensional recursive mosaic of embossed amber and teal tesserae that slowly tilts and breathes.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mosaic"
+  },
+  {
+    "id": 551,
+    "name": "Spore Chimney",
+    "source": "library/551.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "particles",
+      "emission",
+      "approximation"
+    ],
+    "description": "A single cyan-to-gold particulate plume rises in twisting striations, with front-to-back emission and transmittance and sparse drifting motes.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "organic"
+  },
+  {
+    "id": 552,
+    "name": "Three-Four Relay Bank",
+    "source": "library/552.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "signal-lamp",
+      "motion-graphics",
+      "approximation"
+    ],
+    "description": "Six amber and blue optical relay lamps pulse in two phase-offset banks at a deterministic 4:3 rate ratio; no live audio.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "electronics",
+    "bpm": 96
+  },
+  {
+    "id": 553,
+    "name": "Phosphorescent Exposure",
+    "source": "library/553.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "phosphorescence",
+      "illustration",
+      "emission",
+      "approximation"
+    ],
+    "description": "A violet excitation bar exposes an ornate green afterglow rosette; the written trace decays and resets over a continuous sixteen-second cycle.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-phenomena",
+    "duration": 16
+  }
 ]

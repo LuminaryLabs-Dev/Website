@@ -1,0 +1,7 @@
+// Three-Four Relay Bank — interlocking 4:3 beat rates, no audio input.
+float lampMask(float d,float r,float aa){return 1.-smoothstep(r-aa,r+aa,d);}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float b=uTime*uBpm/60.;float aa=2./min(uResolution.x,uResolution.y);vec3 c=vec3(.018,.022,.028)*(1.+.4*exp(-dot(p,p)));float plate=max(abs(p.x)-.87,abs(p.y)-.72);float panel=lampMask(plate,0.,aa);float border=lampMask(plate,0.,aa)-lampMask(plate,-.025,aa);c=mix(c,vec3(.035,.045,.05)+vec3(.008)*sin(pixel.y*.5),panel);c+=border*vec3(.16,.13,.075);
+ for(int i=0;i<6;i++){float k=float(i);float j=mod(k,3.);vec2 a=vec2((j-1.)*.51,i<3?.30:-.30);vec2 q=p-a;float d=length(q);float pulse=exp(-4.*fract(b*(i<3?1.:.75)+j/3.));vec3 hue=i<3?vec3(1.,.23,.035):vec3(.035,.55,1.);float metal=lampMask(d,.21,aa);float lens=lampMask(d,.158,aa);float ring=lampMask(d,.194,aa)-lampMask(d,.18,aa);c=mix(c,vec3(.12,.13,.14)*(.65+.8*sat(.5+q.y*2.)),metal);c+=ring*vec3(.24,.20,.15);float dome=sqrt(max(0.,1.-dot(q,q)/(.158*.158)));c=mix(c,hue*(.025+pulse*2.2)*(.45+.55*dome)+vec3(.17)*pow(max(0.,1.-length(q-vec2(-.055,.060))*13.),3.),lens);c+=hue*.22*pulse*exp(-d*8.);}
+ float rail=lampMask(abs(p.y),.006,aa)*lampMask(abs(p.x),.81,aa);c+=rail*vec3(.07,.09,.1);for(int i=0;i<4;i++){vec2 k=vec2(i%2==0?-.78:.78,i<2?-.63:.63);vec2 q=p-k;float d=length(q);c=mix(c,vec3(.19,.17,.13),lampMask(d,.028,aa));c-=vec3(.10)*lampMask(abs(q.y+q.x*.4),.004,aa)*lampMask(d,.024,aa);}color=vec4(tone(c),1.);
+}
