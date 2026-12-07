@@ -13399,5 +13399,99 @@
   {"id":654,"name":"Dyadic Inlay","category":"fractals","tags":["recursive-geometry","dyadic-subdivision","geometric","illustration"],"description":"Five nested power-of-two diamond lattices animate between teal and brass within a framed relief-inspired geometric study.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical-art","source":"library/654.glsl","renderMode":"single-pass","requires":[]},
   {"id":655,"name":"Clavichord Tangent Ballet","category":"rhythmic","tags":["bpm","polyrhythm","kinetic-sculpture","harmonics","approximation"],"description":"A stylized seven-note clavichord cutaway with ivory keys, moving brass tangents and paired vibrating strings driven by deterministic polyrhythms; no live audio or acoustic simulation.","dimension":"2.5d","complexity":"intermediate","motion":"rhythmic","bpm":96,"theme":"music-inspired","source":"library/655.glsl","renderMode":"single-pass","requires":[]},
   {"id":656,"name":"Cryogenic Spill","category":"volumetric","tags":["ray-integration","density","attenuation","scattering-approximation","approximation"],"description":"A cold fog bank drifts around a laboratory vessel and spills over a raised platform using bounded density integration and transmittance; a stylized rather than physical fluid simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","theme":"laboratory","source":"library/656.glsl","renderMode":"single-pass","requires":[]},
-  {"id":657,"name":"Inkstone Ceremony","category":"storytelling","tags":["timeline","illustration","botanical","sdf","approximation"],"description":"An inkstone, brush and paper form a quiet 24-second illustrated sequence in which tapered bamboo stems and leaves appear, a red seal finishes the composition, and the scene returns to its starting state.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":24,"theme":"craft","source":"library/657.glsl","renderMode":"single-pass","requires":[]}
+  {"id":657,"name":"Inkstone Ceremony","category":"storytelling","tags":["timeline","illustration","botanical","sdf","approximation"],"description":"An inkstone, brush and paper form a quiet 24-second illustrated sequence in which tapered bamboo stems and leaves appear, a red seal finishes the composition, and the scene returns to its starting state.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":24,"theme":"craft","source":"library/657.glsl","renderMode":"single-pass","requires":[]},
+  {
+    "id": 658,
+    "name": "Ferroelastic Twin Crystal",
+    "source": "library/658.glsl",
+    "category": "materials",
+    "tags": [
+      "ferroelastic",
+      "crystal",
+      "surface-detail",
+      "approximation"
+    ],
+    "description": "A faceted crystal study with migrating twin-domain lamellae, a branching domain wall and warm-cool optical contrast.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mineral"
+  },
+  {
+    "id": 659,
+    "name": "Coherent Speckle Aperture",
+    "source": "library/659.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "speckle",
+      "phase",
+      "approximation"
+    ],
+    "description": "A finite coherent phasor field with evolving phase-shift contrast, a circular aperture and instrument-like calibration rings.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instruments"
+  },
+  {
+    "id": 660,
+    "name": "Stratified Internal Wave",
+    "source": "library/660.glsl",
+    "category": "environments",
+    "tags": [
+      "internal-wave",
+      "water",
+      "stratification",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A submerged cross-section of density-stratified water, an animated solitary-wave depression, layered contours and suspended particles.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ocean"
+  },
+  {
+    "id": 661,
+    "name": "Weissenberg Rod Climb",
+    "source": "library/661.glsl",
+    "category": "procedural",
+    "tags": [
+      "rod-climbing",
+      "scientific-visualization",
+      "fluid",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An illustrative rotating rod and glass vessel with a changing viscoelastic free-surface profile, fluid streaks and drifting bubbles.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific"
+  }
 ]
