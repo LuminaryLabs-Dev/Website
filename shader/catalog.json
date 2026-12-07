@@ -5300,5 +5300,119 @@
   {"id":282,"name":"Lichen on Slate","source":"library/282.glsl","category":"materials","tags":["cellular","lichen","noise","approximation"],"description":"Ochre and olive cellular lichen colonies with mottled margins on dark slate under slowly sweeping illustrative light; not a physical material model.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"botanical"},
   {"id":283,"name":"Subsea Cable Cutaway","source":"library/283.glsl","category":"geometry","tags":["cross-section","geometric","technical-illustration","approximation"],"description":"A rotating schematic cross-section of an armored cable with six insulated stranded copper bundles, central core, braided jacket and instrument dial.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"industrial"},
   {"id":284,"name":"Firefly Marsh","source":"library/284.glsl","category":"environments","tags":["particles","landscape","silhouette","illustration"],"description":"Layered drifting and pulsing green fireflies above a blue-green twilight marsh, with mist and swaying foreground reeds.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"wetland"},
-  {"id":285,"name":"Nephroid Caustic","source":"library/285.glsl","category":"optics","tags":["caustics","reflection","scientific-visualization","approximation"],"description":"A circular mirror ray diagram with reflected parallel rays and a highlighted sampled nephroid envelope; illustrative ray geometry, not a photometric simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optics"}
+  {"id":285,"name":"Nephroid Caustic","source":"library/285.glsl","category":"optics","tags":["caustics","reflection","scientific-visualization","approximation"],"description":"A circular mirror ray diagram with reflected parallel rays and a highlighted sampled nephroid envelope; illustrative ray geometry, not a photometric simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optics"},
+  {
+    "id": 286,
+    "name": "Washi Fiber Sheet",
+    "source": "library/286.glsl",
+    "category": "materials",
+    "tags": [
+      "paper-fibers",
+      "procedural",
+      "approximation"
+    ],
+    "description": "A deckled sheet of handmade paper with bent fibers, mottled pulp and sweeping transmitted-light highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "craft"
+  },
+  {
+    "id": 287,
+    "name": "Critical Angle Laboratory",
+    "source": "library/287.glsl",
+    "category": "optics",
+    "tags": [
+      "total-internal-reflection",
+      "refraction",
+      "fresnel",
+      "approximation"
+    ],
+    "description": "An optical bench sweeps incidence across the critical angle, resolving reflected and transmitted rays with Fresnel weighting and a stylized evanescent field.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instrument"
+  },
+  {
+    "id": 288,
+    "name": "Canal Lock at Blue Hour",
+    "source": "library/288.glsl",
+    "category": "environments",
+    "tags": [
+      "perspective",
+      "water",
+      "landscape",
+      "illustration"
+    ],
+    "description": "A stylized canal lock at dusk with converging masonry, gate bracing, lamp reflections and animated ripples.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial-landscape"
+  },
+  {
+    "id": 289,
+    "name": "Pythagoras Canopy",
+    "source": "library/289.glsl",
+    "category": "fractals",
+    "tags": [
+      "pythagoras-tree",
+      "affine-transform",
+      "approximation"
+    ],
+    "description": "A recursive square canopy gently changes its branching angle, with a copper trunk and mint-colored tips on a drafting grid.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical-botany"
+  },
+  {
+    "id": 290,
+    "name": "Pipe Organ Breath",
+    "source": "library/290.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "standing-waves",
+      "resonance",
+      "approximation"
+    ],
+    "description": "Seven graduated brass pipes pulse in a deterministic beat-driven sequence, with illuminated mouths and stylized pressure wavefronts; no live audio.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "musical-instrument",
+    "bpm": 120
+  }
 ]
