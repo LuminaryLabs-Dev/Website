@@ -1,0 +1,11 @@
+// Pelagic Lanternfish: layered procedural silhouette, photophores and marine snow.
+#define PASS 3
+float fishMask(vec2 p){float body=length(p/vec2(.62,.21));float tail=PASS==1?max(abs(p.y)*1.8+p.x+.65,-p.x-.91):(PASS==2?max(abs(p.y)*1.6+p.x+.43,-p.x-.92):max(abs(p.y)*2.6+p.x+.45,-p.x-.87));return min(body-1.,tail*3.);}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float t=uTime*.28;vec3 c=mix(vec3(.002,.008,.025),vec3(.008,.065,.09),exp(-((p.y-.8)*1.5)*((p.y-.8)*1.5))*.65);float beam=exp(-((p.x+.35+.32*p.y)*2.3)*((p.x+.35+.32*p.y)*2.3));c+=vec3(.004,.022,.027)*beam;
+ for(int i=0;i<3;i++){float f=float(i);vec2 q=p*(13.+f*10.)+vec2(t*(1.+f*.3),-t*(.9+f*.5));vec2 id=floor(q),z=fract(q)-.5;float h=h2(id+f*53.);c+=vec3(.09,.19,.21)*step(.88,h)*exp(-dot(z,z)*(90.+f*50.))*(.4+.3*f);}
+ int count=PASS==1?3:5;for(int i=0;i<5;i++){if(i>=count)break;float f=float(i);float scale=PASS==3?.28+f*.095:.35+f*.145;vec2 center=vec2(sin(f*2.4+t*.32)*.52,cos(f*2.7+t*.18)*.61);if(PASS>=3&&i<count-1){center=vec2(.60*cos(f*2.1+t*.24),.58*sin(f*2.1+t*.2));}if(i==count-1){scale=.87;center=vec2(.06*sin(t*.7),-.04);}vec2 q=(p-center)/scale;q.y+=.035*sin(8.*q.x-t*2.2+f);if(mod(f,2.)>.5)q.x=-q.x;float body=fishMask(q);float aa=2./min(uResolution.x,uResolution.y)/scale;float mask=1.-smoothstep(-aa,aa,body);vec3 ink=mix(vec3(.009,.035,.052),vec3(.025,.12,.14),sat(.5+q.y*2.));if(PASS>=2){float ribs=pow(.5+.5*cos(q.x*41.+q.y*14.),9.);ink+=(PASS==3?.38:1.)*vec3(.025,.065,.07)*ribs*exp(-abs(q.y)*5.);float fin=max(abs(q.x+.13)*1.4+abs(q.y-.13),q.y-.32);ink+=vec3(.03,.07,.08)*exp(-abs(fin-.24)*35.);}
+ if(PASS>=3){ink*=.65+.35*exp(-(q.y*7.)*(q.y*7.));ink+=vec3(.018,.034,.037)*noise2(q*85.);ink*=.65+.35*float(i+1)/float(count);}c=mix(c,ink,mask);float eye=length(q-vec2(.41,.055));c+=vec3(.52,.83,.54)*exp(-eye*64.)*1.4;for(int j=0;j<8;j++){float x=-.44+float(j)*.108;float y=-.105+.055*abs(x);float d=length(q-vec2(x,y));float pulse=.65+.35*sin(t*2.+float(j)*.56+f);c+=vec3(.06,.85,.61)*exp(-d*(PASS==1?60.:85.))*pulse*.95;c+=vec3(.013,.16,.14)*exp(-d*18.)*pulse;}
+ if(PASS>=3)c+=vec3(.025,.18,.21)*exp(-abs(body)*30.)*smoothstep(-.02,.18,q.y)*.34;}
+ c*=.75+.25*exp(-dot(p,p)*.3);color=vec4(tone(c),1.);
+}

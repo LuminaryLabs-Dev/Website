@@ -9786,5 +9786,101 @@
     ],
     "theme": "printmaking",
     "duration": 16
+  },
+  {
+    "id": 426,
+    "name": "Wang Tile Aqueduct",
+    "source": "library/426.glsl",
+    "category": "geometry",
+    "tags": [
+      "wang-tiles",
+      "edge-matching",
+      "tessellation",
+      "ceramics",
+      "illustration"
+    ],
+    "description": "Edge-matched ceramic tiles carry moving turquoise channels through shared boundary ports and circular junction basins.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geometry"
+  },
+  {
+    "id": 427,
+    "name": "Braille Type Plate",
+    "source": "library/427.glsl",
+    "category": "materials",
+    "tags": [
+      "braille",
+      "embossing",
+      "brdf",
+      "brushed-metal",
+      "typography",
+      "approximation"
+    ],
+    "description": "Raised six-dot cells repeat the word luminary in uncontracted English Braille under animated studio lighting on a brushed, patinated bronze plate.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "typography"
+  },
+  {
+    "id": 428,
+    "name": "Pelagic Lanternfish",
+    "source": "library/428.glsl",
+    "category": "environments",
+    "tags": [
+      "underwater",
+      "bioluminescence",
+      "marine-life",
+      "particles",
+      "illustration"
+    ],
+    "description": "Layered swimming lanternfish, pulsing photophores, marine snow and a muted underwater light field.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "ocean"
+  },
+  {
+    "id": 429,
+    "name": "Rutherford Scattering",
+    "source": "library/429.glsl",
+    "category": "procedural",
+    "tags": [
+      "rutherford-scattering",
+      "conic-sections",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Animated hyperbolic trajectories illustrate repulsive inverse-square scattering with an impact-parameter color gradient and moving pulse accents.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
   }
 ]
