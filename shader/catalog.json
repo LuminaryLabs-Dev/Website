@@ -8823,5 +8823,102 @@
       "high"
     ],
     "theme": "printmaking"
+  },
+  {
+    "id": 378,
+    "name": "Chainmail Lamella",
+    "source": "library/378.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "metallic",
+      "chainmail",
+      "relief",
+      "approximation"
+    ],
+    "description": "Interleaved procedural steel and brass rings with changing depth order, moving highlights and subtle wear.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 379,
+    "name": "Brocken Glory",
+    "source": "library/379.glsl",
+    "category": "optics",
+    "tags": [
+      "atmospheric",
+      "backscattering",
+      "spectral",
+      "cloud",
+      "approximation"
+    ],
+    "description": "A stylized backscattering glory with concentric spectral bands and a soft observer shadow moving over cloud banks; not a Mie-scattering solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 380,
+    "name": "Radiolarian Lantern",
+    "source": "library/380.glsl",
+    "category": "geometry",
+    "tags": [
+      "voronoi",
+      "analytic-intersection",
+      "microscopy",
+      "organic",
+      "approximation"
+    ],
+    "description": "A rotating spherical cellular skeleton with analytic near and far surfaces, golden ribs and a soft radial fringe.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microscopy"
+  },
+  {
+    "id": 381,
+    "name": "Alpine Powder Descent",
+    "source": "library/381.glsl",
+    "category": "environments",
+    "tags": [
+      "landscape",
+      "snow",
+      "mountain",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A layered alpine landscape with an animated powder front descending the mountain, fading and repeating.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
   }
 ]
