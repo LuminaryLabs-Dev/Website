@@ -12494,5 +12494,99 @@
   {"id":570,"name":"Shoji Dawn","source":"library/570.glsl","category":"environments","tags":["soft-shadows","architecture","botanical","paper","illustration","approximation"],"description":"Warm daylight passes through a wooden shoji lattice as layered bamboo silhouettes sway across softly shaded paper panes.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"},
   {"id":571,"name":"Pickover Biomorph","source":"library/571.glsl","category":"fractals","tags":["escape-time","complex-plane","biomorph","fractal","illustration"],"description":"A fifth-power complex recurrence with component-based escape classification produces an evolving ink-and-ivory biomorph in a circular specimen frame.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
   {"id":572,"name":"Elastic Indenter","source":"library/572.glsl","category":"geometry","tags":["height-field","analytic-normals","pbr","ggx","deformation","approximation"],"description":"A gold sphere travels over a teal gridded surface with a moving Gaussian depression, analytic normals, depth shading and studio BRDF lighting; a geometric deformation study rather than a physical simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"scientific-visualization"},
-  {"id":573,"name":"Chrysanthemum Finale","source":"library/573.glsl","category":"storytelling","tags":["timeline","ballistic","particles","illustration","approximation"],"description":"An eight-second night-city sequence launches staggered golden, rose and cyan firework-inspired shells with dual spark crowns, ballistic-style trails and fading embers.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"night-sky","duration":8}
+  {"id":573,"name":"Chrysanthemum Finale","source":"library/573.glsl","category":"storytelling","tags":["timeline","ballistic","particles","illustration","approximation"],"description":"An eight-second night-city sequence launches staggered golden, rose and cyan firework-inspired shells with dual spark crowns, ballistic-style trails and fading embers.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"night-sky","duration":8},
+  {
+    "id": 574,
+    "name": "Spherical Aberration Bench",
+    "source": "library/574.glsl",
+    "category": "optics",
+    "tags": [
+      "spherical-aberration",
+      "ray-diagram",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A thin-lens-inspired ray diagram separates paraxial and marginal focus; an oscillating detector plane samples the ray intersections. Illustrative, not an optical design solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "light"
+  },
+  {
+    "id": 575,
+    "name": "Tidal Bore Estuary",
+    "source": "library/575.glsl",
+    "category": "environments",
+    "tags": [
+      "tidal-bore",
+      "aerial",
+      "water",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An aerial marsh and meandering estuary frame an oscillating foamy tidal front and ripples. Stylized hydraulic illustration, not a fluid simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "wetlands"
+  },
+  {
+    "id": 576,
+    "name": "Silver-Ratio Inlay",
+    "source": "library/576.glsl",
+    "category": "geometry",
+    "tags": [
+      "recursive-geometry",
+      "silver-ratio",
+      "tessellation",
+      "illustration"
+    ],
+    "description": "A silver-ratio rectangle recursively sheds two square tiles and rotates the similar remainder; teal and copper inlay carries animated radial highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 577,
+    "name": "Sporefall Rosette",
+    "source": "library/577.glsl",
+    "category": "procedural",
+    "tags": [
+      "spore-print",
+      "radial",
+      "pigment",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A mushroom spore-print-inspired radial rosette deposits sepia pigment and fine particles onto fibrous paper with a moving density envelope; not a biological simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mycology"
+  }
 ]
