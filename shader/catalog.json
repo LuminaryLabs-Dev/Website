@@ -1424,5 +1424,10 @@
       "high"
     ],
     "theme": "enamel"
-  }
+  },
+  {"id":61,"name":"Phosphor Relay","source":"library/061.glsl","category":"procedural","tags":["oscilloscope","scanlines","waveforms","approximation"],"description":"Synthetic sine, softened square and triangular wave traces with a moving beam, phosphor-like glow and scanlines; no audio input.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"analog-electronics"},
+  {"id":62,"name":"Copperplate Tide","source":"library/062.glsl","category":"environments","tags":["engraving","ocean","waves","illustration"],"description":"Animated ink-hatched ocean swells beneath a vermilion sun on warm textured paper.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"ocean"},
+  {"id":63,"name":"Kinetic Bauhaus","source":"library/063.glsl","category":"geometry","tags":["geometric","cutout","motion-graphics","illustration"],"description":"An animated modernist print composition with independently moving cutout forms, stippled paper and rotating graphic accents.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"modernist"},
+  {"id":64,"name":"Orbital Almanac","source":"library/064.glsl","category":"procedural","tags":["orbital-motion","geometry","astronomical-instrument"],"description":"A stylized brass orrery with independently orbiting bodies, graduated rings and a rotating arm; not a physical scale model.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"astronomy"},
+  {"id":65,"name":"Diatom Atlas","source":"library/065.glsl","category":"procedural","tags":["microscopy","organic","radial-pattern","approximation"],"description":"Drifting silica-inspired diatom silhouettes with ribbed pores and darkfield-style illumination.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopic"}
 ]
