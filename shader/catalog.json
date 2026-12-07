@@ -10943,5 +10943,103 @@
       "high"
     ],
     "theme": "metal"
+  },
+  {
+    "id": 486,
+    "name": "Eratosthenes Sieve",
+    "source": "library/486.glsl",
+    "category": "procedural",
+    "tags": [
+      "prime-sieve",
+      "number-theory",
+      "scientific-visualization",
+      "seven-segment",
+      "timeline"
+    ],
+    "description": "A numbered 10×10 instrument board sequentially eliminates multiples of 2, 3, 5 and 7, leaving the 25 primes from 1 to 100 highlighted before resetting.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "number-theory",
+    "duration": 18
+  },
+  {
+    "id": 487,
+    "name": "Capillary Front",
+    "source": "library/487.glsl",
+    "category": "storytelling",
+    "tags": [
+      "capillary-action",
+      "pigment",
+      "paper-fibers",
+      "timeline",
+      "approximation"
+    ],
+    "description": "Five paper strips absorb differently colored pigment along irregular fiber-textured fronts with a square-root-of-time rise, followed by a stylized reset.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "pigment",
+    "duration": 18
+  },
+  {
+    "id": 488,
+    "name": "Bathysphere Window",
+    "source": "library/488.glsl",
+    "category": "environments",
+    "tags": [
+      "underwater",
+      "illustration",
+      "particles",
+      "light-shafts",
+      "approximation"
+    ],
+    "description": "A first-person brass observation porthole frames drifting fish, blue-green light shafts, marine particles and a distant seabed.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "underwater"
+  },
+  {
+    "id": 489,
+    "name": "Pepper's Ghost",
+    "source": "library/489.glsl",
+    "category": "optics",
+    "tags": [
+      "pepper-s-ghost",
+      "reflection",
+      "stage-lighting",
+      "optical-illusion",
+      "approximation"
+    ],
+    "description": "A stylized translucent apparition drifts over a Victorian stage with a visible angled glass pane, curtain folds, floor perspective and changing projection intensity; an illustrative optical approximation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "theatre"
   }
 ]
