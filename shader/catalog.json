@@ -2828,4 +2828,123 @@
     ],
     "theme": "engineering"
   }
+,
+  {
+    "name": "Dustlight Gallery",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "density",
+      "light-shafts",
+      "approximation"
+    ],
+    "description": "Three warm shafts illuminate moving dust density behind a dark architectural foreground, integrating extinction and in-scattering along the view ray.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "atmosphere",
+    "id": 136,
+    "source": "library/136.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Eclipse Passage",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "eclipse",
+      "corona",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A lunar silhouette crosses a textured sun in a looping sequence of partial eclipse, totality and returning sunlight.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "duration": 32,
+    "theme": "cosmic",
+    "id": 137,
+    "source": "library/137.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Seahorse Filigree",
+    "category": "fractals",
+    "tags": [
+      "mandelbrot",
+      "escape-time",
+      "orbit-trap",
+      "fractal"
+    ],
+    "description": "Animated exploration of the Mandelbrot boundary in the seahorse valley, shaded with smooth escape counts and an orbit-trap accent.",
+    "dimension": "2d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "theme": "mathematics",
+    "id": 138,
+    "source": "library/138.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Hyperbolic Rosette",
+    "category": "geometry",
+    "tags": [
+      "hyperbolic",
+      "circle-inversion",
+      "tessellation",
+      "geometry"
+    ],
+    "description": "A rotating Poincare-style disk with recursive circular inversions, geometric tiles and engraved floral motifs.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "theme": "mathematics",
+    "id": 139,
+    "source": "library/139.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Polymetric Dial",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "sequencer",
+      "motion-graphics"
+    ],
+    "description": "Five concentric segmented sequencers sweep at different rates, with phase-locked pulses, colored note lights and a central beat marker.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "bpm": 120,
+    "theme": "music",
+    "id": 140,
+    "source": "library/140.glsl",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  }
 ]
