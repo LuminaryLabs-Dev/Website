@@ -18202,5 +18202,100 @@
       "high"
     ],
     "theme": "worldbuilding"
+  },
+  {
+    "id": 774,
+    "name": "Ciliary Metachrony",
+    "source": "library/774.glsl",
+    "category": "procedural",
+    "tags": [
+      "metachronal-waves",
+      "biological-illustration",
+      "microscopy",
+      "approximation"
+    ],
+    "description": "Phase-lagged ciliary strokes sweep across a staggered epithelial field with an optical focus gradient.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "biology"
+  },
+  {
+    "id": 775,
+    "name": "Peano Serpentine",
+    "source": "library/775.glsl",
+    "category": "fractals",
+    "tags": [
+      "peano-curve",
+      "space-filling-curve",
+      "recursive-geometry",
+      "fractal"
+    ],
+    "description": "A three-level Peano curve connects 729 cell centers; a warm pulse traverses the cool recursive path.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 776,
+    "name": "Photochromic Chronicle",
+    "source": "library/776.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "photochromic",
+      "botanical",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A botanical stencil emerges under violet exposure and fades back to its latent state in a 32-second loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "photochemistry",
+    "duration": 32
+  },
+  {
+    "id": 777,
+    "name": "Umbilic Torus",
+    "source": "library/777.glsl",
+    "category": "geometry",
+    "tags": [
+      "raymarching",
+      "topology",
+      "kinetic-sculpture",
+      "ggx",
+      "approximation"
+    ],
+    "description": "A twisted three-lobed toroidal sculpture rotates under metallic studio lighting using a bounded implicit field.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
   }
 ]
