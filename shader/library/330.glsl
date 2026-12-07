@@ -1,0 +1,9 @@
+// Original: a 24-second illustrated leaf skeletonization cycle, not a chemical simulation.
+float lfLine(vec2 p,vec2 a,vec2 b,float w,float aa){return 1.-smoothstep(w,w+aa,seg(p,a,b));}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y);float t=mod(uTime,24.);vec2 q=rot(.24+.028*sin(t*PI/12.))*p;float y=q.y;float v=clamp((y+.62)/1.28,0.,1.);float width=.48*pow(max(0.,sin(PI*v)),.84)*(1.-.045*(.5+.5*sin(v*PI*46.)));float d=max(abs(q.x)-width,max(-.62-y,y-.66));float leaf=1.-smoothstep(0.,aa,d);
+ vec3 c=vec3(.045,.055,.045)+vec3(.24,.20,.115)*exp(-dot(p,p)*1.2);float decay=smoothstep(3.,18.,t)*(1.-smoothstep(21.,24.,t));float holes=smoothstep(decay-.075,decay+.075,(.6*noise2(q*22.)+.4*noise2(q*43.)));float tissue=leaf*mix(1.,holes,smoothstep(.0,.2,decay))*(1.-smoothstep(.9,1.,decay));float shadow=exp(-max(0.,d+.018)*25.)*leaf;c*=1.-.15*shadow;
+ vec3 green=mix(vec3(.27,.47,.13),vec3(.72,.39,.10),decay);green*=.63+.40*noise2(q*34.)+.16*max(0.,1.-abs(q.x)*2.);c=mix(c,green,tissue);
+ float veins=lfLine(q,vec2(0.,-.82),vec2(0.,.65),.009,aa);for(int i=0;i<9;i++){float k=float(i);float yy=-.52+k*.12;float vv=clamp((yy+.78)/1.28,0.,1.);float x=.44*sin(PI*vv);for(int j=0;j<2;j++){float side=2.*float(j)-1.;vec2 a=vec2(0.,yy),b=vec2(side*x,yy+.20),m=mix(a,b,.55)+vec2(0.,.025);veins=max(veins,max(lfLine(q,a,m,.0045,aa),lfLine(q,m,b,.003,aa))*leaf);for(int k2=1;k2<=3;k2++){float r=float(k2)/4.;vec2 at=mix(a,b,r);vec2 end=at+vec2(side*.09*(1.-r*.45),.095);veins=max(veins,lfLine(q,at,end,.0015,aa)*leaf);}}}
+ c=mix(c,mix(vec3(.47,.56,.20),vec3(.94,.72,.38),decay),veins);float rim=exp(-abs(d)*180.)*leaf;c=mix(c,vec3(.65,.54,.27),rim*(.2+.35*decay));float frame=1.-smoothstep(.002,.002+aa,abs(max(abs(p.x)-.84,abs(p.y)-.88)));c+=vec3(.17,.12,.05)*frame;c*=.94+.06*noise2(pixel*.4);color=vec4(c,1.);
+}
