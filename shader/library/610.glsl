@@ -1,0 +1,14 @@
+// Stylized shishi-odoshi: fill, tip, empty, strike and return.
+float bcM(float d,float a){return 1.-smoothstep(-a,a,d);}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float aa=2./min(uResolution.x,uResolution.y),t=mod(uTime,max(uDuration,1.))/max(uDuration,1.);float tip=smoothstep(.55,.68,t)*(1.-smoothstep(.82,.96,t));
+ vec3 c=mix(vec3(.07,.18,.19),vec3(.68,.76,.62),sat(p.y*.6+.5));c+=.025*fb(p*7.);c=mix(c,vec3(.92,.82,.51),bcM(length(p-vec2(-.57,.59))-.18,aa)*.85);
+ for(int i=0;i<9;i++){float k=float(i),x=(k-4.)*.42,lean=.10*sin(k*2.);float stalk=seg(p,vec2(x,-.60),vec2(x+lean,.98));vec2 l=rot(.7*sin(k))*(p-vec2(x+.12,.55+.16*sin(k)));float leaf=length(l*vec2(1.,3.));c=mix(c,vec3(.10,.24,.19),.35*max(bcM(stalk-.015,aa),bcM(leaf-.12,aa)));}
+ float bank=bcM(p.y+.55+.055*sin(p.x*5.),aa);c=mix(c,vec3(.10,.19,.14),bank);float bowl=bcM(length((p+vec2(0,.64))*vec2(.85,3.4))-.68,aa);c=mix(c,vec3(.29,.33,.27)+.05*fb(p*30.),bowl);float pool=bcM(length((p+vec2(0,.59))*vec2(.90,4.4))-.57,aa);c=mix(c,vec3(.09,.32,.32)+.04*sin(66.*p.y+uTime*2.)+.04*noise2(p*25.),pool);
+ for(int i=0;i<5;i++){float k=float(i);vec2 r=p-vec2((k-2.)*.30,-.70+.05*cos(k*2.));float stone=bcM(length(r*vec2(1.,2.8))-.14,aa);c=mix(c,vec3(.25,.31,.26)+.09*fb(r*40.)+.08*sat(r.y*12.),stone);}
+ vec2 pivot=vec2(-.12,-.08);float post=seg(p,pivot,pivot-vec2(0,.49));c=mix(c,vec3(.28,.19,.10)+.11*noise2(p*vec2(50,8)),bcM(post-.055,aa));float angle=mix(.12,-.62,tip);vec2 mouth=pivot+rot(angle)*vec2(.59,0);vec2 q=rot(-angle)*(p-pivot);float tube=seg(q,vec2(-.59,0),vec2(.59,0));vec3 green=mix(vec3(.14,.27,.055),vec3(.79,.79,.33),sat(q.y*9.+.48));green*=.74+.26*smoothstep(.025,.065,abs(fract((q.x+.61)*4.)-.5));green+=.045*noise2(q*vec2(20,130));c=mix(c,green,bcM(tube-.09,aa));
+ c=mix(c,vec3(.08,.13,.045),bcM(length((q-vec2(.59,0))*vec2(2.6,1.))-.073,aa));c=mix(c,vec3(.27,.68,.58),bcM(length((q-vec2(.59,-.04+.04*min(t/.55,1.)))*vec2(3.,2.5))-.055,aa)*(1.-tip));c=mix(c,vec3(.78,.58,.27),bcM(length(p-pivot)-.025,aa));
+ vec2 spout=vec2(.48,.75);float feeder=seg(p,spout,spout+vec2(.48,.13));c=mix(c,vec3(.41,.49,.19)+.20*sat((p.y-.75)*10.),bcM(feeder-.044,aa));c=mix(c,vec3(.11,.17,.06),bcM(length((p-spout)*vec2(2.,1.))-.038,aa));float stream=seg(p,spout,vec2(.48,mix(mouth.y,-.57,tip)));c=mix(c,vec3(.72,.94,.85),bcM(stream-.007,aa)*(.59+.30*sin(p.y*58.-uTime*10.)));float drain=seg(p,mouth,vec2(mouth.x+.025,-.59));c=mix(c,vec3(.67,.88,.82),bcM(drain-.012,aa)*tip);
+ float splash=exp(-abs(length((p-vec2(mouth.x,-.59))*vec2(1.,3.))-fract(uTime*1.8)*.27)*55.)*tip*pool;c+=vec3(.24,.40,.36)*splash;
+ for(int i=0;i<12;i++){float k=float(i),x=(k<6.?-1.:1.)*(.77+.15*mod(k,6.));vec2 base=vec2(x,-1.04);vec2 top=base+vec2(.10*sin(k*2.+uTime*.35),.22+.15*h2(vec2(k,3)));c=mix(c,vec3(.05,.12,.085),bcM(seg(p,base,top)-.012,aa));}color=vec4(clamp(c,0.,1.),1.);
+}
