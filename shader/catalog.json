@@ -733,7 +733,7 @@
       "internal-reflection",
       "approximation"
     ],
-    "description": "Animated triangular spectral study using three refractive indices and stylized internal reflections.",
+    "description": "Animated triangular optical study using wavelength-dependent refraction, spectral dispersion and bounded internal reflections.",
     "dimension": "2.5d",
     "complexity": "intermediate",
     "motion": "continuous",
