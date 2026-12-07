@@ -9310,5 +9310,99 @@
       "high"
     ],
     "theme": "light"
+  },
+  {
+    "id": 406,
+    "name": "Stereographic Star Dial",
+    "source": "library/406.glsl",
+    "category": "procedural",
+    "tags": [
+      "stereographic-projection",
+      "astronomical-instrument",
+      "geometry",
+      "scientific-visualization"
+    ],
+    "description": "A rotating brass-rimmed celestial instrument projects a synthetic hemisphere of stars onto a stereographic latitude-longitude grid.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  },
+  {
+    "id": 407,
+    "name": "Catenoid Membrane",
+    "source": "library/407.glsl",
+    "category": "geometry",
+    "tags": [
+      "catenoid",
+      "implicit-surface",
+      "raymarching",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A bounded raymarched catenoid shell breathes between gold rings with a teal surface and moving iridescent rim approximation.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 408,
+    "name": "Saline Spiral Causeway",
+    "source": "library/408.glsl",
+    "category": "environments",
+    "tags": [
+      "spiral",
+      "aerial",
+      "salt",
+      "terrain",
+      "illustration"
+    ],
+    "description": "A dark stone Archimedean spiral causeway meets a salt-crusted shore above animated rose-colored saline water.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 409,
+    "name": "Planck Filament Observatory",
+    "source": "library/409.glsl",
+    "category": "optics",
+    "tags": [
+      "blackbody-radiation",
+      "spectrum",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "An animated filament accompanies normalized Planck spectral radiance over visible wavelengths, with a fixed 3000 K reference and illustrative spectral colors.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "physics"
   }
 ]
