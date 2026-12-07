@@ -13630,5 +13630,96 @@
   {"id":710,"name":"Sine-Gordon Breather","category":"procedural","tags":["sine-gordon","soliton","scientific-visualization","illustration"],"description":"Twenty-five phase-offset traces of an analytic sine-Gordon breather form a luminous blue-to-copper ribbon instrument. The localized oscillation is the closed-form breather solution, not a numerical simulation.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical","source":"library/710.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
   {"id":711,"name":"Diamond Dust Chamber","category":"volumetric","tags":["ray-integration","density","attenuation","ice","atmospheric","approximation"],"description":"A slanted warm light shaft reveals drifting, jittered ice-crystal density against deep blue darkness. Bounded front-to-back density integration approximates transmittance and crystal sparkle.","dimension":"3d","complexity":"advanced","motion":"continuous","theme":"winter","source":"library/711.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
   {"id":712,"name":"Matchstick Afterglow","category":"storytelling","tags":["timeline","illustration","fire","smoke","approximation"],"description":"A twelve-second macro vignette progresses from an unlit wooden match through ignition, a flickering flame, charring, a cooling ember and a curling smoke plume before a dark reset.","dimension":"2d","complexity":"intermediate","motion":"timeline","duration":12,"theme":"fire","source":"library/712.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-  {"id":713,"name":"De Rham Zipper","category":"fractals","tags":["de-rham-curve","recursive-geometry","complex-plane","fractal","approximation"],"description":"A changing complex contraction creates a luminous teal-and-gold de Rham curve with a subordinate comparison trace. Dual initial branches and bounded inverse-map distance estimates approximate the recursively folded curve.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical","source":"library/713.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]}
+  {"id":713,"name":"De Rham Zipper","category":"fractals","tags":["de-rham-curve","recursive-geometry","complex-plane","fractal","approximation"],"description":"A changing complex contraction creates a luminous teal-and-gold de Rham curve with a subordinate comparison trace. Dual initial branches and bounded inverse-map distance estimates approximate the recursively folded curve.","dimension":"2d","complexity":"intermediate","motion":"continuous","theme":"mathematical","source":"library/713.glsl","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
+  {
+    "id": 714,
+    "name": "Gabriel's Horn",
+    "source": "library/714.glsl",
+    "category": "geometry",
+    "tags": [
+      "raymarching",
+      "surface-of-revolution",
+      "scientific-visualization"
+    ],
+    "description": "A truncated reciprocal-radius surface of revolution with a warm copper rim, cool narrow end, and slowly changing camera elevation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 715,
+    "name": "Pancake Ice Drift",
+    "source": "library/715.glsl",
+    "category": "environments",
+    "tags": [
+      "procedural-landscape",
+      "ice",
+      "aerial",
+      "approximation"
+    ],
+    "description": "An overhead polar sea with drifting rounded ice plates, asymmetric frosted rims, small ice flecks and a moving water field.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "natural-phenomena"
+  },
+  {
+    "id": 716,
+    "name": "Raman Shift Atlas",
+    "source": "library/716.glsl",
+    "category": "optics",
+    "tags": [
+      "spectral-lines",
+      "spectroscopy",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "An illustrative Raman-inspired display juxtaposes colored spectral bands and a moving derivative-antialiased trace; not calibrated spectral data.",
+    "dimension": "2d",
+    "complexity": "basic",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "scientific"
+  },
+  {
+    "id": 717,
+    "name": "Screw Dislocation Etch",
+    "source": "library/717.glsl",
+    "category": "materials",
+    "tags": [
+      "relief",
+      "spiral",
+      "crystal",
+      "approximation"
+    ],
+    "description": "A green crystal specimen with continuous spiral growth terraces, finite-difference relief normals and rotating directional highlights.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "geology"
+  }
 ]
