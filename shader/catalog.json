@@ -18407,5 +18407,95 @@
   {"id":794,"name":"Himmeli Suspension","source":"library/794.glsl","category":"geometry","tags":["projection","kinetic-sculpture","geometric","illustration"],"description":"A suspended straw-inspired mobile of perspective-projected octahedra slowly rotating against a shadowed backdrop.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"craft"},
   {"id":795,"name":"Brinicle Descent","source":"library/795.glsl","category":"environments","tags":["ice","underwater","layered-landscape","approximation"],"description":"An illustrated under-ice brine icicle with moving light shafts, ribbed ice, drifting particles and a spreading seabed plume; not a fluid simulation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"natural-phenomena"},
   {"id":796,"name":"Foraminiferal Test","source":"library/796.glsl","category":"procedural","tags":["microscopy","organic","illustration","approximation"],"description":"A rotating calcitic microfossil-inspired specimen with progressively enlarged overlapping chambers, analytic hemispherical shading and procedural pores.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"microscopy"},
-  {"id":797,"name":"Aneroid Barograph","source":"library/797.glsl","category":"procedural","tags":["kinematics","scientific-visualization","technical-illustration","approximation"],"description":"A stylized mechanical pressure recorder with a scrolling gridded chart, linked pen and contracting capsule stack driven by a synthetic pressure signal.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"science"}
+  {"id":797,"name":"Aneroid Barograph","source":"library/797.glsl","category":"procedural","tags":["kinematics","scientific-visualization","technical-illustration","approximation"],"description":"A stylized mechanical pressure recorder with a scrolling gridded chart, linked pen and contracting capsule stack driven by a synthetic pressure signal.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"science"},
+  {
+    "id": 798,
+    "name": "Cassegrain Optical Bench",
+    "source": "library/798.glsl",
+    "category": "optics",
+    "tags": [
+      "specular-reflection",
+      "analytic-geometry",
+      "scientific-visualization"
+    ],
+    "description": "A parabolic primary and confocal hyperbolic secondary focus twelve animated rays through a central aperture in an optical bench illustration.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optics"
+  },
+  {
+    "id": 799,
+    "name": "Dandelin Spheres",
+    "source": "library/799.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-geometry",
+      "conic-sections",
+      "scientific-visualization"
+    ],
+    "description": "A changing oblique plane remains tangent to two spheres inscribed in a cone; an axial cross-section highlights the contact points.",
+    "dimension": "2d",
+    "complexity": "basic",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 800,
+    "name": "Gaufrage Paper Medallion",
+    "source": "library/800.glsl",
+    "category": "materials",
+    "tags": [
+      "relief",
+      "paper-fibers",
+      "embossing",
+      "approximation"
+    ],
+    "description": "An ivory dry-embossed rosette with interlaced relief, beaded borders and paper grain illuminated by a moving directional light.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking"
+  },
+  {
+    "id": 801,
+    "name": "Fishway Cascade",
+    "source": "library/801.glsl",
+    "category": "environments",
+    "tags": [
+      "water",
+      "illustration",
+      "flow",
+      "approximation"
+    ],
+    "description": "An overhead pool-and-weir fish ladder with staggered openings, animated currents, localized foam and stylized migrating fish.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "water"
+  }
 ]
