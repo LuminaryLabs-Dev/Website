@@ -13387,5 +13387,9 @@
       "high"
     ],
     "theme": "scientific"
-  }
+  },
+  {"id":646,"name":"Borromean Projection","source":"library/646.glsl","category":"geometry","tags":["topology","analytic-geometry","kinetic-sculpture","approximation"],"description":"Three colored metallic annuli rotate as a Borromean link projection with cyclic over-under crossing order and analytic tube shading.","dimension":"2.5d","complexity":"basic","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
+  {"id":647,"name":"Echelon Interferogram","source":"library/647.glsl","category":"optics","tags":["interference","phased-array","diffraction","scientific-visualization","approximation"],"description":"An animated eight-source progressive-phase array forms a spectral angular interference field using a normalized analytic array factor and three illustrative wavelengths.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"optical-instruments"},
+  {"id":648,"name":"Fulgurite Reliquary","source":"library/648.glsl","category":"materials","tags":["geology","glass","branching","illustration","approximation"],"description":"A polished lightning-fused sand specimen with branching glassy channels, granular strata, beveled edges and a moving inspection highlight; a stylized material study.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"geology"},
+  {"id":649,"name":"Nocturnal Switchback","source":"library/649.glsl","category":"environments","tags":["height-field","landscape","aerial","illustration","approximation"],"description":"A night-time aerial illustration of a winding mountain road, textured terrain relief and moving vehicles with headlight and taillight accents.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"landscape"}
 ]
