@@ -10851,5 +10851,97 @@
       "high"
     ],
     "theme": "electronics"
+  },
+  {
+    "id": 482,
+    "name": "Lunar Terminator",
+    "source": "library/482.glsl",
+    "category": "environments",
+    "tags": [
+      "relief",
+      "craters",
+      "lunar",
+      "analytic-intersection"
+    ],
+    "description": "A rotating procedural lunar globe with analytic crater gradients, textured maria and oblique sunlight.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "space"
+  },
+  {
+    "id": 483,
+    "name": "Risograph Crosswalk",
+    "source": "library/483.glsl",
+    "category": "environments",
+    "tags": [
+      "illustration",
+      "urban",
+      "halftone",
+      "print"
+    ],
+    "description": "Two-ink overhead street artwork with animated pedestrians, cars, printed dot texture and orientation-aware composition.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "urban"
+  },
+  {
+    "id": 484,
+    "name": "Bimetal Thermostat",
+    "source": "library/484.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "thermal",
+      "engineering",
+      "illustration"
+    ],
+    "description": "An illustrative thermal cycle bends a laminated spring away from a contact, switching an indicator as the heater and gauge change.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "engineering"
+  },
+  {
+    "id": 485,
+    "name": "Galvanized Zinc Spangle",
+    "source": "library/485.glsl",
+    "category": "materials",
+    "tags": [
+      "voronoi",
+      "faceting",
+      "anisotropic",
+      "metal"
+    ],
+    "description": "Procedural crystalline zinc coating approximation with sector-dependent striations and animated directional highlights.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "metal"
   }
 ]
