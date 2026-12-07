@@ -1544,5 +1544,120 @@
       "high"
     ],
     "theme": "astronomy"
+  },
+  {
+    "id": 71,
+    "name": "Marquetry Inlay",
+    "source": "library/071.glsl",
+    "category": "materials",
+    "tags": [
+      "marquetry",
+      "wood",
+      "geometric",
+      "approximation"
+    ],
+    "description": "Directional grain on geometric wood veneer inlays with gently moving illumination.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "craft"
+  },
+  {
+    "id": 72,
+    "name": "Twilight Migration",
+    "source": "library/072.glsl",
+    "category": "environments",
+    "tags": [
+      "silhouette",
+      "birds",
+      "atmospheric",
+      "illustration"
+    ],
+    "description": "A flock of animated tapered-wing birds crossing a crescent moon and layered twilight haze.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "nature"
+  },
+  {
+    "id": 73,
+    "name": "Tesseract Lantern",
+    "source": "library/073.glsl",
+    "category": "geometry",
+    "tags": [
+      "four-dimensional",
+      "projection",
+      "wireframe",
+      "geometry"
+    ],
+    "description": "Projected rotating four-dimensional hypercube with highlighted fourth-axis edges.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 74,
+    "name": "Chromatography Plate",
+    "source": "library/074.glsl",
+    "category": "procedural",
+    "tags": [
+      "chromatography",
+      "pigment",
+      "diffusion",
+      "approximation"
+    ],
+    "description": "A stylized chromatographic plate with evolving pigment separations; analytic illustration, not a fluid simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "laboratory"
+  },
+  {
+    "id": 75,
+    "name": "Moiré Loom",
+    "source": "library/075.glsl",
+    "category": "optics",
+    "tags": [
+      "moire",
+      "interference",
+      "geometric",
+      "approximation"
+    ],
+    "description": "Animated overlapping warped gratings create colored moiré envelopes and fine luminous crossings.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "abstract"
   }
 ]
