@@ -18297,5 +18297,99 @@
       "high"
     ],
     "theme": "mathematics"
+  },
+  {
+    "id": 778,
+    "name": "Lippmann Botanical Plate",
+    "source": "library/778.glsl",
+    "category": "optics",
+    "tags": [
+      "interference",
+      "spectral",
+      "botanical",
+      "approximation"
+    ],
+    "description": "A botanical photographic plate shifts color with a varying incidence angle using a stylized wavelength-selective reflection model, fine petal veins and a moving glass highlight.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "photography"
+  },
+  {
+    "id": 779,
+    "name": "Pingo Thaw Basin",
+    "source": "library/779.glsl",
+    "category": "environments",
+    "tags": [
+      "height-field",
+      "procedural-landscape",
+      "aerial",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An aerial illustration of a permafrost landscape with three ice-cored mound-inspired height fields, a thermokarst pond, shaded relief, fine ground markings and animated water ripples.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "arctic"
+  },
+  {
+    "id": 780,
+    "name": "Roman Surface Atelier",
+    "source": "library/780.glsl",
+    "category": "geometry",
+    "tags": [
+      "implicit-geometry",
+      "analytic-geometry",
+      "scientific-visualization",
+      "ggx",
+      "approximation"
+    ],
+    "description": "A rotating, bounded quartic Roman surface study with bracketed sign-changing ray roots, analytic gradients, etched bands and bronze-teal studio shading. Tangential and singular intersections are approximate.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 781,
+    "name": "Scagliola Vermilion",
+    "source": "library/781.glsl",
+    "category": "materials",
+    "tags": [
+      "domain-warping",
+      "marbling",
+      "procedural-texture",
+      "approximation"
+    ],
+    "description": "A polished red scagliola plaster specimen with layered warped pigment fields, irregular mineral-like veins, fine grain and a sweeping illustrative polish highlight.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "decorative-arts"
   }
 ]

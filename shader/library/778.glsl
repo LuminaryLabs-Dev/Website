@@ -1,0 +1,8 @@
+// Stylized Lippmann photographic plate, wavelength-selective reflection from buried layers.
+float lpPetal(vec2 p){float a=atan(p.y,p.x+1e-6),r=length(p);return r-(.25+.15*pow(.5+.5*cos(6.*a),.65));}
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel),q=p*1.12;float aa=2./min(uResolution.x,uResolution.y),t=uTime*.3;
+ float plate=max(abs(q.x)-.70,abs(q.y)-.87);vec3 c=vec3(.025,.021,.036)+.07*exp(-dot(p,p));
+ vec2 f=q-vec2(0,.23);float pet=lpPetal(f);float stem=abs(q.x+.045*sin(5.*q.y))-.016;float leaf=min(length(rot(.65)*(q-vec2(-.16,-.23))/vec2(.19,.073))-1.,length(rot(-.6)*(q-vec2(.17,-.42))/vec2(.20,.065))-1.);
+ float flower=1.-smoothstep(-aa,aa,pet),green=max(1.-smoothstep(-aa,aa,leaf*.08),(1.-smoothstep(-aa,aa,stem))*smoothstep(-.72,-.65,q.y)*(1.-smoothstep(.15,.2,q.y)));
+ float lambda=mix(535.,595.+65.*sin(9.*length(f)),flower);lambda=mix(lambda,545.,green*(1.-flower));float angle=.30+.23*sin(t)+.18*q.x;float shift=cos(angle);vec3 wav=vec3(630.,535.,455.);vec3 spec=exp(-pow(abs((vec3(lambda*shift)-wav)/vec3(50.,47.,43.)),vec3(2.)));float img=max(green,flower);float a=atan(f.y,f.x+1e-6),r=length(f);float vein=pow(.5+.5*cos(a*36.+r*18.),7.);float petalTone=.45+.45*smoothstep(.015,.27,r)+.10*vein;float pollen=exp(-r*r*1500.)*(.5+.5*noise2(f*250.));vec3 glass=vec3(.035,.047,.069)+spec*img*mix(.65,petalTone,flower);glass+=flower*pollen*vec3(.9,.55,.13);glass+=green*(1.-flower)*vec3(.025,.13,.055);float rim=exp(-abs(pet)*115.);glass+=rim*spec*.24;float veinLeaf=exp(-abs(q.y+.3+.65*q.x)*80.)*green;glass+=veinLeaf*vec3(.08,.12,.05);
+ glass+=.055*exp(-pow(abs((q.x-.5*sin(t)-.3*q.y)*5.),2.));glass+=.035*noise2(q*175.);c=mix(c,glass,1.-smoothstep(-aa,aa,plate));c+=vec3(.35,.27,.18)*exp(-abs(plate)*95.);color=vec4(clamp(c,0.,1.),1.);}
