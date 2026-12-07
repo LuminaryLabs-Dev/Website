@@ -5638,5 +5638,103 @@
       "high"
     ],
     "theme": "stone"
+  },
+  {
+    "id": 310,
+    "name": "Vesicle Observatory",
+    "source": "library/310.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "emission",
+      "attenuation",
+      "microscopy",
+      "approximation"
+    ],
+    "description": "A stylized organelle with layered luminous membranes, drifting granules and front-to-back emission and absorption integration.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "microscopy"
+  },
+  {
+    "id": 311,
+    "name": "Paper Crane Passage",
+    "source": "library/311.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "origami",
+      "papercut",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A creased square becomes a paper crane that rises over a dusk lake and returns in a seamless 32-second illustrated loop.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "origami",
+    "duration": 32
+  },
+  {
+    "id": 312,
+    "name": "Escapement Nocturne",
+    "source": "library/312.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "clockwork",
+      "pendulum",
+      "kinetic-sculpture",
+      "approximation"
+    ],
+    "description": "A brass clockwork dial with beat-driven pendulum, gears, anchor and a luminous tick indicator; an artistic mechanism approximation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "clockwork",
+    "bpm": 120
+  },
+  {
+    "id": 313,
+    "name": "Fractal Herbarium",
+    "source": "library/313.glsl",
+    "category": "fractals",
+    "tags": [
+      "self-similarity",
+      "branching",
+      "botanical",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A swaying botanical plate with finite, three-scale self-similar fronds, tapered leaflets and branching veins.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
   }
 ]
