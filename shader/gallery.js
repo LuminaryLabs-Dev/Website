@@ -5,14 +5,15 @@ const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,powe
 const cookieName='luminary_shader_id';let catalog=[],ordered=[],current=null,desired=null,request,generation=0,frame=0,start=0,last=-Infinity,scale=1,quality=1,autoSlow=0,hiddenAt=null;
 const sourceUrl=p=>new URL(p,import.meta.url);
 const slower=$('playback-slower'),faster=$('playback-faster'),playbackToggle=$('playback-toggle');
-// Integer tenths avoid floating-point drift. Schedule only after a selection settles.
-let playbackTenths=5,playing=false,playbackTimer=null,selecting=false;
+// Proportional interval scaling keeps fine control across the full speed range.
+const MIN_INTERVAL=0.025,MAX_INTERVAL=2.0,SPEED_FACTOR=0.75;
+let playbackInterval=0.5,playing=false,playbackTimer=null,selecting=false;
 function clearPlaybackTimer(){if(playbackTimer!==null)clearTimeout(playbackTimer);playbackTimer=null;}
-function updatePlaybackUI(){const enabled=ordered.length>1&&!!gl&&!gl.isContextLost();const interval=(playbackTenths/10).toFixed(1)+'s';slower.disabled=!enabled;faster.disabled=!enabled||playbackTenths===1;playbackToggle.disabled=!enabled;slower.title='Slower (Down Arrow) · '+interval;faster.title='Faster (Up Arrow) · '+interval;playbackToggle.setAttribute('aria-pressed',String(playing));playbackToggle.setAttribute('aria-label',playing?'Pause shader slideshow':'Play shader slideshow');playbackToggle.title=(playing?'Pause':'Play')+' (Space) · '+interval;}
-function schedulePlayback(){clearPlaybackTimer();if(!playing||selecting||document.hidden||!panel.hidden||ordered.length<2||!gl||gl.isContextLost())return;playbackTimer=setTimeout(()=>{playbackTimer=null;void navigate(1,'replace');},playbackTenths*100);}
+function updatePlaybackUI(){const enabled=ordered.length>1&&!!gl&&!gl.isContextLost();const interval=playbackInterval.toFixed(3)+'s';slower.disabled=!enabled||playbackInterval>=MAX_INTERVAL;faster.disabled=!enabled||playbackInterval<=MIN_INTERVAL;playbackToggle.disabled=!enabled;slower.title='Slower (Down Arrow) · '+interval;faster.title='Faster (Up Arrow) · '+interval;playbackToggle.setAttribute('aria-pressed',String(playing));playbackToggle.setAttribute('aria-label',playing?'Pause shader slideshow':'Play shader slideshow');playbackToggle.title=(playing?'Pause':'Play')+' (Space) · '+interval;}
+function schedulePlayback(){clearPlaybackTimer();if(!playing||selecting||document.hidden||!panel.hidden||ordered.length<2||!gl||gl.isContextLost())return;playbackTimer=setTimeout(()=>{playbackTimer=null;void navigate(1,'replace');},playbackInterval*1000);}
 function pausePlayback(){playing=false;clearPlaybackTimer();updatePlaybackUI();}
 function togglePlayback(){if(playing){pausePlayback();return;}if(playbackToggle.disabled)return;playing=true;updatePlaybackUI();schedulePlayback();}
-function changePlayback(delta){if(playbackToggle.disabled)return;playbackTenths=Math.max(1,playbackTenths+delta);updatePlaybackUI();schedulePlayback();}
+function changePlayback(delta){if(playbackToggle.disabled)return;const next=delta<0?playbackInterval*SPEED_FACTOR:playbackInterval/SPEED_FACTOR;playbackInterval=Math.min(MAX_INTERVAL,Math.max(MIN_INTERVAL,next));updatePlaybackUI();schedulePlayback();}
 slower.onclick=()=>changePlayback(1);faster.onclick=()=>changePlayback(-1);playbackToggle.onclick=togglePlayback;
 function remembered(){try{return document.cookie.split(';').map(s=>s.trim()).find(s=>s.startsWith(cookieName+'='))?.slice(cookieName.length+1)??null;}catch{return null;}}
 function remember(id){try{document.cookie=cookieName+'='+id+'; Path=/shaders/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');}catch{}}
