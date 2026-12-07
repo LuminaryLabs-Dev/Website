@@ -10078,5 +10078,9 @@
       "high"
     ],
     "theme": "optical-instruments"
-  }
+  },
+  {"id":442,"name":"Karesansui","source":"library/442.glsl","category":"environments","tags":["landscape","sand","relief","stone","approximation"],"description":"An overhead dry garden of three moss-flecked stones, flowing raked sand contours and slowly changing directional sunlight.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"garden"},
+  {"id":443,"name":"Sevenfold Cabinet","source":"library/443.glsl","category":"geometry","tags":["geometric","dissection","kinematics","relief"],"description":"Seven colored rigid pieces partition a square, then slide apart and reassemble with beveled edges and softly offset shadows.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"kinetic-design"},
+  {"id":444,"name":"Ink Gesture","source":"library/444.glsl","category":"procedural","tags":["bezier","illustration","ink","paper-fibers"],"description":"A single invented calligraphic composition uses tapered cubic Bezier brush strokes, dry pigment, warm paper and a red seal; two strokes unfold and retract continuously.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"calligraphy"},
+  {"id":445,"name":"Book Fore-edge","source":"library/445.glsl","category":"materials","tags":["marbling","paper","leather","relief","approximation"],"description":"An oblique antique volume shows marbled page edges, horizontal leaf grain, gilded tooling and a gently changing viewing angle; stylized material approximation.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"bookbinding"}
 ]
