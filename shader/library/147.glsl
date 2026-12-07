@@ -1,2 +1,81 @@
-float vnHeight(vec2 p){return .27*sin(p.x*3.8+.65*sin(p.y*1.8))+.10*sin(p.x*7.-p.y*.8);}
-void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);float e=.004;vec3 n=normalize(vec3((vnHeight(p-vec2(e,0))-vnHeight(p+vec2(e,0)))/(2.*e),(vnHeight(p-vec2(0,e))-vnHeight(p+vec2(0,e)))/(2.*e),1.));vec3 l=normalize(vec3(.8*cos(uTime*.3),.6,1.));float nd=sat(dot(n,l));float grazing=pow(1.-sat(n.z),1.15);float nap=pow(sat(dot(normalize(vec3(n.x*.25,n.y,1.)),normalize(l+vec3(0,0,1)))),7.);float thread=.5+.5*sin((p.x+.035*sin(p.y*12.))*170.);thread=mix(thread,.5,smoothstep(.8,2.0,fwidth(p.x*170.)));float grain=noise2(p*vec2(180.,70.));vec3 base=vec3(.31,.022,.115);vec3 c=base*(.24+1.1*nd)+vec3(.65,.19,.38)*grazing*(.3+.7*nd);c+=vec3(.28,.055,.13)*nap*(.25+.75*nd);c*=.93+.05*thread+.10*grain;c*=.72+.28*exp(-dot(p*vec2(.5,.6),p*vec2(.5,.6)));color=vec4(clamp(c,0.,1.),1.);}
+// Crimson Velvet Nap — P03: sculptural drape, anisotropic microfacet and velvet sheen.
+float cvHeight(vec2 p,float t){
+ float phase=p.x*4.12+1.04*sin(p.y*1.40+t*.080)+.32*sin(p.y*3.02-t*.060)+.105*sin(p.x*1.55+p.y*2.15);
+ float fold=sin(phase)+.225*sin(2.0*phase+.55*sin(p.y*2.02))+.070*sin(4.0*phase-p.y*1.68);
+ float cross=.078*sin(p.y*1.28+p.x*1.06+t*.046)+.032*cos(p.x*2.08-p.y*1.30);
+ float sweep=p.y-(.17*sin(p.x*1.36+t*.050)+.088*p.x+.038*sin(p.x*3.0-t*.032));
+ float ridgeArg=sweep/.205;
+ float troughArg=(sweep-.29)/.17;
+ float ridge=exp(-ridgeArg*ridgeArg);
+ float trough=exp(-troughArg*troughArg);
+ return .215*fold+cross+.115*ridge-.047*trough;
+}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float t=uTime;
+ p.x+=.044*sin(p.y*1.82+t*.057);p.y+=.016*sin(p.x*2.48-t*.046);
+ float height=cvHeight(p,t);
+ vec2 grad=vec2(dFdx(height),dFdy(height))*(.5*uResolution.y);
+ vec3 n=normalize(vec3(-grad*1.00,1.));
+ vec3 v=vec3(0.,0.,1.);
+ vec3 key=normalize(vec3(.68*cos(t*.178),.47+.09*sin(t*.135),.68));
+ vec3 fill=normalize(vec3(-.56,.34,.88));
+ vec3 rim=normalize(vec3(.74,-.22,.66));
+ vec3 h=normalize(key+v);
+ float ndv=max(.001,dot(n,v));
+ float ndl=max(.001,dot(n,key));
+ float ndlFill=max(0.,dot(n,fill));
+ float ndlRim=max(0.,dot(n,rim));
+ float ndh=max(.001,dot(n,h));
+ vec2 pile=normalize(vec2(.89,.455)+.10*vec2(sin(p.y*1.88+t*.060),cos(p.x*1.34-t*.048)));
+ vec2 across=vec2(-pile.y,pile.x);
+ vec3 tangent=normalize(vec3(pile,dot(pile,grad)*.14));
+ vec3 bitangent=normalize(cross(n,tangent));
+ float th=dot(tangent,h),bh=dot(bitangent,h);
+ float ax=.58,ay=.31;
+ float distributionDenom=(th/ax)*(th/ax)+(bh/ay)*(bh/ay)+ndh*ndh;
+ float D=1.0/(PI*ax*ay*max(.001,distributionDenom*distributionDenom));
+ float tv=dot(tangent,v),bv=dot(bitangent,v),tl=dot(tangent,key),bl=dot(bitangent,key);
+ float lambdaV=.25*(ax*ax*tv*tv+ay*ay*bv*bv)/max(.001,ndv*ndv);
+ float lambdaL=.25*(ax*ax*tl*tl+ay*ay*bl*bl)/max(.001,ndl*ndl);
+ float visibility=1.0/(1.0+lambdaV+lambdaL);
+ float fresnelBase=1.0-max(0.,dot(v,h));
+ float fresnel2=fresnelBase*fresnelBase;
+ float fresnel=.04+.96*fresnel2*fresnel2*fresnelBase;
+ float anisotropicSpec=D*visibility*fresnel/max(.02,4.0*ndv*ndl)*ndl;
+ float alpha=.6667;
+ float sinTheta=sqrt(max(0.,1.0-ndh*ndh));
+ float charlieD=(2.0+1.0/alpha)*(sinTheta*sqrt(sinTheta))/(2.0*PI);
+ float charlieV=1.0/max(.12,4.0*(ndv+ndl-ndv*ndl));
+ float charlieSheen=charlieD*charlieV*ndl;
+ float grazing=sqrt(max(0.,1.0-ndv));
+ float retroBase=max(0.,dot(reflect(-key,n),v));
+ float retro2=retroBase*retroBase;
+ float retro=retro2*retro2*retro2*retro2;
+ float pileFacing=.36+.64*smoothstep(-.36,.82,dot(pile,key.xy));
+ float sheen=(.43*grazing+.38*charlieSheen+.26*anisotropicSpec+.13*retro)*pileFacing;
+ float fiberPhase=dot(p,across)*132.+1.05*sin(dot(p,pile)*17.5+t*.09);
+ float fiberAA=1.0-smoothstep(1.0,2.45,fwidth(fiberPhase));
+ float fiber=.5+.5*cos(fiberPhase);
+ float nap=noise2(vec2(dot(p,pile)*14.,dot(p,across)*84.));
+ float micro=.5;
+ if(uQuality>.5)micro=noise2(vec2(dot(p,pile)*30.,dot(p,across)*164.));
+ float detailScale=mix(.62,1.0,uQuality);
+ vec3 deep=vec3(.019,.0015,.008);
+ vec3 body=vec3(.30,.007,.042);
+ vec3 bright=vec3(.62,.027,.094);
+ float diffuse=.36+.40*ndl+.20*ndlFill+.12*ndlRim;
+ float wrap=max(0.,(dot(n,key)+.32)/1.32);
+ vec3 base=mix(deep,body,.51+.49*wrap);
+ vec3 c=base*diffuse+bright*(.28*ndl+.08*ndlFill);
+ c+=vec3(.78,.058,.16)*sheen;
+ c+=vec3(.15,.007,.031)*grazing*(.25+.75*ndlRim);
+ c*=.94+.15*(nap-.5)+.06*(micro-.5)*detailScale;
+ c*=1.0+mix(.018,.032,uQuality)*(fiber-.5)*fiberAA;
+ float fiber2=fiber*fiber;
+ float fiber8=fiber2*fiber2*fiber2*fiber2;
+ c+=vec3(.13,.005,.025)*fiber8*fiberAA*.12;
+ float broadLight=.97+.03*sin(p.y*1.02+p.x*.62+t*.036);
+ float vignette=1.0-.105*smoothstep(.48,1.9,length(p*vec2(.73,.91)));
+ c*=broadLight*vignette;
+ color=vec4(clamp(c,0.,1.),1.);
+}
