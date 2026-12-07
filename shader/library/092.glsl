@@ -48,24 +48,24 @@ void mrTri(vec2 p,vec3 a,vec3 b,vec3 c,vec3 angles,vec3 widths,bool edgeAtB,inou
     float phase=.5+.5*cos(2.*t-uTime*.22+7.*s*s);
     float hue=.485+.052*sin(2.*t-uTime*.14)+.034*s*s;
     vec3 spectral=.5+.5*cos(6.28318*(hue+vec3(0.,.27,.54)));
-    vec3 sea=mix(vec3(.016,.075,.095),vec3(.070,.43,.45),.30+.46*phase);
-    vec3 base=mix(sea,spectral,.26);
+    vec3 sea=mix(vec3(.018,.095,.12),vec3(.085,.58,.56),.25+.50*phase);
+    vec3 base=mix(sea,spectral,.19);
     float etch=.5+.5*cos(68.*abs(s)+2.2*cos(3.*t)-uTime*.075);
     float grooves=smoothstep(.78,.98,etch);
     base*=.90+.10*grooves;
     float flow=pow(max(0.,cos(t-uTime*.36)),20.);
-    base+=flow*vec3(.055,.14,.15);
-    vec3 shaded=tone(studio(base,.48,.23,n,vdir)*1.12);
+    base+=flow*vec3(.085,.19,.19);
+    vec3 shaded=tone(studio(base,.36,.22,n,vdir)*1.58+base*.12);
     shaded+=pow(1.-max(0.,dot(n,vdir)),3.)*vec3(.022,.095,.105);
     float edgeDist=.18-abs(s);
-    float rail=1.-smoothstep(.0015,.019,edgeDist);
-    vec3 gold=tone(studio(vec3(.86,.49,.19),.66,.18,n,vdir)*1.30);
-    gold=mix(gold,vec3(1.0,.69,.34),.48)+vec3(.12,.065,.022);
+    float rail=1.-smoothstep(.002,.026,edgeDist);
+    vec3 gold=tone(studio(vec3(.92,.52,.18),.58,.17,n,vdir)*1.70);
+    gold=mix(gold,vec3(1.0,.72,.36),.52)+vec3(.15,.075,.022);
     shaded=mix(shaded,gold,rail*.99);
     float innerInlay=exp(-pow((edgeDist-.027)/.0045,2.));
     shaded=mix(shaded,vec3(.24,.72,.68),innerInlay*.38);
     float spine=exp(-pow(s/.007,2.));
-    shaded=mix(shaded,vec3(.28,.74,.72),spine*.24);
+    shaded=mix(shaded,vec3(.30,.80,.76),spine*.28);
     float boundaryPhase=mod(uTime*.55,4.*PI);
     float targetA=mod(boundaryPhase,2.*PI);
     float targetS=boundaryPhase<2.*PI?.18:-.18;
@@ -80,16 +80,16 @@ void mainImage(out vec4 color,in vec2 pixel){
     vec2 p=uvp(pixel);
     float radius=length(p);
     float vignette=1.-.27*smoothstep(.32,1.50,radius);
-    vec3 c=vec3(.014,.021,.036)+vec3(.052,.078,.102)*exp(-radius*radius*1.55);
+    vec3 c=vec3(.020,.031,.049)+vec3(.070,.105,.132)*exp(-radius*radius*1.55);
     c+=exp(-pow((radius-.60)/.36,2.))*vec3(.012,.030,.037);
     vec2 shadowP=(p-vec2(.015,-.72))*vec2(1.55,7.2);
     c*=1.-.30*exp(-dot(shadowP,shadowP));
     float depth=-10.;
-    int steps=uQuality>.5?48:36;
+    int steps=uQuality>.5?44:32;
     if(radius<.91){
         float da=2.*PI/float(steps);
         vec3 q=mrPoint(0.,-.18),r=mrPoint(0.,.18);
-        for(int i=0;i<48;i++){
+        for(int i=0;i<44;i++){
             if(i>=steps)break;
             float a=float(i)*da,b=a+da;
             vec3 s=mrPoint(b,-.18),t=mrPoint(b,.18);
