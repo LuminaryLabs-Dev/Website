@@ -12490,5 +12490,9 @@
       "high"
     ],
     "theme": "mathematics"
-  }
+  },
+  {"id":570,"name":"Shoji Dawn","source":"library/570.glsl","category":"environments","tags":["soft-shadows","architecture","botanical","paper","illustration","approximation"],"description":"Warm daylight passes through a wooden shoji lattice as layered bamboo silhouettes sway across softly shaded paper panes.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"architecture"},
+  {"id":571,"name":"Pickover Biomorph","source":"library/571.glsl","category":"fractals","tags":["escape-time","complex-plane","biomorph","fractal","illustration"],"description":"A fifth-power complex recurrence with component-based escape classification produces an evolving ink-and-ivory biomorph in a circular specimen frame.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
+  {"id":572,"name":"Elastic Indenter","source":"library/572.glsl","category":"geometry","tags":["height-field","analytic-normals","pbr","ggx","deformation","approximation"],"description":"A gold sphere travels over a teal gridded surface with a moving Gaussian depression, analytic normals, depth shading and studio BRDF lighting; a geometric deformation study rather than a physical simulation.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"scientific-visualization"},
+  {"id":573,"name":"Chrysanthemum Finale","source":"library/573.glsl","category":"storytelling","tags":["timeline","ballistic","particles","illustration","approximation"],"description":"An eight-second night-city sequence launches staggered golden, rose and cyan firework-inspired shells with dual spark crowns, ballistic-style trails and fading embers.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"night-sky","duration":8}
 ]
