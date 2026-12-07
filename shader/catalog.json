@@ -9882,5 +9882,101 @@
       "high"
     ],
     "theme": "mathematical"
+  },
+  {
+    "id": 430,
+    "name": "Bathysphere Descent",
+    "source": "library/430.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "underwater",
+      "illustration",
+      "particles"
+    ],
+    "description": "An illustrated brass bathysphere descends through layered marine snow toward a shadowed seabed and returns on a continuous 24-second loop.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 24,
+    "theme": "underwater"
+  },
+  {
+    "id": 431,
+    "name": "Chromatic Fogbow",
+    "source": "library/431.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "atmospheric",
+      "density",
+      "attenuation",
+      "approximation"
+    ],
+    "description": "A pale spectral arc appears above dark ridges in drifting, depth-integrated mist; a stylized scattering-phase approximation rather than a droplet optics solver.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "atmospheric"
+  },
+  {
+    "id": 432,
+    "name": "Syncopated Piston Ballet",
+    "source": "library/432.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "polyrhythm",
+      "kinetic-sculpture",
+      "mechanical",
+      "illustration"
+    ],
+    "description": "Five industrial piston assemblies move through interlocking two-, three- and four-beat cycles at a deterministic tempo.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 112,
+    "theme": "industrial"
+  },
+  {
+    "id": 433,
+    "name": "Gabor Quilt",
+    "source": "library/433.glsl",
+    "category": "procedural",
+    "tags": [
+      "gabor-packets",
+      "harmonics",
+      "geometric",
+      "illustration"
+    ],
+    "description": "An animated paper-like quilt of oriented Gaussian-windowed sinusoidal packets with derivative-based carrier antialiasing.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "abstract"
   }
 ]
