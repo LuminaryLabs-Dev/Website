@@ -11991,5 +11991,100 @@
       "high"
     ],
     "theme": "computational-geometry"
+  },
+  {
+    "id": 530,
+    "name": "Ember Glyphs",
+    "source": "library/530.glsl",
+    "category": "procedural",
+    "tags": [
+      "prehistoric-art",
+      "illustration",
+      "pigment",
+      "rock",
+      "organic"
+    ],
+    "description": "Two ochre animal silhouettes and tally-like marks on fractured stone, illuminated by a moving torch; original stylized rock-art illustration.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "prehistoric-art"
+  },
+  {
+    "id": 531,
+    "name": "Euler Disk",
+    "source": "library/531.glsl",
+    "category": "geometry",
+    "tags": [
+      "analytic-intersection",
+      "kinetic-sculpture",
+      "ggx",
+      "precession",
+      "approximation"
+    ],
+    "description": "A grooved metallic disc precesses over a dark studio surface, with analytic plane intersections, an approximate rim and contact shadow; not a physical dynamics simulation.",
+    "dimension": "3d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "kinetic"
+  },
+  {
+    "id": 532,
+    "name": "Hydraulic Jump",
+    "source": "library/532.glsl",
+    "category": "optics",
+    "tags": [
+      "height-field",
+      "water",
+      "specular-reflection",
+      "foam",
+      "approximation"
+    ],
+    "description": "A radial water sheet with a moving raised rim, finite-difference surface normals and granular foam; stylized rather than a fluid simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "water"
+  },
+  {
+    "id": 533,
+    "name": "Ulam Prime Spiral",
+    "source": "library/533.glsl",
+    "category": "procedural",
+    "tags": [
+      "number-theory",
+      "prime-spiral",
+      "scientific-visualization",
+      "geometric"
+    ],
+    "description": "An exact 39 by 39 square integer spiral marks prime numbers, with a moving ring highlight and a marked origin.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
   }
 ]
