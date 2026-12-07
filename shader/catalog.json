@@ -11041,5 +11041,101 @@
       "high"
     ],
     "theme": "theatre"
+  },
+  {
+    "id": 490,
+    "name": "Crown Shyness",
+    "source": "library/490.glsl",
+    "category": "environments",
+    "tags": [
+      "voronoi",
+      "aerial",
+      "forest",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A slow aerial drift over irregular forest crowns, with serrated canopy gaps, layered foliage texture and dappled illumination; a stylized canopy model.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "forest"
+  },
+  {
+    "id": 491,
+    "name": "Bilateral Inkblot",
+    "source": "library/491.glsl",
+    "category": "procedural",
+    "tags": [
+      "illustration",
+      "symmetry",
+      "ink",
+      "paper-fibers",
+      "approximation"
+    ],
+    "description": "Mirrored fields of pigment continuously merge and separate on warm paper, with a ragged capillary-inspired boundary and mottled wet ink; not a fluid simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "printmaking"
+  },
+  {
+    "id": 492,
+    "name": "Off-axis Aperture Field",
+    "source": "library/492.glsl",
+    "category": "optics",
+    "tags": [
+      "aperture",
+      "defocus",
+      "bokeh",
+      "vignetting",
+      "approximation"
+    ],
+    "description": "Moving defocused light discs become lens-shaped toward the edges through overlapping circular apertures, with stylized concentric rim detail and warm-cool contrast.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "photography"
+  },
+  {
+    "id": 493,
+    "name": "Louvered Skyline",
+    "source": "library/493.glsl",
+    "category": "geometry",
+    "tags": [
+      "kinematics",
+      "projection",
+      "architecture",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A perspective grid of bronze architectural louvers opens and closes in coordinated waves, revealing a sunset skyline and lit windows through the changing projected blade widths.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "architecture"
   }
 ]
