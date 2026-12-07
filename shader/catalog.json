@@ -5419,5 +5419,123 @@
   {"id":292,"name":"Petrichor Canopy","source":"library/292.glsl","category":"volumetric","tags":["ray-integration","density","light-shafts","atmospheric","approximation"],"description":"Golden shafts drift through teal forest mist, integrating extinction and in-scattering behind illustrated tree silhouettes.","dimension":"3d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"forest"},
   {"id":293,"name":"Lantern Ascension","source":"library/293.glsl","category":"storytelling","tags":["timeline","landscape","water","illustration"],"description":"A 24-second illustrated loop in which eight glowing paper lanterns rise from a dusk river toward the night sky before returning to the waterline.","dimension":"2d","complexity":"intermediate","motion":"timeline","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"landscape","duration":24},
   {"id":294,"name":"Ellipse Evolute","source":"library/294.glsl","category":"geometry","tags":["analytic-geometry","parametric","scientific-visualization","approximation"],"description":"A varying ellipse, its four-cusped evolute and a moving osculating circle on an engraved instrument grid.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
-  {"id":295,"name":"H-Tree Signal","source":"library/295.glsl","category":"fractals","tags":["h-tree","recursive-geometry","fractal","motion-graphics"],"description":"A five-level recursive H-tree illuminated by level-offset copper pulses across a blue circuit-like field.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"}
+  {"id":295,"name":"H-Tree Signal","source":"library/295.glsl","category":"fractals","tags":["h-tree","recursive-geometry","fractal","motion-graphics"],"description":"A five-level recursive H-tree illuminated by level-offset copper pulses across a blue circuit-like field.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
+  {
+    "id": 296,
+    "name": "Cochlear Traveling Wave",
+    "source": "library/296.glsl",
+    "category": "procedural",
+    "tags": [
+      "spiral",
+      "cochlea",
+      "wave",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "An illustrated spiral membrane carries moving luminous wave packets and radial fibers; a stylized cochlear study, not a physiological solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "biology"
+  },
+  {
+    "id": 297,
+    "name": "Carbon Twill",
+    "source": "library/297.glsl",
+    "category": "materials",
+    "tags": [
+      "carbon-fiber",
+      "twill",
+      "microfilaments",
+      "ggx",
+      "approximation"
+    ],
+    "description": "Diagonal interlaced carbon-fiber tows with moving GGX-based lighting, fine filament grain and derivative-filtered detail.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "composites"
+  },
+  {
+    "id": 298,
+    "name": "Lock Chamber Plan",
+    "source": "library/298.glsl",
+    "category": "environments",
+    "tags": [
+      "plan-view",
+      "canal",
+      "water",
+      "illustration",
+      "approximation"
+    ],
+    "description": "An overhead architectural illustration of a lock chamber with animated gates, a boat, ripples, roads and planted banks; not a hydraulic simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial-landscape"
+  },
+  {
+    "id": 299,
+    "name": "Logistic Bifurcation Atlas",
+    "source": "library/299.glsl",
+    "category": "fractals",
+    "tags": [
+      "logistic-map",
+      "period-doubling",
+      "chaos",
+      "scientific-visualization"
+    ],
+    "description": "Iterates the logistic recurrence across a parameter sweep, plotting finite-sample density with an animated marker and two sampling tiers.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 300,
+    "name": "Two-Mirror Retroreflection",
+    "source": "library/300.glsl",
+    "category": "optics",
+    "tags": [
+      "retroreflection",
+      "specular-reflection",
+      "scientific-visualization",
+      "illustration"
+    ],
+    "description": "A two-dimensional right-angle mirror pair returns parallel incident rays in the opposite direction, with animated colored paths and marked reflection points.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "optical-instrument"
+  }
 ]
