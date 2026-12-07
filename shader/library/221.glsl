@@ -1,0 +1,7 @@
+// Euclidean Step Matrix: three discrete rhythmic tracks, using evenly distributed beats.
+void mainImage(out vec4 color,in vec2 px){
+ vec2 p=uvp(px);float t=uTime*uBpm/60.;float aa=2./min(uResolution.x,uResolution.y);vec3 c=vec3(.005,.009,.017)+vec3(.025,.040,.065)*exp(-dot(p,p)*1.4);
+ for(int j=0;j<3;j++){float k=float(j),y=.55-.55*k;float n=16.;float x=(p.x+.91)/1.82*n;float cell=floor(x),f=fract(x)-.5;float hits=3.+2.*k;float on=step(1.,floor((cell+1.)*hits/n)-floor(cell*hits/n));float cursor=mod(floor(t*2.),n);float selected=step(abs(cell-cursor),.1);float strike=exp(-3.*fract(t*2.))*selected*on;vec3 ink=j==0?vec3(.95,.37,.13):j==1?vec3(.18,.83,.69):vec3(.58,.52,.98);
+ float d=max(abs(f)-.38,abs(p.y-y)/.19-1.);float inside=(1.-smoothstep(0.,aa*10.,d))*step(0.,cell)*step(cell,n-1.);float bevel=exp(-abs(d)*35.);vec3 bar=mix(vec3(.04,.065,.09),ink*.85,on);bar*=.55+.55*sat((p.y-y)/.19+.5);bar+=ink*.20*exp(-abs(p.y-y-.155)*85.)*on;bar+=ink*(strike*3.4+selected*.22);c=mix(c,bar,inside);c+=ink*(.12+.8*strike)*bevel*step(0.,cell)*step(cell,n-1.);float stud=length(vec2(f*.114,p.y-y+.105));c+=ink*on*(1.-smoothstep(.007,.013,stud))*.65*step(0.,cell)*step(cell,n-1.);float rail=exp(-abs(p.y-y+.235)*100.)*step(abs(p.x),.92);c+=ink*rail*.22;float head=length(vec2((x-cursor-.5)*.11375,p.y-y-.25+.10*strike));c+=ink*(1.-smoothstep(.025,.032,head))*(.6+.7*on)+ink*.22*exp(-head*18.);}
+ float cursorX=-.91+(mod(t*2.,16.)+.5)*1.82/16.;c+=vec3(.16,.22,.29)*exp(-abs(p.x-cursorX)*90.)*(1.-smoothstep(.80,.94,abs(p.y)))*.22;color=vec4(tone(c),1.);
+}

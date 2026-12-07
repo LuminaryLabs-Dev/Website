@@ -5013,5 +5013,125 @@
       "high"
     ],
     "duration": 32
+  },
+  {
+    "id": 221,
+    "name": "Euclidean Step Matrix",
+    "source": "library/221.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "euclidean-rhythm",
+      "sequencer",
+      "motion-graphics"
+    ],
+    "description": "Three 16-step tracks distribute 3, 5 and 7 visual strikes evenly; a moving playhead and beat envelopes animate the matrix at a deterministic tempo, without live audio.",
+    "dimension": "2d",
+    "complexity": "basic",
+    "motion": "rhythmic",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "bpm": 108,
+    "theme": "music-inspired"
+  },
+  {
+    "id": 222,
+    "name": "Candle Extinguishment",
+    "source": "library/222.glsl",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "flame",
+      "smoke",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A 24-second illustrative cycle of flickering candlelight, extinction, curling smoke and rekindling; not a combustion simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "narrative",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "duration": 24,
+    "theme": "cinematic"
+  },
+  {
+    "id": 223,
+    "name": "Vicsek Signal Garden",
+    "source": "library/223.glsl",
+    "category": "fractals",
+    "tags": [
+      "vicsek-fractal",
+      "ternary",
+      "recursive",
+      "fractal"
+    ],
+    "description": "A finite five-child cross fractal illuminates recursive ternary subdivisions in amber and plum, with moving depth-dependent light.",
+    "dimension": "2d",
+    "complexity": "basic",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 224,
+    "name": "Ion Thruster Plume",
+    "source": "library/224.glsl",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "emission",
+      "attenuation",
+      "propulsion",
+      "approximation"
+    ],
+    "description": "A stylized metallic thruster emits a blue-violet exhaust with moving shock-like bands and bounded emission/extinction integration; not a plasma or propulsion solver.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "industrial"
+  },
+  {
+    "id": 225,
+    "name": "Reflecting Wave Tank",
+    "source": "library/225.glsl",
+    "category": "simulations",
+    "tags": [
+      "wave-equation",
+      "finite-difference",
+      "feedback",
+      "water"
+    ],
+    "description": "A damped finite-difference height and velocity field evolves in a reflecting basin with sequential disturbances and shaded surface gradients; an illustrative wave simulation.",
+    "dimension": "2.5d",
+    "complexity": "advanced",
+    "motion": "simulation",
+    "renderMode": "multipass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "water",
+    "requiresExtension": "EXT_color_buffer_float"
   }
 ]
