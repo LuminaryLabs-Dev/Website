@@ -5537,5 +5537,10 @@
       "high"
     ],
     "theme": "optical-instrument"
-  }
+  },
+  {"id":301,"name":"Radio Array at Dawn","source":"library/301.glsl","category":"environments","tags":["silhouette","radio-telescope","landscape","atmospheric"],"description":"Steerable radio dishes against a layered dawn sky, with moving clouds and warning lights.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"observatory"},
+  {"id":302,"name":"Paperfolding Dragon","source":"library/302.glsl","category":"fractals","tags":["paperfolding","dragon-curve","recursive-geometry","illustration"],"description":"The 128-segment integer paperfolding turn sequence drawn in two-tone ink, with a traveling gold pulse and subtle rotation.","dimension":"2d","complexity":"advanced","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mathematics"},
+  {"id":303,"name":"Rain-Black Asphalt","source":"library/303.glsl","category":"materials","tags":["voronoi","wet-surface","reflection","approximation"],"description":"Wet aggregate and road paint with animated ripple rings and approximated colored streetlight reflections.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban"},
+  {"id":304,"name":"Scissor Lattice Bloom","source":"library/304.glsl","category":"geometry","tags":["kinematics","parametric","wireframe","approximation"],"description":"A rotating projected ring of articulated crossed bars that expands and contracts; a visual linkage approximation rather than a mechanical solver.","dimension":"3d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"mechanical"},
+  {"id":305,"name":"Focal-Plane Shutter","source":"library/305.glsl","category":"optics","tags":["rolling-shutter","motion-blur","scientific-visualization","approximation"],"description":"A rotating luminous rotor sampled at row-dependent exposure times to illustrate focal-plane shutter distortion.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photography"}
 ]

@@ -1,0 +1,7 @@
+// Rain-black asphalt: procedural aggregate, wet depressions and reflected street lights.
+float gravel(vec2 q){vec2 i=floor(q),f=fract(q);float best=2.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y);vec2 a=o+vec2(h2(i+o),h2(i+o+47.));best=min(best,length(f-a));}return best;}
+void mainImage(out vec4 color,in vec2 pixel){
+ vec2 p=uvp(pixel);float t=uTime;vec2 q=vec2(p.x*1.7,p.y*2.8);float n=fb(q*3.3);float wet=smoothstep(.38,.59,n+.09*sin(q.x*2.));float grain=gravel(q*52.);vec3 c=mix(vec3(.055,.073,.09),vec3(.21,.24,.25),smoothstep(.12,.55,grain));c*=.66+.5*noise2(q*160.);c=mix(c,vec3(.025,.05,.075),wet*.73);
+ float rip=0.;for(int i=0;i<9;i++){float k=float(i);vec2 a=vec2(h2(vec2(k,8.)),h2(vec2(k,5.)))*3.-1.5;float r=fract(t*.43+k*.173);float d=length(p-a);rip+=exp(-abs(d-r*.55)*180.)*(1.-r)*wet;}
+ float warp=.025*sin(q.y*83.+n*10.+t)+.025*sin(q.y*31.-t*.8);float beam=exp(-16.*(q.x+.53+warp)*(q.x+.53+warp))*exp(-abs(q.y+.3)*.65);float beam2=exp(-49.*(q.x-.58+warp)*(q.x-.58+warp))*exp(-abs(q.y-.2)*.5);c+=wet*(vec3(1.5,.47,.12)*beam+vec3(.27,.85,1.5)*beam2)*(.45+.55*noise2(q*vec2(5.,40.)));c+=rip*vec3(.31,.50,.64);float paint=(1.-smoothstep(.022,.038,abs(q.x-1.05)))*smoothstep(.1,.17,abs(fract(q.y*.46)-.5));c=mix(c,vec3(.58,.53,.35)*(.45+.55*noise2(q*90.)),paint*(1.-wet*.66));c+=wet*vec3(.04,.085,.115)*(.35+.65*noise2(q*vec2(1.,35.)));color=vec4(clamp(c,0.,1.),1.);
+}
