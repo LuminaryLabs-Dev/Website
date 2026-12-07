@@ -21,7 +21,7 @@ float shadowVisibility(vec2 p,vec2 light,vec2 c0,vec2 c1,vec2 c2,mat2 r0,mat2 r1
 void mainImage(out vec4 color,in vec2 pixel){
  vec2 p=uvp(pixel);float t=uTime*.35,aspect=uResolution.x/uResolution.y;
  float spread=clamp(aspect/1.3,.72,1.35);
- vec2 light=vec1(.62*sin(t*.88),.68+.065*sin(t*.50+1.1));
+ vec2 light=vec2(.62*sin(t*.88),.68+.065*sin(t*.50+1.1));
  vec2 c0=vec2(-.52*spread,-.15+.025*sin(t*.60));
  vec2 c1=vec2(.00,-.08+.018*sin(t*.45+1.2));
  vec2 c2=vec2(.52*spread,-.14+.03*sin(t*.55+2.1));
