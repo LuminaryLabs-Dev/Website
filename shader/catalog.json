@@ -18110,5 +18110,97 @@
       "high"
     ],
     "theme": "aviation"
+  },
+  {
+    "id": 770,
+    "name": "Cholesteric Fingerprint",
+    "source": "library/770.glsl",
+    "category": "materials",
+    "tags": [
+      "liquid-crystal",
+      "domain-warping",
+      "microscopy",
+      "approximation"
+    ],
+    "description": "Stylized chiral liquid-crystal fingerprint bands with local phase distortions and shifting teal-amber color; not a physical liquid-crystal solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "material-science"
+  },
+  {
+    "id": 771,
+    "name": "Dupin Cyclide Atelier",
+    "source": "library/771.glsl",
+    "category": "geometry",
+    "tags": [
+      "inversion",
+      "torus",
+      "raymarching",
+      "ggx"
+    ],
+    "description": "An inverted offset torus rendered as an orbiting bronze cyclide with bounded distance-estimate marching and studio BRDF lighting.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 772,
+    "name": "Morse Saddle Cartography",
+    "source": "library/772.glsl",
+    "category": "procedural",
+    "tags": [
+      "contours",
+      "scalar-field",
+      "critical-points",
+      "gradient"
+    ],
+    "description": "Evolving analytic scalar-field level sets with signed color, gradient shading and emphasis on near-critical regions.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematical"
+  },
+  {
+    "id": 773,
+    "name": "Rain Shadow Transect",
+    "source": "library/773.glsl",
+    "category": "environments",
+    "tags": [
+      "terrain",
+      "landscape",
+      "rain",
+      "illustration"
+    ],
+    "description": "Layered illustrated mountain ridges contrast rainy green windward slopes with dry amber leeward terrain and moving clouds; not a weather simulation.",
+    "dimension": "2.5d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "worldbuilding"
   }
 ]
