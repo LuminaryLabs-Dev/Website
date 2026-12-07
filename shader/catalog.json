@@ -3658,7 +3658,7 @@
       "recursive-geometry",
       "fractal"
     ],
-    "description": "Luminous pulses travel along a fifth-order Hilbert curve, preserving the connected traversal and its two endpoints.",
+    "description": "Animated luminous pulses travel along a continuous Hilbert current, with fifth-order standard and sixth-order high-resolution traversal and two illuminated endpoints.",
     "dimension": "2d",
     "complexity": "intermediate",
     "motion": "continuous",
