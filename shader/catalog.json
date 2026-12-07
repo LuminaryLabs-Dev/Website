@@ -2596,5 +2596,121 @@
       "high"
     ],
     "theme": "scientific-visualization"
+  },
+  {
+    "id": 126,
+    "name": "Golden Angle Sunflower",
+    "source": "library/126.glsl",
+    "category": "procedural",
+    "tags": [
+      "phyllotaxis",
+      "golden-angle",
+      "botanical",
+      "illustration"
+    ],
+    "description": "A turning sunflower head built from a golden-angle seed distribution and layered illustrated petals.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "botanical"
+  },
+  {
+    "id": 127,
+    "name": "Reuleaux Rotor",
+    "source": "library/127.glsl",
+    "category": "geometry",
+    "tags": [
+      "reuleaux",
+      "constant-width",
+      "kinetic-geometry",
+      "analytic-intersection"
+    ],
+    "description": "A constant-width Reuleaux triangle turns inside a square, translated using analytic support extrema.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "mathematics"
+  },
+  {
+    "id": 128,
+    "name": "Binary Star Diffraction",
+    "source": "library/128.glsl",
+    "category": "optics",
+    "tags": [
+      "diffraction",
+      "spectral",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Square-aperture Fraunhofer diffraction from two incoherent point sources with varying separation and wavelength-dependent fringes; illustrative RGB exposure.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "astronomy"
+  },
+  {
+    "id": 129,
+    "name": "Saddler's Grain",
+    "source": "library/129.glsl",
+    "category": "materials",
+    "tags": [
+      "pbr",
+      "ggx",
+      "dielectric",
+      "voronoi",
+      "leather"
+    ],
+    "description": "Pebbled leather with a stitched seam, height-derived grain normals and moving GGX dielectric lighting.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "leather"
+  },
+  {
+    "id": 130,
+    "name": "Midnight Viaduct",
+    "source": "library/130.glsl",
+    "category": "environments",
+    "tags": [
+      "silhouette",
+      "railway",
+      "landscape",
+      "illustration"
+    ],
+    "description": "An illuminated train crosses a stone arch viaduct beneath a moonlit twilight sky.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "railway"
   }
 ]

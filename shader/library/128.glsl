@@ -1,0 +1,4 @@
+// Square-aperture Fraunhofer diffraction of two incoherent point sources.
+float difSinc(float x){return abs(x)<.0001?1.:sin(x)/x;}
+float difSpot(vec2 p,float w){vec2 k=p*23./w;float a=difSinc(k.x)*difSinc(k.y);return a*a;}
+void mainImage(out vec4 color,in vec2 pixel){vec2 p=uvp(pixel);float d=.025+.25*(.5+.5*sin(uTime*.5));vec2 q=rot(.28+.08*sin(uTime*.22))*p;vec3 c=vec3(.008,.012,.025);for(int i=0;i<3;i++){float w=1.15-.17*float(i);float f=difSpot(q-vec2(d,0),w)+.62*difSpot(q+vec2(d,0),w);c[i]+=pow(1.-exp(-f*11.),.58);}float r=length(p),aa=2./min(uResolution.x,uResolution.y);float rim=1.-smoothstep(aa,2.*aa,abs(r-.91));float a=atan(p.y,p.x);float ticks=(1.-smoothstep(.07,.17,abs(sin(a*24.))))*(smoothstep(.89,.90,r)-smoothstep(.93,.94,r));c*=1.-.65*smoothstep(.84,.98,r);c+=vec3(.07,.13,.17)*min(1.,rim+ticks);color=vec4(clamp(c,0.,1.),1.);}
