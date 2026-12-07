@@ -4203,5 +4203,119 @@
       "standard",
       "high"
     ]
+  },
+  {
+    "id": 181,
+    "name": "Rift Valley at Dusk",
+    "source": "library/181.glsl",
+    "category": "environments",
+    "tags": [
+      "layered-landscape",
+      "river",
+      "sunset"
+    ],
+    "description": "Stylized layered valley silhouettes, an amber sun, drifting clouds and animated river reflections.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "landscape"
+  },
+  {
+    "id": 182,
+    "name": "Hammered Gold Foil",
+    "source": "library/182.glsl",
+    "category": "materials",
+    "tags": [
+      "ggx",
+      "voronoi",
+      "metal",
+      "bump-mapping"
+    ],
+    "description": "Hammered metallic surface with procedural dent normals, broader wrinkles, grain and moving GGX highlights; illustrative material study.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "metalworking"
+  },
+  {
+    "id": 183,
+    "name": "Spectrograph Doublet",
+    "source": "library/183.glsl",
+    "category": "optics",
+    "tags": [
+      "spectral-lines",
+      "spectroscopy",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "Stylized spectroscope with animated colored emission lines, a highlighted yellow doublet and measurement marks; not calibrated spectral data.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "science"
+  },
+  {
+    "id": 184,
+    "name": "Glass Marimba",
+    "source": "library/184.glsl",
+    "category": "rhythmic",
+    "tags": [
+      "bpm",
+      "sequencer",
+      "motion-graphics",
+      "percussion"
+    ],
+    "description": "Eight colored glass-like bars and animated mallets follow deterministic BPM-phased visual strikes; no live audio or sound generation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "music",
+    "bpm": 120
+  },
+  {
+    "id": 185,
+    "name": "Mycological Gills",
+    "source": "library/185.glsl",
+    "category": "procedural",
+    "tags": [
+      "polar-coordinates",
+      "organic-pattern",
+      "fungi"
+    ],
+    "description": "Stylized mushroom underside with curved radial gills, a textured stem, irregular cap rim and subtle oscillation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ],
+    "theme": "biology"
   }
 ]
