@@ -4318,9 +4318,240 @@
     ],
     "theme": "biology"
   },
-{"name":"Ferrite Core Memory","category":"procedural","tags":["ferrite-core","electronics","addressing","scientific-visualization","approximation"],"description":"A stylized ferrite memory plane with threaded copper conductors, shaded toroidal cores and a moving row-column address highlight; not an electronic circuit simulation.","dimension":"2d","complexity":"intermediate","theme":"electronics","id":186,"source":"library/186.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-{"name":"Noctilucent Mesosphere","category":"volumetric","tags":["ice-cloud","depth-integration","emission","extinction","approximation"],"description":"High-altitude luminous ice-cloud ribbons drifting above a twilight horizon, using bounded stylized emission and extinction integration.","dimension":"2d","complexity":"intermediate","theme":"atmosphere","id":187,"source":"library/187.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-{"name":"Pumice Specimen","category":"materials","tags":["pumice","porous","vesicles","relief","approximation"],"description":"A rotating porous stone specimen with irregular vesicles, rough edges, procedural mineral coloration and approximate relief lighting.","dimension":"2d","complexity":"intermediate","theme":"geology","id":188,"source":"library/188.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-{"name":"Compound Eye Array","category":"optics","tags":["compound-eye","microlens","hexagonal","projection","approximation"],"description":"A hexagonal array of stylized microlenses projecting slightly different views of a moving landscape, with facet highlights and dark lens borders.","dimension":"2d","complexity":"intermediate","theme":"optics","id":189,"source":"library/189.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]},
-{"name":"Ford Circle Atlas","category":"geometry","tags":["ford-circles","number-theory","rational","analytic-geometry"],"description":"An animated atlas of Ford circles centered at reduced rational fractions, with analytically computed radii, tangent geometry and denominator-based colors.","dimension":"2d","complexity":"intermediate","theme":"mathematics","id":190,"source":"library/190.glsl","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"]}
+  {
+    "name": "Ferrite Core Memory",
+    "category": "procedural",
+    "tags": [
+      "ferrite-core",
+      "electronics",
+      "addressing",
+      "scientific-visualization",
+      "approximation"
+    ],
+    "description": "A stylized ferrite memory plane with threaded copper conductors, shaded toroidal cores and a moving row-column address highlight; not an electronic circuit simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "electronics",
+    "id": 186,
+    "source": "library/186.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Noctilucent Mesosphere",
+    "category": "volumetric",
+    "tags": [
+      "ice-cloud",
+      "depth-integration",
+      "emission",
+      "extinction",
+      "approximation"
+    ],
+    "description": "High-altitude luminous ice-cloud ribbons drifting above a twilight horizon, using bounded stylized emission and extinction integration.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "atmosphere",
+    "id": 187,
+    "source": "library/187.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Pumice Specimen",
+    "category": "materials",
+    "tags": [
+      "pumice",
+      "porous",
+      "vesicles",
+      "relief",
+      "approximation"
+    ],
+    "description": "A rotating porous stone specimen with irregular vesicles, rough edges, procedural mineral coloration and approximate relief lighting.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "geology",
+    "id": 188,
+    "source": "library/188.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Compound Eye Array",
+    "category": "optics",
+    "tags": [
+      "compound-eye",
+      "microlens",
+      "hexagonal",
+      "projection",
+      "approximation"
+    ],
+    "description": "A hexagonal array of stylized microlenses projecting slightly different views of a moving landscape, with facet highlights and dark lens borders.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "optics",
+    "id": 189,
+    "source": "library/189.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Ford Circle Atlas",
+    "category": "geometry",
+    "tags": [
+      "ford-circles",
+      "number-theory",
+      "rational",
+      "analytic-geometry"
+    ],
+    "description": "An animated atlas of Ford circles centered at reduced rational fractions, with analytically computed radii, tangent geometry and denominator-based colors.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "mathematics",
+    "id": 190,
+    "source": "library/190.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Potential Flow Observatory",
+    "category": "procedural",
+    "tags": [
+      "streamlines",
+      "potential-flow",
+      "fluid",
+      "scientific-visualization"
+    ],
+    "description": "Analytic inviscid flow around a circular obstacle, with moving velocity-potential markers; no viscous wake or fluid solver.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "fluid-dynamics",
+    "id": 191,
+    "source": "library/191.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Koch Snowflake Filigree",
+    "category": "fractals",
+    "tags": [
+      "koch-snowflake",
+      "recursive",
+      "fractal",
+      "approximation"
+    ],
+    "description": "A luminous four-level Koch boundary using approximate nearest-child recursive edge descent and a traveling radial pulse.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "mathematics",
+    "id": 192,
+    "source": "library/192.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Noctilucent Veil",
+    "category": "volumetric",
+    "tags": [
+      "ray-integration",
+      "cloud",
+      "density",
+      "atmospheric",
+      "approximation"
+    ],
+    "description": "A moonlit high-altitude cloud veil rendered by bounded front-to-back emissive density integration.",
+    "dimension": "3d",
+    "complexity": "advanced",
+    "theme": "night-sky",
+    "id": 193,
+    "source": "library/193.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Hourglass of Sand",
+    "category": "storytelling",
+    "tags": [
+      "timeline",
+      "sand",
+      "illustration",
+      "approximation"
+    ],
+    "description": "A 24-second illustrated hourglass cycle with granular sand transfer, glass reflections and a rotating reset; not a granular simulation.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "time",
+    "duration": 24,
+    "id": 194,
+    "source": "library/194.glsl",
+    "motion": "timeline",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  },
+  {
+    "name": "Salt Road Mirage",
+    "category": "optics",
+    "tags": [
+      "mirage",
+      "refraction",
+      "perspective",
+      "approximation"
+    ],
+    "description": "A sunset desert road with an animated refractive-gradient approximation, inverted distant ridge and receding lane markings.",
+    "dimension": "2d",
+    "complexity": "intermediate",
+    "theme": "desert",
+    "id": 195,
+    "source": "library/195.glsl",
+    "motion": "continuous",
+    "renderMode": "single-pass",
+    "requires": [],
+    "quality": [
+      "standard",
+      "high"
+    ]
+  }
 ]
