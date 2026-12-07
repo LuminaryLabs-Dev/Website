@@ -13093,5 +13093,9 @@
       "high"
     ],
     "theme": "printmaking"
-  }
+  },
+  {"id":622,"name":"Mollweide Graticule","source":"library/622.glsl","category":"procedural","tags":["mollweide-projection","cartography","scientific-visualization","approximation"],"description":"A rotating synthetic planet projected onto a framed equal-area Mollweide graticule, with bathymetric-style colors and relief shading; not an Earth map.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"cartography"},
+  {"id":623,"name":"Larmor Spin Ensemble","source":"library/623.glsl","category":"geometry","tags":["precession","scientific-visualization","kinetic-geometry","approximation"],"description":"Nine luminous vector diagrams precess on projected cones, with stylized periodic phase dispersion and regrouping; an illustrative spin ensemble, not an NMR solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"magnetic-resonance"},
+  {"id":624,"name":"Reticulated Silver","source":"library/624.glsl","category":"materials","tags":["pbr","ggx","voronoi","height-field","metallic","approximation"],"description":"An irregular raised silver relief with softly warped cellular boundaries, finely grained metal and rotating studio illumination using the shared GGX BRDF.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"metalwork"},
+  {"id":625,"name":"Evanescent Coupler","source":"library/625.glsl","category":"optics","tags":["evanescent-coupling","waveguide","scientific-visualization","approximation"],"description":"Two approaching waveguides show cyan-to-amber power transfer via a stylized sin-squared coupling envelope, exponential field tails and moving light packets; not a Maxwell solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"photonics"}
 ]
