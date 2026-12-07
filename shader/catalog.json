@@ -12787,5 +12787,9 @@
       "high"
     ],
     "theme": "cave"
-  }
+  },
+  {"id":590,"name":"Microfluidic Junction","source":"library/590.glsl","category":"procedural","tags":["microfluidics","scientific-visualization","droplets","approximation"],"description":"A stylized microfluidic T-junction with alternating orange and cyan droplets, an animated inlet, glass-like channel boundaries and a calibrated plate. Illustrative transport, not a fluid solver.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"fluid-mechanics"},
+  {"id":591,"name":"Elytron Jewel","source":"library/591.glsl","category":"materials","tags":["pbr","ggx","iridescence","insect","approximation"],"description":"A jewel-like beetle specimen with paired iridescent wing cases, ribbed and pitted surface detail, analytic normals and animated thin-film-inspired color under studio lighting.","dimension":"2.5d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"entomology"},
+  {"id":592,"name":"Oldham Coupling","source":"library/592.glsl","category":"geometry","tags":["kinematics","mechanical","technical-illustration","analytic-geometry"],"description":"An overhead technical illustration of offset rotating flanges and the sliding intermediate disk of an Oldham coupling, with orthogonal slots and an orbital center trace.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"engineering"},
+  {"id":593,"name":"Night Market Umbrellas","source":"library/593.glsl","category":"environments","tags":["illustration","urban","rain","reflections","approximation"],"description":"A rainy night market with rows of warm segmented umbrellas, illuminated stalls, city windows and moving stylized reflections in wet pavement.","dimension":"2d","complexity":"intermediate","motion":"continuous","renderMode":"single-pass","requires":[],"quality":["standard","high"],"theme":"urban"}
 ]
