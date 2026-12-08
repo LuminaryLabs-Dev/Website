@@ -1,5 +1,6 @@
 float irisWrap(float a){return mod(a+PI,2.*PI)-PI;}
 float irisLine(float d,float width){float aa=max(fwidth(d),.00055);return 1.-smoothstep(width-aa,width+aa,abs(d));}
+float irisLineAA(float d,float width,float aa){return 1.-smoothstep(width-aa,width+aa,abs(d));}
 float irisRing(float r,float radius,float width){return irisLine(r-radius,width);}
 
 void mainImage(out vec4 color,in vec2 pixel){
@@ -17,8 +18,14 @@ void mainImage(out vec4 color,in vec2 pixel){
     float radialWarp=.042*sin(r*5.4);
     float radialSpec=.075*sin(r*5.);
 
-    // Deep anodized housing and concentric precision-machined bezel.
-    vec3 col=vec3(.0035,.006,.011);
+    // Deep anodized housing, floating backplate and concentric machined bezel.
+    vec3 col=vec3(.0018,.0032,.0055);
+    float plateGlow=1.-smoothstep(.10,1.65,r);
+    col+=vec3(.0022,.0052,.0080)*plateGlow;
+    float backHalo=1.-smoothstep(0.,.18,abs(r-1.065));
+    col+=backHalo*vec3(.0035,.008,.012);
+    col+=irisRing(r,1.035,.0024)*vec3(.036,.055,.066)*.74;
+    col+=irisRing(r,1.076,.0014)*vec3(.058,.074,.081)*.66;
     float housing=1.-smoothstep(.969-aa,.969+aa,r);
     col=mix(col,vec3(.014,.021,.031),housing);
     col+=irisRing(r,.966,.012)*vec3(.10,.13,.16);
@@ -30,6 +37,9 @@ void mainImage(out vec4 color,in vec2 pixel){
     col+=irisRing(r,.856,.010)*vec3(.055,.075,.092);
     col+=irisRing(r,.829,.003)*vec3(.31,.23,.14);
     col+=irisRing(r,.811,.008)*vec3(.045,.065,.08);
+    col+=irisRing(r,.797,.0016)*vec3(.24,.19,.12)*.52;
+    col+=irisRing(r,.787,.0010)*vec3(.11,.16,.18)*.42;
+    col+=irisRing(r,.972,.0018)*vec3(.15,.19,.22)*.45;
 
     // A rotating scale, with long index cuts and short secondary graduations.
     float tickCoord=(a-uTime*.012+PI)*(72./(2.*PI));
@@ -51,42 +61,44 @@ void mainImage(out vec4 color,in vec2 pixel){
         // Rotation preserves radius; subtracting the blade angle avoids nine matrix rotations.
         float br=r;
         float local=irisWrap(a-base+twist*(br-.47)+radialWarp);
-        float halfAngle=.415;
+        float halfAngle=.431+.010*sin(fi*sector+.38);
         float edgeCoord=clamp(abs(local)/halfAngle,0.,1.);
         float curve=edgeCoord*edgeCoord*(3.-2.*edgeCoord);
-        float inner=aperture+.020*curve+.004*sin(local*5.2+fi*.55);
-        float outer=.817-.019*curve;
+        float inner=aperture+.018+.027*curve+.0045*sin(local*5.2+fi*.55);
+        float outer=.817-.023*curve+.006*sin(local*2.0+fi*.55);
         float radialIn=smoothstep(inner-aa,inner+aa,br);
         float radialOut=1.-smoothstep(outer-aa,outer+aa,br);
         float side=1.-smoothstep(halfAngle-fwidth(local),halfAngle+fwidth(local),abs(local));
         float mask=radialIn*radialOut*side;
 
         // A compact directional studio model keeps the 2D leaf lighting inexpensive.
-        float diffuse=.60+.22*cos(local*2.7+br*2.1+fi*.42);
-        float specA=local+.19+radialSpec;
-        float spec=exp(-specA*specA*76.)*.78;
+        float diffuse=.58+.24*cos(local*2.7+br*2.1+fi*.42);
+        float specA=local+.17+radialSpec;
+        float spec=exp(-specA*specA*76.)*.80;
         float alt=.5+.5*cos(fi*2.094);
-        vec3 alloy=mix(vec3(.112,.145,.17),vec3(.205,.166,.112),alt*.34);
-        float brush=.5+.5*sin(br*245.+local*13.+fi*1.7);
+        vec3 alloy=mix(vec3(.105,.139,.165),vec3(.218,.177,.119),alt*.38);
+        float brush=.5+.5*sin(br*310.+local*18.+fi*1.7);
         vec3 face=alloy*(.74+.60*diffuse);
-        face*=.90+.075*brush*detail;
+        face*=.90+.092*brush*detail;
         face+=vec3(1.0,.84,.62)*spec*.92;
         float broadSpec=spec*smoothstep(inner+.03,inner+.10,br)*(1.-smoothstep(outer-.08,outer-.02,br));
         face+=broadSpec*vec3(.11,.15,.17);
 
         // Machined longitudinal channels and a narrow raised overlap lip.
-        float channelA=irisLine(local-.205,.0019);
-        float channelB=irisLine(local+.105,.0015);
+        float localAA=max(fwidth(local),.00055);
+        float channelA=irisLineAA(local-.205,.0019,localAA);
+        float channelB=irisLineAA(local+.105,.0015,localAA);
         float channelBand=smoothstep(inner+.045,inner+.07,br)*(1.-smoothstep(outer-.055,outer-.025,br));
-        face*=1.-(channelA+channelB)*channelBand*.18*detail;
-        face+=(channelA+channelB)*channelBand*vec3(.16,.19,.20)*.08*detail;
-        float leading=exp(-abs(abs(local)-halfAngle)*145.);
-        float innerBevel=exp(-abs(br-inner)*190.);
-        float lapCoord=(local+halfAngle*.79)*135.;
-        float lap=exp(-lapCoord*lapCoord);
+        float channels=channelA+channelB;
+        face*=1.-channels*channelBand*.20*detail;
+        face+=channels*channelBand*vec3(.16,.19,.20)*.075*detail;
+        float overlapBand=smoothstep(inner+.035,inner+.065,br)*(1.-smoothstep(outer-.065,outer-.035,br));
+        float seamShadow=(1.-smoothstep(0.,.020,abs(local+halfAngle*.77)))*overlapBand;
+        float leading=1.-smoothstep(0.,.016,abs(abs(local)-halfAngle));
+        float innerBevel=1.-smoothstep(0.,.020,abs(br-inner));
+        face*=1.-seamShadow*.24*detail;
         face+=leading*vec3(.25,.31,.34)*.58;
-        face+=innerBevel*vec3(.67,.72,.69)*.82;
-        face+=lap*vec3(.38,.43,.42)*.30;
+        face+=innerBevel*vec3(.72,.78,.75)*.78;
         col=mix(col,face,mask);
     }
 
@@ -102,6 +114,19 @@ void mainImage(out vec4 color,in vec2 pixel){
     float pivotSlot=irisLine(abs(pivotLocal)-.0017,.0012)*irisLine(r-.774,.006);
     col+=pivotSlot*pivotSocket*vec3(.22,.18,.12);
 
+    // Nine synchronized cam followers ride the outer blade track.
+    float camLocal=mod(a-bladeYaw+sector*.5,sector)-sector*.5;
+    float camRadius=.844+.0045*sin(phase);
+    float camDist=length(vec2(r-camRadius,camLocal*.844));
+    float camShadow=irisLine(camDist,.014);
+    float camRim=irisLine(camDist,.010);
+    float camSocket=irisLine(camDist,.0052);
+    col+=camShadow*vec3(.075,.078,.074)*.82;
+    col+=camRim*vec3(.72,.52,.27)*.92;
+    col=mix(col,vec3(.014,.020,.026),camSocket*.94);
+    float camSweep=(1.-smoothstep(0.,.12,abs(irisWrap(a-uTime*.045))))*irisRing(r,.844,.004);
+    col+=camSweep*vec3(.10,.20,.24)*.42;
+
     // Perimeter fasteners and radial mounting recesses.
     float fastLocal=mod(a+sector*.5,sector)-sector*.5;
     float fastDist=length(vec2(r-.924,fastLocal*.924));
@@ -111,26 +136,33 @@ void mainImage(out vec4 color,in vec2 pixel){
     col+=fastOuter*vec3(.11,.13,.15);
     col+=fastRim*vec3(.66,.47,.24);
     col=mix(col,vec3(.026,.034,.043),fastSocket*.95);
-    float fastGlint=exp(-abs(fastDist-.011)*390.);
+    float fastGlint=1.-smoothstep(0.,.008,abs(fastDist-.011));
     col+=fastGlint*vec3(.85,.67,.37)*.24;
 
     // Optical glass remains cool and luminous, with a slow moving reflection.
     float lensMask=1.-smoothstep(aperture-aa,aperture+aa,r);
     float lensR=max(r,.0001);
-    float glass=.5+.5*cos(lensR*88.-phase*.28);
-    vec3 lens=vec3(.003,.013,.023)+vec3(.018,.073,.104)*exp(-r*4.2);
+    float glass=.5+.5*cos(lensR*88.-phase*.28+.28*sin(a*9.));
+    float film=.5+.5*cos(lensR*146.-phase*.18+.22*sin(a*3.));
+    vec3 lens=vec3(.0025,.011,.020)+vec3(.020,.079,.112)*exp(-r*4.2);
     lens+=vec3(.018,.052,.072)*glass*exp(-r*2.6);
-    float reflectionA=exp(-pow((p.y-.13+p.x*.24)*24.,2.))*exp(-r*1.55);
-    float reflectionB=exp(-pow((p.y+.21-p.x*.58)*34.,2.))*exp(-r*2.1);
+    lens+=(film-.5)*vec3(.012,.034,.044)*exp(-r*1.45);
+    float reflectionA=exp(-pow((p.y-.13+p.x*.24+.025*sin(phase*.5))*24.,2.))*exp(-r*1.55);
+    float reflectionB=exp(-pow((p.y+.21-p.x*.58-.018*cos(phase*.7))*34.,2.))*exp(-r*2.1);
     lens+=vec3(.22,.48,.58)*reflectionA*.32+vec3(.09,.23,.29)*reflectionB*.22;
+    float fresnelEdge=pow(sat(lensR/max(aperture,.001)),5.);
+    lens+=vec3(.014,.048,.061)*fresnelEdge;
+    float reticleRing=irisRing(r,aperture*.34,.0011);
+    lens+=reticleRing*vec3(.045,.12,.15)*.24;
     lens+=vec3(.008,.025,.035)*(.5+.5*cos(a*9.+phase*.12))*exp(-r*2.);
     col=mix(col,lens,lensMask);
     col+=irisRing(r,aperture,.0023)*vec3(.54,.65,.66)*.95;
     col+=irisRing(r,aperture+.012,.002)*vec3(.13,.19,.20)*.72;
 
-    // Soft separation around the complete instrument, without obscuring the blades.
+    // Soft separation and a low-contrast optical bench beyond the housing.
     col+=exp(-abs(r-.972)*42.)*vec3(.032,.052,.072);
-    float vignette=smoothstep(1.28,.28,r);
-    col*=.78+.22*vignette;
+    col+=irisRing(r,1.112,.0012)*vec3(.018,.028,.035)*.55;
+    float vignette=smoothstep(1.48,.30,r);
+    col*=.80+.20*vignette;
     color=vec4(clamp(col,0.,1.),1.);
 }
