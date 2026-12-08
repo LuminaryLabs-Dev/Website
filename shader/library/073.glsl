@@ -28,7 +28,16 @@ void mainImage(out vec4 color,in vec2 pixel){
  float aa=1.25/min(uResolution.x,uResolution.y);
  float breath=.5+.5*sin(uTime*.48);
  float scale=1.0+.014*(breath-.5);
- vec2 coronaUV=rot(t*.12)*p;
+ mat2 coronaRotation=rot(t*.12);
+ mat2 heartRotation=rot(t*.52);
+ mat2 innerHeartRotation=rot(-t*.31);
+ mat2 rxy=rot(t*.12+.22);
+ mat2 rxz=rot(t*.08+.71);
+ mat2 rxw=rot(t*.21+.08);
+ mat2 ryz=rot(t*.15-.34);
+ mat2 ryw=rot(t*.18+.92);
+ mat2 rzw=rot(t*.11+.46);
+ vec2 coronaUV=coronaRotation*p;
  float outerRadius=.875+.008*sin(uTime*.22+.4);
  float innerRadius=.775+.012*sin(uTime*.29);
  float outerD=abs(length(coronaUV*vec2(.98,1.08))-outerRadius);
@@ -42,14 +51,6 @@ void mainImage(out vec4 color,in vec2 pixel){
  c+=vec3(.72,.32,.12)*outerGlow*.012;
  float outerAura=1./(1.+outerD*11.); outerAura*=outerAura;
  c+=vec3(.012,.05,.075)*outerAura;
- mat2 heartRotation=rot(t*.52);
- mat2 innerHeartRotation=rot(-t*.31);
- mat2 rxy=rot(t*.12+.22);
- mat2 rxz=rot(t*.08+.71);
- mat2 rxw=rot(t*.21+.08);
- mat2 ryz=rot(t*.15-.34);
- mat2 ryw=rot(t*.18+.92);
- mat2 rzw=rot(t*.11+.46);
  vec3 v[16];
  for(int i=0;i<16;i++)v[i]=lanternProjection(tesseractVertex(i)*scale,rxy,rxz,rxw,ryz,ryw,rzw);
  for(int i=0;i<16;i++){
