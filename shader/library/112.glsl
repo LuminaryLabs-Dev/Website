@@ -1,4 +1,4 @@
-// Knotwork Ledger — P03 art direction: sculpted over-under knots, three-ply braid and responsive framing.
+// Knotwork Ledger — Super Shader: interlaced lemniscate knots, three-ply silk and a closed folio cycle.
 vec3 ledgerYarn(float h,float cell){
     float band=mod(cell,4.);
     vec3 a=vec3(.67,.245,.088);   // fired copper
@@ -19,7 +19,7 @@ void mainImage(out vec4 color,in vec2 pixel){
     float aspect=uResolution.x/uResolution.y;
     vec2 p=vec2((uv.x-.5)*2.*aspect,uv.y*2.-1.);
     float aa=1.5/min(uResolution.x,uResolution.y);
-    float t=uTime;
+    float cycle=6.2831853*fract(uTime/48.);
 
     // Warm, low-contrast bookcloth keeps the cords as the unmistakable subject.
     float quality=clamp(uQuality,0.,1.);
@@ -31,6 +31,12 @@ void mainImage(out vec4 color,in vec2 pixel){
     bg+=vec3(.024,.014,.008)*smoothstep(-.62,.92,p.y);
     bg+=vec3(.009,.007,.004)*sin(p.y*42.+grain*2.)*.18;
     bg*=vignette;
+    // Very faint ruled lines make the field read as a working ledger without competing with the cords.
+    float rowPhase=fract((.625-p.y)/.355);
+    float rowRule=1.-smoothstep(.008,.018,min(rowPhase,1.-rowPhase));
+    bg+=vec3(.006,.0038,.0018)*rowRule*vignette;
+    float paperWarp=sin(p.x*112.+2.1*sin(p.y*5.4))*sin(p.y*38.+p.x*2.7);
+    bg+=vec3(.0030,.0020,.0010)*paperWarp*vignette;
     vec3 c=bg;
 
     // Correctly inset page frame, with a subtle inner rule and corner pins.
@@ -55,32 +61,44 @@ void mainImage(out vec4 color,in vec2 pixel){
     c=mix(c,vec3(.095,.064,.036),railInlay*.55);
 
     // Keep the original repeating strand field while fitting its count to the viewport.
-    float count=floor(mix(8.,18.,smoothstep(.62,1.78,aspect))+.5);
+    float count=floor(mix(7.,15.,smoothstep(.62,1.78,aspect))+.5);
     float cell=floor(uv.x*count);
     float h=h2(vec2(cell,4.17));
     float phase=6.2831853*h;
-    float spacing=2.*aspect/count;
-    float radius=min(.018,spacing*.095);
-    float sway=.018*sin(p.y*2.55+t*.34+phase)+.006*sin(p.y*6.4-t*.21+phase*1.65);
-    float qx=(uv.x-(cell+.5)/count)*2.*aspect-sway;
+    float spacing=2.*aspect*.84/count;
+    float radius=min(.020,spacing*.10);
+    float sway=.024*sin(p.y*2.55+cycle+phase)+.008*sin(p.y*6.4-2.*cycle+phase*1.65);
+    float qx=(uv.x-(cell+.5)/count)*2.*aspect*.84-sway;
     float end=-.53-.29*h;
     float ropeRange=smoothstep(end-.016,end+.009,p.y)*(1.-smoothstep(.685,.704,p.y));
     float body=ledgerLine(abs(qx),radius,aa)*ropeRange;
-
-    // Soft directional shadow and rounded fiber substrate.
-    float shadow=ledgerLine(abs(qx-radius*1.28),radius*1.42,aa*2.)*ropeRange;
-    c*=1.-shadow*.48;
-    float nx=clamp(qx/radius,-1.,1.);
-    float nz=sqrt(max(0.,1.-nx*nx));
+    // Keep expensive shadow and fiber detail inside the narrow cord envelope.
+    if(ropeRange>0. && abs(qx)<radius*4.8){
+        float castX=(qx+radius*1.55)/(radius*2.5);
+        float castShadow=exp(-castX*castX);
+        float contactShadow=ledgerLine(abs(qx-radius*1.28),radius*1.42,aa*2.);
+        c*=1.-castShadow*.24-contactShadow*.48;
+    }
     vec3 yarn=ledgerYarn(h,cell);
-    float twist=p.y*58.+phase+t*.48;
-    float diffuse=.42+.35*nz+.12*max(0.,-nx);
-    float coreHighlight=pow(max(0.,1.-abs(nx+.34)),14.)*.25;
-    vec3 substrate=yarn*diffuse+coreHighlight*vec3(.88,.62,.32);
-    c=mix(c,substrate,body);
+    float twist=p.y*58.+phase+cycle*2.;
 
-    // Three helical plies remain continuous through the hanging motion.
+    // Rounded fiber substrate and three helical plies share one strand-local branch.
     if(body>0.){
+        float nx=clamp(qx/radius,-1.,1.);
+        float nz=sqrt(max(0.,1.-nx*nx));
+        float diffuse=.40+.36*nz+.14*max(0.,-nx);
+        float coreHighlight=pow(max(0.,1.-abs(nx+.34)),16.)*.28;
+        float fiberWave=.5+.5*sin(p.y*184.+qx*34.+1.8*sin(p.y*17.+phase));
+        float fiberSpec=0.;
+        if(quality>.5){
+            vec3 fiberNormal=normalize(vec3(nx*.72,.14*sin(twist),nz));
+            vec3 fiberLight=normalize(vec3(-.42,.58,.70));
+            vec3 fiberHalf=normalize(fiberLight+vec3(0.,0.,1.));
+            fiberSpec=pow(max(0.,dot(fiberNormal,fiberHalf)),22.)*.18;
+        }
+        float fiberSheen=quality>.5?pow(max(0.,1.-abs(nx+.28)),12.)*.08:0.;
+        vec3 substrate=yarn*diffuse*(.94+.06*fiberWave)+(coreHighlight+fiberSpec+fiberSheen)*vec3(.92,.68,.39);
+        c=mix(c,substrate,body);
         int plyCount=uQuality<.5?2:3;
         for(int i=0;i<3;i++){
             if(i>=plyCount)break;
@@ -92,7 +110,8 @@ void mainImage(out vec4 color,in vec2 pixel){
             float side=clamp((qx-center)/(radius*.34),-1.,1.);
             float strandLight=.60+.27*sqrt(max(0.,1.-side*side))+.18*max(0.,-side);
             float filament=.96+.04*quality*sin(p.y*156.+qx*92.+ph*1.2);
-            vec3 strandColor=yarn*strandLight*filament+vec3(.15,.095,.041)*pow(max(0.,1.-abs(side+.35)),10.);
+            float plyGlint=quality>.5?pow(max(0.,1.-abs(side+.34)),14.)*.11:0.;
+            vec3 strandColor=yarn*strandLight*filament+vec3(.15,.095,.041)*pow(max(0.,1.-abs(side+.35)),10.)+vec3(.62,.40,.19)*plyGlint;
             c=mix(c,strandColor,strand);
             float groove=ledgerLine(abs(qx-center-radius*.39),.0013,aa*.55)*body;
             c*=1.-groove*.20;
@@ -102,7 +121,7 @@ void mainImage(out vec4 color,in vec2 pixel){
     if(ropeRange>0. && abs(qx)<radius*4.8){
         // A softly swollen core gives the crossing a real raised knot body beneath its loops.
         float coreIndex=floor((.625-p.y)/.355);
-        float coreY=.625-coreIndex*.355+.018*sin(phase*1.3+coreIndex*1.7);
+        float coreY=.625-coreIndex*.355+.020*sin(phase*1.3+coreIndex*1.7+cycle)+.005*sin(coreIndex*2.3+phase*.7);
         float coreKy=p.y-coreY;
         float coreInfluence=exp(-pow(coreKy/.052,2.));
         float coreRadius=radius*(1.+.62*coreInfluence);
@@ -117,11 +136,12 @@ void mainImage(out vec4 color,in vec2 pixel){
         c=mix(c,coreColor,coreMask);
 
         // A true lemniscate-like figure-eight is drawn outside the core cord silhouette.
-        // This fixes P02's clipped-loop defect: the knot is gated by rope length, not by body width.
+        // Evaluate the full knot envelope independently of the narrower core cord silhouette.
         float knotIndex=floor((.625-p.y)/.355);
-        float knotY=.625-knotIndex*.355+.018*sin(phase*1.3+knotIndex*1.7);
-        float knotWidth=radius*3.45;
-        float knotHeight=.092;
+        float knotY=.625-knotIndex*.355+.020*sin(phase*1.3+knotIndex*1.7+cycle)+.005*sin(knotIndex*2.3+phase*.7);
+        float knotScale=1.+.07*sin(phase+knotIndex*1.1);
+        float knotWidth=radius*3.9*knotScale;
+        float knotHeight=.105*knotScale;
         vec2 k=vec2(qx/knotWidth,(p.y-knotY)/knotHeight);
         float kd=figureEightDistance(k);
         float aaK=aa/min(knotWidth,knotHeight);
@@ -129,7 +149,7 @@ void mainImage(out vec4 color,in vec2 pixel){
         vec2 shiftedK=k-vec2(-.12,.11);
         float shadowD=figureEightDistance(shiftedK);
         float knotShadow=ledgerLine(shadowD,.12,aaK*1.4)*ropeRange;
-        c*=1.-knotShadow*.42;
+        c*=1.-knotShadow*.48;
 
         // Estimate the local ribbon normal from the implicit curve for a raised, satin-lit surface.
         float gx=-1.44*k.x*(1.-2.*k.x*k.x);
@@ -138,18 +158,27 @@ void mainImage(out vec4 color,in vec2 pixel){
         vec2 lightDir=normalize(vec2(-.62,.78));
         float facing=max(0.,dot(n,lightDir));
         float edgeFacing=pow(max(0.,dot(n,normalize(vec2(-.9,.25)))),10.);
-        float satin=.57+.34*facing+.17*pow(facing,8.)+edgeFacing*.12;
+        float satin=.55+.34*facing+.19*pow(facing,8.)+edgeFacing*.14;
+        float ridgeD=(kd-.074)/.022;
+        float knotRidge=exp(-ridgeD*ridgeD);
+        float knotFiber=.5+.5*sin(k.x*86.+k.y*19.+twist*.65);
         float hand=mod(cell,2.)*2.-1.;
-        float overUnder=step(0.,hand*(k.x+k.y*.42));
-        vec3 knotColor=yarn*satin*(1.12+.10*sin(twist+2.));
-        knotColor+=vec3(.12,.078,.032)*edgeFacing;
+        // The two diagonal branches are classified independently at the crossing.
+        float branch= k.x*k.y*hand;
+        float overUnder=smoothstep(-.012,.012,branch);
+        vec3 knotColor=yarn*satin*(1.10+.10*sin(twist+2.))*(.97+.03*knotFiber);
+        knotColor+=vec3(.12,.078,.032)*edgeFacing+vec3(.13,.082,.036)*knotRidge;
         // Darken the underpass, then lay a narrow bright bridge over the crossing.
-        float crossing=1.-smoothstep(.08,.30,length(k));
-        knotMask*=1.-crossing*(1.-overUnder)*.82;
+        float crossing=exp(-dot(k,k)*12.);
+        float underpass=crossing*(1.-overUnder);
+        knotMask*=1.-underpass*.94;
         knotColor*=.96+.07*sin(k.x*34.+k.y*13.+twist);
+        c*=1.-underpass*.34;
         c=mix(c,knotColor,knotMask);
-        float bridge=ledgerLine(abs(k.y-.34*k.x),.078,aaK*.72)*ledgerLine(length(k),.30,.10)*ropeRange;
-        c=mix(c,yarn*1.48+vec3(.16,.105,.044),bridge*.78);
+        float overSlope=hand*.85;
+        float bridgeD=abs(k.y-overSlope*k.x)*inversesqrt(1.+overSlope*overSlope);
+        float bridge=ledgerLine(bridgeD,.020,aaK*.72)*crossing*ropeRange;
+        c=mix(c,yarn*1.52+vec3(.18,.115,.050),bridge*(.66+.12*quality));
         float cinch=ledgerLine(abs(k.y),.040,aaK*.66)*ledgerLine(abs(k.x),.17,.065)*ropeRange;
         c*=1.-cinch*.24;
 
