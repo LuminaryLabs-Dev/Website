@@ -1,58 +1,82 @@
-vec2 curlWave(vec2 p,vec2 center,vec2 direction,float amount,float width,float phase){
+vec2 vortex(vec2 p,vec2 center,float strength,float radius){
     vec2 d=p-center;
-    float envelope=exp(-dot(d,d)*width);
-    float wave=dot(d,direction)+phase;
-    vec2 gradient=amount*envelope*(cos(wave)*direction-2.*width*sin(wave)*d);
-    return vec2(gradient.y,-gradient.x);
+    float falloff=exp(-dot(d,d)*radius);
+    return strength*falloff*vec2(-d.y,d.x);
+}
+vec2 streamCurl(vec2 p,float t){
+    float a=2.48*p.x+.68*sin(1.24*p.y+t*.041);
+    float daDy=.68*1.24*cos(1.24*p.y+t*.041);
+    float dPsiDy=cos(a)*daDy;
+    float dPsiDx=cos(a)*2.48;
+    return vec2(dPsiDy,-dPsiDx);
 }
 vec2 current(vec2 p,float t){
-    vec2 v=curlWave(p,vec2(-.58,.16),vec2(3.6,1.25),.205,1.75,t*.12)
-          +curlWave(p,vec2(.54,-.23),vec2(-1.9,3.45),-.17,2.15,-t*.1)
-          +vec2(.145*sin(p.x*1.9+t*.075)*cos(p.y*1.35-t*.06),-.205*cos(p.x*1.9+t*.075)*sin(p.y*1.35-t*.06));
+    vec2 ca=vec2(-.58,.16)+.018*vec2(sin(t*.035),cos(t*.029));
+    vec2 cb=vec2(.54,-.23)+.016*vec2(cos(t*.031),sin(t*.027));
+    vec2 v=.078*streamCurl(p*.94,t);
+    v+=vortex(p,ca,.38,1.75);
+    v+=vortex(p,cb,-.32,2.15);
+    v+=vec2(.078*sin(p.x*1.85+t*.066)*cos(p.y*1.3-t*.052),-.109*cos(p.x*1.85+t*.066)*sin(p.y*1.3-t*.052));
     return v;
+}
+vec2 advect(vec2 p,float t){
+    vec2 v0=current(p,t);
+    vec2 midpoint=p-v0*.052;
+    return p-current(midpoint,t-.052)*.104;
 }
 void mainImage(out vec4 color,in vec2 pixel){
     float t=uTime;
+    float quality=sat(uQuality);
     vec2 p=uvp(pixel);
-    vec2 q=p*1.04;
-    for(int i=0;i<2;i++){
-        float ti=t*.066-float(i)*.013;
-        vec2 v1=current(q,ti);
-        vec2 v2=current(q-v1*.05,ti-.006);
-        q-=v2*.21;
-    }
-    vec2 n=rot(.61)*q;
-    float warpA=fb(q*1.34+vec2(1.8,t*.011));
-    float warpB=noise2(n*5.2+vec2(-t*.012,3.4));
-    q+=(vec2(warpA,warpB)-.5)*.15;
-    float comb=q.x*4.95+q.y*1.72
-              +1.28*sin(q.y*2.32-q.x*.82+t*.04)
-              +.76*sin(q.x*2.48+q.y*2.35-t*.036)
-              +.35*sin((q.x+q.y)*3.65+t*.026);
-    vec2 da=q-vec2(-.59,.16),db=q-vec2(.53,-.24);
-    float ra=length(da)+.055,rb=length(db)+.055;
-    float spiralA=4.*atan(da.y,da.x)-7.2*log(ra)+t*.06;
-    float spiralB=3.*atan(db.y,db.x)-6.1*log(rb)-t*.052;
-    float drop=length(q-vec2(.02,.76))*17.+.62*sin(length(q-vec2(.02,.76))*5.1+t*.032);
-    float phase=comb+.49*sin(spiralA)+.37*sin(spiralB)+.19*sin(drop);
-    phase*=1.42;
-    float field=sin(phase+.2*sin(phase*.52+q.y*2.7));
-    float aa=max(fwidth(field),.003);
-    float ink=1.-smoothstep(-.05-aa,.05+aa,field);
-    float boundary=exp(-abs(field)*34.);
-    float filament=1.-smoothstep(.012,.031+aa,abs(sin(phase*4.15+.32*sin(spiralA-spiralB))));
-    float micro=1.-smoothstep(.018,.046+aa,abs(sin(phase*8.2+.42*sin(drop))));
-    float paperGrain=noise2(pixel*.29+vec2(t*.004,-t*.0015));
-    float pigment=noise2(q*24.+vec2(t*.007,-t*.005));
-    vec3 paper=vec3(.938,.884,.775)+(paperGrain-.5)*.052;
-    vec3 inkDark=vec3(.012,.027,.041);
-    vec3 inkBlue=vec3(.028,.095,.12);
-    vec3 inkTone=mix(inkDark,inkBlue,.24+.42*pigment);
-    inkTone*=.88+.16*pigment;
+    vec2 q=advect(p*1.035,t);
+    vec2 n=rot(.58)*q;
+    float warpA;
+    if(uQuality>.5) warpA=fb(q*1.16+vec2(1.8,t*.007));
+    else warpA=noise2(q*1.16+vec2(1.8,t*.007));
+    float warpB=noise2(n*4.8+vec2(-t*.007,3.4));
+    q+=(vec2(warpA,warpB)-.5)*.142;
+
+    vec2 da=q-vec2(-.31,.11),db=q-vec2(.56,-.23),dc=q-vec2(.02,.72);
+    float ra=length(da)+.035,rb=length(db)+.045,rc=length(dc)+.05;
+    float aa0=atan(da.y,da.x),aa1=atan(db.y,db.x),aa2=atan(dc.y,dc.x);
+    // Integer angular winding keeps each polar field continuous across its branch cut.
+    float ringA=9.8*ra+2.0*aa0+.30*sin(3.0*aa0+t*.022)+t*.030;
+    float ringB=7.7*rb-3.0*aa1+.23*sin(2.0*aa1-t*.019)-t*.024;
+    float ringC=11.4*rc+aa2+.18*sin(2.2*rc-t*.016)+t*.018;
+    float spiralA=4.0*aa0-6.8*log(ra)+t*.044;
+    float spiralB=3.0*aa1-5.6*log(rb)-t*.038;
+    float shear=q.x*3.82+q.y*1.28
+              +.84*sin(q.y*1.98-q.x*.69+t*.029)
+              +.52*sin(q.x*2.08+q.y*1.82-t*.026)
+              +.22*sin((q.x+q.y)*2.95+t*.018);
+    float phase=shear+.40*sin(spiralA)+.29*sin(spiralB)
+                +.34*sin(ringA)+.25*sin(ringB)+.13*sin(ringC);
+    phase*=1.25;
+    float field=sin(phase+.18*sin(phase*.47+q.y*2.3));
+    float aa=max(fwidth(field),.0025);
+    float ink=1.-smoothstep(-.09-aa,.09+aa,field);
+    float edge=exp(-abs(field)*28.);
+    float vein=1.-smoothstep(.021,.071+aa,abs(sin(phase*4.25+.23*sin(spiralA-spiralB))));
+    float contour=1.-smoothstep(.014,.048+aa,abs(sin(ringA*1.9+.20*sin(ringB))));
+    float micro=(1.-smoothstep(.031,.096+aa,abs(sin(phase*8.0+.25*sin(ringC+spiralA)))))*mix(.78,1.,quality);
+    float hair=(1.-smoothstep(.012,.041+aa,abs(sin(phase*11.8+.18*sin(ringB+ringC)))))*mix(.38,1.,quality);
+
+    // Paper grain remains fixed while pigment and current continue to move.
+    float paperGrain=noise2(pixel*.29);
+    float pigment=noise2(q*19.0+vec2(t*.002,-t*.0015));
+    vec3 paper=vec3(.949,.904,.821)+(paperGrain-.5)*.036;
+    vec3 sumi=vec3(.006,.016,.026);
+    vec3 indigo=vec3(.018,.059,.087);
+    vec3 blueBlack=vec3(.010,.035,.049);
+    vec3 inkTone=mix(sumi,indigo,.18+.43*pigment);
+    inkTone=mix(inkTone,blueBlack,.10+.13*(1.-pigment));
+    inkTone*=.92+.11*pigment;
     vec3 c=mix(paper,inkTone,ink);
-    c=mix(c,vec3(.2,.46,.44),filament*ink*.78);
-    c=mix(c,vec3(.43,.61,.57),micro*ink*.24);
-    c=mix(c,vec3(.72,.52,.31),boundary*.14);
-    c+=vec3(.012,.017,.014)*(paperGrain-.5);
+    c=mix(c,vec3(.15,.43,.42),vein*ink*.73);
+    c=mix(c,vec3(.36,.61,.57),contour*ink*.32);
+    c=mix(c,vec3(.45,.66,.61),micro*ink*.20);
+    c=mix(c,vec3(.68,.50,.31),edge*.15);
+    c=mix(c,vec3(.67,.79,.70),hair*ink*.12);
+    c+=vec3(.008,.012,.010)*(paperGrain-.5);
     color=vec4(clamp(c,0.,1.),1.);
 }
