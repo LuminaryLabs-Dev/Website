@@ -1,4 +1,4 @@
-// Harmonograph Etude — Pass 3: phase-coupled oscillators, adaptive coverage and final instrument finish.
+// Harmonograph Etude — Pass 3: phase-coupled oscillators, continuous-curve refinement and final instrument finish.
 // The dominant 3:4 / 2:5 pendulum ratios and damped gold trace preserve the original identity.
 vec2 hgPoint(float a,vec4 phases,vec2 extra,float damping){
     float x=sin(3.*a+phases.x)
@@ -10,25 +10,65 @@ vec2 hgPoint(float a,vec4 phases,vec2 extra,float damping){
     return .44*vec2(x,y)*exp(-damping*a);
 }
 
+void hgCurve(float a,vec4 phases,vec2 extra,float damping,out vec2 position,out vec2 first,out vec2 second){
+    float s3=sin(3.*a+phases.x),c3=cos(3.*a+phases.x);
+    float s4=sin(4.*a+phases.y),c4=cos(4.*a+phases.y);
+    float s6=sin(6.*a+extra.x),c6=cos(6.*a+extra.x);
+    float s2=sin(2.*a+phases.z),c2=cos(2.*a+phases.z);
+    float s5=sin(5.*a+phases.w),c5=cos(5.*a+phases.w);
+    float s7=sin(7.*a+extra.y),c7=cos(7.*a+extra.y);
+    float x=s3+.67*s4+.15*s6;
+    float y=s2+.74*s5+.12*s7;
+    float dx=3.*c3+2.68*c4+.90*c6;
+    float dy=2.*c2+3.70*c5+.84*c7;
+    float ddx=-9.*s3-10.72*s4-5.40*s6;
+    float ddy=-4.*s2-18.50*s5-5.88*s7;
+    float envelope=.44*exp(-damping*a);
+    position=envelope*vec2(x,y);
+    first=envelope*vec2(dx-damping*x,dy-damping*y);
+    second=envelope*vec2(ddx-2.*damping*dx+damping*damping*x,
+                          ddy-2.*damping*dy+damping*damping*y);
+}
+
 vec2 hgTrace(vec2 p,vec4 phases,vec2 extra,float damping,int count){
     float nearest=10.;
-    float age=0.;
+    float bestU=0.;
+    float bestLo=0.;
+    float bestHi=0.;
     vec2 previous=hgPoint(0.,phases,extra,damping);
-    for(int i=1;i<=160;i++){
+    for(int i=1;i<=128;i++){
         if(i>count)break;
         float u=float(i)/float(count);
         vec2 current=hgPoint(10.9*u,phases,extra,damping);
-        vec2 delta=current-previous;
+        vec2 segment=current-previous;
         vec2 midpoint=.5*(previous+current);
-        if(all(lessThan(abs(p-midpoint),abs(delta)*.5+vec2(.028)))){
-            vec2 segment=current-previous;
+        if(all(lessThan(abs(p-midpoint),abs(segment)*.5+vec2(.028)))){
             float projection=clamp(dot(p-previous,segment)/max(dot(segment,segment),.00001),0.,1.);
             float distanceToStroke=length(p-previous-segment*projection);
-            if(distanceToStroke<nearest){nearest=distanceToStroke;age=u;}
+            if(distanceToStroke<nearest){
+                nearest=distanceToStroke;
+                bestU=(float(i-1)+projection)/float(count);
+                bestLo=float(i-1)/float(count);
+                bestHi=u;
+            }
         }
         previous=current;
     }
-    return vec2(nearest,age);
+    // Refine the closest point on the continuous curve inside its winning segment.
+    if(nearest<9.){
+        for(int k=0;k<2;k++){
+            vec2 q,d1,d2;
+            hgCurve(10.9*bestU,phases,extra,damping,q,d1,d2);
+            d1*=10.9;
+            d2*=10.9*10.9;
+            vec2 residual=q-p;
+            float slope=dot(d1,d1)+dot(residual,d2);
+            if(abs(slope)>.00001)bestU=clamp(bestU-dot(residual,d1)/slope,bestLo,bestHi);
+        }
+        vec2 closest=hgPoint(10.9*bestU,phases,extra,damping);
+        nearest=length(p-closest);
+    }
+    return vec2(nearest,bestU);
 }
 
 float hgRing(float radius,float target,float width){
@@ -61,7 +101,7 @@ void mainImage(out vec4 color,in vec2 pixel){
     // Analytic oscillator bounds: |x| <= .8008 and |y| <= .8184.
     // The wider rectangle includes stroke, glow and antialiasing margins.
     vec2 trace=vec2(10.,0.);
-    int samples=uQuality<.5?96:160;
+    int samples=uQuality<.5?80:128;
     if(abs(p.x)<.84 && abs(p.y)<.86)trace=hgTrace(p,phases,extra,damping,samples);
 
     float aa=1.35/max(1.,min(uResolution.x,uResolution.y));
