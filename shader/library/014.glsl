@@ -57,8 +57,8 @@ vec3 surfaceColor(vec3 p,vec3 n,vec3 v){
     return lit*mix(1.,.27,cavity);
 }
 vec3 specimenTrace(vec3 ro,vec3 rd,vec3 bg,mat2 turn,mat2 inverseTurn){
-    ro.xz=inverseTurn*ro.xz;
-    rd.xz=inverseTurn*rd.xz;
+    ro.xz=turn*ro.xz;
+    rd.xz=turn*rd.xz;
     float b=dot(ro,rd), c=dot(ro,ro)-3.66, h=b*b-c;
     if(h<0.)return bg;
     float s=sqrt(max(h,0.)), t=max(0.,-b-s), farT=-b+s;
@@ -67,8 +67,8 @@ vec3 specimenTrace(vec3 ro,vec3 rd,vec3 bg,mat2 turn,mat2 inverseTurn){
         vec3 p=ro+rd*t;float d=scene(p);
         if(d<.00135*(1.+.07*t)){
             vec3 n=specimenNormal(p),v=-rd;
-            n.xz=turn*n.xz;
-            v.xz=turn*v.xz;
+            n.xz=inverseTurn*n.xz;
+            v.xz=inverseTurn*v.xz;
             return mix(surfaceColor(p,n,v),bg,1.-exp(-t*.020));
         }
         t+=max(.0012,d*.84);
