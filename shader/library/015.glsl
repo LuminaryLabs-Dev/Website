@@ -1,10 +1,13 @@
-// Morphogenesis 015 — continuous toroidal growth and coalescence.
+// Morphogenesis 015 — cellular emergence.
+// Preserve the toroidal scaffold and paired coalescing lobes while evolving
+// the membrane through cyclic harmonic growth, cellular patterning and
+// geometry-linked iridescent mineral shading. All motion loops at 24 s.
+float cycle24(){return mod(uTime,24.0)*(2.0*PI/24.0);}
 vec3 morphFrame(vec3 p){
-    float t=uTime*(2.0*PI/24.0);
+    float t=cycle24();
     p.xz=rot(.36*sin(t))*p.xz;
     p.yz=rot(.86+.24*cos(t))*p.yz;
-    // A bounded, low-frequency vertical wave bends the toroidal backbone.
-    p.y-=.10*sin(3.0*p.x+uTime*(2.0*PI/24.0))*cos(2.0*p.z-uTime*(2.0*PI/24.0));
+    p.y-=.10*sin(3.0*p.x+t)*cos(2.0*p.z-t);
     return p;
 }
 float morphUnion(float a,float b,float k){
@@ -12,65 +15,93 @@ float morphUnion(float a,float b,float k){
     return mix(b,a,h)-k*h*(1.-h);
 }
 float scene(vec3 p){
-    vec3 q=morphFrame(p);float t=uTime*(2.0*PI/24.0);
-    float major=.74+.115*cos(t),minor=.20+.044*sin(t);
-    float a=sdTorus(q,vec2(major,minor));
-    vec3 axis=vec3(cos(t),0.,sin(t));
-    vec3 c=axis*(major+.13*sin(2.*t))+vec3(0.,.13+.18*cos(t),0.);
-    vec3 l=q-c;
-    // The primary lobe elongates along its own growth axis; minimum scale
-    // makes this a conservative distance bound for the ellipsoid.
-    float stretch=1.0+.28*(.5+.5*sin(t+.7));
+    vec3 q=morphFrame(p);float t=cycle24();
+    float st=sin(t),ct=cos(t);
+    float st2=2.0*st*ct,ct2=ct*ct-st*st;
+    float s07=st*.764842+ct*.644218;
+    float c07=ct*.764842-st*.644218;
+    float radial=max(.001,length(q.xz));
+    float co1=q.x/radial,si1=q.z/radial;
+    float co2=co1*co1-si1*si1,si2=2.0*co1*si1;
+    float co3=co2*co1-si2*si1,si3=si2*co1+co2*si1;
+    float co4=co2*co2-si2*si2,si4=2.0*co2*si2;
+    float co5=co4*co1-si4*si1,si5=si4*co1+co4*si1;
+    float co7=co5*co2-si5*si2,si7=si5*co2+co5*si2;
+    float delta=.22*(st*co1+ct*si1);
+    float sinA=si3*ct-co3*st,cosA=co3*ct+si3*st;
+    float harmonic3=sinA*(1.0-.5*delta*delta)+cosA*delta;
+    float harmonic5=co5*ct-si5*st;
+    float major=.74+.115*cos(t)+.072*harmonic3+.024*harmonic5;
+    float minor=.20+.044*sin(t)+.028*(si4*ct+co4*st)+.012*(co7*ct2+si7*st2);
+    float ring=length(vec2(radial-major,q.y))-minor;
+    vec3 axis=vec3(ct,0.,st);
+    vec3 centerA=axis*(major+.13*st2)+vec3(0.,.13+.18*ct,0.);
+    vec3 l=q-centerA;
+    float stretch=1.0+.28*(.5+.5*s07);
     l-=axis*dot(l,axis)*(1.0-1.0/stretch);
-    float b=length(l)-(.40+.095*sin(t+.7));
-    vec3 c2=-axis*(major-.10)+vec3(0.,-.10-.11*cos(t),0.);
-    float b2=length(q-c2)-(.27+.075*cos(t+.7));
-    float k=.21+.10*(.5+.5*sin(t));
-    return morphUnion(morphUnion(a,b,k),b2,.19)*.78;
+    float lobeA=length(l)-(.40+.095*s07);
+    vec3 centerB=-axis*(major-.10)+vec3(0.,-.10-.11*c07,0.);
+    float lobeB=length(q-centerB)-(.27+.075*c07);
+    float blend=.21+.10*(.5+.5*st);
+    return morphUnion(morphUnion(ring,lobeA,blend),lobeB,.19)*.78;
+}
+vec3 morphNormal(vec3 p){
+    float e=.0024;vec2 k=vec2(1.,-1.);
+    return normalize(k.xyy*scene(p+k.xyy*e)+k.yyx*scene(p+k.yyx*e)+k.yxy*scene(p+k.yxy*e)+k.xxx*scene(p+k.xxx*e));
 }
 vec3 surfaceColor(vec3 p,vec3 n,vec3 v){
     vec3 q=morphFrame(p);
-    // Material coordinate follows the curved body rather than screen space.
-    float radial=length(q.xz);
-    float sweep=sin(7.0*q.y+3.2*q.x+2.0*sin(3.0*q.z));
-    float layered=smoothstep(-.55,.78,sweep);
-    float grain=fb3(q*12.);
-    float fine=sin(34.0*q.y+8.0*q.x+5.0*sin(5.0*q.z));
-    float bands=1.0-smoothstep(.08,.34,abs(fine));
-    float crest=smoothstep(.88,1.03,radial);
-    vec3 base=mix(vec3(.055,.19,.32),vec3(.30,.63,.67),layered);
-    base=mix(base,vec3(.62,.34,.15),bands*.40*crest);
-    base*=.84+.32*grain;
-    float rough=mix(.28,.41,layered)+.03*grain;
-    vec3 c=studio(base,.48,rough,n,v);
-    vec3 r=reflect(-v,n);
-    float stripAxis=(r.y-.38)*5.5;
-    float strip=exp(-stripAxis*stripAxis)*smoothstep(-.25,.75,r.x);
-    c+=fresnel(sat(dot(n,v)),mix(vec3(.04),base,.48))*strip*.48;
-    float ao=1.;
-    ao-=.40*max(0.,.10-scene(p+n*.10))/.10;
-    ao-=.20*max(0.,.21-scene(p+n*.21))/.21;
-    return c*clamp(ao,.55,1.)+base*.055;
+    float phase=cycle24();
+    float theta=atan(q.z,q.x);
+    float grain=fb3(q*5.6);
+    float fine=noise3(q*12.0);
+    vec3 warped=q+.035*vec3(grain,fine,grain-fine);
+    float gyroid=sin(5.2*warped.x)*cos(5.2*warped.y)+sin(5.2*warped.y)*cos(5.2*warped.z)+sin(5.2*warped.z)*cos(5.2*warped.x);
+    float cellWall=1.0-smoothstep(.035,.24,abs(gyroid+.12*sin(phase+theta*2.0)));
+    float veinWave=sin(9.0*theta-2.4*q.y+phase+1.7*sin(2.0*q.z));
+    float vein=1.0-smoothstep(.055,.25,abs(veinWave));
+    float mineral=smoothstep(.24,.78,grain*.72+fine*.28);
+    vec3 deep=vec3(.018,.070,.135);
+    vec3 teal=vec3(.065,.285,.315);
+    vec3 jade=vec3(.23,.52,.49);
+    vec3 opal=vec3(.57,.73,.69);
+    vec3 base=mix(deep,teal,mineral);
+    base=mix(base,jade,smoothstep(.48,.82,grain*.72+fine*.28)*.48);
+    base=mix(base,opal,cellWall*.20);
+    base=mix(base,vec3(.69,.39,.18),vein*.30*smoothstep(.28,.78,grain*.72+fine*.28));
+    base*=.92+.15*grain;
+    float filmPhase=dot(n,v)*.18+grain*.20+phase+theta*.018;
+    vec3 film=pal(filmPhase)*.5+vec3(.18,.24,.25);
+    base=mix(base,base*film,.16);
+    float rough=mix(.285,.43,1.0-mineral)+.018*fine;
+    vec3 c=studio(base,.50,rough,n,v);
+    float rim=pow(1.0-sat(dot(n,v)),3.0);
+    float backlight=pow(sat(dot(-n,normalize(vec3(-.35,.75,-.55)))),2.0);
+    c+=base*(rim*.12+backlight*.065);
+    return c;
 }
-// Analytic enclosing sphere rejects background rays before field evaluation.
-// The 1.85 radius bounds all animated primitives, blend, and vertical warp.
 vec3 morphTrace(vec3 ro,vec3 rd,vec3 bg){
-    float b=dot(ro,rd),c=dot(ro,ro)-1.85*1.85;
+    float b=dot(ro,rd),c=dot(ro,ro)-1.90*1.90;
     float h=b*b-c;if(h<0.)return bg;
     float root=sqrt(h),t=max(0.,-b-root),end=-b+root;
-    for(int i=0;i<96;i++){
-        if(i>=int(mix(48.,96.,uQuality))||t>end)break;
+    for(int i=0;i<48;i++){
+        if(i>=int(mix(28.,48.,uQuality))||t>end)break;
         vec3 p=ro+rd*t;float d=scene(p);
-        if(d<.0022*(1.+t*.1)){
-            vec3 n=normScene(p);
+        if(d<.0030*(1.+t*.1)){
+            vec3 n=morphNormal(p);
             return mix(surfaceColor(p,n,-rd),bg,1.-exp(-t*.018));
         }
-        t+=max(.0022,d*.90);
+        t+=max(.0030,d*.95);
     }
     return bg;
 }
 void mainImage(out vec4 color,in vec2 px){
-    vec2 uv=uvp(px);vec3 ro=vec3(.55,.38,4.3),rd=camera(ro,vec3(0),uv,2.75);
-    vec3 bg=mix(vec3(.010,.017,.030),vec3(.057,.082,.107),exp(-dot(uv,uv)*.62));
+    vec2 uv=uvp(px);vec3 ro=vec3(.55,.38,4.3),rd=camera(ro,vec3(0),uv,2.78);
+    float r=length(uv);
+    float halo=exp(-r*r*2.35);
+    float phase=cycle24();
+    float field=.5+.5*sin(19.0*r-phase*2.0);
+    vec3 bg=mix(vec3(.006,.012,.024),vec3(.031,.055,.072),exp(-r*r*.58));
+    bg+=vec3(.008,.023,.027)*halo*(.76+.24*field);
     color=vec4(tone(morphTrace(ro,rd,bg)),1.);
 }
