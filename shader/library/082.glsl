@@ -80,7 +80,9 @@ void mainImage(out vec4 color,in vec2 pixel){
     vec3 reflected=reflect(-v,n);
     float envWide=.13+.27*pow(sat(1.-abs(reflected.y-.32)),14.);
     float envStrip=.24*pow(sat(1.-abs(reflected.x+.24)),34.)+.14*pow(sat(1.-abs(reflected.y+.58)),42.);
-    c+=fresnel(max(dot(n,v),0.),f0)*(envWidekend="false"
+    c+=fresnel(max(dot(n,v),0.),f0)*(envWide+envStrip);
+    vec3 halfVector=normalize(v+key);
+    float along=dot(halfVector,tangent);
     float brushedLobe=pow(max(dot(n,halfVector),0.),mix(24.,56.,.72))*exp(-along*along*4.2);
     c+=vec3(1.12,.88,.62)*brushedLobe*.46;
     float edgeLight=exp(-boundary*46.);
