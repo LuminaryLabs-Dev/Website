@@ -3076,11 +3076,13 @@
       "ceramic",
       "pbr",
       "glaze",
-      "analytic-projection"
+      "crackle",
+      "lathe",
+      "raymarching"
     ],
-    "description": "A projected ceramic vessel with an analytic lathe profile, rotating copper-teal fired glaze, grain and roughness variation, and shared studio BRDF lighting.",
-    "dimension": "2.5d",
-    "complexity": "intermediate",
+    "description": "A hollow lathed raku vessel with copper-teal reduction glaze, irregular fired crackle, subtle throwing rings, and a studio-lit ceramic pedestal.",
+    "dimension": "3d",
+    "complexity": "advanced",
     "motion": "continuous",
     "renderMode": "single-pass",
     "requires": [],
