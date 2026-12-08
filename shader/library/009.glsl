@@ -1,4 +1,4 @@
-// Weathered Bronze — Pass 1: layered corrosion, directional wear and finer cast relief.
+// Weathered Bronze — Super Shader: stratified patina, sculpted wear and studio reflections.
 // Analytic derivatives of cubic value noise, returned with its scalar value.
 vec4 bronzeNoise(vec3 p){
     vec3 i=floor(p),f=fract(p),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
