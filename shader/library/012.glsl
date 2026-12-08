@@ -28,6 +28,16 @@ float scene(vec3 p){
     for(int i=0;i<4;i++){float f=float(i),r=.48+.42*f,n=12.+8.*f;float phase=rmGearPhase(uTime,n,f);d=rmRing(rho,a,p.z-.24*f+.32,r,n,phase,d);}
     return d;
 }
+vec3 rmNormal(vec3 p){
+    const vec2 k=vec2(1.,-1.);
+    float e=.002;
+    return normalize(
+        k.xyy*scene(p+k.xyy*e)+
+        k.yyx*scene(p+k.yyx*e)+
+        k.yxy*scene(p+k.yxy*e)+
+        k.xxx*scene(p+k.xxx*e)
+    );
+}
 vec3 surfaceColor(vec3 p,vec3 n,vec3 v){
     float rho=length(p.xy),idx=clamp(floor((rho-.48)/.42+.5),0.,3.),r=.48+.42*idx;
     float face=smoothstep(.34,.86,abs(n.z));
@@ -84,7 +94,7 @@ vec3 surfaceColor(vec3 p,vec3 n,vec3 v){
 vec3 rmTrace(vec3 ro,vec3 rd,vec3 bg){
     float b=dot(ro,rd),h=b*b-dot(ro,ro)+5.1;if(h<0.)return bg;
     float t=max(0.,-b-sqrt(h)),end=-b+sqrt(h);
-    for(int j=0;j<128;j++){if(j>=int(mix(96.,128.,uQuality))||t>end)break;vec3 p=ro+rd*t;float d=scene(p);if(d<.0009){vec3 n=normScene(p);return surfaceColor(p,n,-rd);}t+=max(.0007,d*.82);}
+    for(int j=0;j<112;j++){if(j>=int(mix(80.,112.,uQuality))||t>end)break;vec3 p=ro+rd*t;float d=scene(p);if(d<.0009){vec3 n=rmNormal(p);return surfaceColor(p,n,-rd);}t+=max(.0007,d*.88);}
     return bg;
 }
 void mainImage(out vec4 color,in vec2 px){vec2 uv=uvp(px);vec3 ro=vec3(2.35+.30*sin(uTime*.13),2.45+.22*cos(uTime*.11),4.65),rd=camera(ro,vec3(0,0,-.08),uv,2.35);float r2=dot(uv,uv);float halo=exp(-dot(uv-vec2(-.18,.10),uv-vec2(-.18,.10))*2.4);vec3 bg=mix(vec3(.004,.008,.015),vec3(.032,.052,.073),exp(-r2*.34));bg+=vec3(.018,.009,.003)*halo;bg*=.78+.22*exp(-r2*.22);color=vec4(tone(rmTrace(ro,rd,bg)),1.);}
