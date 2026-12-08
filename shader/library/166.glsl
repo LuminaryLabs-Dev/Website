@@ -5,30 +5,29 @@ vec2 atriumMap(vec3 p){
     float d=p.y+1.12;float material=1.;
     float back=sdRoundBoxC(p-vec3(0.,1.12,-5.15),vec3(2.92,2.28,.12),.08);
     if(back<d){d=back;material=4.;}
-    for(int i=0;i<6;i++){
-        float z=-4.45+float(i)*1.48;
-        for(int s=0;s<2;s++){
-            float x=s==0?-2.48:2.48;
-            vec3 q=vec3(p.x-x,p.y-.52,p.z-z);
-            float pier=sdRoundBoxC(q,vec3(.12,1.55,.13),.045);
-            float base=sdRoundBoxC(q-vec3(0.,-.96,0.),vec3(.185,.095,.185),.035);
-            float cap=sdRoundBoxC(q-vec3(0.,.98,0.),vec3(.195,.10,.195),.035);
-            float part=min(pier,min(base,cap));
-            if(part<d){d=part;material=2.;}
-        }
+    float colBound=sdBox(p-vec3(0.,.46,-.75),vec3(2.68,1.8,4.1));
+    if(colBound<d){
+        vec3 q=vec3(abs(p.x)-2.48,p.y-.52,mod(p.z+4.45+.74,1.48)-.74);
+        float pier=sdRoundBoxC(q,vec3(.12,1.55,.13),.045);
+        float base=sdRoundBoxC(q-vec3(0.,-.96,0.),vec3(.185,.095,.185),.035);
+        float cap=sdRoundBoxC(q-vec3(0.,.98,0.),vec3(.195,.10,.195),.035);
+        float columns=max(min(pier,min(base,cap)),colBound);
+        if(columns<d){d=columns;material=2.;}
     }
     // Repeated stone-and-bronze ribs establish a barrel vault above the screens.
-    for(int i=0;i<6;i++){
-        float z=2.12-float(i)*1.38;
-        if(p.y>1.22){
-            float arch=length(vec2(length(vec2(p.x,p.y-1.16))-2.22,p.z-z))-.082;
-            if(arch<d){d=arch;material=3.;}
-        }
+    float archBound=sdBox(p-vec3(0.,2.31,-1.33),vec3(2.4,1.25,3.6));
+    if(archBound<d&&p.y>1.22){
+        float zMod=mod(p.z-2.12+.69,1.38)-.69;
+        float arch=max(length(vec2(length(vec2(p.x,p.y-1.16))-2.22,zMod))-.082,archBound);
+        if(arch<d){d=arch;material=3.;}
     }
-    for(int s=0;s<2;s++){
-        float x=s==0?-2.26:2.26;
-        float rail=sdCapsuleC(p,vec3(x,2.45,-4.6),vec3(x,2.45,2.65),.075);
-        if(rail<d){d=rail;material=3.;}
+    float railBound=sdBox(p-vec3(0.,2.45,-.975),vec3(2.35,.1,3.75));
+    if(railBound<d){
+        for(int s=0;s<2;s++){
+            float x=s==0?-2.26:2.26;
+            float rail=sdCapsuleC(p,vec3(x,2.45,-4.6),vec3(x,2.45,2.65),.075);
+            if(rail<d){d=rail;material=3.;}
+        }
     }
     return vec2(d,material);
 }
@@ -38,12 +37,12 @@ vec3 atriumNormal(vec3 p){
 }
 float atriumAO(vec3 p,vec3 n){
     float occ=0.,weight=1.;
-    for(int i=1;i<=4;i++){if(uQuality<.5&&i>2)break;float h=.035*float(i);float d=atriumMap(p+n*h).x;occ+=max(0.,h-d)*weight;weight*=.68;}
+    for(int i=1;i<=2;i++){if(uQuality<.5&&i>1)break;float h=.035*float(i);float d=atriumMap(p+n*h).x;occ+=max(0.,h-d)*weight;weight*=.68;}
     return clamp(1.-occ*2.4,0.,1.);
 }
 float atriumShadow(vec3 ro,vec3 rd){
     float res=1.,t=.055;
-    for(int i=0;i<12;i++){if(uQuality<.5&&i>6)break;
+    for(int i=0;i<4;i++){if(uQuality<.5&&i>1)break;
         float h=atriumMap(ro+rd*t).x;
         if(h<.012)return .22;
         res=min(res,9.*h/max(t,.04));
@@ -179,18 +178,18 @@ void mainImage(out vec4 color,in vec2 pixel){
         panel+=vec3(.035,.105,.12)*backlight;
         result=mix(result,panel,coverage);best=t;
     }
-    float travel=0.;int maxSteps=uQuality<.5?38:58;
+    float travel=0.;int maxSteps=uQuality<.5?20:28;
     for(int j=0;j<80;j++){
         if(j>=maxSteps||travel>=best||travel>29.)break;
         vec3 pos=ro+rd*travel;vec2 hit=atriumMap(pos);float d=hit.x;
         if(d<.0024){
-            vec3 n=atriumNormal(pos);
-            float ao=atriumAO(pos,n);
+            vec3 n=hit.y<1.5?vec3(0.,1.,0.):atriumNormal(pos);
+            float ao=hit.y<1.5?1.:atriumAO(pos,n);
             vec3 lightDir=normalize(vec3(-.42,.82,.34));float shadow=atriumShadow(pos+n*.012,lightDir);vec3 c=atriumMaterial(pos,n,-rd,hit.y,phase)*ao*(.66+.34*shadow);
             float fog=1.-exp(-travel*.026);
             result=mix(c,bg,fog);best=travel;break;
         }
-        travel+=max(d*.76,.008);
+        travel+=max(d*.9,.012);
     }
     float vignette=1.-.055*smoothstep(.72,2.45,length(p));
     result*=vignette;
