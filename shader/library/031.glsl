@@ -43,7 +43,7 @@ void mainImage(out vec4 color,in vec2 px){
  float pulse=.86+.14*sin(uTime*.82);
  c+=vec3(.78,.88,1.)*spBeam(p,a-d*4.,a,max(.011,aa))*1.78*pulse;
  c+=vec3(.14,.22,.36)*spBeam(p,a-d*4.,a,.041)*.24;
- int samples=uQuality>.5?6:5;
+ int samples=uQuality>.5?5:4;
  for(int i=0;i<7;i++){
   if(i>=samples)break;
   float f=float(i)/float(samples-1),lambda=mix(.68,.43,f);
