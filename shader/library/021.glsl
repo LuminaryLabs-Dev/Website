@@ -52,9 +52,9 @@ vec3 snStar(vec2 q,float scale,float seed){
     vec2 p=q*scale+seed,i=floor(p),f=fract(p)-.5;
     float k=h2(i+seed);float twinkle=.76+.24*sin(uTime*1.7+6.28318*h2(i+seed+23.));
     vec2 jitter=vec2(h2(i+1.7),h2(i+5.1))-.5;f-=jitter*.50;
-    float rr2=dot(f,f),sz=mix(58.,178.,h2(i+9.1));
+    float r2=dot(f,f),sz=mix(58.,178.,h2(i+9.1));
     vec3 tint=mix(vec3(.48,.66,1.),vec3(1.,.78,.50),h2(i+2.8));
-    return step(.990,k)*exp(-r2*r)sz)*tint*mix(.18,1.35,h2(i+6.))*twinkle;
+    return step(.990,k)*exp(-r2*sz)*tint*mix(.18,1.35,h2(i+6.))*twinkle;
 }
 vec3 snPoint(vec3 ro,vec3 rd,vec3 p,vec3 tint,float pixel,float pulse){
     vec3 a=p-ro;float t=max(0.,dot(a,rd));vec3 d=a-rd*t;float r=length(d);
