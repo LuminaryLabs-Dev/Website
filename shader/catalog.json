@@ -3802,7 +3802,7 @@
       "parametric",
       "approximation"
     ],
-    "description": "Eight projected Hopf circles rotate as a linked copper-and-teal sculpture, with analytic circle reconstruction and approximate screen-space tube shading and occlusion.",
+    "description": "Ten stereographically projected Hopf fibers form a linked copper-and-teal sculpture, using exact circle geometry, depth-aware tube shading, and traveling highlights.",
     "dimension": "3d",
     "complexity": "intermediate",
     "motion": "continuous",
