@@ -1,57 +1,57 @@
-// Penumbral Theatre: a finite warm source reveals three distinct forms through soft shadow.
+// Penumbral Theatre: a finite amber source stages three suspended forms over a field of soft shadow.
 float sdRoundBox2(vec2 p,vec2 b,float r){vec2 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float sdEllipse2(vec2 p,vec2 r){vec2 q=p/max(r,vec2(.0001));return (length(q)-1.)*min(r.x,r.y);}
 float sdDiamond2(vec2 p,vec2 r){return (abs(p.x)/r.x+abs(p.y)/r.y-1.)*min(r.x,r.y)*.72;}
-float shadowVisibility(vec2 p,vec2 light,vec2 c0,vec2 c1,vec2 c2,mat2 r0,mat2 r1,mat2 r2,float h0,float h1,float h2,float lightHeight,int samples,float sourceRadius){
- float visible=0.;
- for(int s=0;s<20;s++){
-  if(s>=samples)break;
-  float k=float(s),a=k*2.39996323;
-  vec2 emitter=light+vec2(cos(a),sin(a))*sqrt((k+.5)/float(samples))*sourceRadius;
-  vec2 q0=mix(p,emitter,h0/lightHeight)-c0;
-  vec2 q1=mix(p,emitter,h1/lightHeight)-c1;
-  vec2 q2=mix(p,emitter,h2/lightHeight)-c2;
-  float v0=smoothstep(-.0025,.0025,sdEllipse2(r0*q0,vec2(.105,.145)));
-  float v1=smoothstep(-.0025,.0025,sdRoundBox2(r1*q1,vec2(.080,.125),.035));
-  float v2=smoothstep(-.0025,.0025,sdDiamond2(r2*q2,vec2(.125,.145)));
-  visible+=v0*v1*v2;
- }
- return visible/float(samples);
-}
+float diskVisibility(float d,float radius){float x=clamp(d/max(radius,.0001),-1.,1.);return .5+(asin(x)+x*sqrt(max(0.,1.-x*x)))/PI;}
+float projectedEllipseVisibility(vec2 p,vec2 light,vec2 center,mat2 rotation,float h,float lightHeight,float sourceRadius){float s=1.-h/lightHeight;vec2 shadowCenter=(center-(h/lightHeight)*light)/s;float d=sdEllipse2(rotation*((p-shadowCenter)*s),vec2(.105,.145))/s;return diskVisibility(d,sourceRadius*h/max(lightHeight-h,.0001));}
+float projectedRoundBoxVisibility(vec2 p,vec2 light,vec2 center,mat2 rotation,float h,float lightHeight,float sourceRadius){float s=1.-h/lightHeight;vec2 shadowCenter=(center-(h/lightHeight)*light)/s;float d=sdRoundBox2(rotation*((p-shadowCenter)*s),vec2(.080,.125),.035)/s;return diskVisibility(d,sourceRadius*h/max(lightHeight-h,.0001));}
+float projectedDiamondVisibility(vec2 p,vec2 light,vec2 center,mat2 rotation,float h,float lightHeight,float sourceRadius){float s=1.-h/lightHeight;vec2 shadowCenter=(center-(h/lightHeight)*light)/s;float d=sdDiamond2(rotation*((p-shadowCenter)*s),vec2(.125,.145))/s;return diskVisibility(d,sourceRadius*h/max(lightHeight-h,.0001));}
+vec2 roundBoxNormal(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+vec2(r);vec2 g=max(q,vec2(0.))*sign(p);if(q.x<=0.&&q.y<=0.)g=q.x>q.y?vec2(sign(p.x),0.):vec2(0.,sign(p.y));return normalize(g+vec2(.00001));}
 void mainImage(out vec4 color,in vec2 pixel){
  vec2 p=uvp(pixel);float t=uTime*.35,aspect=uResolution.x/uResolution.y;
+ float detail=mix(.45,1.,clamp(uQuality,0.,1.));
  float spread=clamp(aspect/1.3,.72,1.35);
- vec2 light=vec2(.62*sin(t*.88),.68+.065*sin(t*.50+1.1));
- vec2 c0=vec2(-.52*spread,-.15+.025*sin(t*.60));
- vec2 c1=vec2(.00,-.08+.018*sin(t*.45+1.2));
- vec2 c2=vec2(.52*spread,-.14+.03*sin(t*.55+2.1));
- float a0=.09*sin(t*.48),a1=.07*sin(t*.42+1.),a2=-.10*sin(t*.50+2.);
+ vec2 light=vec2(.66*sin(t*.88),.68+.070*sin(t*.50+1.1));
+ vec2 c0=vec2(-.52*spread+.014*sin(t*.39),-.15+.032*sin(t*.60));
+ vec2 c1=vec2(.008*sin(t*.31+1.),-.08+.026*sin(t*.45+1.2));
+ vec2 c2=vec2(.52*spread+.016*sin(t*.34+2.),-.14+.036*sin(t*.55+2.1));
+ float a0=.11*sin(t*.48),a1=.085*sin(t*.42+1.),a2=-.12*sin(t*.50+2.);
  mat2 r0=rot(-a0),r1=rot(-a1),r2=rot(-a2);
- float h0=.40,h1=.47,h2=.42,lightHeight=1.08,sourceRadius=.074;
- int samples=uQuality>.5?20:10;
- float visibility=shadowVisibility(p,light,c0,c1,c2,r0,r1,r2,h0,h1,h2,lightHeight,samples,sourceRadius);
- float shadow=1.-visibility,penumbra=4.*visibility*shadow;
- float stageWidth=.88*max(1.,aspect),stageHeight=.88*max(1.,1./aspect);
+ float height0=.40,height1=.47,height2=.42,lightHeight=1.08,sourceRadius=.078;
+ float v0=projectedEllipseVisibility(p,light,c0,r0,height0,lightHeight,sourceRadius);
+ float v1=projectedRoundBoxVisibility(p,light,c1,r1,height1,lightHeight,sourceRadius);
+ float v2=projectedDiamondVisibility(p,light,c2,r2,height2,lightHeight,sourceRadius);
+ float visibility=v0*v1*v2,shadow=1.-visibility;
+ float penumbra=max(4.*v0*(1.-v0),max(4.*v1*(1.-v1),4.*v2*(1.-v2)));
+ float stageWidth=.90*max(1.,aspect),stageHeight=.90*max(1.,1./aspect);
  float frameCoord=max(abs(p.x)/stageWidth,abs(p.y)/stageHeight);
- float inside=1.-smoothstep(.988,1.012,frameCoord);
- float dist=length((p-light)*vec2(.88,1.));
- float falloff=1./(1.+dist*dist*2.7);
- float wash=exp(-dist*dist*.62);
- vec3 backdrop=vec3(.005,.008,.016);
- vec3 c=vec3(.018,.024,.038)+vec3(.78,.44,.24)*(.18+.82*falloff)+vec3(.10,.055,.035)*wash*.10;
- c*=1.-shadow*.72;
- c+=vec3(.095,.035,.082)*penumbra*.30;
- float gx=abs(fract(p.x*8.)-.5),gy=abs(fract(p.y*8.)-.5);
- float line=max(1.-smoothstep(0.,fwidth(p.x*8.)*1.2,gx),1.-smoothstep(0.,fwidth(p.y*8.)*1.2,gy));
- c+=vec3(.105,.073,.056)*line*.23;
- float ringPhase=abs(fract(length(p-light)*3.5)-.5);
- float rings=1.-smoothstep(.0,.012,ringPhase);
- c+=vec3(.16,.085,.043)*rings*.032;
- float vignette=1.-.20*smoothstep(.45,2.15,length(p*vec2(.62,.82)));
- c*=vignette;
- c=mix(backdrop,c,inside);
- float frameLine=1.-smoothstep(.0025,.010,abs(frameCoord-1.));
- c+=vec3(.40,.22,.11)*frameLine*.19;
+ float inside=1.-smoothstep(.992,1.012,frameCoord);
+ float dist=length((p-light)*vec2(.90,1.));
+ float falloff=1./(1.+dist*dist*2.55);
+ float wash=exp(-dist*dist*.88);
+ float pulse=.955+.045*sin(t*.38+.4);
+ vec3 backdrop=vec3(.003,.006,.014);
+ vec3 stage=vec3(.008,.016,.032)+vec3(.40,.19,.085)*(.075+.72*falloff)*pulse;
+ stage+=vec3(.10,.045,.025)*wash*.16;
+ stage=mix(stage,vec3(.006,.014,.032),shadow*.64);
+ stage+=vec3(.15,.065,.030)*penumbra*.19;
+ float radius=length((p-light)*vec2(.90,1.));
+ float ringA=exp(-pow((radius-.205)/.008,2.));
+ float ringB=exp(-pow((radius-.355)/.012,2.));
+ stage+=vec3(.22,.095,.038)*(ringA*.038+ringB*.016)*wash;
+ float gx=abs(fract(p.x*9.)-.5),gy=abs(fract(p.y*9.)-.5);
+ float aaX=max(fwidth(p.x*9.)*1.1,.0005),aaY=max(fwidth(p.y*9.)*1.1,.0005);
+ float minor=max(1.-smoothstep(0.,aaX,gx),1.-smoothstep(0.,aaY,gy));
+ float mx=abs(fract(p.x*3.)-.5),my=abs(fract(p.y*3.)-.5);
+ float major=max(1.-smoothstep(0.,max(fwidth(p.x*3.)*1.1,.0005),mx),1.-smoothstep(0.,max(fwidth(p.y*3.)*1.1,.0005),my));
+ stage+=vec3(.028,.047,.078)*minor*.18*detail+vec3(.12,.075,.040)*major*.13;
+ float vignette=1.-.24*smoothstep(.55,2.10,length(p*vec2(.68,.84)));
+ stage*=vignette;
+ stage*=1.-smoothstep(.74,.99,frameCoord)*.23;
+ vec3 c=mix(backdrop,stage,inside);
+ float outerRail=1.-smoothstep(.0025,.010,abs(frameCoord-1.));
+ float innerRail=1.-smoothstep(.0025,.008,abs(frameCoord-.972));
+ c+=vec3(.46,.27,.12)*outerRail*.26+vec3(.17,.12,.075)*innerRail*.23;
  float d0=sdEllipse2(r0*(p-c0),vec2(.105,.145));
  float d1=sdRoundBox2(r1*(p-c1),vec2(.080,.125),.035);
  float d2=sdDiamond2(r2*(p-c2),vec2(.125,.145));
@@ -59,28 +59,47 @@ void mainImage(out vec4 color,in vec2 pixel){
   float d=i==0?d0:(i==1?d1:d2);
   vec2 local=i==0?r0*(p-c0):(i==1?r1*(p-c1):r2*(p-c2));
   vec2 center=i==0?c0:(i==1?c1:c2);
-  float edge=max(.0015,fwidth(d)*.8);
+  float h=i==0?height0:(i==1?height1:height2);
+  float edge=max(.0012,fwidth(d)*.75);
   float body=1.-smoothstep(-edge,edge,d);
-  float rim=exp(-abs(d)*82.);
-  vec2 n=i==0?normalize(local/vec2(.105,.145)+vec2(.0001)):(i==1?normalize(local+vec2(.0001)):normalize(vec2(sign(local.x+.0001),sign(local.y+.0001))));
-  vec2 toLight=normalize(light-center);
-  float facing=sat(dot(n,toLight)*.5+.5);
-  vec3 material=i==0?vec3(.105,.050,.064):(i==1?vec3(.105,.070,.043):vec3(.035,.075,.100));
-  float glint=pow(sat(dot(n,toLight)),12.);
-  float inner=exp(-dot(local*vec2(5.5,4.2),local*vec2(5.5,4.2)));
-  vec3 lit=material*(.38+.82*facing)+vec3(.38,.21,.095)*rim*(.16+.70*facing)+vec3(.34,.25,.16)*glint*.22+vec3(.055,.027,.016)*inner;
+  float bevel=exp(-abs(d)*78.);
+  vec2 n2=i==0?normalize(local/vec2(.105*.105,.145*.145)+vec2(.00001)):(i==1?roundBoxNormal(local,vec2(.080,.125),.035):normalize(vec2(sign(local.x+.0001)/.125,sign(local.y+.0001)/.145)));
+  vec3 n=normalize(vec3(n2*bevel*.44,.94));
+  vec3 l=normalize(vec3(light-center,lightHeight-h));
+  vec3 v=vec3(0.,0.,1.);
+  vec3 halfVector=normalize(l+v);
+  float ndl=max(dot(n,l),0.);
+  float diffuse=.34+.78*ndl;
+  float spec=pow(max(dot(n,halfVector),0.),32.);
+  float fres=pow(1.-max(dot(n,v),0.),4.);
+  vec3 material=i==0?vec3(.145,.045,.070):(i==1?vec3(.185,.112,.052):vec3(.040,.115,.175));
+  vec3 edgeColor=i==0?vec3(.82,.28,.20):(i==1?vec3(1.,.66,.27):vec3(.26,.76,.98));
+  float textureField=i==0?sin(length(local)*185.):(i==1?cos(local.y*145.):sin((local.x+local.y)*82.));
+  vec3 lit=material*diffuse+edgeColor*bevel*(.075+.32*ndl);
+  lit+=vec3(1.,.80,.56)*spec*.30+edgeColor*fres*.085;
+  lit*=1.+textureField*.014*detail;
+  float glint=exp(-pow((local.x+.028)/.018,2.)-pow((local.y-.045)/.075,2.));
+  if(i==0)lit+=vec3(1.,.44,.27)*glint*.13;
   c=mix(c,lit,body);
-  c+=vec3(.48,.26,.13)*rim*(1.-body)*.026;
+  c+=edgeColor*bevel*(1.-body)*.018;
  }
- vec2 panelLocal=rot(-.08*sin(t*.2))*(p-light);
- float panel=sdRoundBox2(panelLocal,vec2(.095,.022),.018);
- float panelMask=1.-smoothstep(-.003,.003,panel);
- float halo=exp(-dot((p-light)*vec2(1.1,1.),(p-light)*vec2(1.1,1.))*46.);
- c+=vec3(1.,.46,.17)*halo*.22;
- c=mix(c,vec3(1.,.82,.57),panelMask);
- float panelRim=exp(-abs(panel)*110.);
- c+=vec3(1.,.70,.39)*panelRim*.12;
- float grain=noise2(pixel*.52+vec2(t*.02,0.))-.5;
- c+=vec3(.012,.009,.008)*grain;
+ vec2 emitterLocal=rot(-.08*sin(t*.2))*(p-light);
+ float housing=sdRoundBox2(emitterLocal,vec2(.116,.036),.018);
+ float face=sdRoundBox2(emitterLocal,vec2(.089,.012),.009);
+ float housingMask=1.-smoothstep(-.003,.003,housing);
+ float faceMask=1.-smoothstep(-.002,.002,face);
+ float halo=exp(-dot((p-light)*vec2(1.1,1.),(p-light)*vec2(1.1,1.))*38.);
+ c+=vec3(1.,.40,.12)*halo*.31;
+ c=mix(c,vec3(.105,.062,.035),housingMask);
+ c+=vec3(.55,.32,.14)*exp(-abs(housing)*115.)*.24;
+ c=mix(c,vec3(1.,.85,.63),faceMask);
+ c+=vec3(1.,.73,.42)*exp(-abs(face)*130.)*.16;
+ float endcap0=1.-smoothstep(.004,.009,length(emitterLocal-vec2(-.103,0.)));
+ float endcap1=1.-smoothstep(.004,.009,length(emitterLocal-vec2(.103,0.)));
+ c=mix(c,vec3(.38,.22,.10),max(endcap0,endcap1)*housingMask*.75);
+ float dust=star(p*vec2(24.,28.));
+ c+=vec3(1.,.58,.28)*dust*exp(-dist*dist*2.)*.10;
+ float grain=(noise2(pixel*.52+vec2(t*.02,0.))-.5)*mix(.30,.62,clamp(uQuality,0.,1.));
+ c+=vec3(.008,.010,.015)*grain;
  color=vec4(clamp(c,0.,1.),1.);
 }
