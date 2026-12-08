@@ -1,64 +1,125 @@
-// Velvet Theatre — sculpted crimson velvet, gilt braid and a warm stage reveal.
+// Velvet Theatre — cinematic crimson drapery, gilt rosettes and a warm, breathing stage reveal.
 float theatreEdge(float y,float t,float aspect){
- float fit=mix(.305,.415,smoothstep(.55,1.65,aspect));
- return fit+.052*sin(t*.20-.35)+.022*sin(y*2.35+t*.14);
+ float fit=mix(.315,.425,smoothstep(.55,1.65,aspect));
+ float openBreath=.014*sin(t*.16-.35)+.006*sin(t*.071+.8);
+ return fit+.043*sin(t*.15-.42)+openBreath+.016*sin(y*1.92+t*.12);
 }
 void mainImage(out vec4 color,in vec2 pixel){
  vec2 p=uvp(pixel);float t=uTime;float aspect=uResolution.x/uResolution.y;
  float yExtent=uResolution.y/min(uResolution.x,uResolution.y);
  vec2 q=vec2(p.x,p.y/yExtent);float x=abs(p.x);
- float edge=theatreEdge(q.y,t,aspect);float aa=1.25/min(uResolution.x,uResolution.y);
- vec3 c=vec3(.0035,.004,.012);
+ float edge=theatreEdge(q.y,t,aspect);
+ float edgeY=.016*1.92*cos(q.y*1.92+t*.12);
+ float aa=1.25/min(uResolution.x,uResolution.y);
+ vec3 c=vec3(.0032,.0035,.010);
  float recess=max(0.,1.-p.x*p.x*1.8-(q.y+.08)*(q.y+.08)*2.0);recess*=recess;
- c+=recess*vec3(.10,.041,.017);
+ c+=recess*vec3(.085,.034,.014);
  float portalX=max(.10,edge-.072);
- float pillar=(1.-smoothstep(.012,.038,abs(x-portalX)))*smoothstep(-.50,.68,q.y);
- c+=pillar*vec3(.13,.052,.014);
- float archY=.86-.15*(x/portalX)*(x/portalX);
- float arch=(1.-smoothstep(.009,.028,abs(q.y-archY)))*step(x,portalX);
- c+=arch*vec3(.23,.098,.022);
- float beamWidth=.07+.32*max(0.,.92-q.y);
- float beam=(1.-smoothstep(beamWidth,beamWidth*1.8,abs(p.x)))*smoothstep(-.58,.72,q.y);
- c+=beam*vec3(.17,.105,.041)*(.92+.08*sin(q.y*8.+t*.12));
- float floorMask=1.-smoothstep(-.565,-.535,q.y);
+ float portalMask=1.-smoothstep(portalX-.012,portalX+.012,x);
+ float atmosphere=.5+.5*sin(p.x*7.4+q.y*4.8+t*.026)*sin(q.y*8.1-p.x*2.2-t*.019);
+ float backFold=.5+.5*cos(p.x*31.0+.32*sin(q.y*2.4+t*.05));
+ vec3 backdrop=mix(vec3(.010,.009,.020),vec3(.043,.018,.012),smoothstep(-.82,.72,q.y));
+ backdrop*=.83+.12*backFold+.05*(atmosphere-.5);
+ float backX=p.x/.39;
+ backdrop+=vec3(.026,.010,.004)*exp(-1.7*backX*backX)*(.76+.24*atmosphere);
+ c=mix(c,backdrop,portalMask);
+ float pillar=(1.-smoothstep(.010,.036,abs(x-portalX)))*smoothstep(-.50,.68,q.y);
+ c+=pillar*vec3(.15,.059,.016);
+ float archY=.855-.145*(x/portalX)*(x/portalX);
+ float archD=abs(q.y-archY);
+ float archOuter=(1.-smoothstep(.018,.046,archD))*step(x,portalX);
+ float archInner=(1.-smoothstep(.006,.016,abs(q.y-(archY-.025))))*step(x,portalX);
+ float archGlint=(1.-smoothstep(.002,.007,abs(q.y-(archY+.012))))*step(x,portalX);
+ c+=archOuter*vec3(.16,.062,.016)+archInner*vec3(.34,.16,.045)+archGlint*vec3(.16,.075,.020);
+ // A soft-edged spotlight cone, a restrained source bloom and slow lamp breathing.
+ float spotX=.015*sin(t*.085-.4);
+ float depth=sat((.92-q.y)/1.85);
+ float beamWidth=mix(.092,.305,depth);
+ float beamX=(p.x-spotX)/beamWidth;
+ float shaft=exp(-2.15*beamX*beamX);
+ float beamMask=smoothstep(-.86,-.55,q.y)*(1.-smoothstep(.78,.97,q.y));
+ float beam=shaft*beamMask*(.90+.10*atmosphere)*(.965+.035*sin(t*.42));
+ c+=beam*vec3(.185,.108,.048);
+ float sourceX=(p.x-spotX)/.165,sourceY=(q.y-.89)/.19;
+ float sourceGlow=exp(-1.55*sourceX*sourceX-2.0*sourceY*sourceY);
+ c+=sourceGlow*vec3(.18,.105,.046);
+ // Stage boards, a warm elliptical pool and a restrained lacquer reflection.
+ float floorMask=1.-smoothstep(-.585,-.535,q.y);
  vec2 floorUV=vec2(p.x/max(.12,-q.y+.18),1./max(.12,-q.y+.18));
- float plank=1.-smoothstep(.008,.022,abs(fract(floorUV.x*8.)-.5));
- float grain=.5+.5*sin(floorUV.y*52.+floorUV.x*9.);
- vec3 wood=vec3(.042,.017,.007)*(1.+.42*grain);
- wood*=1.-.42*plank;
- float poolLen=length(vec2(p.x/.49,(q.y+.705)/.115));
- float pool=1.-smoothstep(.66,1.12,poolLen);
- wood+=pool*vec3(.29,.145,.050);
+ float plank=1.-smoothstep(.006,.020,abs(fract(floorUV.x*8.)-.5));
+ float grain=.5+.5*sin(floorUV.y*49.+floorUV.x*11.);
+ float woodNoise=.5+.5*sin(floorUV.x*11.+floorUV.y*3.2)*sin(floorUV.y*7.2-floorUV.x*2.1);
+ vec3 wood=vec3(.036,.014,.006)*(1.+.32*grain+.10*(woodNoise-.5));
+ wood*=1.-.36*plank;
+ float poolX=p.x/.49,poolY=(q.y+.705)/.115;
+ float poolD=poolX*poolX+poolY*poolY;
+ float pool=1.-smoothstep(.36,1.21,poolD);
+ wood+=pool*vec3(.30,.15,.057);
+ float reflectX=p.x/.28,reflectY=(q.y+.59)/.105;
+ float reflection=exp(-1.8*reflectX*reflectX-2.0*reflectY*reflectY);
+ wood+=reflection*vec3(.14,.068,.023);
  c=mix(c,wood,floorMask);
- float dust=star(vec2(p.x*28.,q.y*31.)+vec2(t*.061,-t*.12));
- c+=dust*beam*vec3(.66,.42,.16)*(1.-floorMask);
- // Analytic curtain displacement; the gradient supplies the velvet fold normals.
+ // Sparse drifting motes retain stable identities while moving through the beam.
+ float dustA=star(vec2(p.x*28.,q.y*31.)+vec2(t*.061,-t*.12));
+ float dustB=star(vec2(p.x*43.,q.y*19.)+vec2(-t*.037,t*.052));
+ float mote=max(0.,atmosphere-.73);
+ float moteGlow=mote*mote*.42;
+ c+=(dustA*.72+dustB*.38+moteGlow)*beam*vec3(.70,.46,.20)*(1.-floorMask);
+ // Differentiable, multi-harmonic pleats with the full surface gradient.
  float cloth=smoothstep(edge-aa,edge+aa,x);
  float lx=x-edge;
- float warp=sin(q.y*2.35+t*.14);
- float phase=lx*30.0+.74*warp+.12*sin(q.y*5.7-t*.22);
- float fold=sin(phase),foldCos=cos(phase);
- float fineFold=sin(phase*2.0);
- float hx=30.0*.050*foldCos;
- float hy=.050*foldCos*(.74*2.35*cos(q.y*2.35+t*.14)-.12*5.7*sin(q.y*5.7-t*.22));
+ float pleats=28.0+1.4*sin(q.y*1.45+t*.08);
+ float pleatsY=2.03*cos(q.y*1.45+t*.08);
+ float amplitude=.042+.009*sin(q.y*1.8+t*.12);
+ float amplitudeY=.0162*cos(q.y*1.8+t*.12);
+ float phase=lx*pleats+.68*sin(q.y*2.1+t*.13)+.16*sin(q.y*5.4-t*.17)+.045*sin(q.y*11.0+t*.08);
+ float phaseY=-pleats*edgeY+lx*pleatsY+.68*2.1*cos(q.y*2.1+t*.13)+.16*5.4*cos(q.y*5.4-t*.17)+.045*11.0*cos(q.y*11.0+t*.08);
+ float wave=sin(phase)+.20*sin(2.0*phase+.45)+.06*sin(3.0*phase-.8);
+ float waveD=cos(phase)+.40*cos(2.0*phase+.45)+.18*cos(3.0*phase-.8);
+ float hx=amplitude*waveD*pleats;
+ float hy=amplitude*waveD*phaseY+amplitudeY*wave;
  vec3 n=normalize(vec3(-sign(p.x)*hx,-hy,1.));
+ vec3 tangent=normalize(vec3(0.,1.,hy));
  vec3 l=normalize(vec3(-.56,.78,.78));vec3 v=vec3(0.,0.,1.);
- float ndl=max(0.,dot(n,l)),ndv=max(.035,dot(n,v));
+ vec3 h=normalize(l+v);
+ float ndl=max(0.,dot(n,l)),ndv=max(.035,dot(n,v)),ndh=max(0.,dot(n,h));
  float grazing=1.-ndv;grazing*=grazing;
- float retro=max(0.,dot(reflect(-l,n),v));retro*=retro;retro*=retro;
- float ridge=.5+.5*fold;
- float sculpt=.025+.975*ridge*ridge;
- float velvetLight=.18+.78*ndl+.34*grazing*(.25+.75*ndl);
- float weave=1.;
- if(uQuality>.75){float w=noise2(vec2(lx*205.,q.y*158.));weave=.94+.12*w;}
- vec3 velvet=mix(vec3(.005,.0004,.0025),vec3(.49,.006,.043),sculpt);
- velvet*=velvetLight*weave;
- velvet+=vec3(.15,.012,.041)*grazing+vec3(.12,.020,.041)*retro;
- velvet+=vec3(.025,.0025,.010)*max(0.,fineFold)*(.55+.45*ndl);
+ float ridge=.5+.5*sin(phase);
+ float pileBase=max(.015,.5+.5*wave);
+ float pile=pileBase*sqrt(sqrt(pileBase));
+ float anisBase=max(0.,1.-abs(dot(tangent,h)));
+ float anis2=anisBase*anisBase,anis4=anis2*anis2;
+ float ndh2=ndh*ndh,ndh4=ndh2*ndh2;
+ float anis=anis4*ndh4*ndh;
+ float retroBase=max(0.,dot(reflect(-l,n),v));
+ float retro2=retroBase*retroBase,retro4=retro2*retro2,retro8=retro4*retro4;
+ float retro=retro8*retro4;
+ float velvetLight=.17+.74*ndl+.30*grazing*(.28+.72*ndl);
+ float fiber=1.;
+ if(uQuality>.75){
+  float nap=noise2(vec2(lx*168.+q.y*2.4,q.y*220.));
+  float thread=.5+.5*sin(lx*228.+q.y*7.0)*sin(q.y*302.-lx*3.5);
+  fiber=.93+.12*nap+.035*thread;
+ }
+ vec3 base=mix(vec3(.0035,.00022,.0016),vec3(.38,.0038,.030),pile);
+ vec3 velvet=base*velvetLight*fiber;
+ velvet+=vec3(.16,.013,.044)*grazing+vec3(.18,.026,.060)*anis+vec3(.12,.016,.040)*retro;
+ velvet+=vec3(.028,.0023,.011)*max(0.,wave)*(.45+.55*ndl);
+ velvet*=.90+.10*ridge;
  c=mix(c,velvet,cloth);
- // Woven gold valance and raised inner-edge piping.
+ // Scalloped velvet valance, raised gold braid and a fine lower cord.
+ float swagPhase=p.x*7.6+t*.035;
+ float swagY=.792+.030*cos(swagPhase);
+ float swagRidge=.5+.5*cos(swagPhase);
+ float swag=(1.-smoothstep(.052,.078,abs(q.y-swagY)))*cloth;
+ float swagShade=swagRidge*sqrt(sqrt(max(0.,swagRidge)));
+ vec3 swagRed=mix(vec3(.043,.0012,.008),vec3(.145,.0048,.020),swagShade);
+ swagRed*=.88+.12*cos((q.y-swagY)*32.);
+ c=mix(c,swagRed,swag);
+ float swagCord=(1.-smoothstep(.003,.009,abs(q.y-(swagY-.057))))*cloth;
+ c+=swagCord*vec3(.32,.13,.029);
  float valanceY=.842+.032*cos(p.x*2.55+t*.04);
- float band=(1.-smoothstep(.012,.031,abs(q.y-valanceY)))*cloth;
+ float band=(1.-smoothstep(.010,.029,abs(q.y-valanceY)))*cloth;
  float thread=.5+.5*sin(p.x*132.+q.y*18.);
  float diamond=.5+.5*sin(p.x*74.+q.y*52.);
  vec3 gold=vec3(.28,.116,.022)+vec3(.22,.115,.026)*thread+vec3(.10,.052,.010)*diamond;
@@ -70,5 +131,21 @@ void mainImage(out vec4 color,in vec2 pixel){
  c+=pipe*vec3(.40,.18,.039)*.78+bead*vec3(.23,.10,.020);
  float hem=(1.-smoothstep(.008,.022,abs(q.y+.975)))*cloth;
  c+=hem*vec3(.085,.011,.016);
+ // Six-petal gilt rosettes, braided ties and short hanging tassels.
+ float tieY=-.29+.025*sin(t*.12);
+ float tieX=edge+.105;
+ vec2 tieV=vec2(x-tieX,(q.y-tieY)*.86);
+ float tieD2=dot(tieV,tieV);
+ float tieCos2=(tieV.x*tieV.x-tieV.y*tieV.y)/max(.000001,tieD2);
+ float tieCos6=4.0*tieCos2*tieCos2*tieCos2-3.0*tieCos2;
+ float petalR=.018+.0045*tieCos6;
+ float petals=(1.-smoothstep(.000055,.00020,abs(tieD2-petalR*petalR)))*cloth;
+ float center=(1.-smoothstep(.000016,.00010,tieD2))*cloth;
+ float outerRing=(1.-smoothstep(.00004,.00017,abs(tieD2-.000676)))*cloth;
+ float tieCord=(1.-smoothstep(.0025,.006,abs(x-(tieX+.006*sin((q.y-tieY)*10.))))) * smoothstep(tieY-.20,tieY-.18,q.y) * (1.-smoothstep(tieY-.055,tieY-.035,q.y))*cloth;
+ vec2 tasselV=vec2(x-tieX,q.y-(tieY-.205));
+ float tasselHead=(1.-smoothstep(.000036,.000144,dot(tasselV,tasselV)))*cloth;
+ c+=petals*vec3(.40,.17,.038)+center*vec3(.58,.30,.085)+outerRing*vec3(.20,.075,.015);
+ c+=tieCord*vec3(.22,.085,.018)+tasselHead*vec3(.30,.12,.025);
  color=vec4(tone(c),1.);
 }
