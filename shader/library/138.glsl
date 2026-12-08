@@ -1,68 +1,129 @@
-vec2 complexMul(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}
+// Seahorse Filigree — P03
+// Final candidate: a closer, quieter seahorse-valley study with six orbit traps,
+// distance-estimated nacre edges, and a deterministic 60-second harmonic motion cycle.
+void mainImage(out vec4 color, in vec2 pixel) {
+    const float TAU = 6.28318530718;
+    float phase = TAU * uTime / 60.0;
+    float aspect = uResolution.x / max(1.0, uResolution.y);
+    float portrait = 1.0 - smoothstep(0.78, 1.28, aspect);
 
-void mainImage(out vec4 color,in vec2 pixel){
-    float t=uTime;
-    float aspect=uResolution.x/max(1.,uResolution.y);
-    float portrait=1.-smoothstep(.78,1.28,aspect);
-    vec2 focus=vec2(mix(.10,-.01,portrait),mix(.07,.33,portrait));
-    vec2 p=uvp(pixel)-focus;
-    float zoom=.0024*exp(.11*sin(t*.22));
-    p=rot(.025*sin(t*.11))*p;
-    vec2 center=vec2(-.743643887,.131825904)+vec2(.000012*sin(t*.13),.000010*cos(t*.17));
-    vec2 c=center+p*zoom;
-    vec2 z=vec2(0.),dz=vec2(0.);
-    float m=0.,iterations=0.;
-    float trapRing=10.,trapCross=10.,trapPetal=10.,trapKnot=10.;
-    float ringRadius=.66+.008*sin(t*.22);
-    float ringRadius2=ringRadius*ringRadius;
-    int limit=uQuality<.5?64:112;
-    for(int i=0;i<112;i++){
-        if(i>=limit)break;
-        dz=2.*complexMul(z,dz)+vec2(1.,0.);
-        z=complexMul(z,z)+c;
-        m=dot(z,z);
-        trapRing=min(trapRing,abs(m-ringRadius2));
-        trapCross=min(trapCross,abs(z.x*z.y));
-        trapPetal=min(trapPetal,abs(z.x*z.x-z.y*z.y));
-        trapKnot=min(trapKnot,abs(z.x*z.y*(z.x-z.y)*(z.x+z.y)));
-        iterations=float(i)+1.;
-        if(m>64.)break;
+    vec2 p = uvp(pixel);
+    vec2 focus = mix(vec2(0.035, -0.035), vec2(-0.018, 0.095), portrait);
+    p -= focus;
+    p *= vec2(mix(1.0, 0.96, portrait), mix(1.0, 1.02, portrait));
+    p = rot(0.018 * sin(phase) + 0.006 * cos(phase)) * p;
+
+    // The exact seahorse-valley center remains the mathematical anchor.
+    // A restrained breathing zoom and harmonic drift form a seamless 60s cycle.
+    float zoom = 0.00130 * exp(0.055 * sin(phase) + 0.020 * cos(phase));
+    vec2 center = vec2(-0.743643887, 0.131825904)
+                + vec2(0.000009 * sin(phase), 0.000008 * cos(phase) + 0.000003 * sin(2.0*phase));
+    vec2 c = center + p * zoom;
+
+    vec2 z = vec2(0.0);
+    vec2 dz = vec2(0.0);
+    float m = 0.0;
+    float iterations = 0.0;
+    float trapRing = 10.0;
+    float trapCross = 10.0;
+    float trapPetal = 10.0;
+    float trapKnot = 10.0;
+    float trapLobe = 10.0;
+    float trapCubic = 10.0;
+    float ringRadius = 0.675 + 0.004 * sin(2.0*phase + 0.35) + 0.002 * cos(phase);
+    float ringRadius2 = ringRadius * ringRadius;
+    int limit = uQuality < 0.5 ? 80 : 112;
+
+    for (int i = 0; i < 112; i++) {
+        if (i >= limit) break;
+        float oldX = z.x;
+        float oldY = z.y;
+        float oldDx = dz.x;
+        float oldDy = dz.y;
+        dz = vec2(2.0*(oldX*oldDx - oldY*oldDy) + 1.0,
+                  2.0*(oldX*oldDy + oldY*oldDx));
+        z = vec2(oldX*oldX - oldY*oldY, 2.0*oldX*oldY) + c;
+        float x2 = z.x*z.x;
+        float y2 = z.y*z.y;
+        float xy = z.x*z.y;
+        float x2MinusY2 = x2 - y2;
+        m = x2 + y2;
+        float cubicReal = z.x * (x2 - 3.0*y2);
+
+        // Orbit traps are complementary projections of the same complex orbit.
+        trapRing = min(trapRing, abs(m - ringRadius2));
+        trapCross = min(trapCross, abs(xy));
+        trapPetal = min(trapPetal, abs(x2MinusY2));
+        trapKnot = min(trapKnot, abs(xy*x2MinusY2));
+        trapLobe = min(trapLobe, abs(m - 0.42));
+        trapCubic = min(trapCubic, abs(cubicReal - 0.24));
+        iterations = float(i) + 1.0;
+        if (m > 64.0) break;
     }
-    float radius=sqrt(max(m,1.0001));
-    float smoothIter=iterations;
-    if(m>64.)smoothIter=iterations+1.-log2(max(1.,log2(max(2.,radius))));
-    float distanceEstimate=0.;
-    if(m>64.)distanceEstimate=.5*log(radius)*radius/max(length(dz),1e-7);
-    float pixelWorld=2.*zoom/max(1.,min(uResolution.x,uResolution.y));
-    float distancePixels=distanceEstimate/max(pixelWorld,1e-9);
-    float edgeCore=m>64.?exp(-distancePixels*9.):0.;
-    float edgeHalo=m>64.?exp(-distancePixels*2.):0.;
-    float ringLine=1.-smoothstep(.00025,.003,trapRing);
-    float crossLine=1.-smoothstep(.00004,.0006,trapCross);
-    float petalLine=1.-smoothstep(.00012,.0016,trapPetal);
-    float knotLine=1.-smoothstep(.0000005,.00003,trapKnot);
-    float filigree=clamp(.38*ringLine+.25*crossLine+.22*petalLine+.15*knotLine,0.,1.);
-    float band=.5+.5*cos(smoothIter*.38+filigree*1.1);
-    vec3 abyss=vec3(.005,.013,.026);
-    vec3 ocean=vec3(.014,.065,.085);
-    vec3 deepTeal=vec3(.020,.13,.17);
-    vec3 exterior=mix(abyss,ocean,.28+.38*band)+deepTeal*pow(band,5.)*.20;
-    vec3 interior=abyss+vec3(.004,.020,.030)*filigree;
-    vec3 col=m>64.?exterior:interior;
-    float shimmer=.5+.5*sin(smoothIter*.17+filigree*2.6+t*.25);
-    vec3 edgeColor=mix(vec3(.025,.43,.52),vec3(1.,.61,.25),shimmer);
-    col+=edgeColor*(edgeCore*1.25+edgeHalo*.065);
-    col+=vec3(.92,.48,.20)*ringLine*.23;
-    col+=vec3(.025,.43,.50)*crossLine*.14;
-    col+=vec3(.28,.66,.62)*petalLine*.11;
-    col+=vec3(1.,.82,.55)*knotLine*.17;
-    float engraving=pow(max(0.,.5+.5*cos(smoothIter*.58+filigree)),14.);
-    col+=vec3(.02,.18,.21)*engraving*.035;
-    float haze=exp(-dot(p*.55,p*.55)*1.2);
-    col+=vec3(.004,.018,.030)*haze;
-    float vignette=1.-smoothstep(1.7,3.1,length(p));
-    col*=.88+.12*vignette;
-    col=col/(1.+col);
-    col=pow(max(col,0.),vec3(.68));
-    color=vec4(clamp(col,0.,1.),1.);
+
+    float radius = sqrt(max(m, 1.0001));
+    float smoothIter = iterations;
+    if (m > 64.0) {
+        smoothIter = iterations + 1.0 - log2(max(1.0, log2(max(2.0, radius))));
+    }
+    float distanceEstimate = 0.0;
+    if (m > 64.0) {
+        distanceEstimate = 0.5 * log(radius) * radius / max(length(dz), 1e-7);
+    }
+    float pixelWorld = 2.0 * zoom / max(1.0, min(uResolution.x, uResolution.y));
+    float distancePixels = distanceEstimate / max(pixelWorld, 1e-9);
+    float edgeCore = m > 64.0 ? exp(-distancePixels * 9.0) : 0.0;
+    float edgeHalo = m > 64.0 ? exp(-distancePixels * 1.75) : 0.0;
+
+    // Narrow, fixed orbit-trap widths suppress the long bands without erasing lace.
+    float ringLine = 1.0 - smoothstep(0.000055, 0.00024, trapRing);
+    float crossLine = 1.0 - smoothstep(0.000018, 0.00011, trapCross);
+    float petalLine = 1.0 - smoothstep(0.000055, 0.00036, trapPetal);
+    float knotLine = 1.0 - smoothstep(0.00000016, 0.00000105, trapKnot);
+    float lobeLine = 1.0 - smoothstep(0.00004, 0.00018, trapLobe);
+    float cubicLine = 1.0 - smoothstep(0.000075, 0.00034, trapCubic);
+    float filigree = clamp(0.20*ringLine + 0.20*crossLine + 0.18*petalLine
+                         + 0.20*knotLine + 0.08*lobeLine + 0.14*cubicLine, 0.0, 1.0);
+
+    float band = 0.5 + 0.5*cos(smoothIter*0.29 + filigree*0.85);
+    float contour = 0.5 + 0.5*cos(smoothIter*0.115 + filigree*1.25);
+    vec3 abyss = vec3(0.0015, 0.0050, 0.0120);
+    vec3 midnight = vec3(0.0035, 0.0180, 0.0380);
+    vec3 blue = vec3(0.0080, 0.0430, 0.0780);
+    vec3 teal = vec3(0.0100, 0.0950, 0.1180);
+    vec3 exterior = mix(midnight, blue, 0.24 + 0.44*band);
+    exterior = mix(exterior, teal, 0.16*pow(contour, 2.0));
+    vec3 interior = abyss + vec3(0.0025, 0.0100, 0.0180)*filigree;
+    vec3 col = m > 64.0 ? exterior : interior;
+
+    // The boundary carries the light; orbit accents stay secondary and precise.
+    vec3 nacre = vec3(0.50, 0.82, 0.80);
+    vec3 copper = vec3(0.82, 0.34, 0.15);
+    vec3 champagne = vec3(0.98, 0.73, 0.43);
+    vec3 blueSilver = vec3(0.18, 0.48, 0.62);
+    float shimmer = 0.5 + 0.5*sin(smoothIter*0.12 + filigree*2.2 + phase);
+    vec3 rim = mix(nacre, champagne, smoothstep(0.34, 0.84, shimmer));
+    float interference = 0.5 + 0.5*cos(atan(z.y, z.x)*3.0 + smoothIter*0.16 + phase*2.0);
+    vec3 iridescent = mix(nacre, mix(blueSilver, champagne, interference), 0.34);
+    rim = mix(rim, iridescent, 0.28);
+    col += rim * (edgeCore*1.62 + edgeHalo*0.018);
+    col += copper * ringLine * 0.045;
+    col += nacre * crossLine * 0.145;
+    col += blueSilver * petalLine * 0.105;
+    col += champagne * knotLine * 0.205;
+    col += vec3(0.025, 0.30, 0.37) * lobeLine * 0.028;
+    col += vec3(0.48, 0.74, 0.70) * cubicLine * 0.12;
+
+    float engraving = pow(max(0.0, 0.5 + 0.5*cos(smoothIter*0.47 + filigree*1.3)), 17.0);
+    col += vec3(0.012, 0.085, 0.115) * engraving * 0.06;
+    float pearlFlash = pow(max(0.0, 0.5 + 0.5*cos(smoothIter*0.18 + phase*2.0)), 12.0);
+    col += vec3(0.045, 0.19, 0.22) * pearlFlash * (0.045 + 0.08*filigree);
+
+    float haze = exp(-dot(p*0.46, p*0.46) * 1.05);
+    col += vec3(0.0035, 0.014, 0.024) * haze;
+    float vignette = 1.0 - smoothstep(1.72, 2.95, length(p));
+    col *= 0.91 + 0.09*vignette;
+    col = col / (1.0 + col);
+    col = pow(max(col, 0.0), vec3(0.69));
+    color = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
