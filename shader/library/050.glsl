@@ -49,7 +49,7 @@ void mainImage(out vec4 color,in vec2 px){
     float heat=1.-s.a;
     float scale=max(uResolution.x,uResolution.y)/uStateResolution.x;
     vec2 grad=vec2(dFdx(s.r),dFdy(s.r))*scale*2.;
-    float slope=length(grad),mass=pow(sat(s.r),1.0);
+    float slope=length(grad),mass=pow(sat(s.r),.70);
     vec3 n=normalize(vec3(-grad*3.5,1.));
     vec3 l=normalize(vec3(-.48,.58,.88));
     float diffuse=.22+.78*max(dot(n,l),0.);
