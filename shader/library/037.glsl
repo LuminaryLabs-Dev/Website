@@ -1,32 +1,77 @@
-// Harmonic Ocean — nine coherent harmonic voices with traveling luminous accents.
-float hoPulse(float b,float d){float s=.5+.5*cos(2.*PI*b/d);return s*s*s*s;}
+// Harmonic Ocean — nine phase-locked tidal voices with crisp foam and refracted light.
+float harmonicHeight(float x,float f,float b,float swell,out float slope,out float phase,out float crest,out float bend){
+ float v=(f-1.)/8.;
+ float k=2.28+.225*f;
+ float warp=.105*sin(.76*x-.068*b+f*.17);
+ phase=k*x-b*(.182+.019*f)+f*.70+warp;
+ float phase2=.5*phase+.24*sin(.91*x-.044*b+f*.13);
+ float waveSin=sin(phase),waveCos=cos(phase);
+ float waveSin2=sin(phase2),waveCos2=cos(phase2);
+ float a=.112+.031*(1.-v)+.020*swell;
+ float y=(v-.5)*.88+a*waveSin+.027*waveSin2;
+ float warpSlope=.0798*cos(.76*x-.068*b+f*.17);
+ float k1=k+warpSlope;
+ float k2=.5*k1+.2184*cos(.91*x-.044*b+f*.13);
+ slope=a*k1*waveCos+.027*k2*waveCos2;
+ float c=max(0.,waveCos);float c2=c*c;crest=c2*c2*c2*c;
+ bend=abs(waveSin);
+ return y;
+}
 void mainImage(out vec4 color,in vec2 px){
- vec2 p=2.*px/uResolution-1.;float aspect=uResolution.x/uResolution.y;
- float spread=mix(1.05,1.8,smoothstep(.65,1.8,aspect)),x=p.x*spread;
- float b=uTime*uBpm/60.,pulse=hoPulse(b,1.),swell=hoPulse(b,8.);
+ vec2 p=2.*px/uResolution-1.;
+ float aspect=uResolution.x/uResolution.y;
+ float spread=mix(1.02,1.66,smoothstep(.72,1.82,aspect));
+ float x=p.x*spread;
+ float b=uTime*uBpm/60.;
+ float beatPulse=exp(-5.*fract(b));
  float phrase=.5+.5*cos(PI*b/8.);
- float focus=exp(-.85*dot(p*vec2(.65,1.),p*vec2(.65,1.)));
- vec3 c=vec3(.0008,.002,.008)+focus*vec3(.002,.006,.017);float pxw=2./uResolution.y;
+ float swell=.5+.5*cos(PI*b/4.);
+ float horizon=.56;
+ float horizonGlow=(1.-smoothstep(0.,.22,abs(p.y-horizon)))*(1.-smoothstep(.2,1.9,abs(x)));
+ float depth=1.-smoothstep(-.86,.44,p.y);
+ vec3 col=mix(vec3(.00035,.0009,.0035),vec3(.0015,.0065,.015),smoothstep(-.82,.72,p.y));
+ col+=vec3(.0007,.0034,.0075)*depth;
+ col+=vec3(.003,.016,.026)*horizonGlow;
+ float waterMask=1.-smoothstep(-.72,.12,p.y);
+ float ripple=.5+.5*sin(x*18.5+p.y*14.-b*.58);
+ col+=vec3(.003,.018,.028)*ripple*waterMask*.05;
+ float reflectX=x-.13-.014*sin(b*.13+p.y*2.7);
+ float reflectWidth=.018+.035*(.5+.5*p.y);
+ float reflection=(1.-smoothstep(reflectWidth,reflectWidth*2.2,abs(reflectX)))*smoothstep(-.82,.30,p.y)*(1.-smoothstep(.36,.58,p.y));
+ float shimmer=ripple;
+ col+=vec3(.016,.072,.10)*reflection*(.018+.030*shimmer);
+ float pxw=2./uResolution.y;
+ col+=vec3(.065,.19,.24)*horizonGlow*.035;
  for(int i=0;i<9;i++){
-  float f=float(i)+1.,v=(f-1.)/8.;float a=.17+.065*pulse+.055*swell;
-  float theta=1.15*f*x-2.*PI*b/(8.+2.*f)+f*.71;
-  float longWave=2.2*x-PI*b*.25+.5*f;
-  float y=.115*(f-5.)+a*sin(theta)/sqrt(f)+.10*sin(longWave)+.035*sin(2.*theta+.4);
-  float slope=spread*(a*1.15*f*cos(theta)/sqrt(f)+.22*cos(longWave)+.0805*f*cos(2.*theta+.4));
-  float d=(p.y-y)/sqrt(1.+slope*slope);
-  vec3 ink=mix(pal(.05+.48*v),vec3(.08,.38,.72),.13);float strength=.48+.28*hoPulse(b,1.+mod(f,4.));
-  float sweepPhase=2.2*x-PI*b*.25+.32*f;
-  float crest=.5+.5*cos(sweepPhase);crest=crest*crest*crest*crest;
-  float accent=crest*(.45+.55*phrase);
-  float width=.025+.026*(1.-v)+.009*cos(theta-longWave);
-  float band=exp(-abs(d)/width),edge=abs(abs(d)-width*.65);
-  float rim=1.-smoothstep(.001,.002+pxw,edge);
-  float core=1.-smoothstep(.0008,.002+pxw,abs(d));
-  float weave=.5+.5*cos(theta*2.-longWave);
-  float light=.22+.50*weave+.55*accent;
-  float threads=0.;if(uQuality>.5){for(int j=1;j<=3;j++){float q=float(j)*.23*width;threads+=(1.-smoothstep(.0006,.001+pxw,abs(d+q)))*(.2+.8*weave);}}
-  c+=ink*strength*(band*(.12+.24*accent)+rim*(.12+.23*accent)+core*(.72+.68*light)+threads*(.07+.13*accent)+exp(-abs(d)*16.)*.065);
-  c+=mix(vec3(.52,.75,1.),vec3(1.,.76,.38),v)*core*strength*(.18*pow(weave,5.)+.65*accent);
+  float f=float(i)+1.;
+  float v=(f-1.)/8.;
+  float slope,phase,crest,bend;
+  float y=harmonicHeight(x,f,b,swell,slope,phase,crest,bend);
+  float d=(p.y-y)/sqrt(1.+slope*slope*spread*spread);
+  float ad=abs(d);
+  float width=.0095+.0105*(1.-v);
+  float shoulder=1.-smoothstep(width*.30,width,ad);
+  float core=1.-smoothstep(pxw*.48,pxw*1.55,ad);
+  float glow=1.-smoothstep(0.,.075,ad);
+  float grain=.5+.5*sin(x*31.+f*4.7+b*.72);
+  float foamBreak=smoothstep(.32,.76,grain);
+  float foamOffset=.0035+.008*crest;
+  float foam=(1.-smoothstep(pxw*.55,pxw*2.5,abs(d-foamOffset)))*foamBreak*(.24+.76*crest)*(.58+.42*bend);
+  float upperRim=1.-smoothstep(pxw*.65,pxw*2.2,abs(d-width*.48));
+  float lowerRim=1.-smoothstep(pxw*.65,pxw*2.2,abs(d+width*.56));
+  float micro=grain;
+  vec3 body=mix(vec3(.008,.25,.38),vec3(.27,.035,.43),1.-v);
+  vec3 light=mix(vec3(.20,.82,1.),vec3(1.,.34,.76),1.-v);
+  float energy=.82+.18*phrase;
+  col+=body*(shoulder*.085+glow*.045)*energy;
+  col+=body*(upperRim*.035+lowerRim*.045)*energy;
+  col+=light*core*(.88+.24*crest)*energy;
+  col+=light*glow*(.095+.16*crest)*energy;
+  col+=light*(1.-smoothstep(.04,.40,abs(slope*spread-.24)))*crest*.18*energy;
+  col+=mix(light,vec3(1.),.62)*foam*(.30+.48*beatPulse)*energy;
+  col+=body*shoulder*(.010+.018*micro)*mix(.55,1.,uQuality);
+  float undertow=1.-smoothstep(.02,.09,abs(d+.024));
+  col+=body*undertow*(.014+.020*swell);
  }
- color=vec4(tone(c),1.);
+ color=vec4(tone(col),1.);
 }
