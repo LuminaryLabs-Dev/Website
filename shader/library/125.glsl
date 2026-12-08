@@ -66,35 +66,80 @@ const vec4 TRACK_D[14]=vec4[14](
     vec4(0.7481503, 0.6207511, 0.0000000, 0.0000000)
 );
 
+vec2 chamberFlow(vec2 q,float t,float phase){
+    float ax=q.x*2.7+t*0.11+phase;
+    float by=q.y*3.2-t*0.08-phase*0.7;
+    float cy=q.y*5.1+t*0.05+phase*1.3;
+    float dx=q.x*4.2-t*0.07+phase*0.4;
+    float dPsiDx=2.7*cos(ax)*sin(by)-0.42*4.2*sin(cy)*sin(dx);
+    float dPsiDy=3.2*sin(ax)*cos(by)+0.42*5.1*cos(cy)*cos(dx);
+    return vec2(dPsiDy,-dPsiDx);
+}
+
 void mainImage(out vec4 color,in vec2 pixel){
     vec2 p=uvp(pixel);
     float aspect=uResolution.x/max(1.0,uResolution.y);
     vec2 frameP=p/vec2(max(1.0,aspect),max(1.0,1.0/aspect));
-    float frameR2=dot(frameP,frameP);
-    float r2=dot(p,p);
-    float vapor=fb(p*1.35+vec2(uTime*0.008,-uTime*0.005));
-    float frameMask=1.0-smoothstep(0.92*0.92,0.985*0.985,frameR2);
+    float radius=length(frameP);
+    float angle=atan(frameP.y,frameP.x);
+    float chamber=1.0-smoothstep(0.960,0.998,radius);
+    float innerMask=1.0-smoothstep(0.80,0.95,radius);
 
-    vec3 c=vec3(0.0018,0.005,0.0105);
-    c+=vec3(0.012,0.031,0.043)*exp(-r2*0.76);
-    c+=vec3(0.012,0.033,0.046)*smoothstep(0.31,0.77,vapor)*frameMask;
-    c*=1.0-0.13*smoothstep(0.70*0.70,1.12*1.12,frameR2);
+    // A bounded, layered screen-space vapor approximation.
+    vec2 slowDrift=vec2(uTime*0.0075,-uTime*0.0048);
+    float broad=fb(frameP*2.35+slowDrift+vec2(2.3,-1.7));
+    float medium=noise2(frameP*8.2+vec2(-uTime*0.010,uTime*0.007)+broad*1.6);
+    float fine=noise2(frameP*19.0+vec2(uTime*0.016,-uTime*0.012)+medium*2.1);
+    float fogShape=broad*0.57+medium*0.29+fine*0.14;
+    float fogDensity=smoothstep(0.31,0.77,fogShape)*innerMask;
+    float vaporFilament=smoothstep(0.60,0.91,medium*0.68+fine*0.32)*innerMask;
+    float opticalDepth=fogDensity*0.72+vaporFilament*0.10;
+    float transmittance=exp(-opticalDepth);
 
-    float rimDelta=frameR2-0.944*0.944;
-    float glassBand=exp(-rimDelta*rimDelta*1800.0);
-    float glassSoft=exp(-rimDelta*rimDelta*220.0);
-    c+=vec3(0.010,0.034,0.048)*glassBand+vec3(0.0025,0.009,0.013)*glassSoft;
+    vec3 c=vec3(0.0011,0.0033,0.0072);
+    c+=vec3(0.009,0.025,0.036)*exp(-radius*radius*1.82);
+    c+=vec3(0.022,0.061,0.078)*(1.0-transmittance)*0.72;
+    c+=vec3(0.007,0.023,0.032)*vaporFilament*0.38;
+    c+=vec3(0.003,0.010,0.016)*fine*fogDensity*0.55;
+    c*=1.0-0.29*smoothstep(0.62,1.08,radius);
 
-    vec2 vertexA=vec2(-0.19,0.105);
-    vec2 vertexB=vec2(0.30,-0.205);
-    vec2 va=p-vertexA;
-    vec2 vb=p-vertexB;
-    float pulseA=0.82+0.18*sin(uTime*1.45+0.4);
-    float pulseB=0.86+0.14*sin(uTime*1.1+2.1);
-    c+=vec3(0.012,0.047,0.067)*exp(-dot(va,va)*27.0);
-    c+=vec3(0.008,0.028,0.042)*exp(-dot(vb,vb)*30.0);
-    c+=vec3(0.07,0.27,0.34)*exp(-dot(va,va)*115.0)*pulseA;
-    c+=vec3(0.035,0.13,0.18)*exp(-dot(vb,vb)*105.0)*pulseB;
+    // The chamber wall reads as a thin glass seal, not a heavy graphic frame.
+    float rimOuter=exp(-pow((radius-0.951)/0.0080,2.0));
+    float rimInner=exp(-pow((radius-0.921)/0.0028,2.0));
+    float rimSeal=exp(-pow((radius-0.887)/0.0016,2.0));
+    float glassArc=0.5+0.5*cos(angle*2.0+0.6+uTime*0.026);
+    float glassArc2=0.5+0.5*cos(angle*5.0-1.1-uTime*0.017);
+    float glintA=exp(-pow((angle-0.72)/0.105,2.0));
+    float glintB=exp(-pow((angle+2.42)/0.145,2.0));
+    c+=vec3(0.014,0.048,0.064)*rimOuter*(0.40+0.60*glassArc);
+    c+=vec3(0.006,0.019,0.027)*rimInner;
+    c+=vec3(0.008,0.027,0.038)*rimSeal*(0.38+0.62*glassArc2);
+    c+=vec3(0.052,0.14,0.17)*rimOuter*(glintA*0.46+glintB*0.31);
+
+    float phase72=fract((angle+PI)*11.4591559);
+    float phase36=fract((angle+PI)*5.72957795);
+    float phase12=fract((angle+PI)*1.90985932);
+    float tick72=1.0-smoothstep(0.022,0.076,min(phase72,1.0-phase72));
+    float tick36=1.0-smoothstep(0.027,0.084,min(phase36,1.0-phase36));
+    float tick12=1.0-smoothstep(0.033,0.096,min(phase12,1.0-phase12));
+    float minorBand=smoothstep(0.881,0.886,radius)*(1.0-smoothstep(0.897,0.902,radius));
+    float majorBand=smoothstep(0.870,0.879,radius)*(1.0-smoothstep(0.910,0.919,radius));
+    c+=vec3(0.006,0.019,0.027)*tick72*minorBand;
+    c+=vec3(0.009,0.028,0.037)*(tick36*0.30+tick12*0.68)*majorBand;
+
+    vec2 sourceA=p-vec2(-0.19,0.105);
+    vec2 sourceB=p-vec2(0.30,-0.205);
+    float sourceRadiusA=length(sourceA);
+    float sourceRadiusB=length(sourceB);
+    float pulseA=0.91+0.09*sin(uTime*1.25+0.4);
+    float pulseB=0.88+0.12*sin(uTime*1.00+2.1);
+    float rippleA=exp(-abs(sin(sourceRadiusA*36.0-uTime*1.18))*19.0)*exp(-sourceRadiusA*2.8);
+    float rippleB=exp(-abs(sin(sourceRadiusB*30.0-uTime*0.91+1.2))*21.0)*exp(-sourceRadiusB*3.1);
+    c+=vec3(0.009,0.034,0.048)*exp(-sourceRadiusA*sourceRadiusA*17.0)*chamber;
+    c+=vec3(0.007,0.024,0.035)*exp(-sourceRadiusB*sourceRadiusB*19.0)*chamber;
+    c+=vec3(0.011,0.036,0.049)*(rippleA*0.29+rippleB*0.22)*chamber;
+    c+=vec3(0.064,0.26,0.35)*exp(-sourceRadiusA*sourceRadiusA*88.0)*pulseA;
+    c+=vec3(0.036,0.145,0.205)*exp(-sourceRadiusB*sourceRadiusB*81.0)*pulseB;
 
     for(int i=0;i<14;i++){
         if(i>=10&&uQuality<0.5)break;
@@ -105,48 +150,78 @@ void mainImage(out vec4 color,in vec2 pixel){
         vec2 q=p-A.xy;
         float x=dot(q,A.zw);
         float y=dot(q,vec2(-A.w,A.z));
-
         float age=fract(uTime*B.x+C.x);
-        float growth=smoothstep(0.018,0.215,age);
+        float birth=smoothstep(0.0,0.085,age);
+        float death=1.0-smoothstep(0.82,0.998,age);
+        float life=birth*death;
+        float growth=smoothstep(0.022,0.275,age);
         float len=B.y*growth;
         if(len<0.022)continue;
         float s=clamp(x/max(len,0.022),0.0,1.0);
         float curve=B.z*s*s+B.w*s*s*s+C.y*s*s*(1.0-s);
-        float d=y-curve;
-        if(x< -0.025||x>len+0.055||abs(d)>0.078)continue;
+        float phase=C.x*6.28318+float(i)*1.73;
+        vec2 normal=vec2(-A.w,A.z);
+        vec2 fieldPoint=A.xy+A.zw*x+normal*curve;
+        vec2 flow=chamberFlow(fieldPoint,uTime,phase);
+        float magnetic=(0.026+0.010*sin(uTime*0.29+phase))*sin(PI*s)*sin(1.18*PI*s+phase*0.21);
+        float curlBend=dot(flow,normal)*0.0065*sin(PI*s);
+        float fineBend=0.0035*sin(7.0*PI*s+uTime*0.22+phase)*sin(PI*s);
+        float d=y-curve-magnetic-curlBend-fineBend;
+        if(x< -0.025||x>len+0.055||abs(d)>0.112)continue;
 
-        float tail=smoothstep(0.0,0.026,x);
-        float tip=1.0-smoothstep(len-0.054,len+0.018,x);
-        float lifetime=smoothstep(0.012,0.092,age)*(1.0-smoothstep(0.68,0.97,age));
-        float taper=tail*tip*lifetime*frameMask;
-        float coreWidth=mix(0.0027,0.0045,D.x);
-        float core=exp(-(d*d)/(coreWidth*coreWidth));
-        float halo=exp(-abs(d)*52.0);
-        float vaporTrail=exp(-abs(d)*15.0);
-
-        float lattice=x*C.z/max(len,0.022)+C.x;
-        float beadDx=(fract(lattice)-0.5)*len/C.z;
+        float tail=smoothstep(0.0,0.024,x);
+        float tip=1.0-smoothstep(len-0.064,len+0.018,x);
+        float taper=tail*tip*life*chamber;
+        float localNoise=noise2(vec2(x*24.0+phase,y*15.0+uTime*0.022));
+        float modulation=0.80+0.20*localNoise;
+        float width=mix(0.0021,0.0037,D.x)*(0.92+0.16*localNoise);
+        float core=exp(-(d*d)/(width*width));
+        float halo=exp(-abs(d)*35.0);
+        float condensate=exp(-abs(d)*8.0);
+        float beadPhase=x*C.z/max(len,0.022)+C.x+0.070*sin(x*10.0+phase)+0.024*sin(x*27.0-phase);
+        float beadDx=(fract(beadPhase)-0.5)*len/C.z;
+        float beadRadius=C.w*(0.82+0.34*noise2(vec2(x*18.0+phase,phase+uTime*0.03)));
         float beadD2=beadDx*beadDx+d*d;
-        float bead=exp(-beadD2/(C.w*C.w));
-        float specDx=beadDx+C.w*0.20;
-        float specDy=d-C.w*0.22;
-        float beadSpec=exp(-(specDx*specDx+specDy*specDy)*11025.0);
-
-        float headS=smoothstep(0.02,0.215,age);
-        float headX=len*headS;
-        float headY=B.z*headS*headS+B.w*headS*headS*headS+C.y*headS*headS*(1.0-headS);
+        float bead=exp(-beadD2/(beadRadius*beadRadius));
+        float specX=beadDx+beadRadius*0.16;
+        float specY=d-beadRadius*0.18;
+        float beadSpec=exp(-(specX*specX+specY*specY)*10800.0);
+        float headX=len;
+        float headY=B.z+B.w;
         float headDx=x-headX;
         float headDy=y-headY;
         float headD2=headDx*headDx+headDy*headDy;
-        float headGlow=exp(-headD2*5184.0);
-        float headCore=exp(-headD2*36100.0);
+        float headHalo=exp(-headD2*1850.0);
+        float headGlow=exp(-headD2*4200.0);
+        float headCore=exp(-headD2*29200.0);
+        vec3 tint=mix(vec3(0.16,0.76,1.25),vec3(1.30,0.59,0.21),D.z);
+        float vaporWake=condensate*(0.0055+0.0020*localNoise);
+        float trail=(vaporWake+halo*0.039+core*0.43+bead*0.73)*D.y*taper*modulation;
+        c+=tint*trail;
+        c+=vec3(0.78,0.92,1.0)*beadSpec*0.17*D.y*taper;
+        c+=tint*headHalo*0.065*life*chamber;
+        c+=tint*headGlow*0.22*life*chamber;
+        c+=vec3(0.91,0.98,1.0)*headCore*0.25*life*chamber;
 
-        vec3 tint=mix(vec3(0.17,0.70,1.13),vec3(1.16,0.54,0.20),D.z);
-        c+=tint*(vaporTrail*0.0045+halo*0.038+core*0.34+bead*0.98)*D.y*taper;
-        c+=vec3(0.80,0.93,1.0)*beadSpec*0.19*D.y*taper;
-        c+=tint*headGlow*0.26*lifetime*frameMask;
-        c+=vec3(0.72,0.90,1.0)*headCore*0.22*lifetime*frameMask;
+        if(i==2||i==6||i==11){
+            float branchStart=len*(0.46+0.09*D.x);
+            float branchT=clamp((x-branchStart)/0.19,0.0,1.0);
+            float branchGate=smoothstep(branchStart,branchStart+0.018,x)*(1.0-smoothstep(branchStart+0.17,branchStart+0.20,x));
+            float branchCurve=curve+magnetic+curlBend+0.044*branchT+0.012*sin(branchT*PI);
+            float branchD=y-branchCurve;
+            float branchCore=exp(-(branchD*branchD)*17500.0);
+            float branchHalo=exp(-abs(branchD)*32.0);
+            c+=tint*(branchCore*0.16+branchHalo*0.026)*branchGate*life*chamber;
+        }
     }
 
+    vec2 dustCell=floor(frameP*78.0);
+    vec2 dustLocal=fract(frameP*78.0)-0.5;
+    float dustSeed=h2(dustCell+vec2(17.0,31.0));
+    float dust=exp(-dot(dustLocal,dustLocal)*860.0)*smoothstep(0.984,0.999,dustSeed);
+    float scintillation=noise2(frameP*37.0+vec2(uTime*0.014,-uTime*0.011));
+    c+=vec3(0.12,0.28,0.36)*dust*chamber*0.07;
+    c+=vec3(0.008,0.024,0.032)*scintillation*fogDensity*0.14;
+    c+=vec3(0.005,0.015,0.021)*pow(max(0.0,1.0-radius),2.0);
     color=vec4(tone(c),1.0);
 }
