@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "provider": "decision",
+  "profile": "arcane",
+  "cadence": 4,
+  "evolution": {
+    "enabled": true,
+    "randomSeed": 40185,
+    "intervalTicks": 40,
+    "mutationRate": 0.15,
+    "branchingFactor": 2,
+    "fantasyIntensity": 0.8,
+    "workBudget": 8,
+    "primordial": [
+      {
+        "sector": 0,
+        "tags": [
+          "water",
+          "flow"
+        ],
+        "charge": 12
+      },
+      {
+        "sector": 1,
+        "tags": [
+          "energy",
+          "light"
+        ],
+        "charge": 12
+      },
+      {
+        "sector": 4,
+        "tags": [
+          "plant",
+          "growth"
+        ],
+        "charge": 12
+      },
+      {
+        "sector": 5,
+        "tags": [
+          "stone",
+          "metal"
+        ],
+        "charge": 12
+      }
+    ],
+    "causalFeedback": true,
+    "capabilityGameplay": {
+      "minLinkWeight": 4,
+      "transferLimit": 6,
+      "traversalCost": 3
+    }
+  }
+}

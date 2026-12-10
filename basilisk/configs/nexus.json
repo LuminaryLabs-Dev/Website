@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "sectors": 16,
+  "seedLimit": 4,
+  "maxCharge": 1000000
+}

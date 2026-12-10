@@ -1,0 +1,102 @@
+{
+  "schema": "basilisk.static-release/1",
+  "sourceRevision": "e4800f90a3b9d89ab2859bd22ac0a694a52168bb",
+  "nexusPin": "bf02c40e840de1adddd783c7c2e41338c1f6daa8",
+  "runtimeRecovery": {
+    "repository": "LuminaryLabs-Dev/NexusArcade-Games",
+    "revision": "6664c4fa484c0b7dd8b0a315147569fcce8ccc56",
+    "publishedBundle": "play/night-index/game.mjs.gz",
+    "originalBlob": "e409afc5faa2da335b48da9d503767224e7dc299",
+    "executableSourceRevision": "491677d17082ef5567eb3368b629e4f5b2468bfd",
+    "adapter": "Remove Night Index startup, expose four existing Nexus APIs, resolve artifacts relative to module; no engine logic edits."
+  },
+  "basePath": "/basilisk/",
+  "variant": "first-person causal graph gameplay; painterly/import candidate excluded",
+  "files": {
+    "configs/fluid.json": {
+      "bytes": 70,
+      "sha256": "736de63905dfe64fa511c60f7da05cc98bcb0bbc295bd1fcd1b87c549249e63f",
+      "gitBlob": "4c4cc7832c1fe388d5088a077687759571875873"
+    },
+    "configs/nexus.json": {
+      "bytes": 78,
+      "sha256": "0e6645db2c30042e28e08e4008e55509d0dfe330dcaca2db1bb23a1b6da67c77",
+      "gitBlob": "d294a1ab09f4f7ab7423f32871160241b715f9ff"
+    },
+    "configs/semantic.json": {
+      "bytes": 945,
+      "sha256": "ebc52ee736f72027d802920fca08e7a744282e898b98184eaef2ed5fe71b19d6",
+      "gitBlob": "db6f64ddf6df428d1e646bf55f205aeac661aeea"
+    },
+    "engine/artifacts/manifest.json": {
+      "bytes": 16762,
+      "sha256": "3912e8c6feff4aa50d14d2859e1990a55cf5684748be68adf09ff9a6b5cfe7bb",
+      "gitBlob": "2dbb4574ffab0358a8f014ad70d700d828874f42"
+    },
+    "engine/artifacts/nexusgl.mjs": {
+      "bytes": 20795,
+      "sha256": "50e9b5d655ad7af3c6c48021f984720c09d7862493d49dd22f9a53b0a4ac9dc7",
+      "gitBlob": "18a9b33aca05aa41a79281a9d1b5d306d54bce4d"
+    },
+    "engine/artifacts/nexusgl.wasm": {
+      "bytes": 235400,
+      "sha256": "072cbe18b7f5c42e0e1df45ad268b9a71afd7193da9c975cd10267c4a450204d",
+      "gitBlob": "77efec69342fbaad7b521b25b379ef4499230129"
+    },
+    "engine/index.mjs": {
+      "bytes": 2369869,
+      "sha256": "51369dbf8263dbf7a9beea16ce3aff2b802a75056010f36b953782f85eed5077",
+      "gitBlob": "7ade0671382a1bcd6b7a9976f37f5ece98b881fb"
+    },
+    "engine/NEXUSENGINE-LICENSE": {
+      "bytes": 1070,
+      "sha256": "4a0ae6ed06f277f289a4b0c20b6949640aa02bc491f0cb46b2be24d843256ca7",
+      "gitBlob": "dc9e7b7e94b0799d7170a3dfd35d4e65188288c2"
+    },
+    "index.html": {
+      "bytes": 5400,
+      "sha256": "2a31bc36365c229932bfc92b48e507ad95098fe20f1033e99740a54d156557f1",
+      "gitBlob": "48629358756371603ae3c2157c7fbcfdb589c98d"
+    },
+    "runtime/attention.mjs": {
+      "bytes": 19054,
+      "sha256": "7fa54aa4a23e47aed2ce4aa3bb7b1a993eed5357e7269b02faad30f5abfde2b2",
+      "gitBlob": "cf79e5c7968a96b1ca42561255ee672bb70ece22"
+    },
+    "runtime/core.mjs": {
+      "bytes": 9825,
+      "sha256": "d5b6a4087fcf479c4acd3dc4d208791193ac8827d7bb6d7594a3feaab48178f9",
+      "gitBlob": "b2b4b6db1d25bc10c3db99b77a2440e4c5747f8d"
+    },
+    "runtime/intelligence.mjs": {
+      "bytes": 3282,
+      "sha256": "bf082ba0c1d13469c01bfb974c1f940309c751b6e515db2e1af1abbac5d996b9",
+      "gitBlob": "9d77d67554b68df62e02dee2286ff129119411c4"
+    },
+    "runtime/stream-client.mjs": {
+      "bytes": 2307,
+      "sha256": "c97485ee937efce84aad66a2d41d9625d4d3dd7f8ce2639bbfbddfcb5607d1ee",
+      "gitBlob": "6427e641479b5c1e0a92ade1bc0f515e4f42d997"
+    },
+    "runtime/stream-worker.mjs": {
+      "bytes": 1143,
+      "sha256": "6b0579db9642599c22014ef2f706107b4d2cf11c4f9032fcf5a1831fcb8d9660",
+      "gitBlob": "d21608c0264bf2486165611327fe2b1c2c0950ab"
+    },
+    "runtime/web-kits.mjs": {
+      "bytes": 2454,
+      "sha256": "00d4aa280eb51a41374ffb5d308ac5872130fbeffed3316a7bf688e0fb084e95",
+      "gitBlob": "02495479e79c7aee2e96f2e3f280e60c5561817f"
+    },
+    "web/app.mjs": {
+      "bytes": 8618,
+      "sha256": "6a1823caca24049fdbd8e837d38866f27eb860ebd89de3bf930bbea1707a952f",
+      "gitBlob": "e2c03dac6bee6cb6e88912a47e05bc5e6db0e4f1"
+    },
+    "web/scene.mjs": {
+      "bytes": 14445,
+      "sha256": "90f35083dbbec7ad1ee0df94d55f22868e4769d917f9edf78a6da24ffb4c0741",
+      "gitBlob": "582bbefc0be6c1ddd265f4ead6615b6166e1e858"
+    }
+  }
+}
