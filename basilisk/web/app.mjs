@@ -1,6 +1,8 @@
 import {check} from '../runtime/core.mjs';
 import {createBasiliskRuntime} from '../runtime/web-kits.mjs';
-import {resources,sceneFrame,move,look,sectorAt,spawnCamera,MAX_PITCH,observeView,applyTraversal} from './scene.mjs';
+import {sceneFrame,move,look,sectorAt,spawnCamera,MAX_PITCH,observeView,applyTraversal} from './scene.mjs';
+import {RESOLUTIONS,nativeFrame} from './render-profile.mjs';
+import {createRenderClient} from './render-client.mjs';
 const $=id=>document.getElementById(id),canvas=$('view'),keys=new Set();
 let runtime,graphics,controller,camera=spawnCamera(),stopped=false,serial=0,last=0,acc=0,renderAt=0,clock=0,lastSector=-1;
 const controls=['start','save','load'];
@@ -9,7 +11,9 @@ const movement=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','Arrow
 async function json(name){const r=await fetch(new URL('../configs/'+name+'.json',import.meta.url));if(!r.ok)throw Error('Configuration unavailable: '+name);return r.json();}
 function focusView(){canvas.focus({preventScroll:true});}
 function clearInput(){keys.clear();}
-let offerSignature='';
+let offerSignature='',rendering=false,failedResolution=null;
+$('resolution').addEventListener('change',()=>{failedResolution=null;});
+function requestedFrame(s,time){const [width,height]=RESOLUTIONS[$('resolution').value]??RESOLUTIONS['4k'];return nativeFrame(sceneFrame(s,camera,width,height,++serial,time));}
 function currentOffers(){return runtime&&!stopped?runtime.affordances(observeView(camera,runtime.config.nexus.sectors)):[];}
 function activateOffer(id){try{
  const offer=currentOffers().find(x=>x.id===id);if(!offer)throw Error('That relationship is no longer available. Look toward a connected region.');
@@ -26,10 +30,10 @@ function updateHUD(state,id){$('stats').textContent=`${state.sectors.filter(v=>v
 async function boot(){
  const [api,render,fluid,semantic,nexus]=await Promise.all([import('../engine/index.mjs'),import('../engine/index.mjs'),json('fluid'),json('semantic'),json('nexus')]);
  const config=check({fluid,semantic,nexus});if(semantic.provider!=='decision')throw Error('Browser requires decision provider');
- runtime=createBasiliskRuntime(api,config);graphics=render.installGraphicsLanguage(runtime.engine,{canvas,backend:'wasm',memoryBudgetBytes:48*1024**2,maxResourceBytes:2*1024**2,maxFragments:65536});
- await graphics.ready;for(const resource of resources())await graphics.createResource(resource);
- await graphics.render(sceneFrame(runtime.state,camera,canvas.width,canvas.height,++serial,0));
- $('rate').value=fluid.bytesPerSecond/1024;controls.forEach(id=>$(id).disabled=false);$('enter').disabled=false;$('enter').textContent='Enter world';message('NexusGL ready. Click the view to look around.');updateHUD(runtime.state,sectorAt(camera,nexus.sectors));document.body.dataset.ready='true';requestAnimationFrame(frame);
+ runtime=createBasiliskRuntime(api,config);graphics=await createRenderClient({engine:runtime.engine,render,canvas,workerFactory:()=>new Worker(new URL('./render-worker.mjs',import.meta.url),{type:'module'}),engineModule:new URL('../engine/index.mjs',import.meta.url).href});
+ const initial=requestedFrame(runtime.state,0),initialResolution=$('resolution').value,started=performance.now();
+ try{await graphics.render(initial);$('render-info').textContent=`${initial.frame.width} × ${initial.frame.height} native · ${Math.round(performance.now()-started)} ms/frame`;message('NexusGL native output ready. 4K is the default; choose a lower native resolution only if desired.');}catch(error){failedResolution=initialResolution;message('Initial render failed: '+error.message+' — choose another native resolution.');}
+ $('rate').value=fluid.bytesPerSecond/1024;controls.forEach(id=>$(id).disabled=false);$('enter').disabled=false;$('enter').textContent='Enter world';updateHUD(runtime.state,sectorAt(camera,nexus.sectors));document.body.dataset.ready='true';requestAnimationFrame(frame);
 }
 async function frame(now){
  if(stopped)return;
@@ -40,7 +44,8 @@ async function frame(now){
   const count=runtime.config.nexus.sectors;let remaining=dt;
   while(remaining>1e-6){const step=Math.min(.05,remaining,.25-acc);camera=move(camera,keys,step,count);remaining-=step;acc+=step;const id=sectorAt(camera,count);if(id>=0&&id!==lastSector){lastSector=id;if(!runtime.state.sectors[id].discovered){runtime.discover(id);$('reveal').textContent='Region '+(id+1)+' discovered';$('reveal').dataset.until=String(clock+3);}}
    if(acc>=.25-1e-9){runtime.tick(observeView(camera,count));acc=0;}}
-  if(now-renderAt>=1000/30){const s=runtime.state;await graphics.render(sceneFrame(s,camera,canvas.width,canvas.height,++serial,clock));renderAt=now;updateHUD(s,sectorAt(camera,count));if(Number($('reveal').dataset.until)<clock)$('reveal').textContent='';}
+  if(!rendering&&failedResolution!==$('resolution').value&&now-renderAt>=1000/30){const s=runtime.state;const spec=requestedFrame(s,clock),start=performance.now(),requestedResolution=$('resolution').value;rendering=true;renderAt=now;updateHUD(s,sectorAt(camera,count));if(Number($('reveal').dataset.until)<clock)$('reveal').textContent='';
+   void graphics.render(spec).then(()=>{if(!stopped)$('render-info').textContent=`${spec.frame.width} × ${spec.frame.height} native · ${Math.round(performance.now()-start)} ms/frame`;}).catch(error=>{failedResolution=requestedResolution;if(!stopped)message('Render failed: '+error.message+' — choose another native resolution.');}).finally(()=>{rendering=false;});}
   requestAnimationFrame(frame);
  }catch(error){fail(error);}
 }

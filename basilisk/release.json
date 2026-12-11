@@ -1,17 +1,18 @@
 {
   "schema": "basilisk.static-release/1",
-  "sourceRevision": "e4800f90a3b9d89ab2859bd22ac0a694a52168bb",
-  "nexusPin": "bf02c40e840de1adddd783c7c2e41338c1f6daa8",
+  "sourceRevision": "4f052d6a377884d8864f7a0bc70c069ba0f9812c",
+  "nexusPin": "ab9870ee5497183e70c8605f3baaa22d9db5b3c9",
   "runtimeRecovery": {
     "repository": "LuminaryLabs-Dev/NexusArcade-Games",
     "revision": "6664c4fa484c0b7dd8b0a315147569fcce8ccc56",
     "publishedBundle": "play/night-index/game.mjs.gz",
     "originalBlob": "e409afc5faa2da335b48da9d503767224e7dc299",
     "executableSourceRevision": "491677d17082ef5567eb3368b629e4f5b2468bfd",
-    "adapter": "Remove Night Index startup, expose four existing Nexus APIs, resolve artifacts relative to module; no engine logic edits."
+    "adapter": "Existing recovered runtime with source-matched Graphics Language native-resolution and tile adapter; WASM bytes unchanged. Not a clean latest-engine bundle.",
+    "adapterSourceRevision": "ab9870ee5497183e70c8605f3baaa22d9db5b3c9"
   },
   "basePath": "/basilisk/",
-  "variant": "first-person causal graph gameplay; painterly/import candidate excluded",
+  "variant": "M02 native 4K first-person causal graph gameplay; single-flight render worker; explicit resolution selection; prior painterly/import and infinite-world candidates excluded",
   "files": {
     "configs/fluid.json": {
       "bytes": 70,
@@ -27,6 +28,11 @@
       "bytes": 945,
       "sha256": "ebc52ee736f72027d802920fca08e7a744282e898b98184eaef2ed5fe71b19d6",
       "gitBlob": "db6f64ddf6df428d1e646bf55f205aeac661aeea"
+    },
+    "engine/NEXUSENGINE-LICENSE": {
+      "bytes": 1070,
+      "sha256": "4a0ae6ed06f277f289a4b0c20b6949640aa02bc491f0cb46b2be24d843256ca7",
+      "gitBlob": "dc9e7b7e94b0799d7170a3dfd35d4e65188288c2"
     },
     "engine/artifacts/manifest.json": {
       "bytes": 16762,
@@ -44,19 +50,19 @@
       "gitBlob": "77efec69342fbaad7b521b25b379ef4499230129"
     },
     "engine/index.mjs": {
-      "bytes": 2369869,
-      "sha256": "51369dbf8263dbf7a9beea16ce3aff2b802a75056010f36b953782f85eed5077",
-      "gitBlob": "7ade0671382a1bcd6b7a9976f37f5ece98b881fb"
+      "bytes": 2370889,
+      "sha256": "cbe676504295f4209636ac2da87545679682d7c8269ea34bed28b76630099a9e",
+      "gitBlob": "1f16155ea5d1fe7ae24abe015c2152fc80c9bb13"
     },
-    "engine/NEXUSENGINE-LICENSE": {
-      "bytes": 1070,
-      "sha256": "4a0ae6ed06f277f289a4b0c20b6949640aa02bc491f0cb46b2be24d843256ca7",
-      "gitBlob": "dc9e7b7e94b0799d7170a3dfd35d4e65188288c2"
+    "engine/native-tiles.mjs": {
+      "bytes": 1567,
+      "sha256": "20f5824dddfd363f7de18c751cd8c8072273f2cfe5f10445b88db99e9e5d1c27",
+      "gitBlob": "7382d7830bb2dda577ca045454f58085dea11522"
     },
     "index.html": {
-      "bytes": 5400,
-      "sha256": "2a31bc36365c229932bfc92b48e507ad95098fe20f1033e99740a54d156557f1",
-      "gitBlob": "48629358756371603ae3c2157c7fbcfdb589c98d"
+      "bytes": 5857,
+      "sha256": "8829e5d52616582c9b4a495f72de5cc5c04eccc10d285d26396c0d6313463247",
+      "gitBlob": "4c831fc345824f14232149671b64879bcb178d46"
     },
     "runtime/attention.mjs": {
       "bytes": 19054,
@@ -89,14 +95,47 @@
       "gitBlob": "02495479e79c7aee2e96f2e3f280e60c5561817f"
     },
     "web/app.mjs": {
-      "bytes": 8618,
-      "sha256": "6a1823caca24049fdbd8e837d38866f27eb860ebd89de3bf930bbea1707a952f",
-      "gitBlob": "e2c03dac6bee6cb6e88912a47e05bc5e6db0e4f1"
+      "bytes": 9834,
+      "sha256": "1ee15cd7f0ccb76e255924189104b0b3a92e884d546e8747cd2bfaa802f294ba",
+      "gitBlob": "5ac92b5a86fafa20a701d8ed9625dc3a5cf461aa"
+    },
+    "web/render-client.mjs": {
+      "bytes": 2204,
+      "sha256": "db807d472b045e02d6ee7cc88d195c95c7583e128b290024e87c747a8834f788",
+      "gitBlob": "38c79e0af2fe941b174286ecbeb2626033251ff2"
+    },
+    "web/render-profile.mjs": {
+      "bytes": 468,
+      "sha256": "aed4e20300ede4a655b1d6fc59edb7b71faa14010be6bbcb3face8ef8e46f8b5",
+      "gitBlob": "2685163ae16527737aa47353297c6cb7141f10f2"
+    },
+    "web/render-worker.mjs": {
+      "bytes": 962,
+      "sha256": "f6861154d3a0f0d78656d445de0f336d1d1a45363d515e908814b4e911fcfa86",
+      "gitBlob": "ae67648c831f5d4fa1c56fca2c4b796e56c3870e"
     },
     "web/scene.mjs": {
       "bytes": 14445,
       "sha256": "90f35083dbbec7ad1ee0df94d55f22868e4769d917f9edf78a6da24ffb4c0741",
       "gitBlob": "582bbefc0be6c1ddd265f4ead6615b6166e1e858"
     }
+  },
+  "defaultRender": {
+    "width": 3840,
+    "height": 2160,
+    "quality": "native",
+    "tileSize": 1920,
+    "memoryBudgetBytes": 469762048,
+    "worker": true,
+    "upscaling": false
+  },
+  "qualification": {
+    "actualWasmNative4k": true,
+    "focusedBasiliskTests": "18/18",
+    "workerProtocol": "Node worker_threads host",
+    "fullLatestEngineSuite": false,
+    "browser": "blocked by administrator policy",
+    "oddExtentPrecision": "20 pixels differ on 513x385 fixture",
+    "performance": "3.5–4.1 seconds per frame on CPU sandbox; not real-time"
   }
 }
