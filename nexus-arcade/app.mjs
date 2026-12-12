@@ -8,7 +8,7 @@ import {
   REGISTRY_PIN,
   REGISTRY_VERSION,
   trustedThumbnailUrl,
-} from "./config.mjs?v=arcade-cutover-1";
+} from "./config.mjs?v=live-library-1";
 
 const grid = document.querySelector("#game-grid");
 const status = document.querySelector("#library-status");
@@ -95,12 +95,12 @@ async function manifestFor(game) {
   if (!manifests.has(game.id)) {
     manifests.set(game.id, library.getManifest(game).then((manifest) => {
       const stored = readStored(MANIFEST_STORAGE_KEY, {});
-      stored[game.id] = manifest;
+      stored[game.id] = { ref: library.catalogClient.latest.ref, manifest };
       writeStored(MANIFEST_STORAGE_KEY, stored);
       return manifest;
     }).catch((error) => {
       const cached = readStored(MANIFEST_STORAGE_KEY, {})[game.id];
-      if (cached?.id === game.id && cached.version === game.version && cached.slug === game.slug) return cached;
+      if (cached?.ref === library.catalogClient.latest.ref && cached.manifest?.version === game.version && cached.manifest.id === game.id && cached.manifest.slug === game.slug) return cached.manifest;
       manifests.delete(game.id);
       throw error;
     }));
@@ -360,13 +360,16 @@ async function initialize() {
     serviceWorkerReady = await registerServiceWorker();
     const arcade = await import(PACKAGE_URL);
     document.documentElement.dataset.packageRef = PACKAGE_REF;
-    const browserFetch = (input, init) => globalThis.fetch(input, init);
-    library = new arcade.ArcadeLibrary({
-      latestUrl: LATEST_URL,
-      registryRef: REGISTRY_PIN,
-      registryVersion: REGISTRY_VERSION,
-      fetchImpl: browserFetch,
+    // Read the small mutable pointer directly. Immutable manifests and files use the pinned CDN.
+    const browserFetch = (input, init) => {
+      if (input !== LATEST_URL) return fetch(input, init);
+      return fetch('https://raw.githubusercontent.com/LuminaryLabs-Dev/NexusArcade-Games/main/registry/latest.json',
+        { ...init, cache: 'no-store', signal: AbortSignal.timeout(6000) });
+    };
+    const openLibrary = (pin = {}) => new arcade.ArcadeLibrary({
+      latestUrl: LATEST_URL, fetchImpl: browserFetch, ...pin
     });
+    library = openLibrary();
     installer = new arcade.BrowserInstaller({
       fetchImpl: browserFetch,
       sessionId: SESSION_ID,
@@ -378,18 +381,27 @@ async function initialize() {
     let catalogFromCache = false;
     let catalogVersion = REGISTRY_VERSION || "cached";
     try {
-      games = await library.load();
-      catalogVersion = library.catalogClient.latest.registryVersion;
-      writeStored(CATALOG_STORAGE_KEY, { registryVersion: catalogVersion, games });
+      const catalog = await library.load();
+      games = catalog.filter(game => (game.entry ?? 'index.html') === 'index.html');
+      if (!games.length) throw new Error('No browser titles in the registry');
+      const { ref, registryVersion } = library.catalogClient.latest;
+      catalogVersion = registryVersion;
+      writeStored(CATALOG_STORAGE_KEY, { ref, registryVersion, games });
     } catch (error) {
       const cached = readStored(CATALOG_STORAGE_KEY, null);
-      if (!cached?.games?.length) throw error;
-      games = cached.games;
-      library.games = games;
+      if (cached?.games?.length && /^[a-f0-9]{40}$/.test(cached.ref)) {
+        games = cached.games;
+        catalogVersion = cached.registryVersion;
+        library.catalogClient.latest = { ref: cached.ref, registryVersion: catalogVersion };
+      } else {
+        library = openLibrary({ registryRef: REGISTRY_PIN, registryVersion: REGISTRY_VERSION });
+        games = (await library.load()).filter(game => (game.entry ?? 'index.html') === 'index.html');
+      }
       catalogFromCache = true;
-      catalogVersion = cached.registryVersion || "cached";
-      setStatus(`${games.length} cached games available. Registry is offline; previously verified files may be available. Some games need a connection.`);
+      setStatus(`${games.length} games from the last verified catalog. Live refresh unavailable.`);
     }
+    library.games = games;
+    document.documentElement.dataset.registryRef = library.catalogClient.latest.ref;
     const visibleGames = REQUESTED_GAME
       ? games.filter((game) => REQUESTED_GAME.gameId ? game.id === REQUESTED_GAME.gameId : game.slug === REQUESTED_GAME.slug)
       : games;

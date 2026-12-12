@@ -3,8 +3,8 @@ export const PACKAGE_URL = `https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/NexusAr
 export const SERVICE_WORKER_PACKAGE_URL = `https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/NexusArcade@${PACKAGE_REF}/dist/browser/service-worker.mjs`;
 export const LATEST_URL = "https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/NexusArcade-Games@main/registry/latest.json";
 
-// Verified release pin. Advance after payload integrity checks; mutable CDN main pointers can lag.
-export const REGISTRY_PIN = "bf8b7efc5edd536c978cfabe7fb4150b334a5621";
+// Recovery release when the live registry and cached catalog are unavailable.
+export const REGISTRY_PIN = "c8ae07638d0441ce894cd38cb0784e6ed2596453";
 export const REGISTRY_VERSION = "0.2.0";
 
 export const PAGES_ORIGIN = "https://luminarylabs-dev.github.io";
