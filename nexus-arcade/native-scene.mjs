@@ -27,6 +27,7 @@ export async function prepareScene(game, manifest, storage) {
   help.textContent = (game.controls || []).join(' · ');
   const score = document.createElement('output');
   const restart = document.createElement('button');
+  restart.id='restart-play';
   restart.textContent='Restart';
   restart.style.cssText='padding:.55rem 1rem;cursor:pointer;background:#83f3cd;color:#102436;border:0;border-radius:.4rem';
   const view = document.createElement('div');
@@ -43,6 +44,13 @@ export async function prepareScene(game, manifest, storage) {
       const message=gameMessage(state);
       if(score.textContent!==message)score.textContent=message;
     });
+    const controls=view.querySelector('.game-controls');
+    if (controls) {
+      controls.style.cssText='position:absolute;bottom:4%;left:3%;display:flex;gap:5px;touch-action:none';
+      for (const button of controls.querySelectorAll('button')) {
+        button.style.cssText='min-width:44px;min-height:44px;touch-action:none;font:700 18px system-ui;background:#152c45df;color:white;border:1px solid #7797a8;border-radius:9px';
+      }
+    }
     view.focus();
   }
   restart.onclick=start;
