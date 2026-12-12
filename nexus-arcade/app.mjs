@@ -7,6 +7,7 @@ import {
   PACKAGE_URL,
   REGISTRY_PIN,
   REGISTRY_VERSION,
+  publicGameUrl,
   trustedThumbnailUrl,
 } from "./config.mjs?v=live-library-1";
 
@@ -134,10 +135,21 @@ function syncPrimaryAction(game) {
   }
 }
 
-function openPlayer(game, manifest) {
+let scenePlayer = null;
+async function openPlayer(game, manifest, signal) {
+  signal.throwIfAborted();
   if (!serviceWorkerReady) throw new Error("The local game service is not ready. Refresh and try again.");
   playerTitle.textContent = game.title;
-  const launchPath = player.play(manifest);
+  if (manifest.entry === 'game.nexus') {
+    const {prepareScene} = await import('./native-scene.mjs');
+    const prepared = await prepareScene(game, manifest, installer.storage);
+    signal.throwIfAborted();
+    scenePlayer = prepared;
+    frame.style.display = 'none';
+    newTabButton.textContent = 'Open game page';
+    playerShell.append(scenePlayer.container);
+  }
+  const launchPath = scenePlayer ? publicGameUrl(game.slug) : player.play(manifest);
   newTabButton.href = launchPath;
   playerShell.hidden = false;
   for (const region of pageRegions) region.inert = true;
@@ -146,7 +158,10 @@ function openPlayer(game, manifest) {
   historyRecords[game.id] = Date.now();
   writeStored(HISTORY_KEY, historyRecords);
   updateHistory(game.id);
-  closePlayerButton.focus();
+  if (scenePlayer) {
+    try { scenePlayer.start(); }
+    catch (error) { await closePlayer(); throw error; }
+  } else closePlayerButton.focus();
 }
 
 const stage = document.querySelector('.arcade-stage');
@@ -320,7 +335,7 @@ function renderGame(game) {
     try {
       const manifest = await manifestFor(game);
       if (installedVersion(game)) {
-        openPlayer(game, manifest);
+        await openPlayer(game, manifest, pending.signal);
         return;
       }
       const controller = pending;
@@ -360,9 +375,21 @@ async function initialize() {
     serviceWorkerReady = await registerServiceWorker();
     const arcade = await import(PACKAGE_URL);
     document.documentElement.dataset.packageRef = PACKAGE_REF;
-    // Read the small mutable pointer directly. Immutable manifests and files use the pinned CDN.
-    const browserFetch = (input, init) => {
-      if (input !== LATEST_URL) return fetch(input, init);
+    // Read the small mutable pointer directly. Immutable assets prefer the pinned CDN.
+    const browserFetch = async (input, init) => {
+      if (input !== LATEST_URL) {
+        // Preserve the commit and path on CDN failure. BrowserInstaller still
+        // checks every byte count and digest against the installed manifest.
+        const file = /^https:\/\/cdn\.jsdelivr\.net\/gh\/LuminaryLabs-Dev\/NexusArcade-Games@([a-f0-9]{40})\/(games\/[a-z0-9-]+\/build\/(?:scene\.json|game\.nexus))$/.exec(String(input));
+        if (!file) return fetch(input, init);
+        try {
+          const result = await fetch(input, init);
+          if (result.ok || ![403,404,502,503,504].includes(result.status)) return result;
+        } catch (error) {
+          if (init?.signal?.aborted || error.name === 'AbortError') throw error;
+        }
+        return fetch('https://raw.githubusercontent.com/LuminaryLabs-Dev/NexusArcade-Games/'+file[1]+'/'+file[2], init);
+      }
       return fetch('https://raw.githubusercontent.com/LuminaryLabs-Dev/NexusArcade-Games/main/registry/latest.json',
         { ...init, cache: 'no-store', signal: AbortSignal.timeout(6000) });
     };
@@ -382,7 +409,7 @@ async function initialize() {
     let catalogVersion = REGISTRY_VERSION || "cached";
     try {
       const catalog = await library.load();
-      games = catalog.filter(game => (game.entry ?? 'index.html') === 'index.html');
+      games = catalog.filter(game => ['index.html','game.nexus'].includes(game.entry ?? 'index.html'));
       if (!games.length) throw new Error('No browser titles in the registry');
       const { ref, registryVersion } = library.catalogClient.latest;
       catalogVersion = registryVersion;
@@ -395,7 +422,7 @@ async function initialize() {
         library.catalogClient.latest = { ref: cached.ref, registryVersion: catalogVersion };
       } else {
         library = openLibrary({ registryRef: REGISTRY_PIN, registryVersion: REGISTRY_VERSION });
-        games = (await library.load()).filter(game => (game.entry ?? 'index.html') === 'index.html');
+        games = (await library.load()).filter(game => ['index.html','game.nexus'].includes(game.entry ?? 'index.html'));
       }
       catalogFromCache = true;
       setStatus(`${games.length} games from the last verified catalog. Live refresh unavailable.`);
@@ -430,7 +457,7 @@ async function initialize() {
   }
 }
 
-fullscreenButton.addEventListener("click", () => frame.requestFullscreen?.());
+fullscreenButton.addEventListener("click", () => (scenePlayer?.container || frame).requestFullscreen?.());
 async function unloadPlayerFrame() {
   if (!frame.getAttribute("src") || frame.getAttribute("src") === "about:blank") return;
   const unloaded = new Promise((resolve) => {
@@ -443,6 +470,12 @@ async function unloadPlayerFrame() {
 
 async function closePlayer() {
   const closing = activeGame;
+  if (scenePlayer) {
+    scenePlayer.dispose();
+    scenePlayer = null;
+    frame.style.removeProperty('display');
+    newTabButton.textContent = 'Open in new tab';
+  }
   playerShell.hidden = true;
   for (const region of pageRegions) region.inert = false;
   document.body.style.overflow = "";
@@ -467,6 +500,7 @@ closePlayerButton.addEventListener("click", () => {
 });
 
 function releaseCurrentSession() {
+  scenePlayer?.dispose();
   if (sessionReleased || !installer) return;
   sessionReleased = true;
   for (const controller of installs.values()) controller.abort(new DOMException("Arcade session ended", "AbortError"));

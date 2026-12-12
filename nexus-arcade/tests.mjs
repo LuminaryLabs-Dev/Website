@@ -18,7 +18,7 @@ const siteRoot = path.join(root, "..");
 const read = (name) => readFile(path.join(root, name), "utf8");
 const files = await readdir(root);
 
-assert.deepEqual(files.sort(), ["app.mjs", "config.mjs", "index.html", "manifest.webmanifest", "play", "session-service-worker.mjs", "session-storage.mjs", "styles.css", "sw.js", "tests.mjs"].sort());
+assert.deepEqual(files.sort(), ["app.mjs", "art", "library-art.mjs", "library-copy.mjs", "native-scene.mjs", "config.mjs", "index.html", "manifest.webmanifest", "play", "session-service-worker.mjs", "session-storage.mjs", "styles.css", "sw.js", "tests.mjs"].sort());
 assert(!files.some((name) => /\.(?:wasm|mp3|wav|ogg|webp|jpe?g|png)$/i.test(name)), "Website route must not contain game assets");
 
 assert.match(PACKAGE_REF, /^[a-f0-9]{40}$/);
@@ -89,3 +89,11 @@ const legacy = await readFile(path.join(siteRoot, "gemini-arcade.html"), "utf8")
 assert.match(legacy, /http-equiv="refresh" content="0;url=\/nexus-arcade\/"/);
 
 console.log(`Nexus Arcade Website contract validation ok: ${routeDirs.length} preserved game bookmarks`);
+
+const native = await read('native-scene.mjs');
+assert.match(overview, /"three":"https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.186\.1\/build\/three\.module\.js"/);
+assert.match(native, /nativeEntry\(descriptor,manifest,safePath\)/);
+assert.match(native, /crypto\.subtle\.digest\('SHA-256', bytes\)/);
+assert.match(native, /expected\.sha256 !== hash/);
+assert.match(app, /await prepareScene\(game, manifest, installer\.storage\)/);
+assert.match(app, /scenePlayer\.dispose\(\)/);
