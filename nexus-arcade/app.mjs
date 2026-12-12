@@ -380,7 +380,7 @@ async function initialize() {
       if (input !== LATEST_URL) {
         // Preserve the commit and path on CDN failure. BrowserInstaller still
         // checks every byte count and digest against the installed manifest.
-        const file = /^https:\/\/cdn\.jsdelivr\.net\/gh\/LuminaryLabs-Dev\/NexusArcade-Games@([a-f0-9]{40})\/(games\/[a-z0-9-]+\/build\/(?:scene\.json|game\.nexus))$/.exec(String(input));
+        const file = /^https:\/\/cdn\.jsdelivr\.net\/gh\/LuminaryLabs-Dev\/NexusArcade-Games@([a-f0-9]{40})\/(registry\/(?:index|games\/NXA-\d{6})\.json|games\/[a-z0-9-]+\/build\/(?:[\w-][\w.-]*\/)*[\w-][\w.-]*)$/.exec(String(input));
         if (!file) return fetch(input, init);
         try {
           const result = await fetch(input, init);
