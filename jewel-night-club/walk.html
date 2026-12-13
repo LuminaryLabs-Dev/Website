@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk around Jewel Nightclub | Luminary Labs</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="walk.css">
+<script type="module" src="walk.js"></script>
+</head>
+<body>
+<canvas id="venue" tabindex="0" aria-label="First-person tour of Jewel Nightclub" aria-describedby="tips"></canvas>
+<header>
+<a class="pill" href="./#gallery"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Gallery</a>
+<div class="pill jump">
+<svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+Jump to<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+<select id="jump" aria-label="Jump to a room" disabled><option value="" disabled selected>Jump to a room</option></select>
+</div>
+<button class="pill" id="screen" title="Full screen" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</header>
+<section id="status" role="status"><span>Jewel Nightclub</span><p>Loading the venue…</p></section>
+<noscript>Enable JavaScript to walk around the venue.</noscript>
+<div id="hud" hidden>
+<div id="stick" aria-label="Touch joystick"><div></div></div>
+<footer>
+<div id="place"><span>Jewel Nightclub</span><h1 aria-live="polite"></h1></div>
+<div id="tips">
+<div class="desktop"><kbd>W A S D</kbd> Move &nbsp;·&nbsp; Drag to look &nbsp;·&nbsp; <kbd>R</kbd> Reset</div>
+<div class="touch">Joystick to move · Swipe to look</div>
+</div>
+<button id="help" class="pill" aria-label="Tour controls" title="Tour controls">?</button>
+</footer>
+</div>
+<dialog aria-labelledby="instructions">
+<span>Jewel Nightclub</span>
+<h2 id="instructions">Walk around</h2>
+<p>Use <b>W A S D</b> to move. Drag to look around or use the arrow keys to turn and look up or down.</p>
+<p>On touchscreens, use the left joystick to move and swipe the view to look around.</p>
+<p>Choose <b>Jump to</b> for a different room. Use the stairs by the entrance to get on stage. Press <b>R</b> to return to the dance floor.</p>
+<p class="note">An independent reconstruction. Dimensions, room connections and furnishings are estimates.</p>
+<form method="dialog"><button>Back to tour</button></form>
+</dialog>
+</body></html>
