@@ -72,7 +72,8 @@ export async function prepareScene(game, manifest, storage, signal) {
   function start(){
     instance?.dispose();
     view.replaceChildren();
-    const trim = game.id === 'NXA-000023' && scene.world?.id === 'counterweight' ? frameHistory() : null;
+    const trim = ((game.id === 'NXA-000023' && scene.world?.id === 'counterweight') ||
+      (game.id === 'NXA-000021' && scene.world?.id === 'mail-hook')) ? frameHistory() : null;
     instance=mountGame(view,scene,state=>{
       trim?.(instance?.game);
       const message=gameMessage(state);
