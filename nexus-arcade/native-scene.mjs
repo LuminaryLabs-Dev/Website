@@ -1,10 +1,11 @@
 import {safePath} from './session-storage.mjs?v=20261016-2';
 const consoleRoot = 'https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/NexusArcade@13fcb7cb066992de7e8f946b6db6d6a3c54daf88/console/';
 
-export async function prepareScene(game, manifest, storage) {
+export async function prepareScene(game, manifest, storage, signal) {
   if (manifest.entry !== 'game.nexus' || manifest.id !== game.id || manifest.version !== game.version ||
       manifest.source.repository !== 'LuminaryLabs-Dev/NexusArcade-Games' ||
       manifest.source.basePath !== 'games/'+game.slug+'/build') throw Error('Unexpected scene package');
+  if(game.id==='NXA-000012'&&game.version==='0.2.2')return (await import('./session-player.mjs')).prepareSession(manifest,storage,signal);
   async function read(path) {
     const expected = manifest.files.find(f => f.path === safePath(path));
     if (!expected) throw Error('Scene is absent from the manifest');

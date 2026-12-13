@@ -142,7 +142,7 @@ async function openPlayer(game, manifest, signal) {
   playerTitle.textContent = game.title;
   if (manifest.entry === 'game.nexus') {
     const {prepareScene} = await import('./native-scene.mjs');
-    const prepared = await prepareScene(game, manifest, installer.storage);
+    const prepared = await prepareScene(game, manifest, installer.storage, signal);
     signal.throwIfAborted();
     scenePlayer = prepared;
     frame.style.display = 'none';
@@ -159,8 +159,13 @@ async function openPlayer(game, manifest, signal) {
   writeStored(HISTORY_KEY, historyRecords);
   updateHistory(game.id);
   if (scenePlayer) {
-    try { scenePlayer.start(); }
-    catch (error) { await closePlayer(); throw error; }
+    const current = scenePlayer;
+    try { await current.start(); }
+    catch (error) {
+      if (current !== scenePlayer) return;
+      await closePlayer();
+      throw error;
+    }
   } else closePlayerButton.focus();
 }
 

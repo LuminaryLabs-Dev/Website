@@ -18,7 +18,7 @@ const siteRoot = path.join(root, "..");
 const read = (name) => readFile(path.join(root, name), "utf8");
 const files = await readdir(root);
 
-assert.deepEqual(files.sort(), ["app.mjs", "art", "library-art.mjs", "library-copy.mjs", "native-scene.mjs", "config.mjs", "index.html", "manifest.webmanifest", "play", "session-service-worker.mjs", "session-storage.mjs", "styles.css", "sw.js", "tests.mjs"].sort());
+assert.deepEqual(files.sort(), ["app.mjs", "art", "library-art.mjs", "library-copy.mjs", "native-scene.mjs", "config.mjs", "index.html", "manifest.webmanifest", "play", "session-service-worker.mjs", "session-storage.mjs", "session-player.mjs", "styles.css", "sw.js", "tests.mjs"].sort());
 assert(!files.some((name) => /\.(?:wasm|mp3|wav|ogg|webp|jpe?g|png)$/i.test(name)), "Website route must not contain game assets");
 
 assert.match(PACKAGE_REF, /^[a-f0-9]{40}$/);
@@ -95,5 +95,11 @@ assert.match(overview, /"three":"https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.186
 assert.match(native, /nativeEntry\(descriptor,manifest,safePath\)/);
 assert.match(native, /crypto\.subtle\.digest\('SHA-256', bytes\)/);
 assert.match(native, /expected\.sha256 !== hash/);
-assert.match(app, /await prepareScene\(game, manifest, installer\.storage\)/);
+assert.match(app, /await prepareScene\(game, manifest, installer\.storage, signal\)/);
 assert.match(app, /scenePlayer\.dispose\(\)/);
+
+const session = await read('session-player.mjs');
+assert.match(session, /import\(new URL\(scene.session,root\).href\)/);
+assert.match(session, /sessionCacheName\(storage.sessionId,manifest\)/);
+assert.match(sw, /await sha\(body\) !== row\[2\]/);
+assert.match(sw, /await sha\(encoded\) !== digest/);
