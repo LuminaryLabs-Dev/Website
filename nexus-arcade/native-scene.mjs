@@ -1,6 +1,37 @@
 import {safePath} from './session-storage.mjs?v=20261016-2';
 const consoleRoot = 'https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/NexusArcade@13fcb7cb066992de7e8f946b6db6d6a3c54daf88/console/';
 
+// Pinned configured-scene assigns move-N and contact-N once per increasing
+// frame. Keep the newest eight frames plus every non-frame operation.
+// Restore the current snapshot without advancing the simulation clock.
+function frameHistory() {
+  let ticks = 0, disabled = false;
+  return game => {
+    if (disabled || ++ticks % 48 !== 0 || !game?.getSnapshot || !game.loadSnapshot) return;
+    try {
+      const snap = game.getSnapshot();
+      if (snap.schema !== 'nexusengine.configured-scene-snapshot/1' ||
+          !Number.isSafeInteger(snap.frame) || snap.frame < 48) return;
+      let changed = false;
+      for (const [domain, pattern] of [['actionLocomotion', /^move-([1-9][0-9]*)$/], ['worldContact', /^contact-([1-9][0-9]*)$/]]) {
+        const receipts = snap.apis?.[domain]?.operationReceipts;
+        if (!receipts) continue;
+        for (const id of Object.keys(receipts)) {
+          const match = pattern.exec(id);
+          if (match && Number(match[1]) <= snap.frame - 8) {
+            delete receipts[id];
+            changed = true;
+          }
+        }
+      }
+      if (changed) game.loadSnapshot(snap);
+    } catch (error) {
+      disabled = true;
+      console.warn('Frame history retained', error);
+    }
+  };
+}
+
 export async function prepareScene(game, manifest, storage, signal) {
   if (manifest.entry !== 'game.nexus' || manifest.id !== game.id || manifest.version !== game.version ||
       manifest.source.repository !== 'LuminaryLabs-Dev/NexusArcade-Games' ||
@@ -41,7 +72,9 @@ export async function prepareScene(game, manifest, storage, signal) {
   function start(){
     instance?.dispose();
     view.replaceChildren();
+    const trim = game.id === 'NXA-000023' && scene.world?.id === 'counterweight' ? frameHistory() : null;
     instance=mountGame(view,scene,state=>{
+      trim?.(instance?.game);
       const message=gameMessage(state);
       if(score.textContent!==message)score.textContent=message;
     });
