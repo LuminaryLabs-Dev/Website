@@ -65,7 +65,7 @@ void mainImage(out vec4 color,in vec2 pixel){
         float innerEdge=1.0-smoothstep(.001,.012,abs(innerD));
         float leftShift=.064+.005*sin(q.y*7.0+t*.28);
         float leftReflection=(1.0-smoothstep(.004,.018,abs(q.x+leftShift)))*inside;
-        float rightReflection=(1.0-smoothstep(.003,.013,abs(q.x-.066))*inside;
+        float rightReflection=(1.0-smoothstep(.003,.013,abs(q.x-.066)))*inside;
         c+=edge*vec3(.20,.48,.51)*.52;
         c+=innerEdge*vec3(.035,.10,.12)*.22;
         c+=leftReflection*vec3(.27,.66,.67)*.27;

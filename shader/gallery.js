@@ -1,10 +1,10 @@
-import {createExperience,prepareExperience} from './render-core.js';
-import {categories,validateCatalog,orderCatalog,resolveId} from './catalog.js';
+import {connect,studio} from './studio.js';
+import {createExperience,prepareExperience,categories,validateCatalog,orderCatalog,resolveId} from './sdk/index.js';
 const $=id=>document.querySelector('#'+id),canvas=$('view'),status=$('status'),prev=$('prev'),next=$('next'),toggle=$('filter-toggle'),panel=$('filter-panel'),cat=$('category'),tag=$('tag'),sort=$('sort'),count=$('count'),description=$('description'),qualitySelect=$('quality');
 const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,powerPreference:'low-power'}),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const cookieName='luminary_shader_id';let catalog=[],ordered=[],current=null,desired=null,request,generation=0,frame=0,start=0,last=-Infinity,scale=1,quality=1,autoSlow=0,hiddenAt=null;
-const PRELOAD_COUNT=2,experienceCache=new Map(),preloadJobs=new Map(),helperTextCache=new Map();let preloadQueue=[],preloadRunning=false,activePreloadJob=null;
-const sourceUrl=p=>new URL(p,import.meta.url);
+const PRELOAD_COUNT=2,experienceCache=new Map(),preloadJobs=new Map();let preloadQueue=[],preloadRunning=false,activePreloadJob=null;
+let getText;const controls=studio(gl,canvas,()=>current,wake);
 const slower=$('playback-slower'),faster=$('playback-faster'),playbackToggle=$('playback-toggle');
 // Proportional interval scaling keeps fine control across the full speed range.
 const MIN_INTERVAL=0.025,MAX_INTERVAL=2.0,SPEED_FACTOR=0.75;
@@ -20,7 +20,7 @@ function remembered(){try{return document.cookie.split(';').map(s=>s.trim()).fin
 function remember(id){try{document.cookie=cookieName+'='+id+'; Path=/shaders/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');}catch{}}
 function setUrl(id,mode){const url=new URL(location.href);url.searchParams.set('shader-id',String(id));if(url.href!==location.href)history[mode+'State'](null,'',url);}
 function resize(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),cap=current?.item.complexity==='advanced'?640000:921600;const d=Math.min(devicePixelRatio||1,1.5,Math.sqrt(cap/(w*h)))*scale;const x=Math.max(1,Math.floor(w*d)),y=Math.max(1,Math.floor(h*d));if(canvas.width!==x||canvas.height!==y){canvas.width=x;canvas.height=y;}}
-function draw(now){if(!current||document.hidden||gl.isContextLost()||now-last<1000/30-1)return;const elapsed=now-last;last=now;resize();current.draw(canvas.width,canvas.height,reduced.matches?0:Math.max(0,(now-start)/1000),quality,reduced.matches);if(!current.remembered&&!gl.isContextLost()&&gl.getError()===gl.NO_ERROR){current.remembered=true;remember(current.item.id);}if(qualitySelect.value==='auto'&&Number.isFinite(elapsed)){autoSlow=elapsed>70?autoSlow+1:Math.max(0,autoSlow-1);if(autoSlow>=12){scale=Math.max(.48,scale*.85);quality=Math.max(.0,quality-.25);autoSlow=0;}}}
+function draw(now){if(!current||document.hidden||gl.isContextLost()||now-last<1000/30-1)return;const elapsed=now-last;last=now;resize();current.draw(canvas.width,canvas.height,controls.clock(reduced.matches?0:Math.max(0,(now-start)/1000)),quality,reduced.matches);controls.project();if(!current.remembered&&!gl.isContextLost()&&gl.getError()===gl.NO_ERROR){current.remembered=true;remember(current.item.id);}if(qualitySelect.value==='auto'&&Number.isFinite(elapsed)){autoSlow=elapsed>70?autoSlow+1:Math.max(0,autoSlow-1);if(autoSlow>=12){scale=Math.max(.48,scale*.85);quality=Math.max(.0,quality-.25);autoSlow=0;}}}
 function tick(now){frame=0;try{draw(now);}catch(e){console.error(e);status.textContent='Rendering interrupted. Select another shader.';return;}if(!document.hidden&&!reduced.matches&&current&&!gl.isContextLost())frame=requestAnimationFrame(tick);}
 function wake(){if(frame)cancelAnimationFrame(frame);frame=0;last=-Infinity;if(!document.hidden)tick(performance.now());}
 function describe(){description.textContent=current?current.item.name+' · '+current.item.tags.join(' · '):'';}
@@ -34,13 +34,6 @@ function waitForIdle(signal){
   if(idle)handle=requestIdleCallback(finish,{timeout:1200});else handle=setTimeout(finish,32);
   signal?.addEventListener('abort',abort,{once:true});
  });
-}
-async function getText(path,signal,lowPriority=false){
- const shared=path==='library/common.glsl'||path==='library/ray.glsl'||path==='library/volume.glsl';
- if(shared&&helperTextCache.has(path))return helperTextCache.get(path);
- const options={signal};if(lowPriority)options.priority='low';
- const r=await fetch(sourceUrl(path),options);if(!r.ok)throw Error('HTTP '+r.status+' '+path);
- const source=await r.text();if(shared&&!signal?.aborted)helperTextCache.set(path,source);return source;
 }
 function neighborItems(id){
  const index=ordered.findIndex(x=>x.id===id);if(index<0||ordered.length<2)return [];
@@ -130,7 +123,7 @@ async function select(id,mode='push',force=false){
   if(err!==gl.NO_ERROR){current=old;if(candidate!==old){if(experienceCache.get(id)===candidateEntry)experienceCache.delete(id);candidate.dispose();}candidate=null;throw Error('WebGL draw error '+err);}
   experienceCache.set(id,candidateEntry);
   if(previousEntry&&previousEntry.experience===old&&old!==candidate)old.dispose();
-  committed=true;remember(id);current.remembered=true;document.title=item.name+' — Luminary Labs';canvas.setAttribute('aria-label',item.name);
+  committed=true;controls.reset();remember(id);current.remembered=true;document.title=item.name+' — Luminary Labs';canvas.setAttribute('aria-label',item.name);
   setUrl(id,mode==='pop'?'replace':mode);describe();wake();syncPreloads();
  }catch(e){
   if(token!==generation||e.name==='AbortError'){if(!committed&&candidate&&candidate!==old&&!experienceCache.has(id))candidate.dispose();return;}
@@ -151,5 +144,5 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!panel.hidden){ope
 window.addEventListener('popstate',()=>{if(!catalog.length)return;const id=resolveId(catalog,new URL(location.href).searchParams.get('shader-id'),remembered());if(!ordered.some(r=>r.id===id))resetFilters();select(id,'pop');});
 window.addEventListener('resize',wake);document.addEventListener('visibilitychange',()=>{if(document.hidden){clearPlaybackTimer();abortPreloads();hiddenAt=performance.now();if(frame)cancelAnimationFrame(frame);frame=0;}else{if(hiddenAt!==null){start+=performance.now()-hiddenAt;hiddenAt=null;}wake();schedulePlayback();syncPreloads();}});reduced.addEventListener('change',()=>{if(current&&current.mode==='multipass')select(current.item.id,'replace',true);else wake();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();request?.abort();abortPreloads();generation++;selecting=false;pausePlayback();current=null;experienceCache.clear();if(frame)cancelAnimationFrame(frame);frame=0;status.textContent='Graphics context lost. Waiting for recovery.';});canvas.addEventListener('webglcontextrestored',()=>{updatePlaybackUI();if(catalog.length)select(desired??catalog[0].id,'replace');});
-async function init(){if(!gl){status.textContent='WebGL 2 is unavailable on this device.';return;}try{const r=await fetch(sourceUrl('catalog.json'));if(!r.ok)throw Error('HTTP '+r.status);catalog=validateCatalog(await r.json());options(cat,Object.entries(categories).filter(([k])=>catalog.some(x=>x.category===k)),'All shaders');tagOptions();updateOrder({choose:false});toggle.disabled=false;await select(resolveId(catalog,new URL(location.href).searchParams.get('shader-id'),remembered()),'replace');}catch(e){console.error(e);status.textContent='Shader catalog unavailable.';}}
+async function init(){if(!gl){status.textContent='WebGL 2 is unavailable on this device.';return;}try{const data=await connect();getText=data.text;catalog=validateCatalog(data.rows);options(cat,Object.entries(categories).filter(([k])=>catalog.some(x=>x.category===k)),'All shaders');tagOptions();updateOrder({choose:false});toggle.disabled=false;await select(resolveId(catalog,new URL(location.href).searchParams.get('shader-id'),remembered()),'replace');}catch(e){console.error(e);status.textContent='Shader catalog unavailable.';}}
 init();
