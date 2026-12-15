@@ -123,6 +123,14 @@ el("apply").onclick = async () => {
     else {
       show("", "Connecting…", "Keep both pages open on the same Wi-Fi.");
       await peer.setRemoteDescription(description);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (channel.readyState !== "open") {
+          stop("The browsers could not reach each other. Check local network access, avoid guest Wi-Fi, and try a fresh invite.");
+        } else if (!ready) {
+          timer = setTimeout(() => stop("Confirmation expired. Create a new invite."), 270000);
+        }
+      }, 30000);
     }
   } catch {
     stop("Could not connect. Start again with a fresh invite.");
