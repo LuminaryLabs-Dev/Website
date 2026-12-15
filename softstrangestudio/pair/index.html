@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf6eb">
+<title>Pair devices · Soft Strange Studio</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:#faf6eb; color:#173f35; font:17px/1.5 system-ui,sans-serif }
+main { width:min(100% - 32px,490px); margin:clamp(24px,8vh,84px) auto 40px }
+header { display:flex; align-items:center; gap:10px; font-weight:650; letter-spacing:-.6px; margin-bottom:32px }
+.mark { width:33px; height:33px; border-radius:50% 50% 50% 12%; background:#f6c568; border:2px solid; transform:rotate(-20deg); box-shadow:inset 0 0 0 6px #faf6eb,inset 0 0 0 8px #173f35 }
+article { background:#fffef9; padding:clamp(20px,6vw,38px); border:1px solid #d4d9c9; border-radius:26px; box-shadow:0 9px 0 #eae8d9 }
+h1 { font:normal clamp(36px,7vw,46px)/1.07 Georgia,serif; letter-spacing:-1.5px; margin:0 0 15px }
+p { margin:0 0 20px }
+button,a.download,label.pick { display:block; text-align:center; width:100%; padding:15px; font:600 16px/1.4 system-ui; background:#15483b; color:white; border:1px solid #15483b; border-radius:15px; margin:12px 0 0; cursor:pointer; text-decoration:none }
+.secondary { background:transparent; color:#15483b }
+textarea { width:100%; padding:12px; border:1px solid #819e91; background:#fcfcf7; color:inherit; font:14px/1.4 monospace; border-radius:12px; resize:vertical; display:block; margin-top:8px }
+button:disabled { opacity:.55; cursor:wait }
+button:focus-visible,a:focus-visible,textarea:focus-visible { outline:3px solid #cd8426; outline-offset:3px }
+footer,small { display:block; font-size:14px; color:#4c635b; margin-top:20px }
+footer { padding:0 8px }
+output { display:block; margin-top:16px; overflow-wrap:anywhere }
+output:empty { display:none }
+strong { display:block; text-align:center; font:600 38px monospace; letter-spacing:5px; background:#ffedc3; border-radius:14px; padding:14px }
+img { width:100%; max-height:260px; object-fit:contain; margin-top:16px }
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark" aria-hidden="true"></span>Soft Strange Studio</header>
+<article>
+<h1 id="heading">Pair two devices</h1>
+<p id="intro">Send a reference image between two browsers on the same Wi-Fi. Keep both pages open while you pair.</p>
+<section id="start">
+<button id="create">Create an invite</button>
+<button class="secondary" id="join">I have an invite</button>
+<small>Starting here? Send an invite to your other device, then paste its reply back in this tab.</small>
+</section>
+<section id="exchange" hidden>
+<div id="outbox" hidden>
+<label>Private link<textarea id="outgoing" rows="2" readonly spellcheck="false"></textarea></label>
+<button id="copy">Copy link</button>
+</div>
+<div id="inbox" hidden>
+<label id="prompt" for="incoming">Paste invite</label>
+<textarea id="incoming" rows="3" autocomplete="off" spellcheck="false"></textarea>
+<button id="apply">Create reply</button>
+</div>
+</section>
+<section id="verify" hidden>
+<strong id="digits"></strong>
+<button id="confirm">Codes match</button>
+</section>
+<section id="transfer" hidden>
+<input type="file" id="file" accept="image/png,image/jpeg" hidden>
+<button id="select">Choose a photo</button>
+<img id="preview" alt="Reference image preview" hidden>
+<button id="send" hidden>Send image</button>
+<a class="download" id="save" hidden>Save image</a>
+<small>PNG or JPEG · Up to 12 MB and 4096 pixels per side. Save each received image before leaving.</small>
+</section>
+<output id="status" aria-live="polite"></output>
+<button id="reset" class="secondary" hidden>Cancel</button>
+</article>
+<footer>Browser transfer only. To use an image in Soft Strange Drawing, save it on the headset and choose Outlines → Import. Direct app pairing is pending.</footer>
+<noscript>Enable JavaScript to connect devices.</noscript>
+</main>
+<script type="module" src="./pair.js"></script>
+</body>
+</html>
