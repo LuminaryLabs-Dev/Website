@@ -141,7 +141,7 @@ async function openPlayer(game, manifest, signal) {
   if (!serviceWorkerReady) throw new Error("The local game service is not ready. Refresh and try again.");
   playerTitle.textContent = game.title;
   if (manifest.entry === 'game.nexus') {
-    const {preparePackage,webSession} = await import('./package-player-ca0a5c2af82c.mjs');
+    const {preparePackage,webSession} = await import('./package-player-35eca0668c42.mjs');
     const pkg = manifest.files.some(f=>f.path==='main.scene.json')
       ? await preparePackage(game,manifest,path=>installer.storage.url(manifest,path),signal)
       : null;
