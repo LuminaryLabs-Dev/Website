@@ -3,7 +3,7 @@ const cdn='https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/Shaders@';
 const raw='https://raw.githubusercontent.com/LuminaryLabs-Dev/Shaders/';
 const valid=(value,n)=>typeof value==='string' && value.length===n && /^[a-f0-9]+$/.test(value);
 async function release(url){
- const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(5500),credentials:'omit'});
+ const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(9000),credentials:'omit'});
  if(!response.ok)throw Error('Release unavailable');
  const r=await response.json();
  if(r.schema!==1||!valid(r.revision,40)||!valid(r.indexHash,64))throw Error('Invalid release');
@@ -19,7 +19,7 @@ async function fetchViewer(){
  try{
   const viewer=await Promise.race([
    import(base+'viewer/viewer.js'),
-   new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Viewer timeout')),8000)})
+   new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Viewer timeout')),12000)})
   ]);
   return {viewer,...pin,base,fallback:[raw+pin.revision+'/']};
  }finally{clearTimeout(timer)}
@@ -41,7 +41,13 @@ class ShaderViewer extends HTMLElement {
  set shaderId(id){this.select(id)}
  select(id){return this.#app?this.#app.select(id):this.setAttribute('shader-id',String(id))}
  attributeChangedCallback(name,old,value){
-  if(old===value||!this.#app)return;
+  if(old===value)return;
+  if(!this.#app){
+   if(name==='shader-id'&&this.#life&&this.shadowRoot.querySelector('[role=status] button')){
+    this.disconnectedCallback();void this.connectedCallback();
+   }
+   return;
+  }
   if(name==='surface')this.#app.surface(value);
   else this.#app.select(value);
  }
@@ -71,6 +77,29 @@ class ShaderViewer extends HTMLElement {
    }
    if(signal.aborted)return;
    this.dataset.revision=build.revision;
+   const requested=this.getAttribute('shader-id')??(this.hasAttribute('gallery')?new URL(location.href).searchParams.get('shader-id'):null);
+   // An explicit link must never silently navigate to the first entry of an older release.
+   if(requested && !data.rows.some(row=>String(row.id)===requested)){
+    const message=build.revision==='backup'?'This shader is unavailable in the offline gallery.':'This shader is unavailable in the loaded release.';
+    const panel=document.createElement('div');
+    panel.setAttribute('role','status');
+    panel.style.cssText='font:16px Arial,sans-serif;color:white;background:#090b15;display:grid;place-content:center;justify-items:center;gap:1rem;text-align:center;height:100%';
+    panel.textContent=message;
+    const retry=document.createElement('button');
+    retry.textContent='Try again';
+    retry.style.cssText='cursor:pointer;background:#0008;border:none;border-radius:8px;color:white;padding:12px 20px';
+    retry.onclick=()=>{latest=null;this.disconnectedCallback();void this.connectedCallback()};
+    panel.append(retry);
+    if(this.hasAttribute('gallery')){
+     const browse=document.createElement('a'),url=new URL(location.href);
+     url.searchParams.delete('shader-id');
+     browse.href=url.href;browse.style.color='white';browse.textContent='Browse available shaders';
+     panel.append(browse);
+    }
+    this.shadowRoot.replaceChildren(panel);
+    this.dispatchEvent(new CustomEvent('viewererror',{detail:new Error(message)}));
+    return;
+   }
    this.#app=build.viewer.mount(this,data,signal);
   }catch(error){
    if(signal.aborted)return;
