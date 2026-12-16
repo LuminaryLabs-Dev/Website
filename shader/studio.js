@@ -1,10 +1,10 @@
 // Same-origin copy of the pinned SDK for CDN outages and offline testing.
 import * as bundled from './sdk/index.js';
-export const revision='ad2e2d507a10b59eb080eabafde4895da6fc8bb3';
+export const revision='ef771f279b03cab1757040745e3c77369752de01';
 const local=new URL('./',import.meta.url);
 const origin='https://cdn.jsdelivr.net/gh/LuminaryLabs-Dev/Shaders@'+revision+'/';
 export async function connect(){
- const indexHash='119e0896be90a4fae1ac5893811316fff6757d75a536b5fda755923b15c04cdd';
+ const indexHash='24ebbabbcbec667405957ec30cfee9195c98511f6f1ff80ab2e2d01d93d0ccb4';
  try{
   const lib=await bundled.createLibrary({base:origin,indexHash,timeout:4000});
   const rows=await lib.catalog();
