@@ -1,0 +1,119 @@
+/* Soft Strange Drawing · public reference pages */
+:root {
+  --paper: #faf8ef;
+  --ink: #143f34;
+  --body: #2a413a;
+  --muted: #52685d;
+  --line: #ced8c9;
+  --sun: #f6c568;
+  --wash: #e7efe3;
+  --serif: Georgia, "Times New Roman", serif;
+  --measure: 68ch;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font: 1.08rem/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: #12594a; text-underline-offset: .18em; text-decoration-thickness: .073em }
+a:hover { text-decoration-thickness: .13em }
+a:focus-visible,summary:focus-visible { outline: 3px solid #aa4f16; outline-offset: 4px; border-radius: 3px }
+.wrap { width: min(1120px, 90%); margin-inline: auto }
+.skip { position: absolute; top: -10rem; left: 1rem; z-index: 2; padding: 10px 18px; background: white }
+.skip:focus { top: 1rem }
+.mast { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line) }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); font-size: 1.1rem; font-weight: 730; letter-spacing: -.035em; text-decoration: none }
+.seed { width: 32px; height: 32px; background: var(--sun); border: 2px solid var(--ink); border-radius: 50% 50% 50% 12%; transform: rotate(-20deg); box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 7px var(--ink); flex: none }
+.tabs, .foot-links, .quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.tabs a, .quick a { display: inline-flex; align-items: center; justify-content: center; gap: .75em; min-height: 44px; padding: 9px 17px; border-radius: 30px; font: 620 .94rem/1.4 system-ui,sans-serif; color: var(--ink); text-decoration: none }
+.tabs a:hover, .quick a:hover { background: var(--wash) }
+.tabs [aria-current], .tabs [aria-current]:hover { color: var(--paper); background: var(--ink) }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 26%; align-items: center; gap: 7%; padding-block: clamp(36px, 5vw, 70px); border-bottom: 1px solid var(--line) }
+.hero .eyebrow, .chapters > p, summary { margin: 0; font: 700 .76rem/1.6 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--muted) }
+.eyebrow { display: flex; align-items: center; gap: .48em }
+.eyebrow::before { content: ""; width: 2rem; height: 3px; background: #b16d24; border-radius: 9px }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.13; margin: 0; color: var(--ink); text-wrap: balance }
+h1 { font-size: clamp(3.15rem, 6.3vw, 5.65rem); letter-spacing: -.055em; margin-block: 14px 19px }
+.lead { font-size: clamp(1.12rem, 1.6vw, 1.32rem); line-height: 1.55; max-width: 53ch; margin: 0; text-wrap: pretty }
+.stamp { color: var(--muted); font-size: .9rem; margin: 1.15rem 0 0 }
+.study { width: 100%; height: auto; max-height: 238px; color: var(--ink) }
+.layout { display: grid; grid-template-columns: 26% minmax(0,1fr); gap: 7%; padding: 46px 0 70px; align-items: start }
+.chapters { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: 7px }
+.chapters > p { padding-bottom: 13px }
+.index { list-style: none; margin: 0; padding: 0; counter-reset: ix }
+.index li { counter-increment: ix }
+.index a { display: grid; grid-template-columns: 28px 1fr; padding-block: 7px; font-size: .93rem; color: var(--ink); text-decoration: none; line-height: 1.42 }
+.index a::before { content: counter(ix,decimal-leading-zero); font-family: var(--serif); font-variant-numeric: tabular-nums; color: #8b531b }
+.index a:hover { text-decoration: underline }
+.small-index { display: none }
+article { min-width: 0; max-width: var(--measure) }
+article p { margin: 0 0 1em }
+article p:last-child { margin-bottom: 0 }
+section { padding-block: 2.15rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1.25rem }
+section:last-child { border-bottom: 0; padding-bottom: 0 }
+h2 { margin-bottom: 1.15rem; font-size: clamp(1.88rem, 3vw, 2.42rem); letter-spacing: -.035em }
+h2 .num { font: 500 .7em/1 var(--serif); color: #8b531b; margin-right: .5em }
+section:target h2 { text-decoration: underline; text-decoration-thickness: .09em; text-decoration-color: var(--sun); text-underline-offset: .16em }
+h3 { color: var(--ink); font: 690 1.09rem/1.45 system-ui, sans-serif; letter-spacing: -.012em; margin: 1.65em 0 .4em }
+strong { font-weight: 680; color: var(--ink) }
+article ul, .steps { padding-left: 1.3em; margin: 1rem 0 }
+article li { padding-left: .2em; margin: 0 0 .78em }
+article li::marker { color: #90602d }
+.steps { padding: 0; list-style: none; counter-reset: step }
+.steps li { position: relative; counter-increment: step; padding-left: 2.7rem; margin-bottom: 1.05em }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: .04rem; background: var(--wash); color: var(--ink); font: 600 .96rem/1.85rem system-ui,sans-serif; text-align: center; width: 1.85rem; height: 1.85rem; border-radius: 50% }
+.note { padding: 1em 1.2em; border-left: 4px solid #ca8727; border-radius: 0 10px 10px 0; background: #fff1cf }
+.quick { gap: 10px }
+.quick a { border: 1px solid #9fb7a6 }
+.quick span { font-size: 1.03rem }
+.write { display: inline-block; max-width: 100%; padding: .75em 1.2em; border-radius: 14px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none }
+.write:hover { text-decoration: underline }
+footer { padding: 28px 0 44px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: .92rem; color: var(--muted) }
+footer strong,footer a { display: inline-block }
+.foot-links { gap: 1.25em }
+@media (max-width: 880px) {
+  .layout { display: block; padding: 24px 0 54px }
+  .chapters { display: none }
+  .small-index { display: block; margin-bottom: 1.6rem; padding: 0 1rem; border: 1px solid #b8cbba; border-radius: 12px }
+  .small-index[open] { padding-bottom: .75rem }
+  summary { cursor: pointer; padding: .95rem 0; color: var(--ink) }
+  .index a { min-height: 44px; align-items: center }
+  .hero { grid-template-columns: minmax(0,1fr) 21%; gap: 4% }
+  .hero h1 { font-size: clamp(2.85rem, 7.6vw, 4.6rem) }
+  article { max-width: none }
+}
+@media (max-width: 690px) {
+  .mast { padding-block: 18px 14px; flex-direction: column; align-items: flex-start; gap: 15px }
+  .tabs { width: 100%; max-width: 400px; gap: 0 }
+  .tabs a { flex: 1; padding: 7px 6px; font-size: .93rem }
+  .hero { display: block; padding-block: 32px }
+  .eyebrow span { display: none }
+  .study { display: none }
+  .hero h1 { font-size: clamp(2.25rem, 9.5vw, 3.65rem); letter-spacing: -.04em }
+  .lead { font-size: 1.1rem }
+  .stamp { font-size: .85rem }
+  body { font-size: 1rem }
+  .quick { gap: 7px }
+  .quick a { padding: 8px 13px; font-size: .87rem; gap: 6px }
+  .write { font-size: .93rem; padding: .8em }
+  section { padding: 1.7rem 0 }
+  .foot-links { gap: .9em }
+}
+@media print {
+  .mast, .study, .chapters, .small-index, .quick, .skip, .foot-links { display: none }
+  .hero, .layout { display: block; padding-block: 1.2em }
+  body, .write { font: 11pt/1.45 Georgia,serif; background: white; color: black }
+  .wrap, article { max-width: none; width: 100% }
+  .write { padding: 0 }
+  h1 { font-size: 31pt }
+  h2,h3 { break-after: avoid }
+  h2 { font-size: 19pt }
+  p, li { orphans: 3; widows: 3 }
+  section { padding-block: 1em }
+  a { color: inherit }
+}
