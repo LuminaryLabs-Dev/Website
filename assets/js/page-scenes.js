@@ -19,6 +19,7 @@
       if (!renderer) {
         renderer=document.createElement('shader-renderer');
         renderer.className='scene-renderer';
+        renderer.toggleAttribute('data-gallery-hero',scene.hasAttribute('data-gallery-hero'));
         renderer.setAttribute('fragment-src',scene.dataset.sceneSrc);
         renderer.setAttribute('data-decorative','');
         if (scene.closest('.presentation-visual')) renderer.setAttribute('startup-independent','');
@@ -30,8 +31,8 @@
           // The original shader studio centers u_mouse at (0.5, 0.5).
           // This page-scene adapter uses drawing-buffer pixels, so seed the
           // pointer at the actual canvas center before the next browser paint.
-          if (scene.dataset.sceneSrc.includes('services-branches.glsl')
-            || scene.dataset.sceneSrc.includes('portfolio-terraces.glsl')) {
+          if (!renderer.dataset.shaderId && (scene.dataset.sceneSrc.includes('services-branches.glsl')
+            || scene.dataset.sceneSrc.includes('portfolio-terraces.glsl'))) {
             const x = renderer.canvas.width * 0.5;
             const y = renderer.canvas.height * 0.5;
             renderer.setUniform('iMouse',[x,y,0,0],false);

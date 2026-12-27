@@ -136,7 +136,8 @@
       };
       // Covered heroes fetch now; typography remains an independent enhancement.
       if (this.hasAttribute("startup-independent")) {
-        this.sourceRequest = this.fetchSource();
+        this.sourceRequest = this.hasAttribute("data-gallery-hero")
+          ? this.fetchGalleryAsset() : this.fetchSource();
         // Attach a handler now even if a hidden tab delays the paint callbacks.
         this.sourceRequest.catch(() => {});
         this.entryFrame = requestAnimationFrame(() => {
@@ -183,12 +184,46 @@
       return response.text();
     }
 
+    async fetchGalleryAsset() {
+      const { signal } = this.abortController;
+      try {
+        const { loadHero } = await import("./gallery-hero.js");
+        return await loadHero(signal);
+      } catch (error) {
+        signal.throwIfAborted();
+        return this.fetchSource();
+      }
+    }
+
     async initialize(generation) {
       let source;
       if (this.sourceRequest) source = await this.sourceRequest;
       if (this.disposed || generation !== this.runGeneration) return;
+      if (source?.create) {
+        const context = this.canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
+        if (context) {
+          try {
+            this.galleryEffect = source.create(context);
+            this.gl = context;
+            this.dataset.shaderId = String(source.item.id);
+            this.startRendering();
+            return;
+          } catch (error) {
+            this.galleryEffect?.dispose();
+            this.galleryEffect = null;
+            delete this.dataset.shaderId;
+            this.ready = false;
+            // The canvas already owns WebGL2. Reset it for the local GLSL 1.00 fallback.
+            context.bindFramebuffer(context.FRAMEBUFFER, null);
+            context.bindVertexArray(null);
+            this.gl = context;
+          }
+        }
+        source = await this.fetchSource();
+        if (this.disposed || generation !== this.runGeneration) return;
+      }
       const transparent = this.hasAttribute("transparent");
-      const gl = this.canvas.getContext("webgl", {
+      const gl = this.gl || this.canvas.getContext("webgl", {
         alpha: transparent,
         premultipliedAlpha: true,
         antialias: false,
@@ -244,6 +279,10 @@ void main(){mainImage(gl_FragColor,gl_FragCoord.xy);}`;
       await this.initializePasses();
       if (this.disposed || generation !== this.runGeneration) return;
 
+      this.startRendering();
+    }
+
+    startRendering() {
       this.startedAt = performance.now();
       this.ready = true;
       this.initializing = false;
@@ -363,9 +402,24 @@ void main(){mainImage(gl_FragColor,gl_FragCoord.xy);}`;
     }
 
     draw(elapsed) {
-      if (!this.ready || !this.gl || !this.program) return;
+      if (!this.ready || !this.gl || (!this.program && !this.galleryEffect)) return;
       this.beforeDraw?.(elapsed);
       this.lastElapsed = elapsed;
+      const gl = this.gl;
+      if (this.galleryEffect) {
+        const quality = this.uniformValues.get("uDetail") ?? 1;
+        this.galleryEffect.draw(this.canvas.width, this.canvas.height, elapsed, quality, !this.shouldAnimate());
+      } else {
+        this.drawLocal(elapsed);
+      }
+      if (!this.firstFrameRendered && gl.isContextLost()) {
+        throw new Error("Shader first frame failed");
+      }
+      this.firstFrameRendered = true;
+      this.frameCount += 1;
+    }
+
+    drawLocal(elapsed) {
       const gl = this.gl;
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.disable(gl.BLEND);
@@ -381,11 +435,6 @@ void main(){mainImage(gl_FragColor,gl_FragCoord.xy);}`;
       this.uniformValues.forEach((value, name) => this.applyUniform(name, value));
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       this.passes.forEach(pass => pass.render(elapsed, this.canvas.width, this.canvas.height));
-      if (!this.firstFrameRendered && gl.isContextLost()) {
-        throw new Error("Shader first frame failed");
-      }
-      this.firstFrameRendered = true;
-      this.frameCount += 1;
     }
 
     shouldAnimate() {
@@ -438,6 +487,9 @@ void main(){mainImage(gl_FragColor,gl_FragCoord.xy);}`;
       this.resizeObserver?.disconnect();
       this.intersectionObserver?.disconnect();
       this.abortController?.abort();
+      this.galleryEffect?.dispose();
+      this.galleryEffect = null;
+      delete this.dataset.shaderId;
       this.passes.forEach(pass => pass.dispose?.());
       if (this.gl) {
         if (this.buffer) this.gl.deleteBuffer(this.buffer);

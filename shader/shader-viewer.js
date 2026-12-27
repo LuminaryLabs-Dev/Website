@@ -10,18 +10,22 @@ async function release(url){
  return r;
 }
 
-async function fetchViewer(){
+export async function resolveShaderRelease(){
  let pin;
  try{pin=await release(raw+'main/viewer/release.json')}
  catch{pin=await release(cdn+'main/viewer/release.json')}
- const base=cdn+pin.revision+'/';
+ return {...pin,base:cdn+pin.revision+'/',fallback:[raw+pin.revision+'/']};
+}
+
+async function fetchViewer(){
+ const pin=await resolveShaderRelease();
  let timer;
  try{
   const viewer=await Promise.race([
-   import(base+'viewer/viewer.js'),
+   import(pin.base+'viewer/viewer.js'),
    new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Viewer timeout')),12000)})
   ]);
-  return {viewer,...pin,base,fallback:[raw+pin.revision+'/']};
+  return {viewer,...pin};
  }finally{clearTimeout(timer)}
 }
 let latest;
