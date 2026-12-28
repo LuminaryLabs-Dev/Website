@@ -86,7 +86,7 @@
       bulb = document.createElement('shader-renderer');
       bulb.className = 'hero-loading-bulb';
       bulb.setAttribute('aria-hidden', 'true');
-      bulb.setAttribute('fragment-src', SOURCE);
+      bulb.setAttribute('fragment-src', cover.dataset.bulbSrc || SOURCE);
       bulb.setAttribute('startup-independent', '');
       bulb.setAttribute('max-fps', '24');
       bulb.setAttribute('max-pixels', '130000');

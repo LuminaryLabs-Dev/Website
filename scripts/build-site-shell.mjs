@@ -71,9 +71,13 @@ for (const file of pages) {
   const pathname = '/'+file;
   const headerMarkup = header.replace('{{links}}',renderLinks('top',pathname)).trim();
   const extrasMarkup = extras.replace('{{links}}',renderLinks('extras',pathname)).trim();
+  // Keep the studio description specific to the homepage on future shell builds.
+  const footerMarkup = file === 'index.html'
+    ? footer.replace('AI Consultants and Software Developers', 'Independent software and interactive technology studio')
+    : footer;
   const next = source.replace(block('extras'),'')
     .replace(/<!-- site:header:start -->[\s\S]*?<!-- site:header:end -->(?:\n(?=\n))?/, () => headerMarkup+'\n'+extrasMarkup)
-    .replace(block('footer'), () => footer.trim())
+    .replace(block('footer'), () => footerMarkup.trim())
     .replace(/(\/assets\/(?:css\/site-shell\.css|js\/site-nav\.js))(?:\?[^"'\s>]*)?/g, `$1?v=${shellRevision}`);
   if (next !== source) {
     drift = true;

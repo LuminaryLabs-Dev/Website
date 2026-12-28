@@ -20,7 +20,7 @@
     renderer.toggleAttribute('paused', introOpen || userPaused || motion.matches);
     hero.classList.toggle('hallway-live', renderer.ready && !motion.matches);
     button.hidden = !renderer.ready || motion.matches;
-    button.setAttribute('aria-label', userPaused ? 'Resume hallway animation' : 'Pause hallway animation');
+    button.setAttribute('aria-label', userPaused ? 'Resume background animation' : 'Pause background animation');
     if (visibleControl) {
       visibleControl.hidden = !renderer.ready || motion.matches;
       visibleControl.textContent = userPaused ? 'Resume motion' : 'Pause motion';

@@ -13,7 +13,7 @@ void main()
     vec2 q=vec2(dot(local,vDirection),dot(local,perpendicular));
     float border=1.0-smoothstep(0.72,1.0,max(abs(local.x),abs(local.y)));
     float head=exp(-22.0*dot(local,local));
-    float tail=exp(-10.0*pow(q.y*2.2,2.0))
+    float tail=exp(-48.4*q.y*q.y)
                *smoothstep(-0.95,-0.10,q.x)
                *(1.0-smoothstep(0.1,0.95,q.x));
     float halo=exp(-4.0*dot(local,local));
@@ -25,7 +25,7 @@ void main()
         float edge=1.0-smoothstep(0.12,0.32,abs(q.y));
         intensity=(diamond*0.52+edge*head*0.85+halo*0.09)
                  *border*vAlpha;
-        color=mix(vec3(0.42,0.69,0.88),vec3(1.0,0.91,0.72),
+        color=mix(vec3(0.87,0.66,0.28),vec3(1.0,0.91,0.72),
                   0.3+0.35*sin(vAge*15.0+vSizeMix*18.0));
     } else {
         vec3 whiteHot=vec3(1.0,0.96,0.84);
@@ -36,7 +36,7 @@ void main()
         if(vColorClass>0.5) {
             color=mix(vec3(0.55,0.87,1.0),color,smoothstep(0.0,0.36,vAge));
         }
-        intensity=(head*1.55+tail*0.44+halo*0.07)
+        intensity=(head*1.65+tail*0.63+halo*0.12)
                   *border*vAlpha
                   *(vType>1.5?0.63:1.0);
     }

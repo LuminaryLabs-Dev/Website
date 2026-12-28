@@ -1,8 +1,8 @@
 (function () {
   const MAX_PARTICLE_COUNT = 144;
   const PROFILE_SAMPLES = 384;
-  const SURFACE_MIN_Y = -0.440;
-  const TOP_Y = 1.200;
+  const SURFACE_MIN_Y = -0.50;
+  const TOP_Y = 1.21;
   const TAU = Math.PI * 2;
 
   function hash(value) {
@@ -10,74 +10,11 @@
     return x - Math.floor(x);
   }
 
-  function quinticBoundary(
-    radiusA,
-    radiusB,
-    slopeA,
-    slopeB,
-    curvatureA,
-    curvatureB,
-    t,
-    span
-  ) {
-    const c0 = radiusA;
-    const c1 = slopeA * span;
-    const c2 = 0.5 * curvatureA * span * span;
-    const remainingRadius = radiusB - (c0 + c1 + c2);
-    const remainingSlope = slopeB * span - (c1 + 2 * c2);
-    const remainingCurvature = curvatureB * span * span - 2 * c2;
-    const c3 = 10 * remainingRadius - 4 * remainingSlope + 0.5 * remainingCurvature;
-    const c4 = -15 * remainingRadius + 7 * remainingSlope - remainingCurvature;
-    const c5 = 6 * remainingRadius - 3 * remainingSlope + 0.5 * remainingCurvature;
-
-    return c0
-      + c1 * t
-      + c2 * t * t
-      + c3 * t * t * t
-      + c4 * t * t * t * t
-      + c5 * t * t * t * t * t;
-  }
-
-  function glassProfileRadius(y, angle = 0) {
-    const neckRadius = 0.320;
-    const shoulderStart = -0.440;
-    const globeJoinY = 0.140;
-    const globeCenterY = 0.400;
-    const globeRadiusX = 0.730;
-    const globeRadiusY = 0.800;
-    const globeRadiusZ = 0.710;
-    const directionX = Math.cos(angle);
-    const directionZ = Math.sin(angle);
-    const horizontalRadius = 1 / Math.sqrt(
-      directionX * directionX / (globeRadiusX * globeRadiusX)
-      + directionZ * directionZ / (globeRadiusZ * globeRadiusZ)
-    );
-
-    if (y <= shoulderStart) return neckRadius;
-
-    const normalizedY = (y - globeCenterY) / globeRadiusY;
-    const globe = horizontalRadius * Math.sqrt(Math.max(0, 1 - normalizedY * normalizedY));
-    if (y >= globeJoinY) return globe;
-
-    const normalizedJoinY = (globeJoinY - globeCenterY) / globeRadiusY;
-    const root = Math.sqrt(Math.max(0.000001, 1 - normalizedJoinY * normalizedJoinY));
-    const joinRadius = horizontalRadius * root;
-    const joinSlope = -horizontalRadius * normalizedJoinY / (globeRadiusY * root);
-    const joinCurvature = -horizontalRadius
-      / (globeRadiusY * globeRadiusY * root * root * root);
-    const span = globeJoinY - shoulderStart;
-    const t = Math.max(0, Math.min(1, (y - shoulderStart) / span));
-
-    return quinticBoundary(
-      neckRadius,
-      joinRadius,
-      0,
-      joinSlope,
-      0,
-      joinCurvature,
-      t,
-      span
-    );
+  // Same circular globe and Hermite neck used by home-filament.glsl.
+  function glassProfileRadius(y) {
+    if (y >= 0) return Math.sqrt(Math.max(0, 0.79 ** 2 - (y - 0.42) ** 2));
+    const t = Math.max(0, 1 + y / 0.52);
+    return 0.336 + t * t * (0.67355 - 0.34045 * t);
   }
 
   function createSurfaceSampler() {
@@ -116,7 +53,7 @@
         / Math.max(cumulative[bin + 1] - cumulative[bin], 0.000001);
       const y = SURFACE_MIN_Y + span * (bin + binMix) / PROFILE_SAMPLES;
       const angle = TAU * unitAngle;
-      const radius = glassProfileRadius(y, angle);
+      const radius = glassProfileRadius(y);
 
       return [
         radius * Math.cos(angle),
@@ -130,20 +67,23 @@
     const [x, y, z] = point;
     const angle = Math.atan2(z, x);
     const radiusStep = 0.002;
-    const slope = (glassProfileRadius(y + radiusStep, angle) -
-                   glassProfileRadius(y - radiusStep, angle)) / (2 * radiusStep);
+    const slope = (glassProfileRadius(y + radiusStep) -
+                   glassProfileRadius(y - radiusStep)) / (2 * radiusStep);
     const normal = [Math.cos(angle), -slope, Math.sin(angle)];
     const length = Math.hypot(...normal) || 1;
     return normal.map(value => value / length);
   }
 
-  function rotateFromBulb(point, tilt, directionOnly = false) {
+  function rotateFromBulb(point, tilt) {
     const pitch = tilt[0] || 0, yaw = tilt[1] || 0;
+    const roll = yaw * 0.28;
     const cp = Math.cos(pitch), sp = Math.sin(pitch);
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
-    const x = point[0], y = point[1] + (directionOnly ? 0 : 0.57), z = point[2];
-    const ny = cp * y - sp * z, nz = sp * y + cp * z;
-    return [cy * x + sy * nz, ny - (directionOnly ? 0 : 0.57), -sy * x + cy * nz];
+    const cr = Math.cos(roll), sr = Math.sin(roll);
+    const [x, y, z] = point;
+    const nx = cy * x + sy * z, nz = -sy * x + cy * z;
+    const ny = cp * y - sp * nz;
+    return [cr * nx - sr * ny, sr * nx + cr * ny, sp * y + cp * nz];
   }
 
   function normalizeDirection(v) {
@@ -159,9 +99,9 @@
       const type = i % 7 < 4 ? 0 : i % 7 < 6 ? 1 : 2;
       const side = i % 2 === 0 ? -1 : 1;
       const shell = sampleSurface(random(i + 101), random(i + 201));
-      const filament = [side * (0.15 + 0.065 * random(i + 301)),
-                        0.105 + 0.023 * (random(i + 302) - 0.5),
-                        0.026 * Math.cos(random(i + 303) * TAU)];
+      const filament = [side * (0.198 + 0.037 * random(i + 301)),
+                        0.205 + 0.012 * (random(i + 302) - 0.5),
+                        0.065 + 0.01 * Math.cos(random(i + 303) * TAU)];
       const spawn = type === 1 ? shell : type === 2 && i % 3 === 0 ? shell : filament;
       const normal = type === 1 || (type === 2 && i % 3 === 0)
         ? normalOnGlass(spawn)
@@ -235,8 +175,8 @@
     }
 
     const [vertexSource, fragmentSource] = await Promise.all([
-      loadSource("assets/shaders/spark-particles.vert.glsl?v=20261123-interactive-3"),
-      loadSource("assets/shaders/spark-particles.frag.glsl?v=20261123-interactive-3"),
+      loadSource("assets/shaders/spark-particles.vert.glsl?v=20261227-studio-1"),
+      loadSource("assets/shaders/spark-particles.frag.glsl?v=20261227-studio-1"),
     ]);
 
     const program = link(gl, vertexSource, fragmentSource);
@@ -258,7 +198,6 @@
       color: gl.getAttribLocation(program, "aColorClass"),
       resolution: gl.getUniformLocation(program, "uResolution"),
       time: gl.getUniformLocation(program, "uTime"),
-      sceneTime: gl.getUniformLocation(program, "uSceneTime"),
     };
     let activationStart = null;
     let schedule = null;
@@ -273,7 +212,7 @@
       schedule.particles.forEach((p, index) => {
         const offset = index * strideFloats;
         const origin = rotateFromBulb(p.spawn, tilt);
-        const velocity = rotateFromBulb(p.velocity, tilt, true);
+        const velocity = rotateFromBulb(p.velocity, tilt);
         data.set([...origin,p.birth,...velocity,p.life,p.drag,p.size,p.type,p.color],offset);
       });
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -312,7 +251,6 @@
       bindAttribute(locations.color,1,11);
       gl.uniform2f(locations.resolution,width,height);
       gl.uniform1f(locations.time,time-activationStart);
-      gl.uniform1f(locations.sceneTime,time);
       gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       gl.drawArrays(gl.POINTS,0,particleCount);

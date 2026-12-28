@@ -34,8 +34,7 @@ body.ll-intro-open {
 
 .luminary-intro__scene {
   background:
-    radial-gradient(circle at 50% 48%, rgba(255, 137, 35, 0.11), transparent 30%),
-    #020205;
+    radial-gradient(circle at 50% 46%, #273427, #010304 65%);
 }
 
 .luminary-intro__activate {
@@ -56,7 +55,7 @@ body.ll-intro-open {
   outline-offset: -10px;
 }
 
-.luminary-intro__guide {
+.ll-site .luminary-intro__guide {
   position: absolute;
   top: clamp(28px, 6vh, 58px);
   left: 50%;
@@ -65,16 +64,16 @@ body.ll-intro-open {
   margin: 0;
   transform: translateX(-50%);
   color: rgba(255, 255, 255, 0.92);
-  font: 800 clamp(12px, 1.3vw, 17px)/1.35 var(--font-mono, monospace);
+  font: 600 clamp(16px, 1.45vw, 21px)/1.35 var(--font-display);
   letter-spacing: 0.14em;
   text-align: center;
   text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(255, 145, 55, 0.95), 0 2px 14px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 0 18px rgba(255, 191, 89, 0.52), 0 2px 14px rgba(0, 0, 0, 0.9);
   pointer-events: none;
   animation: luminary-intro-pulse 1.8s ease-in-out infinite;
 }
 
-.luminary-intro__skip {
+.ll-site .luminary-intro__skip {
   position: absolute;
   right: clamp(16px, 3vw, 36px);
   bottom: clamp(16px, 3vw, 32px);
@@ -86,17 +85,28 @@ body.ll-intro-open {
   border-radius: 0;
   background: rgba(2, 2, 5, 0.74);
   color: #fff;
-  font: 800 12px/1 var(--font-mono, monospace);
+  font: 600 15px/1 var(--font-display);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
-.luminary-intro__skip:hover,
-.luminary-intro__skip:focus-visible {
+.ll-site .luminary-intro__skip:hover,
+.ll-site .luminary-intro__skip:focus-visible {
   border-color: #ff9a42;
   color: #ffbd78;
-  outline: 2px solid transparent;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.ll-site luminary-intro[data-state="activating"] .luminary-intro__guide {
+  animation: luminary-intro-title 2.4s ease both;
+}
+.ll-site luminary-intro.is-exiting .luminary-intro__guide { opacity: 0; animation: none; }
+
+@keyframes luminary-intro-title {
+  0%, 100% { opacity: 0; }
+  18%, 72% { opacity: 1; }
 }
 
 .luminary-intro__status {
@@ -118,25 +128,25 @@ html.ll-intro-pending luminary-intro.is-exiting {
 }
 
 @keyframes luminary-intro-pulse {
-  0%, 100% { opacity: 0.62; }
+  0%, 100% { opacity: 0.80; }
   50% { opacity: 1; }
 }
 
 @media (max-width: 520px) {
-  .luminary-intro__guide {
+  .ll-site .luminary-intro__guide {
     top: max(24px, env(safe-area-inset-top));
-    font-size: 11px;
+    font-size: 16px;
     letter-spacing: 0.08em;
   }
 
-  .luminary-intro__skip {
+  .ll-site .luminary-intro__skip {
     right: max(14px, env(safe-area-inset-right));
     bottom: max(14px, env(safe-area-inset-bottom));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .luminary-intro__guide {
+  .ll-site .luminary-intro__guide {
     animation: none;
   }
 

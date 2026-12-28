@@ -1,8 +1,8 @@
 (function () {
   const STORAGE_KEY = "luminary:intro:seen";
-  const DEFAULT_VERSION = "20261123-interactive-3";
+  const DEFAULT_VERSION = "20261227-studio-1";
   const READY_DEADLINE_MS = 2500;
-  const IGNITION_TO_REVEAL_MS = 2950;
+  const IGNITION_TO_REVEAL_MS = 2400;
   const EXIT_MS = 550;
   const ACTIVATION_FAILSAFE_MS = 4700;
 
@@ -81,12 +81,9 @@
         if (!this.ready) this.finishIntro({ immediate: true, reason: "slow-renderer" });
       }, READY_DEADLINE_MS);
 
-
-      if (this.replayFocusTarget) {
-        this.schedule(() => {
-          this.querySelector(".luminary-intro__activate")?.focus({ preventScroll: true });
-        }, 0);
-      }
+      this.schedule(() => {
+        this.querySelector(".luminary-intro__activate")?.focus({ preventScroll: true });
+      }, 0);
 
       return true;
     }
@@ -145,7 +142,6 @@
       if (this.replay()) event.preventDefault();
     }
 
-
     resetMotion() {
       this.motion = {
         pitch: 0, yaw: 0, pitchVelocity: 0, yawVelocity: 0,
@@ -157,15 +153,15 @@
     updatePointer(event) {
       if (event.pointerType === "touch" || this.activationAt !== null) return;
       const rect = event.currentTarget.getBoundingClientRect();
-      const scale = Math.max(1, rect.height * 0.5);
+      const scale = Math.max(1, Math.min(rect.height * 0.5, rect.width * 0.82));
       const x = (event.clientX - rect.left - rect.width * 0.5) / scale;
       const y = (rect.top + rect.height * 0.5 - event.clientY) / scale;
       const distance = Math.hypot(x / 0.66, y / 0.94);
       const near = Math.max(0, Math.min(1, (1.45 - distance) / 0.7));
       const hover = near * near * (3 - 2 * near);
       this.motion.targetHover = hover;
-      this.motion.targetPitch = y * 0.075 * hover;
-      this.motion.targetYaw = -x * 0.10 * hover;
+      this.motion.targetPitch = -y * 0.19 * hover;
+      this.motion.targetYaw = x * 0.51 * hover;
       const now = performance.now();
       const previous = this.motion.lastPointer;
       if (previous) {
@@ -191,42 +187,32 @@
       m.lastElapsed = elapsed;
       const dt = Math.max(0, Math.min(0.045, delta));
       if (dt <= 0) return;
-      if (this.activationAt !== null && elapsed - this.activationAt < 1.25) {
-        m.targetPitch = m.pitch;
-        m.targetYaw = m.yaw;
-        m.pitchVelocity = 0;
-        m.yawVelocity = 0;
+      if (this.activationAt !== null) {
+        // Hold the launch pose until the last ember leaves the moving glass.
+        const hold = elapsed - this.activationAt < 1.2;
+        m.targetPitch = hold ? m.pitch : 0;
+        m.targetYaw = hold ? m.yaw : 0;
+        m.targetHover = 0;
+        if (hold) m.pitchVelocity = m.yawVelocity = 0;
       }
       // Critically damped near idle, with a short visible overshoot on fast movement.
+      const idle = this.activationAt === null ? 1 - m.hover : 0;
+      const pitch = m.targetPitch + idle * 0.035 * Math.sin(elapsed * 1.1);
+      const yaw = m.targetYaw + idle * 0.12 * Math.sin(elapsed * 0.85);
       const spring = 66;
       const damping = 12.8;
-      m.pitchVelocity += (spring * (m.targetPitch - m.pitch) - damping * m.pitchVelocity) * dt;
-      m.yawVelocity += (spring * (m.targetYaw - m.yaw) - damping * m.yawVelocity) * dt;
+      m.pitchVelocity += (spring * (pitch - m.pitch) - damping * m.pitchVelocity) * dt;
+      m.yawVelocity += (spring * (yaw - m.yaw) - damping * m.yawVelocity) * dt;
       m.pitch = Math.max(-0.15, Math.min(0.15, m.pitch + m.pitchVelocity * dt));
-      m.yaw = Math.max(-0.18, Math.min(0.18, m.yaw + m.yawVelocity * dt));
+      m.yaw = Math.max(-0.32, Math.min(0.32, m.yaw + m.yawVelocity * dt));
       m.hover += (m.targetHover - m.hover) * (1 - Math.exp(-13 * dt));
       m.pointerSpeed *= Math.exp(-5.5 * dt);
-      if (this.activationAt !== null) {
-        // Freeze the launch pose while sparks are born, so their original
-        // physical contact points stay aligned with the bulb glass and leads.
-        const age = elapsed - this.activationAt;
-        if (age < 1.25) {
-          m.targetPitch = m.pitch;
-          m.targetYaw = m.yaw;
-          m.pitchVelocity = 0;
-          m.yawVelocity = 0;
-        } else {
-          m.targetPitch = 0;
-          m.targetYaw = 0;
-        }
-        m.targetHover = 0;
-      }
     }
 
     mount() {
       this.abortController = new AbortController();
       const signal = this.abortController.signal;
-      const fragmentSource = this.getAttribute("fragment-src") || "assets/shaders/fractal-filament.glsl";
+      const fragmentSource = this.getAttribute("fragment-src") || "assets/shaders/home-filament.glsl";
       const passes = this.getAttribute("passes") || "";
 
       this.addEventListener("shader-ready", () => this.onRendererReady(), { signal });
@@ -239,7 +225,7 @@
           <shader-renderer
             fragment-src="${this.escapeAttribute(fragmentSource)}"
             passes="${this.escapeAttribute(passes)}"
-            max-pixels="520000"
+            max-pixels="720000"
             max-fps="30"
             pixel-ratio-cap="1.5"
             transparent
@@ -253,7 +239,7 @@
 
       this.renderer = this.querySelector("shader-renderer");
       this.status = this.querySelector(".luminary-intro__status");
-      this.renderer.setAttribute("max-pixels", matchMedia("(max-width: 700px)").matches ? "260000" : "520000");
+      this.renderer.setAttribute("max-pixels", matchMedia("(max-width: 700px)").matches ? "350000" : "720000");
       this.renderer.setUniform("uVfxTime", -1, false);
       this.renderer.setUniform("uHover", 0, false);
       this.renderer.setUniform("uPointerSpeed", 0, false);
@@ -268,15 +254,27 @@
         this.renderer.setUniform("uBurstSeed", this.activationSeed, false);
       };
       const activationSurface = this.querySelector(".luminary-intro__activate");
+      const skip = this.querySelector(".luminary-intro__skip");
+      if (matchMedia("(pointer: coarse)").matches) {
+        this.querySelector(".luminary-intro__guide").textContent = "Tap to ignite";
+      }
+      matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", event => {
+        if (event.matches) this.finishIntro({ immediate: true, reason: "reduced-motion" });
+      }, { signal });
       activationSurface?.addEventListener("pointermove", event => this.updatePointer(event), { passive: true, signal });
       activationSurface?.addEventListener("pointerleave", () => this.clearPointer(), { signal });
       activationSurface?.addEventListener("pointercancel", () => this.clearPointer(), { signal });
       activationSurface?.addEventListener("click", () => this.activate("interaction"), { signal });
-      this.querySelector(".luminary-intro__skip")?.addEventListener("click", event => {
+      skip.addEventListener("click", event => {
         event.stopPropagation();
         this.finishIntro({ immediate: true, reason: "skip" });
       }, { signal });
       document.addEventListener("keydown", event => {
+        if (event.key === "Tab") {
+          event.preventDefault();
+          (document.activeElement === activationSurface ? skip : activationSurface).focus();
+          return;
+        }
         if (event.key === "Escape") {
           event.preventDefault();
           this.finishIntro({ immediate: true, reason: "escape" });
@@ -298,10 +296,6 @@
       this.ready = true;
       this.dataset.state = "ready";
       if (this.status) this.status.textContent = "The Luminary Labs light is ready";
-      this.renderer?.setUniform("uPower", 0);
-      this.renderer?.setUniform("uStarA", 0);
-      this.renderer?.setUniform("uStarB", 0);
-      this.renderer?.setUniform("uStarC", 0);
       if (this.activationRequested) this.activate(this.activationRequested);
     }
 
@@ -310,6 +304,10 @@
       if (!this.ready) { this.activationRequested = reason; return; }
       this.activationRequested = null;
       this.activationAt = this.renderer.lastElapsed || 0;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        this.finishIntro({ immediate: true, reason: "reduced-motion" });
+        return;
+      }
       this.activationSeed = Math.random() * 10000;
       // Physical click recoil is handled by the shared camera response;
       // rotating the glass here would detach the sparks at their origin.
@@ -380,6 +378,8 @@
     setPageInactive(inactive) {
       if (inactive) {
         this.pageTargets = [
+          document.querySelector(".skip-link"),
+          document.querySelector(".extras-rail"),
           document.querySelector(".site-header"),
           document.querySelector("main"),
           document.querySelector(".site-footer"),
