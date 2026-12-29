@@ -6,7 +6,7 @@ async function release(url){
  const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(9000),credentials:'omit'});
  if(!response.ok)throw Error('Release unavailable');
  const r=await response.json();
- if(r.schema!==1||!valid(r.revision,40)||!valid(r.indexHash,64))throw Error('Invalid release');
+ if(r.schema!==1||(r.viewerHash!==undefined&&!valid(r.viewerHash,64))||!valid(r.revision,40)||!valid(r.indexHash,64))throw Error('Invalid release');
  return r;
 }
 
@@ -17,15 +17,23 @@ export async function resolveShaderRelease(){
  return {...pin,base:cdn+pin.revision+'/',fallback:[raw+pin.revision+'/']};
 }
 
+// Serve the verified module with the host. Repository-size limits on third-party
+// mirrors must not roll the application back to the original static catalog.
+const bundledHash='a738de77e5a3ca2a3a54bbc1fbc91f0a085101f266d756717d95336af7623dea';
+const bundledViewer=()=>import('./viewer-a738de77e5a3.js');
 async function fetchViewer(){
  const pin=await resolveShaderRelease();
  let timer;
  try{
-  const viewer=await Promise.race([
-   import(pin.base+'viewer/viewer.js'),
-   new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Viewer timeout')),12000)})
-  ]);
-  return {viewer,...pin};
+  // Legacy releases and matching factory runs use the pinned web client.
+  const viewer=(!pin.viewerHash||pin.viewerHash===bundledHash)
+   ? await bundledViewer()
+   : await Promise.race([
+      import(pin.base+'viewer/viewer.js'),
+      new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Viewer timeout')),12000)})
+     ]);
+  // The raw source uses the immutable catalog revision and its SHA-256 checks.
+  return {...pin,viewer,base:raw+pin.revision+'/',fallback:[pin.base]};
  }finally{clearTimeout(timer)}
 }
 let latest;
