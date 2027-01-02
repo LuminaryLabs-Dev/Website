@@ -24,7 +24,7 @@ try { r=new Renderer(canvas); } catch(err) {
  const fatal=$('#fatal');fatal.hidden=false;fatal.textContent='The 3D loom could not start. WebGL 2 is required for this view. Try a current desktop browser with graphics acceleration enabled.';
  const retry=document.createElement('button');retry.type='button';retry.textContent='Try again';retry.addEventListener('click',()=>window.location.reload());fatal.append(retry);retry.focus?.();return;
 }
-const FX=window.WovenAttention ? new window.WovenAttention.Attention($('#glimmer'),r):{setFocus(){},burst(){},update(){},resize(){},suspend(){}};
+const FX=window.WovenAttention ? new window.WovenAttention.Attention($('#glimmer'),r):{burst(){},update(){},suspend(){}};
 const SFX=window.WovenSound ? new window.WovenSound.SoundBank() : {play(){return false},muted:false,toggleMuted(){this.muted=!this.muted;return this.muted}};
 const infoPanel=$('#infoPanel'),infoTitle=$('#infoTitle'),infoText=$('#infoText'),infoClose=$('#infoClose');
 const swatchDock=$('#swatchDock'),swatchThumbnail=$('#swatchThumbnail'),swatchName=$('#swatchName'),swatchProgress=$('#swatchProgress'),swatchOpen=$('#swatchOpen'),swatchHide=$('#swatchHide'),marksLayer=$('#patternMarks');
@@ -33,7 +33,7 @@ const soundBtn=$('#soundBtn'),resetViewBtn=$('#resetViewBtn');
 function syncSoundControl(){soundBtn.textContent=SFX.muted?'Sound off':'Sound on';soundBtn.setAttribute('aria-pressed',String(!SFX.muted));}
 function toggleSound(){SFX.toggleMuted();syncSoundControl();}
 const clearBtn=$('#clearLoom'),clueBtn=$('#clueBtn'),cluePanel=$('#cluePanel'),clueText=$('#clueText'),clueClose=$('#clueClose'),shuttleBtn=$('#shuttleBtn'),beaterBtn=$('#beaterBtn');
-const IDLE_GLIMMER_DELAY_MS=7000,DISCOVERY_INTERVAL_MS=6500;
+const PLUCK_INTERVAL_MS=5000;
 const workshopBtn=$('#workshopBtn'),orderDock=$('#orderDock'),orderName=$('#orderName'),orderProgress=$('#orderProgress'),orderGoal=$('#orderGoal'),orderRhythm=$('#orderRhythm'),orderBands=$('#orderBands'),orderYarns=$('#orderYarns'),orderYarnLabel=$('#orderYarnLabel'),repeatBand=$('#repeatBand'),pedalControls=$('#pedalControls');
 const ORDERS={
  plain:{name:'A place at the table',object:'table runner sample',intro:'A family is setting a new table. Create a balanced striped sample with two yarns of your choice.',lesson:'Plain weave alternates the two sheds. The frequent interlacing forms a balanced fabric.',recipe:'Four bands: A · B · A · B',rhythm:'Alternate the two treadles.',layout:[0,1,0,1],milestones:['Alternating threads lock the first stripe.','Contrasting yarn reveals the stripe boundary.','The first color returns to establish a rhythm.']},
@@ -324,7 +324,6 @@ function recordCompletedSwatch(){
 }
 restoreSwatches();
 let tick=performance.now();let busy=false;let totalFrames=0;
-const interactiveNames=[];
 const n=name=>r.node(name);
 function ar(ids){return ids.map(n).filter(Boolean)}
 function move(names,key,value){for(const obj of ar(names))obj.transform[key]=value;}
@@ -346,8 +345,8 @@ const INSPECT={
  twill:{title:'2/2 twill',text:'Raise two neighboring groups. Shift the pair each pick to create a diagonal and longer floats.'},
  basketPattern:{title:'2×2 basket weave',text:'Two adjacent warp threads act together. Repeat each shed twice for paired blocks.'}
 };
-const EXPLORATION_FOCUS_IDS=['warp','cloth','frame','basket','roller','reed','ratchet','mill'];
-let explorationCycleIndex=-1, paperGlow=null;
+let lastPluck='',pluckCycle=-1;
+const pluckedParts=[];
 function noteFor(def){
  if(def.kind==='pattern')return INSPECT[def.id==='sample_plain'?'plain':def.id==='sample_twill'?'twill':'basketPattern'];
  if(def.kind==='yarn')return {...INSPECT.yarn,title:PALETTE[Number(def.id.slice(4))].name+' yarn'};
@@ -358,11 +357,13 @@ function closeInfo(){
  if(!infoPanel) return;
  infoPanel.hidden=true;clearTimeout(inspectorTimer);inspectorTimer=null;
 }
+function releasePluck(){
+ for(const part of pluckedParts){part.pluck=null;part.highlight=0;}
+ pluckedParts.length=0;attentionShown=false;
+}
 function stopAttention(keepBurst=false){
- attentionShown=false;explorationCycleIndex=-1;
- paperGlow?.cancel();paperGlow=null;
+ releasePluck();pluckCycle=-1;
  FX.suspend(keepBurst);
- for(const node of r.nodes)node.highlight=0;
 }
 function markVisitorInteraction(){
  lastVisitorInteraction=performance.now();stopAttention();
@@ -378,45 +379,89 @@ function showInfo(def,always=false){
  if(always)SFX.play('inspect');
  announce(info.title+'. '+info.text);
 }
-// Discovery points to an interaction, never to the solution of a commission.
-function discoveryGroup(){
- if(pendingCommission)return 'pattern';
- if(!S.started||S.phase==='complete')return nextChapter()?'help':'pattern';
- if(S.phase==='choose'||(S.phase==='treadle'&&!orderColorReady()))return 'yarn';
- if(S.phase==='treadle'&&!orderRunning())return 'treadle'+indexOfShed();
- return S.phase==='beat'?'beater':S.phase;
+// Use the same interaction surfaces as a visitor. Ignore off-screen parts
+// and parts behind the journal, control dock or a saved sample.
+function reachable(def){
+ const part=n(def.name),button=els.get(def.id),pt=part?.cuePoint;
+ if(!part||part.visible===false||!button||button.hidden)return false;
+ if(!pt||!document.elementFromPoint)return true;
+ const box=canvas.getBoundingClientRect();
+ return document.elementFromPoint(box.left+pt.x,box.top+pt.y)?.closest('.target')===button;
+}
+function pluckTargets(){
+ if(pendingFocus.length)return pendingFocus.filter(reachable);
+ // An unanswered puzzle gets one ripple across the whole choice, never a
+ // suggestion that a randomly chosen color, sample or pedal is correct.
+ if(pendingCommission||(orderRunning()&&S.phase==='treadle')){
+  const kind=pendingCommission?'pattern':orderColorReady()?'treadle':'yarn';
+  const choices=definitions.filter(d=>d.kind===kind&&reachable(d));
+  return Math.random()<.5?choices:choices.reverse();
+ }
+ const betweenPicks=S.started&&S.phase==='treadle'&&!orderRunning();
+ if(S.started&&S.phase!=='complete'&&!(betweenPicks&&pluckCycle%2===0)){
+  const id=S.phase==='treadle'?'treadle'+indexOfShed():S.phase==='beat'?'beater':S.phase;
+  return definitions.filter(d=>d.id===id&&reachable(d));
+ }
+ const available=definitions.filter(d=>{
+  if(betweenPicks)return (d.kind==='yarn'||d.id==='warp')&&reachable(d);
+  return ((d.kind==='yarn'&&S.phase!=='complete')||d.kind==='pattern'||d.kind==='help'||d.id==='warp')&&reachable(d);
+ });
+ if(!available.length)return [];
+ const pool=available.length===1?available:available.filter(d=>d.id!==lastPluck);
+ const target=pool[Math.floor(Math.random()*pool.length)];
+ lastPluck=target.id;
+ return [target];
+}
+// Use one pivot per assembly, even when its meshes have different origins.
+function pluckPart(def,delay,side){
+ const [x,y]=r.center(def.name);
+ const suffix=i=>i?'.'+String(i).padStart(3,'0'):'';
+ const bind=(names,mode,amplitude,px=0,py=0)=>{
+  const pluck={mode,amplitude,x:px,y:py,delay};
+  for(const part of ar(names)){part.pluck=pluck;pluckedParts.push(part);}
+ };
+ if(def.kind==='yarn'){
+  const first=5*Number(def.id.slice(4));
+  const wraps=Array.from({length:5},(_,i)=>'Thread wrap'+suffix(first+i));
+  bind([def.name,...wraps],1,side*.235,x,y-.16);
+ }else if(def.kind==='pattern'){
+  const i=CHAPTERS.indexOf(def.id.slice(7));
+  const fabric=['Diamond lattice woven sample','Blue diagonal twill sample','Purple checker woven sample'][i];
+  bind([def.name,fabric,...['Frame inner rim','Woven background','Sample label'].map(k=>k+suffix(i))],1,side*.09,x,y+.44);
+ }else if(def.kind==='help'){
+  bind([def.name,...[0,1,2,3].map(i=>'Handwriting'+suffix(i))],1,side*.21,x,y+.175);
+ }else if(def.kind==='treadle'){
+  bind([def.name,def.name.replace('Foot treadle','Treadle pin')],2,-.077,.044,.2);
+ }else if(def.kind==='shuttle')bind(shuttleNames,3,.096*S.direction);
+ else if(def.kind==='beater')bind(reedNames,4,-.066);
+ else if(def.id==='warp')bind([def.name],5,side*.078,(Math.random()-.5)*2.1);
 }
 function hushHintsUntilIdle(now){
- const idle=now-lastVisitorInteraction-IDLE_GLIMMER_DELAY_MS;
- const quiet=!dialog.hidden||!infoPanel.hidden;
+ const quiet=document.hidden||!dialog.hidden||!infoPanel.hidden;
  if(quiet&&!r.quiet)stopAttention();
  r.quiet=quiet;
- if(quiet||reducedMotion||S.anim.length||pull||drag||order?.repeatEnd||idle<0){
-  if(attentionShown)stopAttention();
+ const idle=now-lastVisitorInteraction;
+ if(quiet||reducedMotion||S.anim.length||pull||drag||order?.repeatEnd||idle<PLUCK_INTERVAL_MS){
+  if(attentionShown)releasePluck();
   return false;
  }
- // Only a guided pick or Show me can select an individual puzzle answer.
- const directed=pendingFocus.length>0;
- const cycle=directed?0:Math.floor(idle/DISCOVERY_INTERVAL_MS);
- if(attentionShown&&cycle===explorationCycleIndex)return directed;
- explorationCycleIndex=cycle;
- const group=directed?null:discoveryGroup();
- const cues=directed?pendingFocus.slice():definitions.filter(d=>d.kind===group||d.id===group).map(d=>d.cue);
- const strength=directed ? .83 : cues.length===1 ? .67 : .41;
- for(const node of r.nodes)node.highlight=0;
- for(const f of cues)n(f.name).highlight=strength;
- if(!directed){
-  const rooms=S.pick?EXPLORATION_FOCUS_IDS:EXPLORATION_FOCUS_IDS.filter(id=>id!=='cloth');
-  const extra=definitions.find(d=>d.id===rooms[cycle%rooms.length]);
-  if(extra&&n(extra.name)){cues.push(extra.cue);n(extra.name).highlight=.25;}
-  if(group==='help'&&!paperGlow&&!commissionSlip.hidden){
-   paperGlow=commissionSlip.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.12) drop-shadow(0 0 6px #ffda89a8)'}],
-     {duration:1550,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
-  }
+ // Timestamp-based so a suspended or slow tab never queues missed wiggles.
+ const cycle=Math.floor(idle/PLUCK_INTERVAL_MS);
+ r.pluckAge=(idle%PLUCK_INTERVAL_MS)/1000;
+ if(cycle!==pluckCycle){
+  releasePluck();pluckCycle=cycle;
+  const side=Math.random()<.5?-1:1;
+  pluckTargets().forEach((def,i)=>pluckPart(def,i*.055,side));
  }
- FX.setFocus(cues);attentionShown=true;
- // Existing hint API reports explicit help independently of passive discovery.
- return directed;
+ let live=false;
+ for(const part of pluckedParts){
+  const t=r.pluckAge-part.pluck.delay;
+  if(t<.8)live=true;
+  part.highlight=t>0&&t<.8 ? .30*Math.sin(Math.PI*t/.8)*Math.exp(-3*t) : 0;
+ }
+ if(!live&&pluckedParts.length)releasePluck();
+ attentionShown=live;
+ return live&&pendingFocus.length>0;
 }
 const reedNames=['Reed frame','Reed frame.001','Reed edge','Reed edge.001','Reed edge.002','Reed edge.003','Reed threads','V12 reed carriage'];
 const shuttleNames=['Shuttle body','Shuttle bobbin'];
@@ -854,12 +899,10 @@ function addTargets(){
   button.style.left=button.style.top='-200px'; // Avoid a false hover before first projection.
   button.dataset.action=def.id;
   const tip=def.kind==='shuttle'?'Slide or tap the shuttle':def.kind==='beater'?'Pull or tap the beater':def.label;
-  button.innerHTML=`<span class="halo"></span><span class="tip">${tip}</span>`;
+  button.innerHTML=`<span class="tip">${tip}</span>`;
   button.setAttribute('aria-label',def.label);
   if(def.kind==='beater'||def.kind==='shuttle')enablePull(button,def);
   const part=n(def.name);
-  def.cue={name:def.name,color:def.kind==='explore'?'#addfe6':def.kind==='pattern'?'#c4e7ff':'#ffe1a0',
-    radius:def.kind==='pattern'?32:def.kind==='yarn'?18:23,secondary:def.kind==='explore'};
   if(part){
    button.addEventListener('pointerenter',()=>{part.pointed=true;if(!S.anim.length)markVisitorInteraction()});
    button.addEventListener('pointercancel',()=>{part.pointed=false});
@@ -926,11 +969,11 @@ function updateTargets(){
   // Give available choices equal edge light, including all four treadles.
   if(node){
    node.dim=1;
-   node.edge=def.kind==='explore' ? .055 : valid ? .48 : .21;
-   if(highlight)focus.push(def.cue);
+   node.edge=highlight ? .64 : def.kind==='explore' ? .055 : valid ? .28 : .12;
+   if(highlight)focus.push(def);
   }
  }
- // The material shimmer and canvas motes follow the same state as pointer events.
+ // Only the guided pick or a requested clue singles out a puzzle answer.
  pendingFocus=focus;
  stopAttention(true);
  const target=definitions.find(d=>els.get(d.id)?.classList.contains('active'));
@@ -977,8 +1020,7 @@ function frame(now){const dt=Math.min(.05,Math.max(0,(now-tick)/1000));tick=now;
  if(hadMotion&&!S.anim.length){markVisitorInteraction();if(!driveRepeat()){updateTargets();if(S.phase==='complete'&&dialog.hidden)finishSample();}}
  hushHintsUntilIdle(now);
  r.render(dt);layOut();
- const hot=!r.quiet&&!attentionShown&&!reducedMotion&&definitions.find(d=>{const o=n(d.name);return o?.pointed||o?.keyFocus;});
- FX.update(dt,hot?.cue);totalFrames++;
+ FX.update(dt);totalFrames++;
  requestAnimationFrame(frame);
 }
 function assertScene(){
@@ -1001,7 +1043,7 @@ function init(){
 
  initialized=true;
  requestAnimationFrame(t=>{tick=t;frame(t);});
- window.__woven={ready:true,workshop:{get active(){return order;},journal:orderJournal,showOrders,showChapter,beginOrder:confirmOrder,revealClue:revealOrderClue,repeatBand:repeatCurrentBand,nextChapter,chapterUnlocked,showEnding},clearLoom:confirmClear,requestClue,model:stats,state:S,tutorial,selectYarn:chooseYarn,pressTreadle,throwShuttle,beat,changePattern,replayTutorial,renderer:r,effects:FX,sounds:SFX,inspect:(id)=>{const def=definitions.find(d=>d.id===id);if(def){markVisitorInteraction();showInfo(def,true);}},getHintState:()=>({lastVisitorInteraction,attentionShown,delay:IDLE_GLIMMER_DELAY_MS,focusCount:pendingFocus.length}),advanceHintClock:hushHintsUntilIdle,savePNG,completedSwatches,openCompletedSwatch,openLiveSwatch,getSwatchImage:(key)=>completedSwatches[key]?swatchDataURL(key,completedSwatches[key].rows):null};
+ window.__woven={ready:true,workshop:{get active(){return order;},journal:orderJournal,showOrders,showChapter,beginOrder:confirmOrder,revealClue:revealOrderClue,repeatBand:repeatCurrentBand,nextChapter,chapterUnlocked,showEnding},clearLoom:confirmClear,requestClue,model:stats,state:S,tutorial,selectYarn:chooseYarn,pressTreadle,throwShuttle,beat,changePattern,replayTutorial,renderer:r,effects:FX,sounds:SFX,inspect:(id)=>{const def=definitions.find(d=>d.id===id);if(def){markVisitorInteraction();showInfo(def,true);}},getHintState:()=>({lastVisitorInteraction,attentionShown,delay:PLUCK_INTERVAL_MS,focusCount:pendingFocus.length}),advanceHintClock:hushHintsUntilIdle,savePNG,completedSwatches,openCompletedSwatch,openLiveSwatch,getSwatchImage:(key)=>completedSwatches[key]?swatchDataURL(key,completedSwatches[key].rows):null};
 }
 function fail(err){console.error(err);$('#loading').hidden=true;dialog.hidden=true;const fatal=$('#fatal');fatal.hidden=false;fatal.textContent='The workshop could not finish loading. Check that all project files are present, then try again.';const retry=document.createElement('button');retry.type='button';retry.textContent='Try again';retry.addEventListener('click',()=>window.location.reload());fatal.append(retry);retry.focus?.();}
 window.addEventListener('resize',()=>{r.resize();layOut();});
@@ -1062,7 +1104,8 @@ canvas.addEventListener?.('dblclick',()=>{r.resetView?.();markVisitorInteraction
 infoClose?.addEventListener?.('click',()=>{markVisitorInteraction();closeInfo();});
 swatchOpen?.addEventListener?.('click',()=>openLiveSwatch());
 swatchHide?.addEventListener?.('click',()=>{previewDismissed=true;updateSwatchDock();markVisitorInteraction();});
-// Exploration clicks/keystrokes suppress all automatic glimmers for seven seconds.
+// Returning to the room starts a fresh idle interval.
+document.addEventListener?.('visibilitychange',markVisitorInteraction);
 document.addEventListener?.('pointerdown',()=>markVisitorInteraction(),{passive:true});
 document.addEventListener?.('wheel',()=>markVisitorInteraction(),{passive:true});
 

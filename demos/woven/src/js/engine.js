@@ -45,6 +45,8 @@ layout(location=1) in vec3 aNormal;
 layout(location=2) in vec2 aUV;
 uniform mat4 uModel;uniform mat4 uPV;uniform int uWarpMode;uniform int uLiftMask;uniform int uPattern;uniform float uShedAmount;
 uniform float uFellY;uniform float uWeftProgress;uniform float uWeftY;uniform float uWeftStartY;uniform float uWeftDirection;uniform int uShaft;
+uniform int uPluckMode;
+uniform vec4 uPluck; // seconds since release, signed amplitude, shared pivot
 out vec3 vN;out vec3 vP;out vec3 vLocal;out vec2 vUV;
 int shaftOf(float x){float slot=clamp(floor((x+1.63)/(3.26/90.0)+.5),0.0,90.0);return uPattern==2?int(mod(floor(slot/2.0),2.0)):int(mod(slot,4.0));}
 float warpShift(float y,int shaft){
@@ -52,6 +54,34 @@ float warpShift(float y,int shaft){
  float envelope=smoothstep(0.0,.18,y-uFellY)*smoothstep(0.0,.65,2.84-y);
  bool raised=(uLiftMask & (1<<shaft))!=0;
  return uShedAmount*envelope*(raised?.145:-.145);
+}
+// A quick pull and a few diminishing rebounds. Work in world space so
+// separate GLB pieces turn about the same bearing, including their normals.
+void pluck(inout vec3 p,inout vec3 normal){
+ float t=max(0.,uPluck.x);
+ float kick=uPluck.y*sin(24.*t)*exp(-4.35*t)*(1.-smoothstep(.55,.80,t));
+ if(uPluckMode==1||uPluckMode==2){
+   float c=cos(kick),s=sin(kick);
+   mat2 turn=mat2(c,s,-s,c);
+   if(uPluckMode==1){
+     p.xy=uPluck.zw+turn*(p.xy-uPluck.zw);
+     normal.xy=turn*normal.xy;
+   }else{
+     p.yz=uPluck.zw+turn*(p.yz-uPluck.zw);
+     normal.yz=turn*normal.yz;
+   }
+ }else if(uPluckMode==3){
+   p.x+=kick; // shuttle slides in its race
+ }else if(uPluckMode==4){
+   p.y+=kick; // the whole reed floats on its carriage
+ }else if(uPluckMode==5){
+   // A small fan of taut threads, pinned at the cloth and upper beam.
+   float h=clamp((p.y-uFellY)/(2.84-uFellY),0.,1.);
+   float dx=p.x-uPluck.z;
+   float bend=kick*exp(-11.*dx*dx);
+   p.x+=bend*sin(3.141593*h);
+   normal.y-=normal.x*bend*cos(3.141593*h)*3.141593/(2.84-uFellY);
+ }
 }
 void main(){vec3 p=aPosition;vec3 normal=aNormal;
  if(uWarpMode==1){
@@ -70,7 +100,10 @@ void main(){vec3 p=aPosition;vec3 normal=aNormal;
  }else if(uWarpMode==5){
    int shaft=uShaft;if(uPattern!=2||shaft<2)p.z+=warpShift(2.22+float(shaft)*.10,shaft);
  }
- vec4 world=uModel*vec4(p,1.0);vP=world.xyz;vLocal=aPosition;vN=normalize(transpose(inverse(mat3(uModel)))*normal);vUV=aUV;gl_Position=uPV*world;}
+ vec3 world=(uModel*vec4(p,1.0)).xyz;
+ normal=transpose(inverse(mat3(uModel)))*normal;
+ if(uPluckMode!=0)pluck(world,normal);
+ vP=world;vLocal=aPosition;vN=normalize(normal);vUV=aUV;gl_Position=uPV*vec4(world,1.);}
 `;
 const FRAG=`#version 300 es
 precision highp float;
@@ -268,6 +301,8 @@ class Renderer{
    if(!this.gl)throw Error('This browser does not support WebGL 2.');
    const gl=this.gl; this.program=createProgram(gl);this.locations={};
    for(const n of ['uModel','uPV','uBase','uCamera','uDay','uHull','uRoughness','uMetallic','uHighlight','uSettle','uDim','uTime','uTextureMode','uCloth','uWarpMode','uLiftMask','uPattern','uShedAmount','uMaterialKind','uGrainAxis','uFellY','uWeftProgress','uWeftY','uWeftStartY','uWeftDirection','uShaft','uPickFraction'])this.locations[n]=gl.getUniformLocation(this.program,n);
+   this.locations.uPluck=gl.getUniformLocation(this.program,'uPluck');
+   this.locations.uPluckMode=gl.getUniformLocation(this.program,'uPluckMode');
    this.camera=[0,2.04,12.1];this.look=[0,1.87,-0.42];this.pv=M.identity();this.focusTarget=[0,1.85];this.focusSmooth=[0,1.85];this.manualPan=[0,0];this.zoomLevel=1;this.reducedMotion=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
    this.nodes=[];this.byName=new Map();this.planes=[];this.size=[0,0];this.elapsed=0;this.dayTarget=0;
    this.materials=[];this.texture=null;this.clothCanvas=null;this.game=null;this.modelLoaded=false;
@@ -397,10 +432,18 @@ class Renderer{
    const game=this.game,weft=game?.weft;
    gl.uniform1f(this.locations.uFellY,.57+.58*(game?.pick||0)/16);gl.uniform1f(this.locations.uPickFraction,(game?.pick||0)/16);
    gl.uniform1f(this.locations.uWeftProgress,weft?.progress||0);gl.uniform1f(this.locations.uWeftY,weft?.y??1.34);gl.uniform1f(this.locations.uWeftStartY,weft?.startY??.57);gl.uniform1f(this.locations.uWeftDirection,weft?.direction??1);
+   let previous=null;
+   gl.uniform1i(this.locations.uPluckMode,0);
    for(const n of this.nodes){if(!n.visible||!n.parts.length)continue;
      const live=n.name==='V12 pending weft'||n.name==='V12 selvedge lead';
      if(live&&(!weft||weft.progress<.002))continue;
      if(n.name==='Partly woven cloth'&&!(game?.pick>0))continue;
+     const pluck=this.reducedMotion||this.quiet?null:n.pluck||null;
+     if(pluck!==previous){
+       gl.uniform1i(this.locations.uPluckMode,pluck?.mode||0);
+       if(pluck)gl.uniform4f(this.locations.uPluck,this.pluckAge-pluck.delay,pluck.amplitude,pluck.x,pluck.y);
+       previous=pluck;
+     }
      gl.uniformMatrix4fv(this.locations.uModel,false,n.world);
      gl.uniform1f(this.locations.uHighlight,this.quiet?0:Math.max(n.highlight,n.hover*.75));gl.uniform1f(this.locations.uDim,n.dim+.82*n.hover);
      const warp=n.name==='91 individually spaced warp threads';
