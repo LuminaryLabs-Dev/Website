@@ -76,7 +76,7 @@ const FRAG=`#version 300 es
 precision highp float;
 in vec3 vN;in vec3 vP;in vec3 vLocal;in vec2 vUV;
 uniform vec4 uBase;uniform vec3 uCamera;uniform float uRoughness;uniform float uMetallic;
-uniform float uHighlight;uniform float uDim;uniform float uTime;uniform int uTextureMode;uniform sampler2D uCloth;
+uniform float uDay;uniform vec4 uHull;uniform float uHighlight;uniform float uSettle;uniform float uDim;uniform float uTime;uniform int uTextureMode;uniform sampler2D uCloth;
 uniform int uMaterialKind;uniform int uGrainAxis;uniform float uPickFraction;
 out vec4 fragColor;
 const float PI=3.14159265;
@@ -101,8 +101,10 @@ float staticOccluders(vec3 p,vec3 light){float occ=0.0;
  return occ;
 }
 float roomKeyVisibility(vec3 p){
+ // A low afternoon light lengthens the loom's existing floor shadow.
+ vec3 offset=vec3(-.78,-1.65,.12)*smoothstep(1.,2.,uDay);
  // Three fixed samples of a broad light; only the room's static receiving surfaces use this approximation.
- return 1.0-.60*(staticOccluders(p,vec3(-4.6,5.0,4.6))*.30+staticOccluders(p,vec3(-3.9,4.6,3.9))*.40+staticOccluders(p,vec3(-3.0,4.2,4.2))*.30);
+ return 1.0-.60*(staticOccluders(p,offset+vec3(-4.6,5.0,4.6))*.30+staticOccluders(p,offset+vec3(-3.9,4.6,3.9))*.40+staticOccluders(p,offset+vec3(-3.0,4.2,4.2))*.30);
 }
 float aoFloor(vec3 p){vec2 q=p.xz;float a=0.0;
  a=max(a,softBox(q,vec2(-1.98,.22),vec2(.25,.45),.22));a=max(a,softBox(q,vec2(1.98,.22),vec2(.25,.45),.22));
@@ -121,13 +123,44 @@ float aoWall(vec3 p){vec2 q=p.xy;float a=0.0;
  a=max(a,.55*softBox(q,vec2(-3.16,.88),vec2(.76,.24),.18));
  return (1.0-.43*a)*(1.0-.25*exp(-max(0.0,p.y)*4.8));
 }
+// A second, distant roofline behind the original mill. Only window pixels use this.
+vec3 windowLight(vec2 pane,vec4 w){
+ vec2 q=pane-vec2(clamp(uCamera.x-.83,-3.,3.)*.048,clamp(uCamera.y-2.4,-1.,1.)*.035);
+ vec3 top=mat4x3(vec3(.29,.52,.79),vec3(.075,.44,1.03),vec3(.27,.40,.65),vec3(.105,.055,.265))*w;
+ vec3 low=mat4x3(vec3(2.3,1.03,.29),vec3(.86,1.35,1.65),vec3(2.65,.77,.16),vec3(1.55,.27,.21))*w;
+ vec3 sky=mix(low,top,smoothstep(.44,1.91,q.y));
+ vec2 sun=vec2(dot(w,vec4(-.36,-.2,.31,.44)),dot(w,vec4(.70,1.66,1.31,.59)));
+ float d=length(q-sun);
+ sky+=vec3(1.,.75,.32)*(1.5*exp(-d*5.5)+7.*(1.-smoothstep(.088,.106,d)));
+ // Wind shears the higher wisps past the lower cloud bank.
+ vec3 cloud=vec3(q*vec2(2.7,7.)-vec2(.074*uTime,0.),.9);
+ float cover=noise3(cloud)*.69+noise3(2.24*cloud+vec3(-.046*uTime,0.,.5))*.31;
+ sky=mix(sky,mix(vec3(2.3,1.96,1.53),vec3(.62,.31,.51),w.w),
+         smoothstep(.42,.77,cover)*.72*smoothstep(.46,.94,q.y));
+ float hill=.50+.18*noise3(vec3(q.x*4.,1.,3.))+.046*sin(7.9*q.x);
+ sky=mix(sky,mix(vec3(.23,.32,.345),vec3(.18,.075,.19),w.w),.75*(1.-smoothstep(hill-.02,hill+.03,q.y)));
+ float lane=q.x*5.2,roof=.445+.19*hash31(vec3(floor(lane),7.,1.));
+ roof+=.072*(1.-abs(fract(lane)*2.-1.));
+ roof+=.126*step(.86,fract(lane))*step(.48,hash31(vec3(floor(lane),4.,2.)));
+ sky=mix(sky,mix(vec3(.13,.18,.185),vec3(.045,.026,.081),w.w),.85*(1.-smoothstep(roof-.012,roof+.012,q.y)));
+ sky=mix(sky,low,(.13+.24*w.x)*exp(-abs(q.y-.52)*5.));
+ // Keep the plume attached to the chimney as the background shifts.
+ float h=max(0.,pane.y-.99);
+ float flow=noise3(vec3(pane.x*12.,h*6.-.45*uTime,.6));
+ float wind=.28+.43*h+.14*sin(3.*h-.75*uTime)+.24*(flow-.5);
+ float smoke=1.-smoothstep(.008,.052+.18*h,abs(pane.x-.28-h*wind));
+ sky=mix(sky,mix(vec3(.38,.42,.49),vec3(.81,.57,.68),w.w),
+     smoke*smoothstep(.98,1.025,pane.y)*(1.-smoothstep(.09,.76,h))*(.38+.56*flow));
+ return sky;
+}
 // Physically inspired, bounded roughness/metallic BRDF with energy-conserving Fresnel.
 vec3 brdf(vec3 N,vec3 V,vec3 L,vec3 base,float rough,float metal){vec3 H=normalize(L+V);float nl=max(dot(N,L),0.0),nv=max(dot(N,V),.001),nh=max(dot(N,H),0.0),vh=max(dot(V,H),0.0);float a=rough*rough,a2=a*a;float d=a2/(PI*pow(max(.0001,nh*nh*(a2-1.0)+1.0),2.0));float k=pow(rough+1.0,2.0)*.125;float vis=nl/(nl*(1.0-k)+k)*nv/(nv*(1.0-k)+k);vec3 f0=mix(vec3(.04),base,metal),f=f0+(1.0-f0)*pow(1.0-vh,5.0);return ((1.0-f)*(1.0-metal)*base/PI + d*vis*f/max(.004,4.0*nl*nv))*nl;}
 void main(){
  vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;
  vec3 V=normalize(uCamera-vP);vec3 base=uBase.rgb;float rough=clamp(uRoughness,.22,.98),metal=uMetallic,height=0.0,ao=1.0;
  int kind=uMaterialKind;
- if(uTextureMode==1){if(vUV.y>uPickFraction+.0001)discard;base=pow(texture(uCloth,vUV).rgb,vec3(2.2));}
+ if(uTextureMode==1){if(vUV.y>uPickFraction+.0001)discard;base=pow(texture(uCloth,vUV).rgb,vec3(2.2));
+   base*=1.+uSettle*(1.-smoothstep(.008,.063,uPickFraction-vUV.y));}
  if(kind==1||kind==2){
    vec3 p=vLocal;vec3 grain=uGrainAxis==0?p.yzx:(uGrainAxis==2?p.xyz:p.xzy);
    if(kind==2){grain=vec3(vP.x,vP.y,vP.z);float lane=(vP.x+4.0)/.48,board=floor(lane);float seam=min(fract(lane),1.0-fract(lane));float joint=abs(fract((vP.z+hash31(vec3(board,4.0,1.0))*2.3)/2.3)-.5);base*=mix(.73,1.20,hash31(vec3(board,7.0,3.0)));base*=mix(.45,1.0,smoothstep(.006,.026+fwidth(lane),seam));base*=mix(.65,1.0,smoothstep(.002,.009+fwidth(joint),joint));grain.x+=board*.47;}
@@ -157,17 +190,29 @@ void main(){
  vec3 dpdx=dFdx(vP),dpdy=dFdy(vP);vec3 r1=cross(dpdy,N),r2=cross(N,dpdx);float det=dot(dpdx,r1);
  if(abs(det)>1e-10){vec3 grad=sign(det)*(dFdx(height)*r1+dFdy(height)*r2);N=normalize(abs(det)*N-grad);}
  // The visible window supplies a broad warm key, with cool skylight and floor bounce.
- vec3 key=normalize(vec3(-3.9,4.6,3.9)-vP);vec3 fill=normalize(vec3(4.2,2.9,4.5)-vP);vec3 rim=normalize(vec3(-1.6,4.8,-2.5)-vP);
+ vec4 day=max(vec4(0.),1.-abs(vec4(0.,1.,2.,3.)-uDay));
+ vec3 key=normalize(vec3(-3.9,4.6,3.9)+vec3(-.78,-1.65,.12)*smoothstep(1.,2.,uDay)-vP);vec3 fill=normalize(vec3(4.2,2.9,4.5)-vP);vec3 rim=normalize(vec3(-1.6,4.8,-2.5)-vP);
  float falloff=.77+.23*exp(-length(vP-vec3(-3.2,2.7,0.0))*.28);
  float hemi=.38+.62*max(N.y,0.0);vec3 ambient=mix(vec3(.115,.10,.075),vec3(.25,.29,.32),hemi);
  vec3 lit=base*ambient*(1.0-metal*.65)*ao;
+ vec3 daylight=mat4x3(vec3(1.06,.98,.89),vec3(.99,1.08,1.24),vec3(1.15,.89,.69),vec3(.79,.68,.78))*day;
+ if(kind==5||kind==10)daylight=mix(daylight,vec3(1.),.72);
  float keyVisibility=(kind==2||kind==3)?roomKeyVisibility(vP):1.0;
- lit+=brdf(N,V,key,base,rough,metal)*vec3(3.85,3.12,2.24)*falloff*ao*keyVisibility;
+ lit+=brdf(N,V,key,base,rough,metal)*vec3(3.85,3.12,2.24)*daylight*falloff*ao*keyVisibility;
  lit+=brdf(N,V,fill,base,rough,metal)*vec3(.81,1.02,1.22)*ao;
  lit+=brdf(N,V,rim,base,rough,metal)*vec3(.69,.64,.49)*ao;
  if(kind==5||kind==10){lit+=base*pow(1.0-clamp(dot(N,V),0.0,1.0),3.0)*.105;}
- if(kind==8){float sky=smoothstep(1.6,3.7,vP.y);lit=mix(vec3(.75,.66,.47),vec3(.35,.48,.59),sky);float glassLine=(vP.x+3.24)+(vP.y-2.73)*.25;float refl=exp(-glassLine*glassLine*18.0);lit+=vec3(.065,.075,.075)*refl;}
- if(kind==9){lit=base*vec3(.62,.75,.76)+vec3(.07,.09,.085);}
+ if(kind==8||kind==12){
+   vec2 pane=vP.xy+vec2(3.24,-1.76);
+   lit=windowLight(pane,day);
+   lit+=vec3(.06,.07,.08)*exp(-pow(abs(pane.x+(pane.y-.97)*.25),2.)*18.);
+ }else if(kind==9){
+   lit=(base*vec3(.52,.64,.65)+vec3(.035,.048,.052))*daylight;
+   lit=mix(lit,vec3(.033,.023,.066),day.w*.61);
+   lit+=vec3(.125,.09,.055)*day.x*(1.-smoothstep(1.84,2.48,vP.y));
+ }else if(kind==11){
+   lit=mix(vec3(.29,.28,.205),vec3(3.,1.35,.23),smoothstep(2.12,2.92,uDay));
+ }
  // Warm window illumination across the left side of the room; softer towards the samples.
  if(kind==3){float pool=exp(-dot((vP.xy-vec2(-2.8,2.75))*vec2(.40,.56),(vP.xy-vec2(-2.8,2.75))*vec2(.40,.56)));lit*=.73+.46*pool;}
  if(kind==2){vec2 glow=(vP.xz-vec2(-2.5,.9))*vec2(.40,.55);lit*=.82+.34*exp(-dot(glow,glow));}
@@ -185,6 +230,14 @@ void main(){
              +vec3(0.94,0.66,0.31)*glow*0.27
              +glimmerTint*glimmer*0.92;
 
+ // The second nearest box face outlines flat pieces. Fresnel catches round edges.
+ if(uHull.w>0.){
+   vec3 gap=max(vec3(0.),uHull.xyz-abs(vLocal))/max(fwidth(vLocal),vec3(.0001));
+   float edge=min(max(gap.x,gap.y),min(max(gap.x,gap.z),max(gap.y,gap.z)));
+   float grain=smoothstep(.24,.78,noise3(vLocal*10.+vec3(-uTime*.6,.22*uTime,.0)));
+   float rimLight=max(fresnel,1.-smoothstep(.45,2.15,edge));
+   linear+=vec3(1.,.69,.26)*(rimLight*(.18+1.26*grain)+.31*grain*shimmerBand)*uHull.w;
+ }
  float distance=length(vP-uCamera);
  float fog=clamp((distance-12.5)/17.0,0.0,0.12);
  linear=mix(linear,vec3(.065,.082,.08),fog);
@@ -199,7 +252,9 @@ function materialKind(name){
  if(/willow/i.test(name))return 6;
  if(/parchment/i.test(name))return 7;
  if(/Hazy window sky/.test(name))return 8;
- if(/haze|distant|drifting smoke|factory dusty|mill facade/i.test(name))return 9;
+ if(/mill windows/i.test(name))return 11;
+ if(/drifting smoke/i.test(name))return 12;
+ if(/haze|distant|factory dusty|mill facade/i.test(name))return 9;
  if(/oak|walnut|endgrain/i.test(name))return 1;
  if(/reference yarn|madder yarn/i.test(name))return 10;
  if(/yarn|linen|cloth|weave|fiber|thread/i.test(name))return 5;
@@ -212,9 +267,9 @@ class Renderer{
    this.canvas=canvas;this.gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
    if(!this.gl)throw Error('This browser does not support WebGL 2.');
    const gl=this.gl; this.program=createProgram(gl);this.locations={};
-   for(const n of ['uModel','uPV','uBase','uCamera','uRoughness','uMetallic','uHighlight','uDim','uTime','uTextureMode','uCloth','uWarpMode','uLiftMask','uPattern','uShedAmount','uMaterialKind','uGrainAxis','uFellY','uWeftProgress','uWeftY','uWeftStartY','uWeftDirection','uShaft','uPickFraction'])this.locations[n]=gl.getUniformLocation(this.program,n);
+   for(const n of ['uModel','uPV','uBase','uCamera','uDay','uHull','uRoughness','uMetallic','uHighlight','uSettle','uDim','uTime','uTextureMode','uCloth','uWarpMode','uLiftMask','uPattern','uShedAmount','uMaterialKind','uGrainAxis','uFellY','uWeftProgress','uWeftY','uWeftStartY','uWeftDirection','uShaft','uPickFraction'])this.locations[n]=gl.getUniformLocation(this.program,n);
    this.camera=[0,2.04,12.1];this.look=[0,1.87,-0.42];this.pv=M.identity();this.focusTarget=[0,1.85];this.focusSmooth=[0,1.85];this.manualPan=[0,0];this.zoomLevel=1;this.reducedMotion=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-   this.nodes=[];this.byName=new Map();this.planes=[];this.size=[0,0];this.elapsed=0;
+   this.nodes=[];this.byName=new Map();this.planes=[];this.size=[0,0];this.elapsed=0;this.dayTarget=0;
    this.materials=[];this.texture=null;this.clothCanvas=null;this.game=null;this.modelLoaded=false;
    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  }
@@ -240,7 +295,7 @@ class Renderer{
      gl.bindVertexArray(null);
      const bounds=json.accessors[prim.attributes.POSITION],size=(bounds.max||[1,1,1]).map((v,i)=>v-(bounds.min||[0,0,0])[i]);
      const grainAxis=size.indexOf(Math.max(...size));
-     return {vao,buffers,ibo,count:ind.count,type:ind.type,mat:prim.material||0,hasUV:!!uv,grainAxis};
+     return {half:size.map(x=>x*.5),vao,buffers,ibo,count:ind.count,type:ind.type,mat:prim.material||0,hasUV:!!uv,grainAxis};
    };
    const meshes=json.meshes.map(m=>m.primitives.map(makeGeometry));
    const transformNode=(i,parent)=>{
@@ -318,10 +373,25 @@ class Renderer{
    const k=this.reducedMotion?1:Math.min(1,Math.max(0,dt)*4.2);
    this.focusSmooth[0]+=(this.focusTarget[0]-this.focusSmooth[0])*k;
    this.focusSmooth[1]+=(this.focusTarget[1]-this.focusSmooth[1])*k;
+   // Feedback is independent of hint state and never blocks the next pick.
+   for(const part of this.nodes){
+     const hot=!this.quiet&&(part.pointed||part.keyFocus)?1:0;
+     part.hover+=(hot-part.hover)*(this.reducedMotion?1:Math.min(1,dt*14));
+     if(part.liftTime>0){
+       part.liftTime=Math.max(0,part.liftTime-dt);
+       part.transform.dy=.064*Math.sin(Math.PI*part.liftTime/.36)**2;
+     }
+   }
+   // Session progress is authoritative. Restoring a save starts at its own hour.
+   if(this.day==null||this.reducedMotion)this.day=this.dayTarget;
+   else this.day+=(this.dayTarget-this.day)*(1-Math.exp(-1.28*dt));
    this.resize();this.elapsed+=dt;this.updateScene();
    const gl=this.gl;gl.viewport(0,0,this.canvas.width,this.canvas.height);
    gl.clearColor(.075,.096,.088,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    gl.useProgram(this.program);gl.uniformMatrix4fv(this.locations.uPV,false,this.pv);gl.uniform3fv(this.locations.uCamera,new Float32Array(this.camera));
+   this.settle=Math.max(0,(this.settle||0)-dt);
+   gl.uniform1f(this.locations.uSettle,2.1*this.settle);
+   gl.uniform1f(this.locations.uDay,this.day);
    gl.uniform1f(this.locations.uTime,this.reducedMotion?0:this.elapsed);
    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.texture);gl.uniform1i(this.locations.uCloth,0);
    const game=this.game,weft=game?.weft;
@@ -332,15 +402,17 @@ class Renderer{
      if(live&&(!weft||weft.progress<.002))continue;
      if(n.name==='Partly woven cloth'&&!(game?.pick>0))continue;
      gl.uniformMatrix4fv(this.locations.uModel,false,n.world);
-     gl.uniform1f(this.locations.uHighlight,n.highlight);gl.uniform1f(this.locations.uDim,n.dim);
+     gl.uniform1f(this.locations.uHighlight,this.quiet?0:Math.max(n.highlight,n.hover*.75));gl.uniform1f(this.locations.uDim,n.dim+.82*n.hover);
      const warp=n.name==='91 individually spaced warp threads';
      const mode=warp?1:n.name==='V12 pending weft'?2:n.name==='V12 selvedge lead'?3:n.name==='V12 shaft guide eyes'?4:n.name.startsWith('V12 shaft rail ')?5:0;
      gl.uniform1i(this.locations.uWarpMode,mode);gl.uniform1i(this.locations.uShaft,mode===5?Number(n.name.slice(-1)):0);gl.uniform1i(this.locations.uLiftMask,this.game?.liftMask||0);
      gl.uniform1i(this.locations.uPattern,this.game?.patternIndex||0);
      gl.uniform1f(this.locations.uShedAmount,this.game?.shedAmount||0);
      for(const part of n.parts){
+       const hull=this.quiet?0:(n.edge||0)+n.hover*.31+n.highlight*.3;
+       gl.uniform4f(this.locations.uHull,part.half[0],part.half[1],part.half[2],hull);
        const material=this.materials[part.mat]||{base:[1,1,1,1],rough:1,metallic:0};
-       gl.uniform4fv(this.locations.uBase,new Float32Array(live?[...weft.color,1]:material.base));gl.uniform1f(this.locations.uRoughness,material.rough);
+       gl.uniform4fv(this.locations.uBase,new Float32Array(live||(n.name==='Shuttle bobbin'&&weft?.color)?[...weft.color,1]:material.base));gl.uniform1f(this.locations.uRoughness,material.rough);
        gl.uniform1f(this.locations.uMetallic,material.metallic);
        gl.uniform1i(this.locations.uMaterialKind,material.kind||0);gl.uniform1i(this.locations.uGrainAxis,part.grainAxis??1);
        gl.uniform1i(this.locations.uTextureMode,n.name==='Partly woven cloth' && this.texture && part.hasUV?1:0);

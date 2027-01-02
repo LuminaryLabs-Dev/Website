@@ -33,7 +33,7 @@ const soundBtn=$('#soundBtn'),resetViewBtn=$('#resetViewBtn');
 function syncSoundControl(){soundBtn.textContent=SFX.muted?'Sound off':'Sound on';soundBtn.setAttribute('aria-pressed',String(!SFX.muted));}
 function toggleSound(){SFX.toggleMuted();syncSoundControl();}
 const clearBtn=$('#clearLoom'),clueBtn=$('#clueBtn'),cluePanel=$('#cluePanel'),clueText=$('#clueText'),clueClose=$('#clueClose'),shuttleBtn=$('#shuttleBtn'),beaterBtn=$('#beaterBtn');
-const IDLE_GLIMMER_DELAY_MS=7000;
+const IDLE_GLIMMER_DELAY_MS=7000,DISCOVERY_INTERVAL_MS=6500;
 const workshopBtn=$('#workshopBtn'),orderDock=$('#orderDock'),orderName=$('#orderName'),orderProgress=$('#orderProgress'),orderGoal=$('#orderGoal'),orderRhythm=$('#orderRhythm'),orderBands=$('#orderBands'),orderYarns=$('#orderYarns'),orderYarnLabel=$('#orderYarnLabel'),repeatBand=$('#repeatBand'),pedalControls=$('#pedalControls');
 const ORDERS={
  plain:{name:'A place at the table',object:'table runner sample',intro:'A family is setting a new table. Create a balanced striped sample with two yarns of your choice.',lesson:'Plain weave alternates the two sheds. The frequent interlacing forms a balanced fabric.',recipe:'Four bands: A · B · A · B',rhythm:'Alternate the two treadles.',layout:[0,1,0,1],milestones:['Alternating threads lock the first stripe.','Contrasting yarn reveals the stripe boundary.','The first color returns to establish a rhythm.']},
@@ -53,14 +53,18 @@ function updateCommission(){
  const key=pendingCommission||nextChapter();
  commissionSlip.hidden=!dialog.hidden||(!pendingCommission&&orderRunning())||!key;
  if(key){commissionTime.textContent=TIMES[key];commissionTitle.textContent=STORY[key].title;commissionMission.textContent=pendingCommission?STORY[key].mission:'Read commission';}
- $('#loomStage').dataset.time=orderRunning()?TIMES[order.key]:(key?TIMES[key]:'Evening');
+ const chapter=orderRunning()?order.key:key;
+ $('#loomStage').dataset.time=chapter?TIMES[chapter]:'Evening';
+ r.dayTarget=chapter?CHAPTERS.indexOf(chapter):CHAPTERS.length;
 }
 function openCommission(){if(S.anim.length){recoverAction();return;}const key=pendingCommission||nextChapter();if(orderRunning()&&!pendingCommission){showOrders();return;}if(key)showChapter(key);else showEnding();}
 function selectCommissionPattern(key){
  if(!pendingCommission)return false;
  const target=pendingCommission;
  if(key!==target){SFX.play('inspect');toastMsg('Compare the crossings.');announce('Compare the crossings.');return true;}
- pendingCommission=null;confirmOrder(key);return true;
+ pendingCommission=null;confirmOrder(key);
+ if(dialog.hidden)FX.burst(definitions.find(d=>d.id==='sample_'+key).name,9);
+ return true;
 }
 function chapterUnlocked(key){const i=CHAPTERS.indexOf(key);return i>=0&&(!!orderJournal[key]||CHAPTERS.slice(0,i).every(k=>!!orderJournal[k]));}
 function nextChapter(){return CHAPTERS.find(k=>!orderJournal[k])||null;}
@@ -203,7 +207,7 @@ function showOrderJournal(){const keys=CHAPTERS.filter(k=>orderJournal[k]);
  ...keys.map(key=>({label:WEAVES[key].name,fn:()=>presentOrder(key,orderJournal[key])})),{label:'Journal',secondary:true,fn:showOrders}]);
 }
 let controlsVisible=true,previousFocus=null;
-let lastVisitorInteraction=performance.now(),attentionShown=false,lastCueSignature='',pendingFocus=[];
+let lastVisitorInteraction=performance.now(),attentionShown=false,pendingFocus=[];
 const visitedInfo=new Set();
 let inspectorTimer=null;
 
@@ -246,7 +250,16 @@ function applyGuidancePresentation(){
 const CHECKPOINT_KEY='woven-loom-v14-checkpoint';
 const S={phase:'choose',pattern:'plain',selected:0,pick:0,rows:[],shedAmount:0,liftMask:0,patternIndex:0,anim:[],direction:1,started:false,heldTreadle:-1,weft:{progress:0,y:1.34,direction:1,startY:.57,color:[.5,.15,.13]}};
 r.game=S;
-const reducedMotion=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+let reducedMotion=!!motionQuery?.matches;
+motionQuery?.addEventListener?.('change',e=>{
+ reducedMotion=r.reducedMotion=FX.reduced=e.matches;
+ markVisitorInteraction();
+ if(reducedMotion){
+  r.settle=0;
+  for(const part of r.nodes)if(part.liftTime){part.liftTime=0;part.transform.dy=0;}
+ }
+});
 let checkpointReady=false;
 function saveCheckpoint(){
  if(!checkpointReady)return;
@@ -334,7 +347,7 @@ const INSPECT={
  basketPattern:{title:'2×2 basket weave',text:'Two adjacent warp threads act together. Repeat each shed twice for paired blocks.'}
 };
 const EXPLORATION_FOCUS_IDS=['warp','cloth','frame','basket','roller','reed','ratchet','mill'];
-let explorationCycleIndex=-1;
+let explorationCycleIndex=-1, paperGlow=null;
 function noteFor(def){
  if(def.kind==='pattern')return INSPECT[def.id==='sample_plain'?'plain':def.id==='sample_twill'?'twill':'basketPattern'];
  if(def.kind==='yarn')return {...INSPECT.yarn,title:PALETTE[Number(def.id.slice(4))].name+' yarn'};
@@ -345,11 +358,14 @@ function closeInfo(){
  if(!infoPanel) return;
  infoPanel.hidden=true;clearTimeout(inspectorTimer);inspectorTimer=null;
 }
+function stopAttention(keepBurst=false){
+ attentionShown=false;explorationCycleIndex=-1;
+ paperGlow?.cancel();paperGlow=null;
+ FX.suspend(keepBurst);
+ for(const node of r.nodes)node.highlight=0;
+}
 function markVisitorInteraction(){
- lastVisitorInteraction=performance.now();attentionShown=false;lastCueSignature='';explorationCycleIndex=-1;
- FX.suspend?.();
- for(const f of pendingFocus){const node=n(f.name);if(node)node.highlight=0;}
- for(const node of (r.nodes||[])){if(node.highlight>0)node.highlight=0;}
+ lastVisitorInteraction=performance.now();stopAttention();
 }
 function showInfo(def,always=false){
  if(!infoPanel) return;
@@ -362,21 +378,45 @@ function showInfo(def,always=false){
  if(always)SFX.play('inspect');
  announce(info.title+'. '+info.text);
 }
+// Discovery points to an interaction, never to the solution of a commission.
+function discoveryGroup(){
+ if(pendingCommission)return 'pattern';
+ if(!S.started||S.phase==='complete')return nextChapter()?'help':'pattern';
+ if(S.phase==='choose'||(S.phase==='treadle'&&!orderColorReady()))return 'yarn';
+ if(S.phase==='treadle'&&!orderRunning())return 'treadle'+indexOfShed();
+ return S.phase==='beat'?'beater':S.phase;
+}
 function hushHintsUntilIdle(now){
- const inactive=(!tutorial.active&&!explicitClueTarget()) || reducedMotion || !S.started || S.anim.length>0 || !dialog.hidden || (infoPanel && !infoPanel.hidden) || now-lastVisitorInteraction<IDLE_GLIMMER_DELAY_MS;
- if(inactive){
-  if(attentionShown){FX.suspend?.();attentionShown=false;lastCueSignature='';}
-  for(const node of (r.nodes||[])) if(node.highlight>0) node.highlight=0;
+ const idle=now-lastVisitorInteraction-IDLE_GLIMMER_DELAY_MS;
+ const quiet=!dialog.hidden||!infoPanel.hidden;
+ if(quiet&&!r.quiet)stopAttention();
+ r.quiet=quiet;
+ if(quiet||reducedMotion||S.anim.length||pull||drag||order?.repeatEnd||idle<0){
+  if(attentionShown)stopAttention();
   return false;
  }
- const visibleFocus=pendingFocus.slice(0,3);
- const sig=visibleFocus.map(x=>x.name).join('|');
- if(!attentionShown||sig!==lastCueSignature){
-  FX.setFocus(visibleFocus);attentionShown=true;lastCueSignature=sig;
-  for(const node of (r.nodes||[])) if(node.highlight>0)node.highlight=0;
-  for(const f of visibleFocus){const node=n(f.name);if(node)node.highlight=.83;}
+ // Only a guided pick or Show me can select an individual puzzle answer.
+ const directed=pendingFocus.length>0;
+ const cycle=directed?0:Math.floor(idle/DISCOVERY_INTERVAL_MS);
+ if(attentionShown&&cycle===explorationCycleIndex)return directed;
+ explorationCycleIndex=cycle;
+ const group=directed?null:discoveryGroup();
+ const cues=directed?pendingFocus.slice():definitions.filter(d=>d.kind===group||d.id===group).map(d=>d.cue);
+ const strength=directed ? .83 : cues.length===1 ? .67 : .41;
+ for(const node of r.nodes)node.highlight=0;
+ for(const f of cues)n(f.name).highlight=strength;
+ if(!directed){
+  const rooms=S.pick?EXPLORATION_FOCUS_IDS:EXPLORATION_FOCUS_IDS.filter(id=>id!=='cloth');
+  const extra=definitions.find(d=>d.id===rooms[cycle%rooms.length]);
+  if(extra&&n(extra.name)){cues.push(extra.cue);n(extra.name).highlight=.25;}
+  if(group==='help'&&!paperGlow&&!commissionSlip.hidden){
+   paperGlow=commissionSlip.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.12) drop-shadow(0 0 6px #ffda89a8)'}],
+     {duration:1550,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
+  }
  }
- return true;
+ FX.setFocus(cues);attentionShown=true;
+ // Existing hint API reports explicit help independently of passive discovery.
+ return directed;
 }
 const reedNames=['Reed frame','Reed frame.001','Reed edge','Reed edge.001','Reed edge.002','Reed edge.003','Reed threads','V12 reed carriage'];
 const shuttleNames=['Shuttle body','Shuttle bobbin'];
@@ -558,6 +598,7 @@ function modalBackground(inert){
  for(const el of Array.from(dialog.parentElement?.children||[]))if(el!==dialog&&el.id!=='loading'&&el.id!=='fatal')el.inert=inert;
 }
 function popup(heading,text,buttons){
+ cancelPull();
  if(dialog.hidden)previousFocus=document.activeElement;
  closeInfo();markVisitorInteraction();
  dialog.dataset.view=text.includes('class="chapterSwatches"')?'puzzle':text.includes('class="orderCards"')?'journal':text.includes('class="endingGallery"')?'finale':text.includes('class="orderSeal"')?'completion':heading==='A day in Manchester'?'cover':'standard';
@@ -588,14 +629,14 @@ function reedAt(lower){
 function shuttleAt(x){move(shuttleNames,'dx',x+1.35);move(shuttleNames,'dy',SHUTTLE_Y-1.79);move(['Shuttle body'],'dz',.175-.36);move(['Shuttle bobbin'],'dz',.247-.44);}
 function threadColor(index){const h=PALETTE[index].hex;return [1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));}
 function resetMechanics(){resetTreadles();S.shedAmount=0;S.liftMask=0;S.weft={progress:0,y:SHUTTLE_Y,direction:S.direction,startY:fellY(),color:threadColor(S.selected)};reedAt(REED_REST);shuttleAt(S.direction===1?-SHUTTLE_X:SHUTTLE_X);}
-function resetSample(keepColor=true){clearClue();S.direction=1;S.pick=0;S.rows=[];S.anim=[];resetMechanics();
+function resetSample(keepColor=true){cancelPull();r.settle=0;clearClue();S.direction=1;S.pick=0;S.rows=[];S.anim=[];resetMechanics();
  previewDismissed=false;
  S.phase=S.started?'treadle':'choose';repaintCloth();updateTargets();saveCheckpoint();}
 function changePattern(value){markVisitorInteraction();if(!WEAVES[value])return;
  if(orderRunning()){toastMsg('Finish this commission.');return;}
  if(S.anim.length||S.phase==='shuttle'||S.phase==='beat'){recoverAction();return;}
  S.pattern=value;S.patternIndex=WEAVES[value].index;resetSample(true);
- SFX.play('pattern');toastMsg(WEAVES[value].name+' selected');announce('Selected '+WEAVES[value].name+'; new fabric ready.');}
+ FX.burst(definitions.find(d=>d.id==='sample_'+value).name,9);SFX.play('pattern');toastMsg(WEAVES[value].name+' selected');announce('Selected '+WEAVES[value].name+'; new fabric ready.');}
 function chooseYarn(value){
  if(pendingCommission){toastMsg('Choose a sample.');return;}
  markVisitorInteraction();if(!Number.isInteger(value)||value<0||value>=PALETTE.length)return;
@@ -603,9 +644,11 @@ function chooseYarn(value){
  if(S.phase==='complete'){recoverAction();return;}
  if(orderRunning()&&!orderRule().colors.includes(value)){orderColorPrompt();return;}
  clearClue();S.selected=value;S.started=true;
+ S.weft.color=threadColor(value);
+ if(!reducedMotion)n(nameForYarn(value)).liftTime=.36;
  if(orderRunning()){order.chosenBand=orderBand();}
  if(S.phase==='choose')S.phase='treadle';
- SFX.play('yarn');toastMsg(PALETTE[value].name+' yarn');saveCheckpoint();
+ FX.burst(nameForYarn(value),9);SFX.play('yarn');toastMsg(PALETTE[value].name+' yarn');saveCheckpoint();
  if(orderRunning()&&!orderColorReady()){orderColorPrompt();updateTargets();return;}
  announce(PALETTE[value].name+' selected.');updateTargets();
 }
@@ -616,38 +659,52 @@ function pressTreadle(value,automatic=false){
  clearClue();resetTreadles();S.heldTreadle=value;S.liftMask=currentLiftMask();S.shedAmount=0;
  S.weft={progress:0,y:SHUTTLE_Y,direction:S.direction,startY:fellY(),color:threadColor(S.selected)};
  anim(.40,t=>{const p=ease(t);pedal(value,p);S.shedAmount=p;},()=>{pedal(value,1);S.shedAmount=1;});
+ if(!automatic)FX.burst(nameForTreadle(value),8);
  S.phase='shuttle';SFX.play('treadle');nextTutorialStage('treadle');if(tutorial.active)toastMsg('Shed opening');announce('The selected warp groups separate.');updateTargets();
 }
-function throwShuttle(){
+// Direct manipulation only previews travel. Existing release actions own every state change.
+function slide(direction,p){
+ const x=direction*SHUTTLE_X*(2*p-1);shuttleAt(x);
+ S.weft.progress=Math.max(0,Math.min(1,(direction*x+WARP_EDGE)/(2*WARP_EDGE)));
+}
+function lowerReed(p,contact,approach=p){
+ const lower=REED_REST+(contact-REED_REST)*p;reedAt(lower);
+ S.weft.y=Math.max(contact-.052,Math.min(SHUTTLE_Y,lower-.052));
+ S.shedAmount=1-ease(Math.max(0,(approach-.2)/.8));
+ if(S.heldTreadle>=0)pedal(S.heldTreadle,S.shedAmount);
+}
+function throwShuttle(from=0){
  markVisitorInteraction();if(S.anim.length||S.phase!=='shuttle'){recoverAction();return;}
- clearClue();const direction=S.direction,start=-direction*SHUTTLE_X,finish=direction*SHUTTLE_X;
- anim(.76,t=>{const x=start+(finish-start)*ease(t);shuttleAt(x);S.weft.progress=Math.max(0,Math.min(1,(direction*x+WARP_EDGE)/(2*WARP_EDGE)));},()=>{shuttleAt(finish);S.weft.progress=1;S.direction=-direction;});
+ clearClue();const direction=S.direction;
+ anim(.76*(1-from),t=>slide(direction,from+(1-from)*ease(t)),()=>{slide(direction,1);S.direction=-direction;});
+ if(!order?.repeatEnd)FX.burst('Shuttle body',8);
  S.phase='beat';SFX.play('shuttle');nextTutorialStage('shuttle');if(tutorial.active)toastMsg('Shuttle passing');announce('The weft crosses the open shed.');updateTargets();
 }
-function beat(){
+function beat(from=0){
  markVisitorInteraction();if(S.anim.length||S.phase!=='beat'){recoverAction();return;}
- clearClue();const nextFell=FELL_BASE+FELL_HEIGHT*(S.pick+1)/16,contact=nextFell+.052,held=S.heldTreadle;
+ clearClue();const nextFell=FELL_BASE+FELL_HEIGHT*(S.pick+1)/16,contact=nextFell+.052;
  let packed=false;
  function pack(){
   if(packed)return;packed=true;
   // One logical pick, one physical contact. Update cloth and saved samples only here.
   if(S.pick===0)previewDismissed=false;S.rows.push(S.selected);S.pick=S.rows.length;recordOrderPick();S.weft.progress=0;S.shedAmount=0;S.liftMask=0;repaintCloth();
+  if(!reducedMotion)r.settle=.32;
+  FX.burst('Reed frame.001',12,r.project([0,nextFell+.035,.25]));
   SFX.play('beater');
   if(S.pick>=16){S.phase='complete';recordCompletedSwatch();}
   else{S.phase='treadle';if(order&&S.pick%4===0)toastMsg(`Band ${S.pick/4} complete.`);}
   announce('Pick '+S.pick+' woven.'+(S.pick>=16?' Your sample is complete.':''));
   completeTutorial();saveCheckpoint();updateTargets();
  }
- anim(.74,t=>{
-  const approach=Math.min(1,t/.60),p=ease(approach);
-  const lower=t<=.60?REED_REST+(contact-REED_REST)*p:contact+(REED_REST-contact)*ease((t-.60)/.40);
-  reedAt(lower);
+ const down=.6*(1-from),duration=down+.4;
+ anim(.74*duration,progress=>{
+  const t=progress*duration;
   if(!packed){
-   S.weft.y=Math.max(nextFell,Math.min(SHUTTLE_Y,lower-.052));
-   // Keep the shed open through travel; close it gradually as the pick reaches the fell.
-   S.shedAmount=1-ease(Math.max(0,(approach-.20)/.80));if(held>=0)pedal(held,S.shedAmount);
-   if(t>=.60)pack();
+   const approach=Math.min(1,t/down);
+   lowerReed(from+(1-from)*ease(approach),contact,from+(1-from)*approach);
+   if(t>=down)pack();
   }
+  if(t>down)reedAt(contact+(REED_REST-contact)*ease((t-down)/.4));
  },()=>{pack();reedAt(REED_REST);resetTreadles();S.shedAmount=0;S.liftMask=0;});
  updateTargets();
 }
@@ -744,13 +801,72 @@ for(const [id,name,label,topic] of [
  ['mill','Far factory block','Learn about Manchester mills','mill']
  ])definitions.push({id,name,label,kind:'explore',topic});
 
+let pull=null;
+function cancelPull(){
+ if(!pull)return;
+ pull.cancel();
+ if(!S.anim.length&&S.phase===pull.phase)pull.pose(0);
+ pull=null;
+}
+window.addEventListener('blur',cancelPull);
+function enablePull(b,def){
+ const pass=def.kind==='shuttle';
+ let suppress=false;
+ b.style.touchAction='none';
+ b.addEventListener('pointerdown',e=>{
+  suppress=false;
+  if(!e.isPrimary||e.button!==0||pull||!allowedTarget(def)||order?.repeatEnd||!dialog.hidden)return;
+  const v=r.center(def.name),start=r.project(v),contact=fellY()+FELL_HEIGHT/16+.052;
+  if(pass)v[0]=S.direction*SHUTTLE_X;else v[1]=contact;
+  const end=r.project(v);
+  if(!start||!end||Math.abs(pass?end.x-start.x:end.y-start.y)<1)return;
+  pull={id:e.pointerId,phase:S.phase,p:0,moved:false,cancel(){suppress=true},
+    axis:pass?'clientX':'clientY',origin:pass?e.clientX:e.clientY,
+    span:pass?end.x-start.x:end.y-start.y,
+    pose:p=>pass?slide(S.direction,p):lowerReed(p,contact)};
+  b.setPointerCapture(e.pointerId);
+ });
+ b.addEventListener('pointermove',e=>{
+  if(pull?.id!==e.pointerId)return;
+  const d=e[pull.axis]-pull.origin;
+  if(!pull.moved&&Math.abs(d)<5)return;
+  pull.moved=true;pull.p=Math.max(0,Math.min(.96,d/pull.span));
+  pull.pose(pull.p);
+ });
+ b.addEventListener('pointerup',e=>{
+  if(pull?.id!==e.pointerId)return;
+  const {p,moved}=pull;
+  if(!moved){pull=null;return}
+  suppress=true;
+  if(p<.08){cancelPull();return}
+  pull=null;closeInfo();def.action(p);
+ });
+ // A captured drag can also dispatch a click. Keep ordinary taps and keyboard activation.
+ b.addEventListener('click',e=>{if(suppress&&e.detail){e.stopImmediatePropagation();suppress=false}},true);
+ for(const type of ['lostpointercapture','pointercancel'])b.addEventListener(type,e=>{
+  if(pull?.id===e.pointerId)cancelPull();
+ });
+}
 function addTargets(){
  for(const def of definitions){
   const button=document.createElement('button');button.type='button';
   button.className='target '+(def.kind==='explore'?'explore':def.kind);
+  button.style.left=button.style.top='-200px'; // Avoid a false hover before first projection.
   button.dataset.action=def.id;
-  button.innerHTML=`<span class="halo"></span><span class="tip">${def.label}</span>`;
+  const tip=def.kind==='shuttle'?'Slide or tap the shuttle':def.kind==='beater'?'Pull or tap the beater':def.label;
+  button.innerHTML=`<span class="halo"></span><span class="tip">${tip}</span>`;
   button.setAttribute('aria-label',def.label);
+  if(def.kind==='beater'||def.kind==='shuttle')enablePull(button,def);
+  const part=n(def.name);
+  def.cue={name:def.name,color:def.kind==='explore'?'#addfe6':def.kind==='pattern'?'#c4e7ff':'#ffe1a0',
+    radius:def.kind==='pattern'?32:def.kind==='yarn'?18:23,secondary:def.kind==='explore'};
+  if(part){
+   button.addEventListener('pointerenter',()=>{part.pointed=true;if(!S.anim.length)markVisitorInteraction()});
+   button.addEventListener('pointercancel',()=>{part.pointed=false});
+   button.addEventListener('pointerleave',()=>{part.pointed=false});
+   button.addEventListener('focus',()=>{part.keyFocus=button.matches?.(':focus-visible');if(part.keyFocus)markVisitorInteraction()});
+   button.addEventListener('blur',()=>{part.keyFocus=false});
+  }
   button.onclick=()=>{
    markVisitorInteraction();
    if(def.kind==='help'){openCommission();return;}
@@ -807,12 +923,16 @@ function updateTargets(){
   button.classList.toggle('selected',def.kind==='pattern'&&def.id==='sample_'+S.pattern||def.kind==='yarn'&&def.id==='yarn'+S.selected);
   button.disabled=false; // every physical hotspot can open an information note
   const node=n(def.name);
-  if(node){node.highlight=0;node.dim=1;}
-  if(highlight && node)focus.push({name:def.name,color:def.kind==='yarn'?'#f5d3ab':def.kind==='pattern'?'#b6d9ed':'#ffe6a7',radius:def.kind==='pattern'?38:26});
+  // Give available choices equal edge light, including all four treadles.
+  if(node){
+   node.dim=1;
+   node.edge=def.kind==='explore' ? .055 : valid ? .48 : .21;
+   if(highlight)focus.push(def.cue);
+  }
  }
  // The material shimmer and canvas motes follow the same state as pointer events.
  pendingFocus=focus;
- FX.suspend?.();attentionShown=false;lastCueSignature='';
+ stopAttention(true);
  const target=definitions.find(d=>els.get(d.id)?.classList.contains('active'));
  if(target && tutorial.active && S.started)r.focusOn?.(target.name);
  $('#status').textContent=tutorial.active?nextActionSpec().label:WEAVES[S.pattern].name+' · '+S.pick+'/16 picks';
@@ -820,18 +940,32 @@ function updateTargets(){
  $('#pickCount').textContent=String(S.pick).padStart(2,'0');
  updateActionDock();
 }
-function layOut(){for(const def of definitions){const obj=n(def.name),button=els.get(def.id);if(!obj){button.hidden=true;continue;}
+function layOut(){const centers=[];for(const def of definitions){const obj=n(def.name),button=els.get(def.id);if(!obj){button.hidden=true;continue;}
  const anchor=r.center(def.name); if(!anchor){button.hidden=true;continue;}
  if(def.kind==='treadle')anchor[1]+=.025;
+ if(def.kind==='yarn')anchor[1]-=obj.transform.dy||0;
  if(def.kind==='help')anchor[2]+=.05;
  if(def.kind==='explore'){
-  if(def.id==='warp'){anchor[0]+=.83;anchor[1]+=.27;}
-  if(def.id==='cloth'){anchor[0]+=.72;anchor[1]-=.12;}
-  if(def.id==='reed'){anchor[0]-=.52;anchor[1]+=.1;}
+  // Warp and reed vertices are offset from their object origins in this loom.
+  if(def.id==='warp'){anchor[0]=.83;anchor[1]=2.44;anchor[2]=.18;}
+  if(def.id==='cloth'){anchor[0]+=.72;anchor[1]=S.pick?(FELL_BASE+fellY())*.5:.74;}
+  if(def.id==='reed'){anchor[0]-=.52;anchor[1]+=.85;anchor[2]+=.235;}
   if(def.id==='frame'){anchor[1]+=.4;}
  }
  const s=r.project(anchor);if(!s||s.z>1||s.z< -1){button.hidden=true;continue;}
- button.hidden=s.x<0||s.y<0||s.x>canvas.clientWidth||s.y>canvas.clientHeight;button.style.left=s.x+'px';button.style.top=s.y+'px';}
+ button.hidden=s.x<0||s.y<0||s.x>canvas.clientWidth||s.y>canvas.clientHeight;button.style.left=s.x+'px';button.style.top=s.y+'px';
+ obj.cuePoint=s;
+ if(!button.hidden)centers.push({x:s.x,y:s.y,button});}
+ // Limit only crowded hit boxes. A hint must never steal the center of a neighbor.
+ for(const a of centers){
+  let w=150,h=123;
+  for(const b of centers){
+   const dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);
+   if(a===b||dx>100||dy>95)continue;
+   if(dx>dy)w=Math.min(w,dx*1.24);else h=Math.min(h,dy*1.24);
+  }
+  a.button.style.maxWidth=Math.max(12,w)+'px';a.button.style.maxHeight=Math.max(12,h)+'px';
+ }
  // The compact fixed control keeps instructions readable even when the target is off-screen.
  bubble.hidden=true;
  layOutPatternMarks();
@@ -842,9 +976,9 @@ function frame(now){const dt=Math.min(.05,Math.max(0,(now-tick)/1000));tick=now;
  if(dialog.hidden)for(let i=S.anim.length-1;i>=0;i--){const a=S.anim[i];a.age+=dt*(order?.repeatEnd?2.2:1);let t=Math.min(1,a.age/a.duration);a.onMove(t);if(t>=1){a.onDone();S.anim.splice(i,1);}}
  if(hadMotion&&!S.anim.length){markVisitorInteraction();if(!driveRepeat()){updateTargets();if(S.phase==='complete'&&dialog.hidden)finishSample();}}
  hushHintsUntilIdle(now);
- // Glimmer remains the idle cue. Do not actuate real mechanisms without input.
- const cloth=n('Partly woven cloth');if(cloth?.highlight>0)cloth.highlight=Math.max(0,cloth.highlight-dt*1.65);
- r.render(dt);layOut();FX.update(dt);totalFrames++;
+ r.render(dt);layOut();
+ const hot=!r.quiet&&!attentionShown&&!reducedMotion&&definitions.find(d=>{const o=n(d.name);return o?.pointed||o?.keyFocus;});
+ FX.update(dt,hot?.cue);totalFrames++;
  requestAnimationFrame(frame);
 }
 function assertScene(){
@@ -873,6 +1007,8 @@ function fail(err){console.error(err);$('#loading').hidden=true;dialog.hidden=tr
 window.addEventListener('resize',()=>{r.resize();layOut();});
 window.addEventListener('pagehide',saveCheckpoint);
 window.addEventListener('keydown',e=>{
+ markVisitorInteraction();
+ if(pull){cancelPull();if(e.key==='Escape')return;}
  if(e.key.toLowerCase()==='f'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
    const app=$('#app');
    if(document.fullscreenElement) document.exitFullscreen?.().catch?.(()=>{});

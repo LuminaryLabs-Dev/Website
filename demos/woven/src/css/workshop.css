@@ -1,3 +1,8 @@
+#targets .target.shuttle{cursor:ew-resize}
+#targets .target.beater{cursor:ns-resize}
+#targets .target.shuttle:active,#targets .target.beater:active{cursor:grabbing}
+#pedalControls button:active,#manualTools button:active{translate:0 2px}
+@media(prefers-reduced-motion:reduce){#pedalControls button:active,#manualTools button:active{translate:none}}
 /* V17: the scene is the exhibit. Floating physical affordances are fallbacks
    for the actual projected model controls; they never change the render viewport. */
 :root{--oak:#66462d;--oak-light:#a5784d;--brass:#bd9c60;--parchment:#f1e5c7;--iron:#302c24;--work-text:#3f3020;--shadow:0 4px 12px #120d0960}
